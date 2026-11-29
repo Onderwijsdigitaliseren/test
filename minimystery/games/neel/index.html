@@ -176,7 +176,7 @@ h1,h2,h3{font-weight:normal;margin:0;letter-spacing:.02em}
 (function(){var d=document.documentElement,l=d.getAttribute('data-lang'),h=location.hash.replace('#',''),B=d.getAttribute('data-base')||'';window.RNB=B;
 if(!l&&(h==='en'||h==='nl'))l=h;if(!l){try{l=localStorage.getItem('rn.lang')}catch(e){}}if(l!=='en'&&l!=='nl')l='nl';
 window.LANG=l;d.lang=l;if(l==='en'&&!d.getAttribute('data-lang'))document.title='The Treasure of Red Nell';
-var s=document.createElement('script');s.src=B+l+'.js?v=1';s.onload=function(){var r=document.createElement('script');r.src=B+'room3d.js?v=1';document.body.appendChild(r)};document.body.appendChild(s)})();
+var s=document.createElement('script');s.src=B+l+'.js?v=1';s.onload=function(){var r=document.createElement('script');r.src=B+'room3d.js?v=2';document.body.appendChild(r)};document.body.appendChild(s)})();
 </script>
 </body>
 </html>

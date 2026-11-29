@@ -275,7 +275,7 @@ var s=document.createElement('script');s.src=B+l+'.js?v=%(v)s';s.onload=function
 </body>
 </html>
 """
-V = '1'
+V = '2'
 open('index.html', 'w', encoding='utf-8').write(head + LOADER % {'pre': '', 'b': '', 'v': V})
 
 # ---- pagina's voor de MiniMystery-site (alleen als dit in <site>/games/neel/ staat) ----
