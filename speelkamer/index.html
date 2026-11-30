@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>De Speelkamer</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0c241f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Speelkamer">
+<link rel="icon" href="../wandel/assets/favicon.png">
+<link rel="apple-touch-icon" href="../wandel/assets/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<style>
+/* De Speelkamer: de losse spellen uit De Erfenis van de Spellenmaker, zonder het verhaal.
+   Verborgen pagina (niet gelinkt, noindex). Gebruikt spel-a.js en spel-b.js uit wandel/games/spellenmaker/. */
+:root{--felt:#12332b;--felt2:#0c241f;--felt3:#1b473c;--line:#2b5347;--mist:#a9c4b8;--cream:#f3e7c6;--ink:#231709;--ink2:#6b553a;--red:#d6452f;--gold:#f2b632;--wood:#8a5a34;
+  --f-disp:'Abril Fatface','Rockwell','Georgia',serif;--f-body:'Barlow',system-ui,sans-serif;--f-cond:'Barlow Condensed','Arial Narrow',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--felt2);color:var(--cream);font-family:var(--f-body);font-size:16px;line-height:1.4;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+h1,h2{font-family:var(--f-disp);font-weight:400}
+#menu{min-height:100%;max-width:520px;margin:0 auto;padding:calc(26px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px}
+#menu h1{font-size:clamp(40px,13vw,56px);color:var(--gold);text-shadow:3px 3px 0 var(--red);line-height:1;text-align:center}
+#menu .sub{text-align:center;color:var(--mist);font-family:var(--f-cond);text-transform:uppercase;letter-spacing:.2em;font-size:13px;margin-bottom:6px}
+.gl{display:flex;flex-direction:column;gap:10px}
+.gl button{display:grid;grid-template-columns:54px 1fr auto;align-items:center;gap:12px;text-align:left;padding:12px 14px;border-radius:12px;background:var(--felt);border:1.5px solid var(--line);box-shadow:0 4px 0 #071713}
+.gl button:active{transform:translateY(2px);box-shadow:0 2px 0 #071713}
+.gl .ic{width:54px;height:54px;border-radius:10px;background:var(--felt3);display:flex;align-items:center;justify-content:center;font-size:28px}
+.gl b{display:block;font-family:var(--f-disp);font-weight:400;font-size:21px;color:var(--cream)}
+.gl small{display:block;color:var(--mist);font-size:13.5px}
+.gl .st{color:var(--gold);font-size:17px;letter-spacing:1px;white-space:nowrap}
+.foot{margin-top:auto;display:flex;justify-content:center;gap:10px;padding-top:10px}
+.foot button{font-size:13px;padding:8px 14px;border:1px solid var(--line);border-radius:20px;color:var(--mist)}
+#stage{position:fixed;inset:0;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 30%,var(--felt3),var(--felt2) 75%)}
+#stTop{display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;background:rgba(35,23,9,.92);border-bottom:2px solid var(--wood)}
+#stTop b{flex:1;text-align:center;font-family:var(--f-disp);font-weight:400;font-size:19px;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{font-family:var(--f-cond);text-transform:uppercase;letter-spacing:.08em;font-size:14px;font-weight:600;padding:9px 14px;border-radius:20px;background:var(--cream);color:var(--ink);white-space:nowrap}
+.pill.q{background:transparent;color:var(--mist);border:1px dashed var(--line)}
+#stBody{flex:1;min-height:0;display:flex;flex-direction:column}
+#stBody.scroll{overflow-y:auto}
+#stBar{display:flex;align-items:center;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:rgba(35,23,9,.92);border-top:2px solid var(--wood);min-height:54px}
+#stS{flex:1;min-width:0;font-family:var(--f-cond);font-size:15px;letter-spacing:.03em}
+.smHost{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:8px 6px;position:relative}
+.smCv{display:block;border-radius:6px}
+.card{margin:auto;width:100%;max-width:440px;padding:20px 18px;display:flex;flex-direction:column;gap:14px;text-align:center}
+.card h2{font-size:30px;color:var(--gold);text-shadow:2px 2px 0 rgba(0,0,0,.35)}
+.card p{color:var(--cream);max-width:34ch;margin-inline:auto}
+.card .stars{font-size:44px;color:var(--gold);letter-spacing:6px}
+.card .lbl{font-family:var(--f-cond);text-transform:uppercase;letter-spacing:.14em;font-size:12px;color:var(--mist);margin-bottom:-6px}
+.btn{display:block;width:100%;padding:14px;background:var(--gold);color:var(--ink);font-family:var(--f-cond);text-transform:uppercase;letter-spacing:.07em;font-weight:600;font-size:18px;border-radius:8px;box-shadow:0 4px 0 #a8770f}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #a8770f}
+.btn.ghost{background:transparent;color:var(--cream);border:1.5px solid var(--line);box-shadow:none}
+.seg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.seg button{padding:11px 6px;border:1.5px solid var(--line);border-radius:8px;color:var(--mist);font-size:15px}
+.seg button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold);background:rgba(242,182,50,.08)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(64px + env(safe-area-inset-top,0px));background:var(--gold);color:var(--ink);border-radius:20px;padding:8px 16px;font-family:var(--f-cond);font-size:16px;box-shadow:0 4px 14px rgba(0,0,0,.4);z-index:9;max-width:90vw;text-align:center}
+</style>
+</head>
+<body>
+<main id="menu">
+  <h1>De Speelkamer</h1>
+  <p class="sub">Even spelen, zonder verhaal</p>
+  <div class="gl" id="gl"></div>
+  <div class="foot"><button type="button" id="bSnd"></button><button type="button" id="bWipe">Sterren wissen</button></div>
+</main>
+<div id="stage" hidden>
+  <div id="stTop"><button type="button" class="pill" id="stX">◂ Spellen</button><b id="stT"></b><button type="button" class="pill q" id="stN" aria-label="Opnieuw beginnen">↻</button></div>
+  <div id="stBody"></div>
+  <div id="stBar"><span id="stS"></span><button type="button" class="pill q" id="stR">Uitleg</button><button type="button" class="pill" id="stH">Hint</button></div>
+</div>
+<div id="toast" hidden></div>
+<script src="../wandel/games/spellenmaker/data-nl.js?v=6"></script>
+<script src="../wandel/games/spellenmaker/spel-a.js?v=3"></script>
+<script src="../wandel/games/spellenmaker/spel-b.js?v=3"></script>
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)},GAMES=window.SM_GAMES,KEY="speelkamer1";
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}}
+var DB=load();DB.best=DB.best||{};DB.n=DB.n||{};DB.opt=DB.opt||{};if(DB.snd==null)DB.snd=true;
+
+/* teksten: die van het grote spel, met de verhaalnamen eruit */
+var T={},k;for(k in window.SM_DATA.G)T[k]=window.SM_DATA.G[k];
+T.torRounds=[{t:"Drie torens",d:"Ruim de drie torens op. Hoe langer je reeks, hoe meer elke kaart waard is. Een torenspits geeft 10 extra."},
+  {t:"Twee jokers",d:"Er zitten twee jokers in de stapel. Op een joker past elke kaart. Bewaar ze niet te lang."},
+  {t:"Uit de mouw",d:"De stapel is kort, maar bij elke reeks van vier komt er een kaart bij. Maak lange reeksen."}];
+T.torSleeve="Nog {n} kaarten in de mouw";
+T.kniLevels=[T.kniLevels[0],T.kniLevels[1],{t:"Dobbelstenen",d:"Er zitten drie dobbelstenen tussen de knikkers. Speel de knikkers eronder weg tot ze uit de bodem van de zak vallen."}];
+T.steRounds=[T.steRounds[0],
+  {t:"De tafel ligt al vol",d:"Er liggen al rijen op tafel. Ze kloppen, maar zo raak je je eigen stenen niet kwijt. Haal rijen uit elkaar en leg alles opnieuw."},
+  {t:"Eén steen te veel",d:"Er zit één steen te veel in je rek. Leg alles neer, behalve die ene."}];
+
+var LIST=[
+ {k:"knikkers",n:"Knikkerzak",s:"Drie op een rij, drie levels",ic:"🔮",r:"Verwissel twee knikkers om een rij van drie of meer te maken en haal het doel boven het bord. Vier op een rij geeft een pijlknikker, vijf een regenboogknikker."},
+ {k:"stenen",n:"Stenenrij",s:"Rijen leggen met getallen, drie rondes",ic:"🔢",r:"Leg alle stenen op tafel. Een rij is goed met drie of meer opeenvolgende getallen in één kleur, of met drie of vier dezelfde getallen in verschillende kleuren. Sleep een steen naar een rij, of tik hem aan en tik dan op de rij."},
+ {k:"jig",n:"Legpuzzel",s:"20 of 30 stukken",ic:"🧩",r:"Sleep elk stuk naar zijn plek op de foto."},
+ {k:"torens",n:"Drie Torens",s:"Kaartspel, drie rondes",ic:"🃏",r:"Tik een open kaart die één hoger of één lager is dan de kaart naast de stapel. Aas en Heer sluiten op elkaar aan. Zit je vast, tik dan op de stapel."},
+ {k:"mahjong",n:"Mahjong",s:"Zoek de paren",ic:"🀄",r:"Tik twee dezelfde stenen aan om ze weg te halen. Een steen is vrij als er niets op ligt en hij links of rechts los ligt. Donkere stenen zitten nog vast."}];
+function byKey(key){return LIST.filter(function(g){return g.k===key})[0]}
+
+/* geluid: hetzelfde speeldoosje als in het grote spel */
+var AC=null;
+function tone(f,t0,d,v,type){try{var o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+t0;o.type=type||"triangle";o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0006,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.03)}catch(e){}}
+function sfx(n){if(!DB.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume()}catch(e){return}
+  if(n==="tik")tone(900,0,.05,.045,"square");
+  else if(n==="klik"){tone(520,0,.05,.08);tone(260,0,.09,.06)}
+  else if(n==="goed"){tone(784,0,.16,.09);tone(1175,.08,.26,.09)}
+  else if(n==="fout"){tone(196,0,.2,.08,"sawtooth");tone(147,.09,.24,.06,"sawtooth")}
+  else if(n==="pop"){tone(660,0,.07,.07);tone(990,.03,.08,.05)}
+  else if(n==="munt"){tone(1568,0,.08,.05,"square");tone(2093,.07,.2,.05,"square")}
+  else if(n==="win"){tone(523,0,.14,.08);tone(659,.1,.14,.08);tone(784,.2,.16,.08);tone(1047,.32,.34,.09)}
+  else tone(700,0,.06,.05)}
+
+var tT=0;function toast(t){var e=$("#toast");e.textContent=t;e.hidden=false;clearTimeout(tT);tT=setTimeout(function(){e.hidden=true},Math.max(2600,t.length*70))}
+$("#toast").onclick=function(){this.hidden=true};
+function stars(n){return"★".repeat(n||0)+"☆".repeat(3-(n||0))}
+
+function menu(){
+  $("#gl").innerHTML=LIST.map(function(g){var b=DB.best[g.k];return'<button type="button" data-g="'+g.k+'"><span class="ic" aria-hidden="true">'+g.ic+'</span><span><b>'+g.n+'</b><small>'+g.s+(DB.n[g.k]?" · "+DB.n[g.k]+"× gespeeld":"")+'</small></span><span class="st">'+(b!=null?stars(b):"")+'</span></button>'}).join("");
+  $("#bSnd").textContent=DB.snd?"♪ Geluid aan":"♪ Geluid uit"}
+$("#gl").onclick=function(e){var b=e.target.closest("[data-g]");if(b)open(b.dataset.g)};
+$("#bSnd").onclick=function(){DB.snd=!DB.snd;save();menu();sfx("klik")};
+$("#bWipe").onclick=function(){if(this.dataset.sure){DB.best={};DB.n={};save();menu();delete this.dataset.sure;this.textContent="Sterren wissen";toast("Gewist")}else{this.dataset.sure=1;this.textContent="Zeker weten? Tik nog eens";var b=this;setTimeout(function(){delete b.dataset.sure;b.textContent="Sterren wissen"},4000)}};
+
+var cur=null,curKey=null;
+function clear(){if(cur){try{cur.stop()}catch(e){}cur=null}var b=$("#stBody");b.innerHTML="";b.className="";$("#stS").textContent=""}
+function bar(on){$("#stH").hidden=!on;$("#stR").hidden=!on;$("#stN").hidden=!on}
+function close(){clear();curKey=null;$("#stage").hidden=true;$("#menu").hidden=false;menu();try{if(wl)wl.release()}catch(e){}wl=null}
+var wl=null;function awake(){try{if(navigator.wakeLock)navigator.wakeLock.request("screen").then(function(w){wl=w}).catch(function(){})}catch(e){}}
+function open(key){curKey=key;$("#menu").hidden=true;$("#stage").hidden=false;$("#stT").textContent=byKey(key).n;sfx("klik");awake();
+  if(key==="jig")jigPick();else run()}
+
+/* legpuzzel: eerst plaatje en grootte kiezen */
+function jigPick(){clear();bar(false);var O=DB.opt.jig=DB.opt.jig||{art:"foto",lvl:2},b=$("#stBody");b.className="scroll";
+  b.innerHTML='<div class="card"><h2>Legpuzzel</h2><div class="lbl">Plaatje</div><div class="seg" id="sA"><button type="button" data-v="foto">Familiefoto</button><button type="button" data-v="trap">De trap</button></div><div class="lbl">Stukken</div><div class="seg" id="sL"><button type="button" data-v="1">20 stukken</button><button type="button" data-v="2">30 stukken</button></div><button type="button" class="btn" id="go">Start</button></div>';
+  function paint(){[].forEach.call(b.querySelectorAll("#sA button"),function(x){x.setAttribute("aria-pressed",x.dataset.v===O.art)});[].forEach.call(b.querySelectorAll("#sL button"),function(x){x.setAttribute("aria-pressed",+x.dataset.v===O.lvl)})}
+  paint();b.onclick=function(e){var x=e.target.closest(".seg button");if(!x)return;if(x.parentNode.id==="sA")O.art=x.dataset.v;else O.lvl=+x.dataset.v;save();paint();sfx("tik")};
+  $("#go").onclick=function(){b.onclick=null;run()}}
+
+function run(){var key=curKey,seed=1+Math.floor(Math.random()*99999),o={seed:seed,lvl:1,T:T,sfx:sfx,status:function(t){$("#stS").textContent=t},done:function(res){done(key,res)}};
+  if(key==="jig"){o.art=DB.opt.jig.art;o.lvl=DB.opt.jig.lvl}
+  clear();bar(true);$("#stBody").innerHTML='<div class="smHost" id="host"></div>';
+  cur=GAMES[key]($("#host"),o)}
+function done(key,res){var st=res.fail?0:res.stars||0;DB.n[key]=(DB.n[key]||0)+1;DB.best[key]=Math.max(DB.best[key]||0,st);save();clear();bar(false);
+  var b=$("#stBody");b.className="scroll";
+  b.innerHTML='<div class="card"><div class="stars">'+stars(st)+'</div><h2>'+["Volgende keer beter","Gehaald","Knap gespeeld","Meesterlijk"][st]+'</h2>'+(res.score?'<p>'+res.score+' punten</p>':'')+'<button type="button" class="btn" id="go">Nog een keer</button><button type="button" class="btn ghost" id="bk">Ander spel</button></div>';
+  $("#go").onclick=function(){sfx("klik");if(key==="jig")jigPick();else run()};$("#bk").onclick=close}
+
+$("#stX").onclick=close;
+$("#stN").onclick=function(){if(curKey){sfx("klik");run()}};
+$("#stH").onclick=function(){if(!(cur&&cur.hint&&cur.hint()))toast("Hier valt nu niets te helpen.")};
+$("#stR").onclick=function(){if(curKey)toast(byKey(curKey).r)};
+menu();
+})();
+</script>
+</body>
+</html>
