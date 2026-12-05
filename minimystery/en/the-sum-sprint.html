@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Sum Sprint – number facts, times tables and spelling until they're automatic | MiniMystery Education</title>
+<link rel="icon" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="description" content="Practice trail for ages 4–12 and after-school clubs about fluency: number bonds, sums, times tables, division facts and spelling. Little reading, lots of practice: three short rounds at every spot. Five levels, case code, leader's sheet with all the sums, certificate.">
+<link rel="canonical" href="https://www.minimystery.nl/en/the-sum-sprint.html">
+<link rel="alternate" hreflang="en" href="https://www.minimystery.nl/en/the-sum-sprint.html">
+<link rel="alternate" hreflang="nl" href="https://www.minimystery.nl/de-sommensprint.html">
+<link rel="alternate" hreflang="x-default" href="https://www.minimystery.nl/de-sommensprint.html">
+<meta property="og:site_name" content="MiniMystery">
+<meta property="og:title" content="MiniMystery Education – The Sum Sprint">
+<meta property="og:description" content="Mr Tik's bike is locked. Practise sums, times tables and words and win the code. For ages 4–12 and after-school clubs.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.minimystery.nl/en/the-sum-sprint.html">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://www.minimystery.nl/assets/og-image.jpg">
+<meta name="theme-color" content="#dde6f3">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Permanent+Marker&family=Nunito:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../shared/platform.css?v=2">
+<link rel="stylesheet" href="../shared/kidsmap.css?v=8">
+<link rel="stylesheet" href="../games/vlot/game.css?v=2">
+<link rel="stylesheet" href="../shared/speel.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"The Sum Sprint","url":"https://www.minimystery.nl/en/the-sum-sprint.html","description":"Fluency practice trail for primary school (ages 4–12) and after-school clubs: sums, times tables and spelling in three short rounds per spot, in your own neighbourhood or in the school building. Case code, leader's sheet, certificate.","inLanguage":"en","gamePlatform":"Web browser","genre":["Children's game","Trail","Education","Maths","Spelling"],"audience":{"@type":"EducationalAudience","educationalRole":"student"}}</script>
+</head>
+<body>
+<div id="app">
+  <section class="screen" id="home">
+    <div class="wrap">
+      <div class="row0"><div class="pills"><a class="pill" id="hub" href="education/">◂ Education</a><button type="button" class="pill" id="lang">Nederlands</button></div></div>
+      <div class="hero" aria-hidden="true">
+        <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="#fff" stroke="#13304f" stroke-width="6"/><circle cx="100" cy="100" r="80" fill="#eef3fb" stroke="#f5b800" stroke-width="4" stroke-dasharray="6 10"/>
+        <path d="M70 92 V72 a30 30 0 0 1 60 0 V92" fill="none" stroke="#13304f" stroke-width="12" stroke-linecap="round"/>
+        <rect x="52" y="90" width="96" height="70" rx="14" fill="#ffd23f" stroke="#13304f" stroke-width="6"/>
+        <g font-family="Fredoka,sans-serif" font-weight="700" font-size="26" fill="#13304f" text-anchor="middle"><rect x="62" y="108" width="22" height="34" rx="5" fill="#fff" stroke="#13304f" stroke-width="3"/><rect x="89" y="108" width="22" height="34" rx="5" fill="#fff" stroke="#13304f" stroke-width="3"/><rect x="116" y="108" width="22" height="34" rx="5" fill="#fff" stroke="#13304f" stroke-width="3"/><text x="73" y="134">7</text><text x="100" y="134">×</text><text x="127" y="134">8</text></g></svg>
+      </div>
+      <div class="masthead">
+        <span class="eyebrow" style="color:#5a86c4">MiniMystery Education · fluency · ages 4–12</span>
+        <h1 id="ttl">The Sum Sprint</h1><span class="tape">Little reading, lots of practice</span>
+      </div>
+      <p class="lead">Mr Tik's bike is locked and he has lost the code. At every spot you practise three short rounds: type, true or false, and choose. Every spot gives one number of the code.</p>
+      <button class="btn ghost sm" id="bHow">How does it work?</button>
+      <div class="pline" hidden style="display:none"><b id="pRank">–</b><span><b id="pStreak">0</b> Days in a row</span><span><b id="pSolved">0</b> Solved</span></div>
+      <div class="namebox"><label for="name">Team name (can be empty, goes on the certificate)</label><input id="name" maxlength="24" autocomplete="off" placeholder="e.g. The Sum Sprinters"></div>
+      <div class="seglbl">Who for</div>
+      <div class="seg two" id="route">
+        <button type="button" data-r="school" aria-pressed="true">School<small>lightly educational</small></button>
+        <button type="button" data-r="bso" aria-pressed="false">After-school<small>playful, more moving</small></button>
+      </div>
+      <div class="seg" id="lvl">
+        <button type="button" data-l="3" aria-pressed="false">Ages 4–6<small>games, no reading</small></button>
+        <button type="button" data-l="4" aria-pressed="false">Ages 6–7<small>games, short words</small></button>
+        <button type="button" data-l="0" aria-pressed="false">Ages 7–8<small>bonds, to 20</small></button>
+        <button type="button" data-l="1" aria-pressed="true">Ages 8–10<small>tables, to 100</small></button>
+        <button type="button" data-l="2" aria-pressed="false">Ages 10–12<small>decimals, %, homophones</small></button>
+      </div>
+      <div class="seg" id="dur" aria-label="Length">
+        <button type="button" data-n="kort" aria-pressed="false">Short<small>6 spots · ±30 min</small></button>
+        <button type="button" data-n="normaal" aria-pressed="true">Normal<small>8 spots · ±40 min</small></button>
+        <button type="button" data-n="lang" aria-pressed="false">Long<small>10 spots · ±50 min</small></button>
+      </div>
+      <div class="seg ways" id="len">
+        <button type="button" data-m="map" aria-pressed="true">🚶 Outdoors<small>with map (GPS)</small></button>
+        <button type="button" data-m="street" aria-pressed="false">🚶 Outdoors<small>without map</small></button>
+        <button type="button" data-m="gebouw" aria-pressed="false">🏫 In the building<small>with spot cards</small></button>
+        <button type="button" data-m="in" aria-pressed="false">👣 Indoors<small>walking on the spot</small></button>
+        <button type="button" data-m="bank" aria-pressed="false">🛋️ On the sofa<small>no walking</small></button>
+      </div>
+      <button class="btn ghost sm" id="bVoice" aria-pressed="true">🔊 Read aloud</button>
+      <button class="btn" id="bResume" hidden>Carry on with the case</button>
+      <button class="btn" id="bGps">Start today's case</button>
+      <button class="btn ghost" id="bRandom">Extra case</button>
+      <button class="btn ghost" id="bCode">Enter a case code</button>
+      <button class="btn ghost" id="bPro" hidden></button>
+      <p class="note" id="status"></p>
+      <div id="howT" hidden><ol class="how"><li><b>For the leader:</b> choose the level and the length (6, 8 or 10 spots) and start the case. The briefing shows the <b>case code</b>: every team that enters it gets the same spots and the same sums.</li><li><b>Little reading:</b> every spot has one short line with an example. Then three rounds: <b>type the answer</b>, <b>true or false?</b> and <b>choose the right answer</b>. A short movement break in between. A wrong sum comes back until it's right.</li><li><b>Thirteen topics:</b> ten together, double and half, over ten, take away, jumps, easy and tricky times tables, division facts, tens and zeros, clever maths, words (spelling), number neighbours and all mixed up.</li><li><b>Five levels:</b> ages 4–6 and 6–7 (an activity and two mini games at every spot, no reading), ages 7–8 (to 10 and 20, the 1, 2, 5 and 10 times tables, short words), ages 8–10 (to 100, all the tables and division facts) and ages 10–12 (to 1000, decimals, percentages, homophones).</li><li><b>Lock open:</b> every spot gives stars and one number. Put all the numbers in order from smallest to biggest and the lock opens. A4 certificate.</li><li><b>Leader's sheet:</b> all the sums with answers, an explanation for you per topic, a movement idea and discussion questions for the class.</li></ol><p class="note">Tip: turn reading aloud on for the youngest and pass the phone on after every sum. Outdoors with or without a map, in the building, indoors on the spot or on the sofa.</p></div>
+      <button class="btn ghost sm" id="bDemo">Trial round in Eindhoven city centre</button>
+      <button class="btn ghost" id="bArch">Solved cases</button>
+      <button class="btn ghost sm" id="bWipe">Delete</button>
+    </div>
+  </section>
+
+  <section class="screen" id="brief" hidden>
+    <div class="wrap">
+      <div class="paper">
+        <div class="eyebrow" id="bfNo"></div>
+        <div id="bfTip"></div>
+        <h2>The bike is locked!</h2>
+        <div id="bfOpen"></div>
+      </div>
+      <button class="btn" id="bGo">Start ▸</button>
+      <button class="btn ghost" id="bLead">🖨 Leader's sheet (answers)</button>
+      <button class="btn ghost" id="bBack">Back</button>
+    </div>
+  </section>
+
+  <section class="screen" id="cards" hidden>
+    <div id="hud">
+      <div><b id="hT">0:00</b><span>Time</span></div>
+      <div><b id="hS">0</b><span>Spots</span></div>
+      <div><div class="tiles" id="hM"></div><span>Numbers</span></div>
+      <button type="button" id="zM2" aria-label="Menu">☰</button>
+    </div>
+    <div id="card"></div>
+    <div id="bar">
+      <button type="button" id="bNote">Score card</button>
+      <button type="button" id="bAcc2" class="red">The lock</button>
+    </div>
+  </section>
+
+  <section class="screen" id="play" hidden>
+    <canvas id="map"></canvas>
+    <div id="mhud">
+      <div><b id="mT">0:00</b><span>Time</span></div>
+      <div><b id="mS">0</b><span>Spots</span></div>
+      <div><div class="tiles" id="mM"></div><span>Numbers</span></div>
+      <button type="button" id="zM" aria-label="Menu">☰</button>
+    </div>
+    <div id="zoom">
+      <button type="button" id="zIn" aria-label="Zoom in">+</button>
+      <button type="button" id="zOut" aria-label="Zoom out">−</button>
+      <button type="button" id="zMe" aria-label="Centre on me">◎</button>
+    </div>
+    <div id="low">
+      <div id="radar">On the way to the first spot</div>
+      <div id="chip" hidden>
+        <div class="row"><b id="cName"></b><span id="cDist"></span></div>
+        <span id="cHint" class="note"></span>
+        <button class="btn" id="cAct"></button>
+      </div>
+      <div id="mbar">
+        <button type="button" id="mNote">Score card</button>
+        <button type="button" id="mAcc" class="red">The lock</button>
+      </div>
+    </div>
+  </section>
+
+  <input type="file" id="file" accept="image/*" capture="environment" aria-label="Take the photo">
+  <div class="sheet" id="sheet" hidden><div class="paper" id="sheetBody"></div></div>
+  <div id="load" hidden role="status"><div class="spin"></div><b id="loadT"></b><span>This usually takes 5 to 30 seconds. Stay on this page.</span></div>
+  <div id="toast" hidden></div>
+</div>
+<script src="../shared/platform.js?v=mm20"></script>
+<script src="../shared/catalog.js?v=mm22"></script>
+<script src="../shared/tiles.js?v=1"></script>
+<script src="../shared/move.js?v=1"></script>
+<script src="../shared/walk.js?v=6"></script>
+<script src="../shared/kidsmap.js?v=15"></script>
+<script src="../shared/steps.js?v=1"></script>
+<script src="../shared/bonus.js?v=1"></script>
+<script src="../shared/voice.js?v=1"></script>
+<script src="../shared/meer.js?v=1"></script>
+<script src="../shared/speel.js?v=1"></script>
+<script src="../shared/speel-en.js?v=2"></script>
+<script src="../games/vlot/data-en.js?v=1"></script>
+<script src="../games/vlot/game-en.js?v=1"></script>
+<script src="../shared/start.js?v=10" data-game="vm"></script>
+<script id="mm-demo">if(/[?&]oefen\b/.test(location.search)){var b=document.getElementById("bDemo");if(b)setTimeout(function(){b.click()},50)}</script>
+</body>
+</html>

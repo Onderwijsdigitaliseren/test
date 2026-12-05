@@ -1,5 +1,5 @@
 /* MiniMystery Education – content of the mini games (EN). Belongs to shared/speel.js; same structure as shared/speel-nl.js.
-   The Letter Thief has its own English literacy content (not a translation). Charlie and The Sum Sprint are Dutch only. */
+   The Letter Thief has its own English literacy content (not a translation). Charlie is Dutch only. */
 (function(){
 "use strict";
 var MW=window.MW=window.MW||{};MW.SpeelData=MW.SpeelData||{};
@@ -180,5 +180,26 @@ x4:{_:[som("plus",{max:20}),klok(15,{pick:false}),AAN,ONROAD,EVEN,som("tafel",{o
 x5:{_:[som("tafel",{of:[3,4,6,7,8]}),klok(5,{pick:false}),PLURAL,som("deel",{of:[2,3,4,5]}),ABC]}
 };
 
-MW.SpeelData.en={rk:rk,nt:nt,tl:tl,tr:tr,kl:kl};
+/* ================= FLUENCY – The Sum Sprint (ages 4–6 and 6–7 only; older levels keep the three rounds) ================= */
+var BONDS10=mem([["1","9"],["2","8"],["3","7"],["4","6"],["5","5"],["0","10"]],{q:"Find two numbers that make ten together."});
+var vm={
+open:"Mr Tik's bike is locked! He has lost the code. At every spot you win one number.",
+reveal:"Click! The lock is open. Mr Tik can ride his bike again. Thank you!",
+st:{
+splits:{d:"Hold up ten fingers together!",k:[tel("🟡","circles",5),meer("🟡",5)],3:[som("splits",{of:[5,10]}),BONDS10]},
+dubbel:{d:"Jump twice. And twice again!",k:[kies([["Where do you see two the same?","🍎🍎*","🍎🍌","🍌🍐"],["Where do you see two the same?","🐶🐶*","🐶🐱","🐱🐭"],["Where do you see two the same?","⭐⭐*","⭐🌙","🌙☀️"],["Where do you see two the same?","🚗🚗*","🚗🚲","🚲🚌"]]),tel("👟","shoes",6,{grp:2})],3:[som("dubbel",{max:5}),som("helft",{max:5})]},
+tien:{d:"Count to ten together and clap at every number.",k:[tel("⭐","stars",10,{grp:5}),rijN(1,10)],3:[som("plus",{max:10}),rijN(1,20)]},
+min:{d:"Take one step back. And one more!",k:[tel("🎈","balloons",5),meer("🎈",6,{less:true})],3:[som("min",{max:10}),som("voor",{max:19})]},
+sprong:{d:"Jump like a frog and count: two, four, six!",k:[pat(["🐸","🍃","💧"]),rijN(1,6)],3:[som("sprong",{of:2,max:8}),tel("🐸","frogs",20,{grp:2})]},
+tafela:{d:"Give each other a high five. How many hands together?",k:[tel("✋","hands",5),tel("👟","shoes",6,{grp:2})],3:[som("sprong",{of:[2,5,10],max:6}),som("dubbel",{max:10})]},
+tafelb:{d:"Jump three times and count out loud!",k:[tel("🍒","cherries",6),pat(["🍒","🍋","🍇"])],3:[som("sprong",{of:[2,5],max:8}),som("dubbel",{max:10})]},
+deel:{d:"Share fairly: everyone gets the same!",k:[meer("🍕",6,{less:2}),tel("🍕","slices",6)],3:[som("helft",{max:10}),som("min",{max:10})]},
+nul:{d:"Count down from ten to zero. And then: blast off!",k:[rijN(1,5,{desc:true}),tel("🚀","rockets",5)],3:[rijN(0,10,{desc:true,n:5}),rij("Count in tens.",["10","20","30","40","50","60","70","80","90","100"],{n:4})]},
+weet:{d:"Throw a pretend dice in the air. What did you throw?",k:[mem(DICE,{q:"Find the number and the dots that match."}),kies([["Where do you see four?","⚃*","⚁","⚄"],["Where do you see two?","⚁*","⚂","⚅"],["Where do you see five?","⚄*","⚃","⚀"],["Where do you see three?","⚂*","⚁","⚅"],["Where do you see six?","⚅*","⚃","⚄"]])],3:[mem([["5 + 5","10"],["2 + 2","4"],["3 + 3","6"],["4 + 4","8"],["1 + 1","2"],["10 + 10","20"]],{q:"Find the sum and its answer."}),som("mix",{mix:[{t:"plus",max:10},{t:"dubbel",max:5}]})]},
+woord:{d:"Say your name. Which sound does it start with?",k:[BEGIN,RHYMEM],3:[bouw(["🐱 cat","🐶 dog","☀️ sun","🐷 pig","🦊 fox","🐟 fish","🌙 moon","🐝 bee"]),SPELL3]},
+buur:{d:"Stand in a row. Who is next to you?",k:[som("na",{max:5,r:3}),rijN(1,8)],3:[som("na",{max:19}),som("voor",{max:19})]},
+mix:{d:"Do five jumps and count out loud!",k:[tel(["🍎","⭐","🐞"],"things",8,{grp:5}),meer("🍓",7,{less:2})],3:[som("mix",{mix:[{t:"plus",max:10},{t:"min",max:10},{t:"dubbel",max:5}]}),BONDS10]}
+}};
+
+MW.SpeelData.en={rk:rk,nt:nt,tl:tl,tr:tr,kl:kl,vm:vm};
 })();
