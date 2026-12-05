@@ -225,7 +225,7 @@ function youngSheet(i,spot,s,z){var n=done()+1;
   MW.Speel.station({subj:ID,id:z.cat,key:z.id,lv:lvI(),lang:L,seed:G.seed,box:$("#pz"),voice:VOICE,beep:beep,buzz:buzz,ico:"🔎",title:z.title,done:function(st){G.yst=G.yst||{};G.yst[s.z]=st;save();award()}})}
 function youngFinale(){sheet('<div class="eyebrow">'+esc(T.finH)+'</div><div id="pzf"></div><button type="button" class="btn ghost dk" id="shX">'+T.back+'</button>',true);$("#shX").onclick=closeSheet;hush();
   MW.Speel.finale({keys:G.c.slots.map(function(sl){return String(sl.letter||sl.digit||"")}),lv:lvI(),lang:L,box:$("#pzf"),beep:beep,buzz:buzz,done:function(){G.word=1;G.lock=1;save();revealSheet()}})}
-function storyK(w,def){var y=yng()&&MW.Speel.story(ID,L,w);return y||def}
+function storyK(w,def){if(w==="open"&&MW.Speel&&MW.Speel.cine)MW.Speel.cine(ID,L,lvI(),G&&G.seed);var y=yng()&&MW.Speel.story(ID,L,w);return y||def}
 function taskSheet(i,spot){walkTo=null;
   if(G.mode==="demo"&&!G.ph[i]&&done()>=(window.MMTrial?MMTrial.max:2)&&window.MMTrial&&locked()){var _GK=GK;return MMTrial.end({buy:proSheet,home:function(){leavePlay();try{localStorage.removeItem(_GK)}catch(e){}}})}
   var s=G.c.slots[i],z=ZBY[s.z],p=puzzleOf(s),n=done()+1,md=modus(),sch=md==="school";cur={i:i,spot:spot||null};
@@ -262,7 +262,7 @@ function renderQ(s,p,box){var h='<p class="q">'+esc(p.q)+'</p>';
 $("#file").addEventListener("change",function(){var f=this.files&&this.files[0];if(!f||!cur)return;var img=new Image(),url=URL.createObjectURL(f);img.onload=function(){var mx=900,sc=Math.min(1,mx/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext("2d").drawImage(img,0,0,c.width,c.height);G.photo=c.toDataURL("image/jpeg",.7);URL.revokeObjectURL(url);save();var s=G.c.slots[cur.i];renderQ(s,puzzleOf(s),$("#pz"));toast("Mooie klok!")};img.src=url});
 function accept(){var s=G.c.slots[cur.i],z=ZBY[s.z];
   if(!G.ph[cur.i]&&MW.Speel&&!MW.Speel.young(lvI())&&MW.Speel.has(ID,L,lvI()))return MW.Speel.extra({subj:ID,id:z.cat,key:z.id,lv:lvI(),lang:L,seed:G.seed,box:$("#pz"),voice:VOICE,beep:beep,buzz:buzz,done:function(){award()}});
-  award()}
+  (function(){if(lvI()===2&&MW.Speel&&MW.Speel.has7&&MW.Speel.has7(ID,L)&&$("#pz"))return MW.Speel.extra7({subj:ID,id:z.cat,key:z.id,lang:L,seed:G.seed,box:$("#pz"),voice:VOICE,beep:beep,buzz:buzz,done:function(){award()}});award()})()}
 function award(){var i=cur.i,s=G.c.slots[i],z=ZBY[s.z];if(G.ph[i])return;G.ph[i]=1;G.order.push(i);if(cur.spot){cur.spot.done=true;cur.spot.doneAt=Date.now()}G.force=null;if(G.mode!=="map"&&G.mode!=="demo")G.i=i+1;save();buzz([40,30,80]);beep(520,.15);setTimeout(function(){beep(780,.2)},130);
   var N=NN(),n=done(),last=n>=N,cliff=last?D.CLIFFLAST:D.CLIFF[(n-1+(G.seed%5))%D.CLIFF.length];
   sheet('<div class="eyebrow">'+esc(fill(T.clue,{n:n,t:N}))+'</div><div class="reward"><div class="big">🎉</div><p>'+esc(s.letter?T.letterGet:T.digitGet)+'</p><div class="ltr'+(s.digit?" dg":"")+'">'+(s.letter||s.digit)+'</div><div class="tiles">'+tilesHTML()+'</div></div>'+

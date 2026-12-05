@@ -152,3 +152,73 @@
 @media (prefers-reduced-motion:reduce){.sp-obj,.sp-doe .ico,.sp-keys button,.sp-bal button,.sp-hint{animation:none}}
 .sp-t.big.long{font-size:17px;line-height:1.15}
 .sp-pool .sp-t.big.long{font-size:17px}.sp-fl .sp-t.big.long{font-size:17px}
+
+/* ---------- 3D-laag (shared/speel3d.js) ---------- */
+.sp-3d{position:relative;border-radius:18px;overflow:hidden;background:linear-gradient(#9fd8ff,#e6f6ff 62%,#bfe9ff)}
+.sp-3d.meadow{background:linear-gradient(#aee0ff,#eaf8ff 70%,#d9f5c9)}
+.sp-3d.night{background:radial-gradient(circle at 50% 40%,#5b46a8,#231a4d 75%)}
+.sp-3d.sky{border-radius:0;background:linear-gradient(#6fc3ff,#cfeeff 60%,#e9f8ff)}
+.sp-3d canvas{display:block;width:100%!important;height:100%!important;touch-action:manipulation}
+.sp-3o{position:absolute;inset:0;pointer-events:none}
+.sp-3b{position:absolute;left:0;top:0;width:98px;height:112px;pointer-events:auto;background:transparent;border:0;border-radius:22px;padding:0;-webkit-tap-highlight-color:transparent}
+.sp-3b.sm{width:66px;height:66px;border-radius:50%}.sp-3b.big{width:150px;height:190px}
+.sp-3b:active{background:rgba(255,255,255,.25)}.sp-3b:disabled{pointer-events:none}
+.sp-3b.hint{box-shadow:0 0 0 5px #6bcb77;animation:spPulse 1s infinite}
+.sp-3b.sp-no{animation:none;background:rgba(255,80,80,.3)}
+.speel.d3 .sp-q span{font-size:23px}
+.sp-3h{margin-bottom:0}
+.sp-cine{position:fixed;inset:0;z-index:9000;background:#e9f8ff;display:flex;flex-direction:column;font-family:'Fredoka','Arial Rounded MT Bold',system-ui,sans-serif;color:#13304f}
+.sp-cine .cv{flex:0 0 auto}
+.sp-cine .cap{flex:1;display:flex;flex-direction:column;gap:8px;padding:14px 18px 20px;background:#fffaf0;border-radius:26px 26px 0 0;margin-top:-26px;position:relative;box-shadow:0 -8px 24px rgba(19,48,79,.18);opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s;overflow:auto}
+.sp-cine.on .cap{opacity:1;transform:none}
+.sp-cine h2{margin:0;font-size:26px;line-height:1.15}
+.sp-cine p{margin:0;font-size:19px;line-height:1.35;font-weight:500}
+.sp-cine .go{margin-top:auto;padding:16px;border:0;border-radius:18px;background:#f5b800;color:#13304f;font:700 22px 'Fredoka',sans-serif;box-shadow:0 6px 0 #c79400;cursor:pointer}
+.sp-cine .skip{position:absolute;right:12px;top:12px;z-index:2;border:0;border-radius:999px;padding:8px 14px;background:rgba(255,255,255,.85);color:#13304f;font:600 14px 'Fredoka',sans-serif;cursor:pointer}
+
+/* ---------- stippen verbinden ---------- */
+.sp-dots2{position:relative;width:100%;max-width:330px;aspect-ratio:1/1;margin:0 auto;background:#fff;border-radius:18px;box-shadow:inset 0 0 0 3px #e3e9f6}
+.sp-dots2 svg{position:absolute;inset:0;width:100%;height:100%}
+.sp-dots2 .ln{fill:none;stroke:#3a6fd8;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.sp-dots2 .fill{fill:#ffd45c;opacity:0;transition:opacity .5s}
+.sp-dots2.done .fill{opacity:.55}
+.sp-dots2 button{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #3a6fd8;background:#fff;font-size:17px;font-weight:700;padding:0}
+.sp-dots2 button.on{background:#3a6fd8;color:#fff}
+.sp-dots2 .big{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%) scale(0);font-size:86px;transition:transform .5s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.sp-dots2.done .big{transform:translate(-50%,-50%) scale(1)}
+.sp-dots2.done button{opacity:.25}
+
+/* ---------- getallenlijn ---------- */
+.sp-nl{position:relative;height:170px;margin:0 20px}
+.sp-nl .bar{position:absolute;left:0;right:0;top:96px;height:6px;border-radius:3px;background:#2b3a67}
+.sp-nl button{position:absolute;top:60px;width:30px;height:96px;margin-left:-15px;border:0;background:none;padding:0}
+.sp-nl button i{position:absolute;left:11px;top:22px;width:8px;height:34px;border-radius:4px;background:#2b3a67}
+.sp-nl button b{position:absolute;left:-10px;right:-10px;top:62px;font-size:19px;text-align:center}
+.sp-nl button.hit i{background:#6bcb77}.sp-nl button.hit b{color:#2f9e44}
+.sp-nl .frog{position:absolute;top:22px;left:0;margin-left:-22px;font-size:44px;transition:left .35s}
+.sp-nl .frog.hop{animation:spHop .35s}
+@keyframes spHop{50%{transform:translateY(-34px)}}
+
+/* ---------- weegschaal ---------- */
+.sp-sc{position:relative;height:170px;margin-bottom:6px}
+.sp-sc .post{position:absolute;left:50%;top:44px;width:12px;height:112px;margin-left:-6px;border-radius:6px;background:#2b3a67}
+.sp-sc .post:after{content:"";position:absolute;left:-44px;right:-44px;bottom:-6px;height:12px;border-radius:6px;background:#2b3a67}
+.sp-sc .beam{position:absolute;left:8%;right:8%;top:44px;height:10px;border-radius:5px;background:#3a6fd8;transition:transform .6s cubic-bezier(.3,1.5,.5,1);transform-origin:50% 50%}
+.sp-sc.tl .beam{transform:rotate(-9deg)}.sp-sc.tr .beam{transform:rotate(9deg)}
+.sp-sc .pan{position:absolute;top:10px;width:120px;margin-left:-60px;padding:14px 4px;border-radius:10px 10px 46px 46px;background:#fff;box-shadow:0 5px 0 #c9d6ee;text-align:center;transition:transform .6s}
+.sp-sc .pan.l{left:8%}.sp-sc .pan.r{left:92%}
+.sp-sc.tl .pan{transform:rotate(9deg)}.sp-sc.tr .pan{transform:rotate(-9deg)}
+.sp-sc .pan b{font-size:28px}
+.sp-sc.ev .pan{background:#d9f5dd}
+
+/* ---------- betalen ---------- */
+.sp-pay{background:#fff;border-radius:18px;padding:10px;box-shadow:0 4px 0 #e3e9f6;text-align:center}
+.sp-pay .tgt{display:inline-block;padding:4px 16px;border-radius:12px;background:#2b3a67;color:#fff;font-size:30px;font-weight:700}
+.sp-pay .tray{min-height:60px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:center;margin:8px 0}
+.sp-pay .tot{font-size:22px;font-weight:700;color:#3a6fd8}
+.sp-coins{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.sp-coins button,.sp-pay .tray span{width:62px;height:62px;border-radius:50%;border:4px solid #c79400;background:radial-gradient(circle at 35% 30%,#ffe98a,#f5b800);font-size:18px;font-weight:700;color:#6b4e00;box-shadow:0 4px 0 #a37a00;padding:0}
+.sp-coins button.cu,.sp-pay .tray span.cu{border-color:#a8622c;background:radial-gradient(circle at 35% 30%,#f3b98a,#cd7f3f);color:#5a2f0c;box-shadow:0 4px 0 #8a4d1f}
+.sp-coins button.note,.sp-pay .tray span.note{width:86px;height:50px;border-radius:8px;border-color:#2f9e44;background:linear-gradient(#c9f2d0,#8fdc9d);color:#17602a;box-shadow:0 4px 0 #2f9e44}
+.sp-pay .tray span{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;font-size:13px;box-shadow:none;border-width:3px}
+.sp-pay .tray span.note{width:60px;height:36px}

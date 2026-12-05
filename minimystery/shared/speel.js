@@ -23,7 +23,8 @@ nl:{doe:"Eerst doen!",done:"Gedaan",next:"Verder",game:"Spelletje",again:"Nog ee
   mem:"Zoek twee kaartjes die bij elkaar horen.",rijN:"Tik de getallen aan. Eerst het kleinste.",rijD:"Tel af! Eerst het grootste.",
   som:"Welke ballon klopt?",klokA:"Welke klok staat op {t}?",klokB:"Hoe laat is het?",pat:"Wat komt er nu?",bouw:"Maak het woord.",
   half:"de helft van {n}",good:["Goed zo!","Knap!","Ja!","Top!","Super!"],fin:"Tik alle sleutels aan!",finOk:"Het slot is open!",
-  names:{tel:"tellen",meer:"meer of minder",kies:"kies het goede plaatje",sort:"sorteren",mem:"memory",rij:"op volgorde",vang:"vangen",bouw:"woord bouwen",som:"ballonsommen",klok:"klokkijken",patroon:"patronen"},
+  names:{tel:"tellen",meer:"meer of minder",kies:"kies het goede plaatje",sort:"sorteren",mem:"memory",rij:"op volgorde",vang:"vangen",bouw:"woord bouwen",som:"ballonsommen",klok:"klokkijken",patroon:"patronen",spoor:"stippen verbinden",lijn:"getallenlijn",weeg:"weegschaal",betaal:"betalen"},
+  spoorQ:"Tik de stippen op volgorde aan. Begin bij {a}.",lijnQ:"Waar staat {n} op de getallenlijn?",weegQ:"Maak de weegschaal recht.",betaalQ:"Betaal precies {n}.",of:"van",cineGo:"▶ Start",cineSkip:"Overslaan",
   leadDo:"Doe-opdracht",leadG:"Spelletjes",leadX:"Spelletje na de vraag",
   uur:"{h} uur",halfT:"half {h}",ko:"kwart over {h}",kv:"kwart voor {h}",over:"{m} over {h}",voor:"{m} voor {h}",vh:"{m} voor half {h}",oh:"{m} over half {h}"},
 en:{doe:"First, do this!",done:"Done",next:"Next",game:"Mini game",again:"Once more",ready:"Finished!",
@@ -31,7 +32,8 @@ en:{doe:"First, do this!",done:"Done",next:"Next",game:"Mini game",again:"Once m
   mem:"Find two cards that belong together.",rijN:"Tap the numbers. Smallest first.",rijD:"Count down! Biggest first.",
   som:"Which balloon is right?",klokA:"Which clock shows {t}?",klokB:"What time is it?",pat:"What comes next?",bouw:"Build the word.",
   half:"half of {n}",good:["Well done!","Yes!","Great!","Super!","Nice!"],fin:"Tap all the keys!",finOk:"The lock is open!",
-  names:{tel:"counting",meer:"more or fewer",kies:"pick the right picture",sort:"sorting",mem:"memory",rij:"put in order",vang:"catching",bouw:"word building",som:"balloon sums",klok:"telling the time",patroon:"patterns"},
+  names:{tel:"counting",meer:"more or fewer",kies:"pick the right picture",sort:"sorting",mem:"memory",rij:"put in order",vang:"catching",bouw:"word building",som:"balloon sums",klok:"telling the time",patroon:"patterns",spoor:"dot to dot",lijn:"number line",weeg:"balance scales",betaal:"paying"},
+  spoorQ:"Tap the dots in order. Start at {a}.",lijnQ:"Where is {n} on the number line?",weegQ:"Make the scales balance.",betaalQ:"Pay exactly {n}.",of:"of",cineGo:"▶ Start",cineSkip:"Skip",
   leadDo:"Activity",leadG:"Mini games",leadX:"Mini game after the question",
   uur:"{h} o'clock",halfT:"half past {h}",ko:"quarter past {h}",kv:"quarter to {h}",over:"{m} past {h}",voor:"{m} to {h}"}
 };
@@ -43,7 +45,7 @@ function rng(seed){var a=seed>>>0||1;return function(){a|=0;a=a+0x6D2B79F5|0;var
 function shuf(a,r){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function ri(r,lo,hi){return lo+Math.floor(r()*(hi-lo+1))}
 function pick(a,r){return a[Math.floor(r()*a.length)]}
-function tierOf(lv){lv=+lv;return lv===3?"k":lv===4?"3":lv===0?"4":lv===1?"5":null}
+function tierOf(lv){lv=+lv;return lv===3?"k":lv===4?"3":lv===0?"4":lv===1?"5":lv===7?"7":null}
 function young(lv){lv=+lv;return lv===3||lv===4}
 function dataOf(subj,lang){var D=MW.SpeelData||{};return (D[lang]&&D[lang][subj])||(D.nl&&D.nl[subj])||null}
 /* "🍎 appel*" → {e:"🍎",t:"appel",ok:true}; zonder plaatje: {e:"",t:"kat"}; "!" achteraan = bak b bij sorteren */
@@ -70,7 +72,7 @@ function Ctx(o,cfg,play,onEnd){
   var lang=o.lang==="en"?"en":"nl",t=TX[cfg.sl||lang]||TX[lang],tier=tierOf(o.lv)||"5",self=this,last="",lastL=lang;
   this.t=t;this.lang=lang;this.tier=tier;this.cfg=cfg;this.el=play;this.miss=0;
   this.r=rng(hash(o.seed+"|"+(o.key||o.id)+"|"+cfg.g+"|"+(o.n||0))^(o.again||0));
-  this.R=cfg.r||{k:3,"3":4,"4":4,"5":5}[tier];
+  this.R=cfg.r||{k:3,"3":4,"4":4,"5":5,"7":5}[tier];
   this.alive=function(){return play.isConnected};
   this.voice=function(){return tier==="k"||tier==="3"||o.voice};
   this.say=function(s,l,cut){if(self.voice())speak(s,l||cfg.sl||lang,cut)};
@@ -126,7 +128,7 @@ GAMES.kies=function(c,x){var rs=shuf(c.R,x.r).slice(0,Math.max(x.R,c.all?c.R.len
   round()};
 
 /* sort: dingen één voor één in de goede bak */
-GAMES.sort=function(c,x){var A=opt(c.a),B=opt(c.b),n={k:5,"3":6,"4":7,"5":8}[x.tier],its=shuf(c.it.map(opt),x.r).slice(0,n),k=0;
+GAMES.sort=function(c,x){var A=opt(c.a),B=opt(c.b),n={k:5,"3":6,"4":7,"5":8,"7":8}[x.tier],its=shuf(c.it.map(opt),x.r).slice(0,n),k=0;
   x.el.innerHTML='<div class="sp-card" id="spC"></div><div class="sp-bins"><button type="button" data-b="0">'+face(A,1)+'<em></em></button><button type="button" data-b="1">'+face(B,1)+'<em></em></button></div>';
   x.ask(c.q);var card=x.el.querySelector("#spC"),bins=x.el.querySelectorAll(".sp-bins button");
   var shown=false;function show(){shown=true;var o=its[k];card.className="sp-card";void card.offsetWidth;card.className="sp-card in";card.innerHTML=face(o,x.tier!=="k"||!o.e);x.mark(bins[0],o.b?false:"1");x.mark(bins[1],o.b?"1":false);if(x.tier==="k"&&o.t)x.say(o.t,null,k>0)}
@@ -136,7 +138,7 @@ GAMES.sort=function(c,x){var A=opt(c.a),B=opt(c.b),n={k:5,"3":6,"4":7,"5":8}[x.t
   x.later(show,x.voice()?1500:100)};
 
 /* mem: memory met paren (plaatje–plaatje, getal–stippen, woord–plaatje, som–antwoord) */
-GAMES.mem=function(c,x){var n={k:3,"3":4,"4":5,"5":6}[x.tier];if(c.n)n=Math.min(n,c.n);var ps=shuf(c.p,x.r).slice(0,n),cards=[];
+GAMES.mem=function(c,x){var n={k:3,"3":4,"4":5,"5":6,"7":6}[x.tier];if(c.n)n=Math.min(n,c.n);var ps=shuf(c.p,x.r).slice(0,n),cards=[];
   ps.forEach(function(p,i){cards.push({k:i,v:p[0]});cards.push({k:i,v:p[1]==null?p[0]:p[1]})});cards=shuf(cards,x.r);
   var open=[],lock=false,found=0,seen={},mis=0;
   x.el.innerHTML='<div class="sp-mem c'+(cards.length<=6?3:cards.length<=8?4:4)+'">'+cards.map(function(cd,i){var o=opt(cd.v);return '<button type="button" data-i="'+i+'"'+(window.MW_SPEEL_TEST?' data-k="'+cd.k+'"':'')+'><span class="bk">?</span><span class="ft'+(o.e?'':' tx')+'">'+(o.e||esc(o.t))+'</span></button>'}).join("")+'</div>';
@@ -149,7 +151,7 @@ GAMES.mem=function(c,x){var n={k:3,"3":4,"4":5,"5":6}[x.tier];if(c.n)n=Math.min(
     else{lock=true;if(seen[a]||seen[d]){mis++;if(mis>2)x.miss++}seen[a]=seen[d]=1;x.later(function(){bs[a].classList.remove("on");bs[d].classList.remove("on");lock=false},x.tier==="k"?1300:900)}}})};
 
 /* rij: tik de dingen in de goede volgorde aan */
-GAMES.rij=function(c,x){var n=c.n||{k:3,"3":4,"4":5,"5":5}[x.tier],rounds=c.r||2,k=0;
+GAMES.rij=function(c,x){var n=c.n||{k:3,"3":4,"4":5,"5":5,"7":5}[x.tier],rounds=c.r||2,k=0;
   function round(){var its;
     if(c.num){var set={},g=0;while(Object.keys(set).length<n&&g++<200)set[ri(x.r,c.num[0],c.num[1])]=1;its=Object.keys(set).map(Number).sort(function(a,b){return a-b});if(c.desc)its.reverse();its=its.map(String)}
     else{var all=c.it,st=all.length>n?ri(x.r,0,all.length-n):0;its=c.loose&&all.length>n?shuf(all.map(function(v,i){return i}),x.r).slice(0,n).sort(function(a,b){return a-b}).map(function(i){return all[i]}):all.slice(st,st+n)}
@@ -163,7 +165,7 @@ GAMES.rij=function(c,x){var n=c.n||{k:3,"3":4,"4":5,"5":5}[x.tier],rounds=c.r||2
   round()};
 
 /* vang: dingen zweven voorbij; tik alleen de goede */
-GAMES.vang=function(c,x){var need=c.n||{k:5,"3":6,"4":8,"5":8}[x.tier],got=0,good=c.good.map(opt),bad=c.bad.map(opt),slow=x.tier==="k"?9:x.tier==="3"?7.5:6,since=0,lane=0;
+GAMES.vang=function(c,x){var need=c.n||{k:5,"3":6,"4":8,"5":8,"7":8}[x.tier],got=0,good=c.good.map(opt),bad=c.bad.map(opt),slow=x.tier==="k"?9:x.tier==="3"?7.5:6,since=0,lane=0;
   x.el.innerHTML='<div class="sp-sky"></div><div class="sp-bar"><i></i></div>';var sky=x.el.querySelector(".sp-sky"),bar=x.el.querySelector(".sp-bar i");
   x.ask(c.q);
   function spawn(){if(!x.alive()||got>=need)return;var isG=since>=2||x.r()<.5;since=isG?0:since+1;var o=pick(isG?good:bad,x.r),b=document.createElement("button");b.type="button";b.className="sp-fl";
@@ -174,7 +176,7 @@ GAMES.vang=function(c,x){var need=c.n||{k:5,"3":6,"4":8,"5":8}[x.tier],got=0,goo
   x.later(spawn,x.voice()?1200:200)};
 
 /* bouw: maak het woord met lettertegels */
-GAMES.bouw=function(c,x){var ws=shuf(c.w,x.r).slice(0,Math.min(x.R,4)),k=0,extra={k:0,"3":1,"4":2,"5":3}[x.tier],abc=c.abc||"aeioustnrklmdpb";
+GAMES.bouw=function(c,x){var ws=shuf(c.w,x.r).slice(0,Math.min(x.R,4)),k=0,extra={k:0,"3":1,"4":2,"5":3,"7":3}[x.tier],abc=c.abc||"aeioustnrklmdpb";
   function round(){var w=ws[k],o=opt(w),word=o.t,ls=word.split(""),pool=ls.slice(),g=0;while(pool.length<ls.length+extra&&g++<40){var ch=abc.charAt(Math.floor(x.r()*abc.length));if(ls.indexOf(ch)<0&&pool.indexOf(ch)<0)pool.push(ch)}
     pool=shuf(pool,x.r);var pos=0;
     x.el.innerHTML='<div class="sp-big">'+o.e+'</div><div class="sp-slots">'+ls.map(function(){return '<i></i>'}).join("")+'</div><div class="sp-tiles">'+pool.map(function(ch,i){return '<button type="button" data-c="'+esc(ch)+'">'+esc(ch)+'</button>'}).join("")+'</div>';
@@ -201,6 +203,10 @@ function somGen(c,x){var r=x.r,t=c.t,max=c.max||10,a,b,of=c.of?pick([].concat(c.
   if(t==="voor"){a=ri(r,(c.min||1)+1,max);return{q:"…, "+a+", "+(a+1),a:a-1}}
   if(t==="sprong"){a=ri(r,0,max);return{q:(a*of)+", "+((a+1)*of)+", …",a:(a+2)*of}}
   if(t==="geld"){a=ri(r,1,max);b=ri(r,1,max);return{q:"€ "+a+" + € "+b,a:a+b,pre:"€ "}}
+  if(t==="proc"){b=pick(c.p||[10,25,50],r);a=ri(r,1,max/ (b===25||b===75?4:b===20?5:b===10?10:2))*(b===25||b===75?4:b===20?5:b===10?10:2);return{q:b+"% "+x.t.of+" "+a,a:a*b/100}}
+  if(t==="breuk"){b=pick(c.d||[2,4],r);a=ri(r,1,Math.floor(max/b))*b;return{q:"1/"+b+" "+x.t.of+" "+a,a:a/b}}
+  if(t==="kw"){a=ri(r,2,max);return{q:a+" "+mul+" "+a,a:a*a}}
+  if(t==="groot"){a=pick([25,50,125,250],r);b=ri(r,2,8);return{q:b+" "+mul+" "+a,a:a*b}}
   if(t==="mix"){return somGen(pick(c.mix,r),x)}
   a=ri(r,1,max);return{q:a+" + 1",a:a+1}}
 GAMES.som=function(c,x){var k=0,seen={},nOpt=x.tier==="5"?4:3,cols=["#ff6b6b","#4d96ff","#6bcb77","#ffb020","#b983ff"];
@@ -233,12 +239,61 @@ GAMES.klok=function(c,x){var step=c.step||60,k=0,seen={},pickClock=c.pick!=null?
   round()};
 
 /* patroon: wat komt er nu? */
-GAMES.patroon=function(c,x){var k=0,kinds=c.k||{k:["AB"],"3":["AB","AAB","ABB"],"4":["ABC","AAB","AABB"],"5":["ABC","ABCB","AABC"]}[x.tier];
+GAMES.patroon=function(c,x){var k=0,kinds=c.k||{k:["AB"],"3":["AB","AAB","ABB"],"4":["ABC","AAB","AABB"],"5":["ABC","ABCB","AABC"],"7":["ABC","ABCB","AABC"]}[x.tier];
   function round(){var set=shuf(c.set,x.r).slice(0,3),kd=pick(kinds,x.r),len=kd.length<=2?5:kd.length===3?6:7,seq=[],i;
     for(i=0;i<=len;i++)seq.push(set[kd.charCodeAt(i%kd.length)-65]);var ans=seq.pop(),os=shuf(set,x.r);
     x.el.innerHTML='<div class="sp-pat">'+seq.map(function(e,i){return '<span style="animation-delay:'+i*80+'ms">'+e+'</span>'}).join("")+'<span class="q">?</span></div><div class="sp-pick n3">'+os.map(function(e){return '<button type="button" data-e="'+e+'"><span class="sp-e">'+e+'</span></button>'}).join("")+'</div>';
     x.ask(c.q||x.t.pat);
     [].forEach.call(x.el.querySelectorAll(".sp-pick button"),function(b){if(b.dataset.e===ans)x.mark(b);b.onclick=function(){if(x.lock)return;if(b.dataset.e===ans){x.ok(b);x.el.querySelector(".sp-pat .q").textContent=ans;x.cheer();x.win(function(){++k>=x.R?x.end():round()},850)}else x.bad(b)}})}
+  round()};
+
+
+/* spoor: stippen verbinden – tik de getallen (of letters) op volgorde; de lijn tekent een plaatje */
+var SHAPES=[{e:"🏠",p:[[18,88],[82,88],[82,46],[50,14],[18,46]]},{e:"⛵",p:[[10,62],[44,62],[44,12],[82,54],[56,54],[56,62],[90,62],[72,88],[28,88]]},
+  {e:"⭐",p:[[50,6],[61,36],[94,38],[68,58],[78,90],[50,72],[22,90],[32,58],[6,38],[39,36]]},{e:"🐟",p:[[8,50],[30,26],[58,22],[78,40],[94,24],[94,76],[78,60],[58,78],[30,74]]},
+  {e:"💎",p:[[30,14],[70,14],[92,40],[50,92],[8,40]]},{e:"🚀",p:[[50,6],[70,34],[70,66],[86,90],[50,76],[14,90],[30,66],[30,34]]},{e:"🌳",p:[[42,92],[42,62],[14,62],[32,38],[22,38],[50,8],[78,38],[68,38],[86,62],[58,62],[58,92]]}];
+GAMES.spoor=function(c,x){var rounds=c.r||2,k=0,used={};
+  function round(){var maxN={k:5,"3":8,"4":10,"5":11,"7":11}[x.tier],cand=SHAPES.filter(function(s){return s.p.length<=maxN&&!used[s.e]});if(!cand.length){used={};cand=SHAPES.filter(function(s){return s.p.length<=maxN})}
+    var sh=pick(cand,x.r);used[sh.e]=1;var P=sh.p,st=c.of?pick([].concat(c.of),x.r):(c.step||1),a0=c.abc?0:(c.from!=null?c.from:st),pos=0;
+    var lab=function(i){return c.abc?"abcdefghijklmnop".charAt(i):String(a0+i*st)};
+    x.el.innerHTML='<div class="sp-dots2"><svg viewBox="0 0 100 100"><polygon points="'+P.map(function(q){return q.join(",")}).join(" ")+'" class="fill"/><polyline points="" class="ln"/></svg>'+P.map(function(q,i){return '<button type="button" data-i="'+i+'" style="left:'+q[0]+'%;top:'+q[1]+'%">'+lab(i)+'</button>'}).join("")+'<span class="big"></span></div>';
+    x.ask((c.q||x.t.spoorQ).replace("{a}",lab(0)));var ln=x.el.querySelector(".ln"),bs=[].slice.call(x.el.querySelectorAll("button")),pts=[];
+    function mk(){bs.forEach(function(b,i){x.mark(b,i===pos?"1":false)})}mk();
+    bs.forEach(function(b){b.onclick=function(){if(x.lock)return;var i=+b.dataset.i;if(i!==pos)return x.bad(b);x.ok(b);b.classList.add("on");pts.push(P[i].join(","));ln.setAttribute("points",pts.join(" "));x.say(lab(i),null,true);pos++;mk();
+      if(pos>=P.length){ln.setAttribute("points",pts.concat(pts[0]).join(" "));x.el.querySelector(".sp-dots2").classList.add("done");x.el.querySelector(".big").textContent=sh.e;x.cheer();x.win(function(){++k>=rounds?x.end():round()},1300)}}})}
+  round()};
+
+/* lijn: de getallenlijn – tik de plek van het getal; de kikker springt erheen */
+GAMES.lijn=function(c,x){var max=c.max||10,st=max/10,k=0,seen={},dec=max<10,f=function(v){return dec?String(Math.round(v*10)/10).replace(".",x.lang==="en"?".":","):String(v)};
+  var show=c.lab||{k:1,"3":5,"4":5,"5":10,"7":10}[x.tier];
+  function round(){var t,g=0;do{t=ri(x.r,(show===10?1:0),show===10?9:10)}while((seen[t]||(show!==1&&t%show===0&&show!==10))&&g++<30);seen[t]=1;
+    x.el.innerHTML='<div class="sp-nl"><span class="frog">🐸</span><div class="bar"></div>'+Array.apply(null,Array(11)).map(function(_,i){var l=show===1||i%show===0||(show===10&&(i===0||i===10||i===5));return '<button type="button" data-i="'+i+'" style="left:'+(i*10)+'%"><i></i>'+(l?'<b>'+f(i*st)+'</b>':'')+'</button>'}).join("")+'</div>';
+    x.ask((c.q||x.t.lijnQ).replace("{n}",f(t*st)));var frog=x.el.querySelector(".frog");
+    [].forEach.call(x.el.querySelectorAll("button"),function(b){var i=+b.dataset.i;if(i===t)x.mark(b);b.onclick=function(){if(x.lock)return;frog.style.left=(i*10)+"%";frog.classList.remove("hop");void frog.offsetWidth;frog.classList.add("hop");
+      if(i===t){x.ok();b.classList.add("hit");b.innerHTML='<i></i><b>'+f(t*st)+'</b>';x.cheer();x.win(function(){++k>=x.R?x.end():round()},900)}else x.bad(b)}})}
+  round()};
+
+/* weeg: de weegschaal – welk gewicht maakt beide kanten gelijk? */
+GAMES.weeg=function(c,x){var k=0,seen={},max=c.max||10,keer=c.t==="keer";
+  function round(){var N,a,b,L,Rt,g=0;do{if(keer){b=ri(x.r,2,9);a=pick(c.of||[2,3,4,6],x.r);L=a*b;Rt=a+" × ?"}else{N=ri(x.r,3,max);a=ri(x.r,1,N-1);b=N-a;L=N;Rt=a+" + ?"}}while(seen[L+"|"+a]&&g++<30);seen[L+"|"+a]=1;
+    var os={};os[b]=1;var cand=shuf([b+1,b-1,b+2,b-2,b+3].filter(function(v){return v>0}),x.r);while(Object.keys(os).length<3)os[cand.shift()]=1;var opts=shuf(Object.keys(os).map(Number),x.r);
+    x.el.innerHTML='<div class="sp-sc tl"><div class="beam"><div class="pan l"><b>'+L+'</b></div><div class="pan r"><b>'+Rt+'</b></div></div><div class="post"></div></div><div class="sp-nums">'+opts.map(function(v){return '<button type="button" data-v="'+v+'">'+v+'</button>'}).join("")+'</div>';
+    x.ask(c.q||x.t.weegQ);var sc=x.el.querySelector(".sp-sc");
+    [].forEach.call(x.el.querySelectorAll(".sp-nums button"),function(bt){if(+bt.dataset.v===b)x.mark(bt);bt.onclick=function(){if(x.lock)return;var v=+bt.dataset.v;
+      if(v===b){x.ok(bt);sc.className="sp-sc ev";sc.querySelector(".pan.r b").textContent=Rt.replace("?",b);x.cheer();x.win(function(){++k>=x.R?x.end():round()},1100)}
+      else{x.bad(bt);bt.disabled=true;sc.className="sp-sc "+(v>b?"tr":"tl");}}})}
+  round()};
+
+/* betaal: leg precies het bedrag neer met munten en briefjes */
+GAMES.betaal=function(c,x){var k=0,seen={},cents=!!c.cents,coins=c.coins||{k:[1,2],"3":[1,2,5],"4":[1,2,5,10],"5":[1,2,5,10,20,50],"7":[5,10,20,50,100,200]}[x.tier],max=c.max||{k:5,"3":10,"4":20,"5":100,"7":500}[x.tier];if(x.tier==="7")cents=true;
+  var f=function(v){return cents?"€ "+(v/100).toFixed(2).replace(".",x.lang==="en"?".":","):"€ "+v},cl=function(v){return cents?(v>=100?"€"+v/100:v+"c"):"€"+v};
+  function round(){var T,g=0;do{T=cents?5*ri(x.r,3,max/5):ri(x.r,Math.min(3,max),max)}while(seen[T]&&g++<30);seen[T]=1;var sum=0;
+    x.el.innerHTML='<div class="sp-pay"><div class="tgt">'+f(T)+'</div><div class="tray"></div><div class="tot">'+f(0)+'</div></div><div class="sp-coins">'+coins.map(function(v){return '<button type="button" data-v="'+v+'" class="'+((cents?v>=500:v>=5)?"note":"coin")+(cents&&v<100?" cu":"")+'">'+cl(v)+'</button>'}).join("")+'</div>';
+    x.ask((c.q||x.t.betaalQ).replace("{n}",f(T)));var tray=x.el.querySelector(".tray"),tot=x.el.querySelector(".tot"),bs=[].slice.call(x.el.querySelectorAll(".sp-coins button"));
+    function mk(){var best=0;coins.forEach(function(v){if(v<=T-sum&&v>best)best=v});bs.forEach(function(b){x.mark(b,+b.dataset.v===best?"1":false)})}mk();
+    bs.forEach(function(b){b.onclick=function(){if(x.lock)return;var v=+b.dataset.v;sum+=v;tray.innerHTML+='<span class="'+b.className+'">'+cl(v)+'</span>';tot.textContent=f(sum);try{navigator.vibrate&&navigator.vibrate(10)}catch(e){}
+      if(sum===T){x.ok(tot);x.cheer();x.win(function(){++k>=Math.min(x.R,4)?x.end():round()},1000)}
+      else if(sum>T){x.bad(tot);sum=0;setTimeout(function(){if(!x.alive())return;tray.innerHTML="";tot.textContent=f(0);mk()},500)}else mk()}})}
   round()};
 
 /* ================= verloop ================= */
@@ -250,17 +305,25 @@ function playOne(o,cfg,n,total,cb){var box=o.box,t=TX[o.lang==="en"?"en":"nl"];i
   var x=new Ctx(oo,cfg,play,function(miss){var st=miss<=1?3:miss<=3?2:1;confetti(box.querySelector(".speel"));try{o.beep&&o.beep(880,.12);setTimeout(function(){o.beep&&o.beep(1175,.2)},130)}catch(e){}setTimeout(function(){cb(st)},1100)});
   box.querySelector(".sp-spk").onclick=function(){x.again()};
   try{box.scrollIntoView({block:"nearest",behavior:"smooth"})}catch(e){}
+  var k3=to3d(cfg,oo);
+  if(k3)return MW.Speel3D.ready(function(ok){if(!play.isConnected)return;if(ok){box.querySelector(".speel").classList.add("d3");MW.Speel3D.games[k3](cfg,x)}else (GAMES[cfg.g]||GAMES.kies)(cfg,x)});
   (GAMES[cfg.g]||GAMES.kies)(cfg,x)}
+/* welk spelletje kan in 3D: kiezen/sommen = stapstenen, tellen = zweefballonnen, sorteren = manden. Ongeveer zes op de tien. */
+function to3d(cfg,o){if(!MW.Speel3D||o.no3d||window.MW_NO3D||!MW.Speel3D.can())return null;var g=cfg.g,k=null;
+  if(g==="som")k="pad";else if(g==="kies"){k="pad";for(var i=0;i<cfg.R.length;i++){if(cfg.R[i].length>4)k=null;for(var j=1;j<cfg.R[i].length;j++)if(opt(cfg.R[i][j]).t.length>13)k=null}}
+  else if(g==="tel"&&(cfg.max||5)<=10)k="tel";else if(g==="sort")k="mik";
+  if(!k)return null;if(o.force3d)return k;return hash(o.seed+"|"+(o.key||o.id)+"|3d|"+(o.n||0)+"|"+g)%10<6?k:null}
 
 function pickCfgs(S,o){var tier=tierOf(o.lv),st=S&&S.st&&S.st[o.id],list=(st&&(st[tier]||st.k))||(S&&S.pool&&S.pool[tier])||[];
-  if(list.length<=2)return list;var r=rng(hash(o.seed+"|"+(o.key||o.id)+"|"+tier)),sh=shuf(list,r);return sh.slice(0,2)}
+  var r=rng(hash(o.seed+"|"+(o.key||o.id)+"|"+tier)),two=list.length<=2?list.slice():shuf(list,r).slice(0,2),plus=S&&S.plus&&S.plus[tier];
+  if(two.length&&plus&&plus.length)two.push(plus[hash(o.seed+"|"+(o.key||o.id)+"|plus")%plus.length]);return two}
 function doeOf(S,o){var st=S&&S.st&&S.st[o.id];return st?(tierOf(o.lv)==="3"&&st.d3?st.d3:st.d):""}
 function stars(n){return '<div class="sp-stars">'+"★".repeat(n)+'<s>'+"★".repeat(3-n)+'</s></div>'}
 
 /* kleuters en groep 3: doe-opdracht, dan de spelletjes */
 function station(o){var S=dataOf(o.subj,o.lang),lang=o.lang==="en"?"en":"nl",t=TX[lang],box=o.box,cfgs=pickCfgs(S,o),doe=o.doe||doeOf(S,o),tot=0,i=0;
   if(!box||!box.isConnected)return;if(!cfgs.length)return o.done(3);
-  function next(){if(i>=cfgs.length){var st=Math.round(tot/cfgs.length);return o.done(st)}playOne(o,cfgs[i],i,cfgs.length,function(s){tot+=s;i++;next()})}
+  function next(){if(i>=cfgs.length){var st=Math.round(tot/cfgs.length);return chest(o,function(){o.done(st)})}playOne(o,cfgs[i],i,cfgs.length,function(s){tot+=s;i++;next()})}
   if(!doe)return next();
   box.innerHTML='<div class="speel t'+tierOf(o.lv)+'"><div class="sp-doe"><span class="ico">'+(o.ico||"👀")+'</span><div><b>'+esc(t.doe)+'</b><p>'+esc(doe)+'</p></div><button type="button" class="sp-spk" aria-label="🔊">🔊</button></div><button type="button" class="sp-go" id="spGo">✔ '+esc(t.done)+'</button></div>';
   speak((o.title?o.title+". ":"")+doe,lang);box.querySelector(".sp-spk").onclick=function(){speak(doe,lang)};
@@ -268,10 +331,23 @@ function station(o){var S=dataOf(o.subj,o.lang),lang=o.lang==="en"?"en":"nl",t=T
 
 /* groep 4 en 5–6: één spelletje na de hoofdvraag */
 function extraCfg(S,o){var tier=tierOf(o.lv);if(!S||!tier)return null;var X=S["x"+tier];if(!X)return null;if(X[o.id])return X[o.id];var p=X._||[];if(!p.length)return null;return p[hash(o.seed+"|"+(o.key||o.id))%p.length]}
-function extra(o){var cfg=extraCfg(dataOf(o.subj,o.lang),o);if(!cfg||!o.box||!o.box.isConnected)return o.done(3);playOne(o,cfg,0,1,function(s){o.done(s)})}
+function extra(o){var cfg=extraCfg(dataOf(o.subj,o.lang),o);if(!cfg||!o.box||!o.box.isConnected)return o.done(3);playOne(o,cfg,0,1,function(s){chest(o,function(){o.done(s)})})}
+/* groep 7–8: een spelletje na de bonusvraag (lijst x7) */
+function extra7(o){var oo={};for(var k in o)oo[k]=o[k];oo.lv=7;extra(oo)}
+function has7(subj,lang){var S=dataOf(subj,lang);return !!(S&&S.x7)}
+/* filmpje: de schatkist gaat open (3D); zonder 3D meteen door */
+function chest(o,cb){if(!MW.Speel3D||o.no3d||window.MW_NO3D||!MW.Speel3D.can()||!o.box||!o.box.isConnected)return cb();
+  MW.Speel3D.ready(function(ok){if(!ok||!o.box.isConnected)return cb();MW.Speel3D.chest(o,cb)})}
+/* filmische opening per zaak: één keer per zaak */
+var cineSeen={};
+function cine(subj,lang,lv,seed){var key=subj+"|"+seed;if(cineSeen[key]||window.MW_NO3D||!MW.Speel3D||!MW.Speel3D.can())return;cineSeen[key]=1;
+  try{if(sessionStorage.getItem("sp_cine")===key)return;sessionStorage.setItem("sp_cine",key)}catch(e){}
+  var txt=story(subj,lang,"open");if(!txt)return;lang=lang==="en"?"en":"nl";
+  setTimeout(function(){MW.Speel3D.ready(function(ok){if(ok)MW.Speel3D.intro({subj:subj,lang:lang,text:txt,t:TX[lang],voice:young(lv),speak:speak})})},60)}
 
 /* het slot: tik alle sleutels aan */
-function finale(o){var lang=o.lang==="en"?"en":"nl",t=TX[lang],box=o.box,n=0,keys=o.keys||[];
+function finale(o){if(MW.Speel3D&&!o.no3d&&!window.MW_NO3D&&MW.Speel3D.can()&&!o._2d)return MW.Speel3D.ready(function(ok){var oo={};for(var k in o)oo[k]=o[k];oo._2d=1;oo.t=TX[o.lang==="en"?"en":"nl"];oo.speak=speak;oo.num=NUM[o.lang==="en"?"en":"nl"];oo.confetti=confetti;if(ok)MW.Speel3D.lock(oo);else finale(oo)});
+  var lang=o.lang==="en"?"en":"nl",t=TX[lang],box=o.box,n=0,keys=o.keys||[];
   box.innerHTML='<div class="speel tk"><div class="sp-q"><button type="button" class="sp-spk">🔊</button><span>'+esc(t.fin)+'</span></div><div class="sp-lock" id="spL">🔒</div><div class="sp-keys">'+keys.map(function(k,i){return '<button type="button" style="animation-delay:-'+(i*.4)+'s"><span>🗝️</span><b>'+esc(k)+'</b></button>'}).join("")+'</div></div>';
   speak(t.fin,lang);box.querySelector(".sp-spk").onclick=function(){speak(t.fin,lang)};var L=box.querySelector("#spL");
   [].forEach.call(box.querySelectorAll(".sp-keys button"),function(b){b.onclick=function(){if(b.classList.contains("gone"))return;b.classList.add("gone");n++;try{o.beep&&o.beep(440+n*50,.1);o.buzz&&o.buzz(20)}catch(e){}speak(NUM[lang][n]||String(n),lang);
@@ -281,9 +357,10 @@ function finale(o){var lang=o.lang==="en"?"en":"nl",t=TX[lang],box=o.box,n=0,key
 function story(subj,lang,which){var S=dataOf(subj,lang);return S&&S[which]||""}
 function describe(cfg,t){var s=t.names[cfg.g]||cfg.g;if(cfg.nm)s+=" ("+cfg.nm+")";else if(cfg.t)s+=" ("+cfg.t+(cfg.of?" "+[].concat(cfg.of).join(", "):cfg.max?" t/m "+cfg.max:"")+")";else if(cfg.step)s+=" ("+(cfg.step>=60?"hele uren":cfg.step+" min")+")";return s}
 function lead(subj,id,key,lv,lang,seed){var S=dataOf(subj,lang),t=TX[lang==="en"?"en":"nl"],o={id:id,key:key,lv:lv,seed:seed,lang:lang};if(!S)return"";
+  if(+lv===2){var c7=extraCfg(S,{id:id,key:key,lv:7,seed:seed,lang:lang});return c7?'<br><i>'+esc(t.leadX)+':</i> '+esc(describe(c7,t)):""}
   if(young(lv)){var d=doeOf(S,o),cs=pickCfgs(S,o);return (d?'<i>'+esc(t.leadDo)+':</i> '+esc(d)+'<br>':'')+'<i>'+esc(t.leadG)+':</i> '+esc(cs.map(function(c){return describe(c,t)}).join(" · "))}
   var c=extraCfg(S,o);return c?'<br><i>'+esc(t.leadX)+':</i> '+esc(describe(c,t)):""}
 function has(subj,lang,lv){var S=dataOf(subj,lang),tier=tierOf(lv);if(!S||!tier)return false;return young(lv)?!!(S.st||S.pool):!!S["x"+tier]}
 
-MW.Speel={young:young,tier:tierOf,station:station,extra:extra,finale:finale,story:story,lead:lead,has:has,speak:speak,stars:stars,games:GAMES,_opt:opt};
+MW.Speel={_play:playOne,_chest:chest,extra7:extra7,has7:has7,cine:cine,_i:{opt:opt,face:face,somGen:somGen,shuf:shuf,ri:ri,pick:pick,esc:esc,hash:hash},young:young,tier:tierOf,station:station,extra:extra,finale:finale,story:story,lead:lead,has:has,speak:speak,stars:stars,games:GAMES,_opt:opt};
 })();

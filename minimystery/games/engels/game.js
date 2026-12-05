@@ -238,7 +238,7 @@ function puzzleOf(s){return MBY[s.m].lvl[ageI()]}
 function tipOf(m){return m.tip[ageI()]}
 function introOf(m){return m.intro}
 function feitOf(m){return tipOf(m)}
-function openOf(md){var y=yng()&&MW.Speel.story(ID,L,"open");if(y)return y;return ageI()===0&&D.OPEN0?D.OPEN0[md]:D.OPEN[md]}
+function openOf(md){if(MW.Speel&&MW.Speel.cine)MW.Speel.cine(ID,L,lvI(),G&&G.seed);var y=yng()&&MW.Speel.story(ID,L,"open");if(y)return y;return ageI()===0&&D.OPEN0?D.OPEN0[md]:D.OPEN[md]}
 function revealOf(md){var y=yng()&&MW.Speel.story(ID,L,"reveal");if(y)return y;return ageI()===0&&D.REVEAL0?D.REVEAL0[md]:D.REVEAL[md]}
 /* kleuters en groep 3: doe-opdracht + spelletjes (shared/speel.js), geen leeswerk */
 function youngSheet(i,spot,s,m){var n=done()+1,ttl=m.title||m.era;
@@ -298,7 +298,7 @@ function moreOf(s){return MW.Meer?MW.Meer.steps(MBY[s.m],ageI()):[]}
 /* na de hoofdvraag: de verdieping (shared/meer.js), daarna pas de sleutel */
 function accept(){var s=G.c.slots[cur.i];
   if(!G.ph[cur.i]&&MW.Speel&&!MW.Speel.young(lvI())&&MW.Speel.has(ID,L,lvI()))return MW.Speel.extra({subj:ID,id:s.m,key:s.m,lv:lvI(),lang:L,seed:G.seed,box:$("#pz"),voice:VOICE,beep:beep,buzz:buzz,done:function(){award()}});
-  if(G.ph[cur.i]||!MW.Meer)return award();MW.Meer.run({G:G,key:s.m,steps:moreOf(s),box:$("#pz"),age:ageI(),lang:L,say:say,save:save,beep:beep,buzz:buzz,done:award})}
+  if(G.ph[cur.i])return award();if(!MW.Meer)return (function(){if(lvI()===2&&MW.Speel&&MW.Speel.has7&&MW.Speel.has7(ID,L)&&$("#pz"))return MW.Speel.extra7({subj:ID,id:s.m,key:s.m,lang:L,seed:G.seed,box:$("#pz"),voice:VOICE,beep:beep,buzz:buzz,done:function(){award()}});award()})();MW.Meer.run({G:G,key:s.m,steps:moreOf(s),box:$("#pz"),age:ageI(),lang:L,say:say,save:save,beep:beep,buzz:buzz,done:function(){if(lvI()===2&&MW.Speel&&MW.Speel.has7&&MW.Speel.has7(ID,L)&&$("#pz"))return MW.Speel.extra7({subj:ID,id:s.m,key:s.m,lang:L,seed:G.seed,box:$("#pz"),voice:VOICE,beep:beep,buzz:buzz,done:function(){award()}});award()}})}
 function award(){var i=cur.i,s=G.c.slots[i],m=MBY[s.m];if(G.ph[i])return;G.ph[i]=1;G.order.push(i);if(cur.spot){cur.spot.done=true;cur.spot.doneAt=Date.now()}G.force=null;if(G.mode!=="map"&&G.mode!=="demo")G.i=i+1;save();buzz([40,30,80]);beep(520,.15);setTimeout(function(){beep(780,.2)},130);
   var N=NN(),n=done(),last=n>=N,cliff=last?D.CLIFFLAST:D.CLIFF[(n-1+(G.seed%5))%D.CLIFF.length];
   if(yng()){var yk=s.key?s.key.s:((m.ico||"")+" "+(m.era||m.title||""));sheet('<div class="eyebrow">'+esc(fill(T.clue,{n:n,t:N}))+'</div><div class="reward">'+MW.Speel.stars((G.yst||{})[s.m]||3)+'<p>'+esc(T.keyGet)+'</p><div class="sp-key">🗝️ '+esc(yk)+'</div><div class="tiles">'+tilesHTML()+'</div></div><button type="button" class="btn" id="bNext">'+(last?"🔓 "+esc(T.finH):T.next)+'</button>',true);hush();MW.Speel.speak(T.keyGet+" "+yk,L);

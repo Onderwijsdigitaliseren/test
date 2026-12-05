@@ -235,7 +235,7 @@ function puzzleOf(s){return MBY[s.m].lvl[ageI()]}
 function tipOf(m){return m.tip[ageI()]}
 function introOf(m){return m.intro}
 function feitOf(m){return tipOf(m)}
-function openOf(md){var y=yng()&&MW.Speel.story(ID,L,"open");if(y)return y;return ageI()===0&&D.OPEN0?D.OPEN0[md]:D.OPEN[md]}
+function openOf(md){if(MW.Speel&&MW.Speel.cine)MW.Speel.cine(ID,L,lvI(),G&&G.seed);var y=yng()&&MW.Speel.story(ID,L,"open");if(y)return y;return ageI()===0&&D.OPEN0?D.OPEN0[md]:D.OPEN[md]}
 function revealOf(md){var y=yng()&&MW.Speel.story(ID,L,"reveal");if(y)return y;return ageI()===0&&D.REVEAL0?D.REVEAL0[md]:D.REVEAL[md]}
 /* kleuters en groep 3: doe-opdracht + spelletjes (shared/speel.js), geen leeswerk */
 function youngSheet(i,spot,s,m){var n=done()+1,ttl=m.title||m.era;
