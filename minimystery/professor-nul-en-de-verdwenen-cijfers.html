@@ -6,11 +6,11 @@
 <title>Professor Nul en de verdwenen cijfers – reken-speurtocht voor school en BSO | MiniMystery Educatie</title>
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="description" content="Reken-speurtocht voor groep 3–8 en BSO: alle cijfers van de school zijn weg. Bij rekenstations rond (of in) de school tellen, meten, schatten en rekenen teams met echte dingen: stappen, ramen, huisnummers, de klok, de kassa, verkeer. Drie niveaus (groep 3–4, 5–6, 7–8), zaakcode, begeleidersblad met lesbrief, diploma.">
+<meta name="description" content="Reken-speurtocht voor kleuters t/m groep 8 en BSO: alle cijfers van de school zijn weg. Bij rekenstations rond (of in) de school tellen, meten, schatten en rekenen teams met echte dingen: stappen, ramen, huisnummers, de klok, de kassa, verkeer. Vijf niveaus (kleuters, groep 3, 4, 5–6, 7–8), zaakcode, begeleidersblad met lesbrief, diploma.">
 <link rel="canonical" href="https://www.minimystery.nl/professor-nul-en-de-verdwenen-cijfers.html">
 <meta property="og:site_name" content="MiniMystery">
 <meta property="og:title" content="MiniMystery Educatie – Professor Nul en de verdwenen cijfers">
-<meta property="og:description" content="Alle cijfers zijn weg. Rekenen met echte dingen in je eigen buurt, voor groep 3–8 en BSO.">
+<meta property="og:description" content="Alle cijfers zijn weg. Rekenen met echte dingen in je eigen buurt, voor kleuters t/m groep 8 en BSO.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.minimystery.nl/professor-nul-en-de-verdwenen-cijfers.html">
 <meta property="og:locale" content="nl_NL">
@@ -20,7 +20,8 @@
 <link rel="stylesheet" href="shared/platform.css?v=2">
 <link rel="stylesheet" href="shared/kidsmap.css?v=8">
 <link rel="stylesheet" href="games/reken/game.css?v=6">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Professor Nul en de verdwenen cijfers","url":"https://www.minimystery.nl/professor-nul-en-de-verdwenen-cijfers.html","description":"Reken-speurtocht voor basisschool (groep 3–8) en BSO: rekenstations in de eigen buurt of in het schoolgebouw, met echte metingen. Drie niveaus volgens de rekenleerlijn. Zaakcode, begeleidersblad met lesbrief, diploma.","inLanguage":"nl","gamePlatform":"Webbrowser","genre":["Kinderspel","Speurtocht","Educatie","Rekenen"],"audience":{"@type":"EducationalAudience","educationalRole":"student"}}</script>
+<link rel="stylesheet" href="shared/speel.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Professor Nul en de verdwenen cijfers","url":"https://www.minimystery.nl/professor-nul-en-de-verdwenen-cijfers.html","description":"Reken-speurtocht voor basisschool (kleuters t/m groep 8) en BSO: rekenstations in de eigen buurt of in het schoolgebouw, met echte metingen. Vijf niveaus volgens de rekenleerlijn. Zaakcode, begeleidersblad met lesbrief, diploma.","inLanguage":"nl","gamePlatform":"Webbrowser","genre":["Kinderspel","Speurtocht","Educatie","Rekenen"],"audience":{"@type":"EducationalAudience","educationalRole":"student"}}</script>
 </head>
 <body>
 <div id="app">
@@ -34,7 +35,7 @@
         <text x="100" y="150" font-family="Permanent Marker,cursive" font-size="18" fill="#3a9be6" text-anchor="middle" transform="rotate(-8 100 150)">cijfers weg!</text></svg>
       </div>
       <div class="masthead">
-        <span class="eyebrow" style="color:#3a9be6">MiniMystery Educatie · rekenen · groep 3–8</span>
+        <span class="eyebrow" style="color:#3a9be6">MiniMystery Educatie · rekenen · kleuters t/m groep 8</span>
         <h1 id="ttl">Professor Nul en de verdwenen cijfers</h1><span class="tape">Getallen? Overbodig! – Prof. Nul</span>
       </div>
       <p class="lead">Alle cijfers van de school zijn weg: van de klok, de deuren, de kalender en de kassa. Professor Nul vindt getallen overbodig. Jullie bewijzen het tegendeel. Op rekenstations rond (of in) de school tellen, meten, schatten en rekenen jullie met echte dingen: stappen, ramen, huisnummers, de klok, de kassa, het verkeer. Elk station geeft een getalsleutel; alle sleutels op volgorde en de kluis gaat open.</p>
@@ -47,7 +48,9 @@
         <button type="button" data-r="bso" aria-pressed="false">BSO<small>speels, meer bewegen</small></button>
       </div>
       <div class="seg" id="lvl">
-        <button type="button" data-l="0" aria-pressed="false">Groep 3–4<small>tot 20 en 100</small></button>
+        <button type="button" data-l="3" aria-pressed="false">Kleuters<small>spelletjes, geen leeswerk</small></button>
+        <button type="button" data-l="4" aria-pressed="false">Groep 3<small>spelletjes, korte woordjes</small></button>
+        <button type="button" data-l="0" aria-pressed="false">Groep 4<small>tot 20 en 100</small></button>
         <button type="button" data-l="1" aria-pressed="true">Groep 5–6<small>tafels, meten, klok</small></button>
         <button type="button" data-l="2" aria-pressed="false">Groep 7–8<small>komma, %, schaal</small></button>
       </div>
@@ -70,7 +73,7 @@
       <button class="btn ghost" id="bCode">Zaakcode invullen</button>
       <button class="btn ghost" id="bPro" hidden></button>
       <p class="note" id="status"></p>
-      <div id="howT" hidden><ol class="how"><li><b>Voor de begeleider:</b> kies School of BSO, de groep en de lengte (6, 8 of 10 stations). Start de zaak op je eigen telefoon: in de briefing staat de <b>zaakcode</b>. Elk team vult die code in en krijgt precies dezelfde zaak. Onder de briefing staat het <b>begeleidersblad</b>: het verhaal, een lesbrief vooraf en achteraf per groep, alle stations met het rekenrecept, hints en rekentips.</li><li><b>Buiten met kaart:</b> de stations staan dicht bij elkaar (alles binnen ongeveer 300 meter). De kinderen zien een <b>verhaalkaart</b> met een pijl en koud/warm/heet. <b>Buiten zonder kaart:</b> de stations komen achter elkaar, het team loopt zelf naar een nieuwe plek. <b>In het gebouw:</b> de begeleider kiest plekken in de school; per plek een kaartje met een code uit het begeleidersblad.</li><li><b>Elk station is een echte meting:</b> stappen tellen naar een paal, ramen tellen, een huisnummer zoeken, lantaarnpalen, verkeer tellen in één minuut, stoeptegels, verdiepingen, vormen, de klok zonder cijfers, de kassa, eerlijk delen, kaart en schaal. Het team typt eerst wat het zelf heeft geteld; de vervolgvraag rekent daarmee verder. Daarom heeft elk team een ander antwoord, en controleert het spel toch.</li><li><b>Drie niveaus</b> volgens de rekenleerlijn: groep 3–4 (tellen tot 20 en 100, meer/minder, even/oneven, hele uren, geld tot 10, twee plaatjes als antwoord en alles voorgelezen), groep 5–6 (tafels, delen met rest, cm en m, kwartieren, geld met komma, afronden) en groep 7–8 (kommagetallen, procenten, verhoudingen en schaal, oppervlakte, grote getallen). Eén hint per station, en na elk antwoord een rekentip.</li><li><b>Finale:</b> de getalsleutels van klein naar groot (groep 7–8 met kommagetallen, breuken en procenten door elkaar). Klopt het, dan gaat de getallenkluis open, komen de cijfers terug en krijgt het team een <b>diploma Rekenspeurder</b> (A4).</li></ol><p class="note">Tip: spreek het speelgebied en een eindtijd af. Teams blijven bij elkaar en op de stoep. Geen account, geen app: werkt in de browser.</p></div>
+      <div id="howT" hidden><ol class="how"><li><b>Voor de begeleider:</b> kies School of BSO, de groep en de lengte (6, 8 of 10 stations). Start de zaak op je eigen telefoon: in de briefing staat de <b>zaakcode</b>. Elk team vult die code in en krijgt precies dezelfde zaak. Onder de briefing staat het <b>begeleidersblad</b>: het verhaal, een lesbrief vooraf en achteraf per groep, alle stations met het rekenrecept, hints en rekentips.</li><li><b>Buiten met kaart:</b> de stations staan dicht bij elkaar (alles binnen ongeveer 300 meter). De kinderen zien een <b>verhaalkaart</b> met een pijl en koud/warm/heet. <b>Buiten zonder kaart:</b> de stations komen achter elkaar, het team loopt zelf naar een nieuwe plek. <b>In het gebouw:</b> de begeleider kiest plekken in de school; per plek een kaartje met een code uit het begeleidersblad.</li><li><b>Elk station is een echte meting:</b> stappen tellen naar een paal, ramen tellen, een huisnummer zoeken, lantaarnpalen, verkeer tellen in één minuut, stoeptegels, verdiepingen, vormen, de klok zonder cijfers, de kassa, eerlijk delen, kaart en schaal. Het team typt eerst wat het zelf heeft geteld; de vervolgvraag rekent daarmee verder. Daarom heeft elk team een ander antwoord, en controleert het spel toch.</li><li><b>Vijf niveaus</b>: kleuters en groep 3 (op elke plek een doe-opdracht en twee spelletjes, zonder leeswerk), groep 4 (tellen tot 20 en 100, meer/minder, even/oneven, hele uren, geld tot 10, twee plaatjes als antwoord en alles voorgelezen), groep 5–6 (tafels, delen met rest, cm en m, kwartieren, geld met komma, afronden) en groep 7–8 (kommagetallen, procenten, verhoudingen en schaal, oppervlakte, grote getallen). Eén hint per station, en na elk antwoord een rekentip.</li><li><b>Finale:</b> de getalsleutels van klein naar groot (groep 7–8 met kommagetallen, breuken en procenten door elkaar). Klopt het, dan gaat de getallenkluis open, komen de cijfers terug en krijgt het team een <b>diploma Rekenspeurder</b> (A4).</li></ol><p class="note">Tip: spreek het speelgebied en een eindtijd af. Teams blijven bij elkaar en op de stoep. Geen account, geen app: werkt in de browser.</p></div>
       <button class="btn ghost sm" id="bDemo">Proefronde in de binnenstad van Eindhoven</button>
       <button class="btn ghost" id="bArch">Opgeloste zaken</button>
       <button class="btn ghost sm" id="bWipe">Wissen</button>
@@ -138,7 +141,7 @@
   <div id="toast" hidden></div>
 </div>
 <script src="shared/platform.js?v=mm20"></script>
-<script src="shared/catalog.js?v=mm17"></script>
+<script src="shared/catalog.js?v=mm20"></script>
 <script src="shared/tiles.js?v=1"></script>
 <script src="shared/move.js?v=1"></script>
 <script src="shared/walk.js?v=6"></script>
@@ -147,8 +150,10 @@
 <script src="shared/bonus.js?v=1"></script>
 <script src="shared/voice.js?v=1"></script>
 <script src="shared/meer.js?v=2"></script>
-<script src="games/reken/data-nl.js?v=10"></script>
-<script src="games/reken/game.js?v=11"></script>
+<script src="shared/speel.js?v=1"></script>
+<script src="shared/speel-nl.js?v=1"></script>
+<script src="games/reken/data-nl.js?v=11"></script>
+<script src="games/reken/game.js?v=12"></script>
 <script src="shared/start.js?v=9" data-game="rk"></script>
 <script id="mm-demo">if(/[?&]oefen\b/.test(location.search)){var b=document.getElementById("bDemo");if(b)setTimeout(function(){b.click()},50)}</script>
 </body>

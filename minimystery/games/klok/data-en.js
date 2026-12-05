@@ -28,7 +28,7 @@ var T={
   lockH:"The padlock on the cellar door",lockT:"Type in the numbers in the order you found them.",lockOk:"Click! The door opens.",lockBad:"That's not right. Start again from the first number.",lockNone:"No padlock today: the cellar door was left ajar.",
   stripT:"Case {c}",goldBar:"Letters and numbers",
   leadH:"Leader's sheet",leadT:"For the leader only. This sheet belongs to this case code: all teams with this code get exactly these cases, in this order.",leadTeams:"Team scores (keep track yourself)",leadTeam:"Team",leadDone:"Finished at",leadPrint:"Print",leadCode:"Case code",
-  lvl:["ages 6–7","ages 8–9","ages 10–12"],
+  lvl:["ages 7–8","ages 8–10","ages 10–12","ages 4–6","ages 6–7"],
   nw:{8:"eight",10:"ten",12:"twelve"},
   kv:{fp:["Bike rack","Bus stop","Play area","Playground","Bridge","Park","Church","Square","Shop","Postbox","Kiosk","Bench"],
     all:"All cases solved! To the cellar.",near:"Case in {d} m",cold:"Cold… try walking another way",cool:"Lukewarm. It's getting closer",warm:"Warm! Well done!",hot:"HOT! Look around you!",here:"Here's the case!",first:"Off you go, the compass shows the way",noDir:"Walk a little, then the compass will know the direction",

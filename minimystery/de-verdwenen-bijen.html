@@ -6,11 +6,11 @@
 <title>De verdwenen bijen – natuur-speurtocht voor school en BSO | MiniMystery Educatie</title>
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="description" content="Natuur-speurtocht voor groep 3–8 en BSO: de bijenkast bij school is leeg. Bij natuurstations rond (of in) de school doen teams echte waarnemingen: bloemen tellen, bomen herkennen, beestjes onder een steen, vogels luisteren, water, bodem, weer, zwerfafval, dierensporen, steen of groen. Drie niveaus, zaakcode, begeleidersblad met lesbrief, diploma.">
+<meta name="description" content="Natuur-speurtocht voor kleuters t/m groep 8 en BSO: de bijenkast bij school is leeg. Bij natuurstations rond (of in) de school doen teams echte waarnemingen: bloemen tellen, bomen herkennen, beestjes onder een steen, vogels luisteren, water, bodem, weer, zwerfafval, dierensporen, steen of groen. Vijf niveaus, zaakcode, begeleidersblad met lesbrief, diploma.">
 <link rel="canonical" href="https://www.minimystery.nl/de-verdwenen-bijen.html">
 <meta property="og:site_name" content="MiniMystery">
 <meta property="og:title" content="MiniMystery Educatie – De verdwenen bijen">
-<meta property="og:description" content="De bijenkast is leeg. Natuuronderzoek in je eigen buurt, voor groep 3–8 en BSO.">
+<meta property="og:description" content="De bijenkast is leeg. Natuuronderzoek in je eigen buurt, voor kleuters t/m groep 8 en BSO.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.minimystery.nl/de-verdwenen-bijen.html">
 <meta property="og:locale" content="nl_NL">
@@ -20,7 +20,8 @@
 <link rel="stylesheet" href="shared/platform.css?v=2">
 <link rel="stylesheet" href="shared/kidsmap.css?v=8">
 <link rel="stylesheet" href="games/natuur/game.css?v=6">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"De verdwenen bijen","url":"https://www.minimystery.nl/de-verdwenen-bijen.html","description":"Natuur-speurtocht voor basisschool (groep 3–8) en BSO: natuurstations in de eigen buurt of rond het schoolgebouw, met echte waarnemingen en tellingen. Drie niveaus. Zaakcode, begeleidersblad met lesbrief, diploma.","inLanguage":"nl","gamePlatform":"Webbrowser","genre":["Kinderspel","Speurtocht","Educatie","Natuur"],"audience":{"@type":"EducationalAudience","educationalRole":"student"}}</script>
+<link rel="stylesheet" href="shared/speel.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"De verdwenen bijen","url":"https://www.minimystery.nl/de-verdwenen-bijen.html","description":"Natuur-speurtocht voor basisschool (kleuters t/m groep 8) en BSO: natuurstations in de eigen buurt of rond het schoolgebouw, met echte waarnemingen en tellingen. Vijf niveaus. Zaakcode, begeleidersblad met lesbrief, diploma.","inLanguage":"nl","gamePlatform":"Webbrowser","genre":["Kinderspel","Speurtocht","Educatie","Natuur"],"audience":{"@type":"EducationalAudience","educationalRole":"student"}}</script>
 </head>
 <body>
 <div id="app">
@@ -32,7 +33,7 @@
         <text x="100" y="186" font-family="Permanent Marker,cursive" font-size="18" fill="#3fa75f" text-anchor="middle" transform="rotate(-6 100 186)">kast leeg?!</text></svg>
       </div>
       <div class="masthead">
-        <span class="eyebrow" style="color:#3fa75f">MiniMystery Educatie · natuur · groep 3–8</span>
+        <span class="eyebrow" style="color:#3fa75f">MiniMystery Educatie · natuur · kleuters t/m groep 8</span>
         <h1 id="ttl">De verdwenen bijen</h1><span class="tape">Geen gezoem. De kast is leeg.</span>
       </div>
       <p class="lead">De bijenkast achter de school is leeg: de bijen zijn vertrokken. Bijen blijven alleen waar genoeg bloemen, water en schuilplekken zijn. Dus klopt er iets niet in de buurt. Op natuurstations rond (of in) de school doen jullie echte waarnemingen: bloemen tellen, bomen herkennen, beestjes onder een steen, één minuut luisteren naar vogels, water, bodem, weer, zwerfafval, steen of groen. Elk station geeft een natuursleutel; alle sleutels op volgorde en de kringloop klopt.</p>
@@ -45,7 +46,9 @@
         <button type="button" data-r="bso" aria-pressed="false">BSO<small>speels, meer bewegen</small></button>
       </div>
       <div class="seg" id="lvl">
-        <button type="button" data-l="0" aria-pressed="false">Groep 3–4<small>kijken en tellen</small></button>
+        <button type="button" data-l="3" aria-pressed="false">Kleuters<small>spelletjes, geen leeswerk</small></button>
+        <button type="button" data-l="4" aria-pressed="false">Groep 3<small>spelletjes, korte woordjes</small></button>
+        <button type="button" data-l="0" aria-pressed="false">Groep 4<small>kijken en tellen</small></button>
         <button type="button" data-l="1" aria-pressed="true">Groep 5–6<small>soorten, voedselketen</small></button>
         <button type="button" data-l="2" aria-pressed="false">Groep 7–8<small>ecosysteem, %</small></button>
       </div>
@@ -68,7 +71,7 @@
       <button class="btn ghost" id="bCode">Zaakcode invullen</button>
       <button class="btn ghost" id="bPro" hidden></button>
       <p class="note" id="status"></p>
-      <div id="howT" hidden><ol class="how"><li><b>Voor de begeleider:</b> kies School of BSO, de groep en de lengte (6, 8 of 10 stations). Start de zaak op je eigen telefoon: in de briefing staat de <b>zaakcode</b>. Elk team vult die code in en krijgt precies dezelfde zaak. Onder de briefing staat het <b>begeleidersblad</b>: het verhaal, een lesbrief vooraf en achteraf per groep, alle stations met antwoorden, hints en weetjes.</li><li><b>Buiten met kaart:</b> de stations staan dicht bij elkaar (alles binnen ongeveer 300 meter). De kinderen zien een <b>verhaalkaart</b> met een pijl en koud/warm/heet. <b>Buiten zonder kaart:</b> de stations komen achter elkaar, het team loopt zelf naar een nieuwe plek. <b>In het gebouw:</b> de begeleider kiest plekken in de school; de waarnemingen gebeuren dan aan het raam, bij planten in de klas of op het plein.</li><li><b>Elk station is een echte waarneming:</b> bloemen tellen, de boom herkennen aan het blad, beestjes onder een steen, één minuut stil luisteren naar vogels, water zoeken, de bodem voelen, het weer meten zonder apparaten, zwerfafval tellen, dierensporen, het seizoen aflezen, schuilplekken, bestuiving, steen of groen in tien stappen, wie eet wie, en wat kun je zelf doen. Het team typt eerst wat het telde; de vervolgvraag rekent daarmee verder. Zo heeft elk team een andere uitkomst en kun je ze in de klas vergelijken.</li><li><b>Drie niveaus:</b> groep 3–4 (kijken, tellen, meer/minder; twee plaatjes als antwoord en alles voorgelezen), groep 5–6 (soorten herkennen, voedselketen, seizoenen, meten) en groep 7–8 (ecosysteem, kringlopen, biodiversiteit, percentages, oorzaak en gevolg). Eén hint per station, na elk antwoord een weetje.</li><li><b>Finale:</b> de natuursleutels op volgorde van de kringloop: zon → plant → dier → bodem. Klopt het, dan komt het gezoem terug en krijgt het team een <b>diploma Natuurspeurder</b> (A4).</li></ol><p class="note">Regels buiten: stenen terugleggen, niets plukken, beestjes laten leven, afval niet met blote handen oprapen. Teams blijven bij elkaar en op de stoep. Geen account, geen app: werkt in de browser.</p></div>
+      <div id="howT" hidden><ol class="how"><li><b>Voor de begeleider:</b> kies School of BSO, de groep en de lengte (6, 8 of 10 stations). Start de zaak op je eigen telefoon: in de briefing staat de <b>zaakcode</b>. Elk team vult die code in en krijgt precies dezelfde zaak. Onder de briefing staat het <b>begeleidersblad</b>: het verhaal, een lesbrief vooraf en achteraf per groep, alle stations met antwoorden, hints en weetjes.</li><li><b>Buiten met kaart:</b> de stations staan dicht bij elkaar (alles binnen ongeveer 300 meter). De kinderen zien een <b>verhaalkaart</b> met een pijl en koud/warm/heet. <b>Buiten zonder kaart:</b> de stations komen achter elkaar, het team loopt zelf naar een nieuwe plek. <b>In het gebouw:</b> de begeleider kiest plekken in de school; de waarnemingen gebeuren dan aan het raam, bij planten in de klas of op het plein.</li><li><b>Elk station is een echte waarneming:</b> bloemen tellen, de boom herkennen aan het blad, beestjes onder een steen, één minuut stil luisteren naar vogels, water zoeken, de bodem voelen, het weer meten zonder apparaten, zwerfafval tellen, dierensporen, het seizoen aflezen, schuilplekken, bestuiving, steen of groen in tien stappen, wie eet wie, en wat kun je zelf doen. Het team typt eerst wat het telde; de vervolgvraag rekent daarmee verder. Zo heeft elk team een andere uitkomst en kun je ze in de klas vergelijken.</li><li><b>Vijf niveaus:</b> groep 3–4 (kijken, tellen, meer/minder; twee plaatjes als antwoord en alles voorgelezen), groep 5–6 (soorten herkennen, voedselketen, seizoenen, meten) en groep 7–8 (ecosysteem, kringlopen, biodiversiteit, percentages, oorzaak en gevolg). Eén hint per station, na elk antwoord een weetje.</li><li><b>Finale:</b> de natuursleutels op volgorde van de kringloop: zon → plant → dier → bodem. Klopt het, dan komt het gezoem terug en krijgt het team een <b>diploma Natuurspeurder</b> (A4).</li></ol><p class="note">Regels buiten: stenen terugleggen, niets plukken, beestjes laten leven, afval niet met blote handen oprapen. Teams blijven bij elkaar en op de stoep. Geen account, geen app: werkt in de browser.</p></div>
       <button class="btn ghost sm" id="bDemo">Proefronde in de binnenstad van Eindhoven</button>
       <button class="btn ghost" id="bArch">Opgeloste zaken</button>
       <button class="btn ghost sm" id="bWipe">Wissen</button>
@@ -136,7 +139,7 @@
   <div id="toast" hidden></div>
 </div>
 <script src="shared/platform.js?v=mm20"></script>
-<script src="shared/catalog.js?v=mm17"></script>
+<script src="shared/catalog.js?v=mm20"></script>
 <script src="shared/tiles.js?v=1"></script>
 <script src="shared/move.js?v=1"></script>
 <script src="shared/walk.js?v=6"></script>
@@ -145,8 +148,10 @@
 <script src="shared/bonus.js?v=1"></script>
 <script src="shared/voice.js?v=1"></script>
 <script src="shared/meer.js?v=2"></script>
-<script src="games/natuur/data-nl.js?v=10"></script>
-<script src="games/natuur/game.js?v=11"></script>
+<script src="shared/speel.js?v=1"></script>
+<script src="shared/speel-nl.js?v=1"></script>
+<script src="games/natuur/data-nl.js?v=11"></script>
+<script src="games/natuur/game.js?v=12"></script>
 <script src="shared/start.js?v=9" data-game="nt"></script>
 <script id="mm-demo">if(/[?&]oefen\b/.test(location.search)){var b=document.getElementById("bDemo");if(b)setTimeout(function(){b.click()},50)}</script>
 </body>

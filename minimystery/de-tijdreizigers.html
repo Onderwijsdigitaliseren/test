@@ -6,11 +6,11 @@
 <title>De Tijdreizigers – geschiedenis-speurtocht voor school en BSO | MiniMystery Educatie</title>
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="description" content="Geschiedenis-speurtocht voor groep 5–8 en BSO: de schoolklok blijkt een tijdmachine. Bij tien tijdlekken rond (of in) de school kijken teams een tijdvak in, doen een onderzoekje in de eigen buurt en verzamelen tijdsleutels. Finale: de tijdvakken op volgorde. Met kaart, zonder kaart of in het gebouw. Zaakcode, begeleidersblad met lesbrief, diploma.">
+<meta name="description" content="Geschiedenis-speurtocht voor kleuters t/m groep 8 en BSO: de schoolklok blijkt een tijdmachine. Bij tien tijdlekken rond (of in) de school kijken teams een tijdvak in, doen een onderzoekje in de eigen buurt en verzamelen tijdsleutels. Finale: de tijdvakken op volgorde. Met kaart, zonder kaart of in het gebouw. Zaakcode, begeleidersblad met lesbrief, diploma.">
 <link rel="canonical" href="https://www.minimystery.nl/de-tijdreizigers.html">
 <meta property="og:site_name" content="MiniMystery">
 <meta property="og:title" content="MiniMystery Educatie – De Tijdreizigers">
-<meta property="og:description" content="De schoolklok is een tijdmachine. Tien tijdvakken in je eigen buurt, voor groep 5–8 en BSO.">
+<meta property="og:description" content="De schoolklok is een tijdmachine. Tien tijdvakken in je eigen buurt, voor kleuters t/m groep 8 en BSO.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.minimystery.nl/de-tijdreizigers.html">
 <meta property="og:locale" content="nl_NL">
@@ -20,7 +20,8 @@
 <link rel="stylesheet" href="shared/platform.css?v=2">
 <link rel="stylesheet" href="shared/kidsmap.css?v=8">
 <link rel="stylesheet" href="games/tijd/game.css?v=6">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"De Tijdreizigers","url":"https://www.minimystery.nl/de-tijdreizigers.html","description":"Geschiedenis-speurtocht voor basisschool (groep 5–8) en BSO: de schoolklok is een tijdmachine. Tien tijdvakken van de canon, onderzoekjes in de eigen buurt, finale op volgorde. Zaakcode, begeleidersblad met lesbrief, diploma.","inLanguage":"nl","gamePlatform":"Webbrowser","genre":["Kinderspel","Speurtocht","Educatie","Geschiedenis"],"audience":{"@type":"EducationalAudience","educationalRole":"student"}}</script>
+<link rel="stylesheet" href="shared/speel.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"De Tijdreizigers","url":"https://www.minimystery.nl/de-tijdreizigers.html","description":"Geschiedenis-speurtocht voor basisschool (kleuters t/m groep 8) en BSO: de schoolklok is een tijdmachine. Tien tijdvakken van de canon, onderzoekjes in de eigen buurt, finale op volgorde. Zaakcode, begeleidersblad met lesbrief, diploma.","inLanguage":"nl","gamePlatform":"Webbrowser","genre":["Kinderspel","Speurtocht","Educatie","Geschiedenis"],"audience":{"@type":"EducationalAudience","educationalRole":"student"}}</script>
 </head>
 <body>
 <div id="app">
@@ -34,10 +35,10 @@
         <text x="100" y="150" font-family="Permanent Marker,cursive" font-size="18" fill="#7a5cd6" text-anchor="middle" transform="rotate(-8 100 150)">tijdlek!</text></svg>
       </div>
       <div class="masthead">
-        <span class="eyebrow" style="color:#7a5cd6">MiniMystery Educatie · geschiedenis · groep 5–8</span>
+        <span class="eyebrow" style="color:#7a5cd6">MiniMystery Educatie · geschiedenis · kleuters t/m groep 8</span>
         <h1 id="ttl">De Tijdreizigers</h1><span class="tape">De schoolklok is een tijdmachine!</span>
       </div>
-      <p class="lead">De klok in de hal is weg, en in een oud schrift uit 1923 staat waarom: wie hem verkeerd opwindt, maakt een lek in de tijd. Rond (of in) jullie school zitten nu tijdlekken. Bij elk lek kijk je een tijdvak in, doe je een onderzoek in je eigen buurt en verdien je een tijdsleutel. Leg de tijdvakken op volgorde en de klok komt terug. De tien tijdvakken van de canon, voor groep 5–8 en BSO.</p>
+      <p class="lead">De klok in de hal is weg, en in een oud schrift uit 1923 staat waarom: wie hem verkeerd opwindt, maakt een lek in de tijd. Rond (of in) jullie school zitten nu tijdlekken. Bij elk lek kijk je een tijdvak in, doe je een onderzoek in je eigen buurt en verdien je een tijdsleutel. Leg de tijdvakken op volgorde en de klok komt terug. De tien tijdvakken van de canon, voor kleuters t/m groep 8 en BSO.</p>
       <button class="btn ghost sm" id="bHow">Hoe werkt het?</button>
       <div class="pline" hidden style="display:none"><b id="pRank">–</b><span><b id="pStreak">0</b> Dagen op rij</span><span><b id="pSolved">0</b> Opgelost</span></div>
       <div class="namebox"><label for="name">Teamnaam (mag leeg, komt op het diploma)</label><input id="name" maxlength="24" autocomplete="off" placeholder="bijv. De Tijdreizigers"></div>
@@ -47,9 +48,11 @@
         <button type="button" data-r="bso" aria-pressed="false">BSO<small>speels, meer bewegen</small></button>
       </div>
       <div class="seg" id="lvl">
-        <button type="button" data-l="0" aria-pressed="false">6–7 jaar<small>groep 3–4</small></button>
-        <button type="button" data-l="1" aria-pressed="true">8–9 jaar<small>groep 5–6</small></button>
-        <button type="button" data-l="2" aria-pressed="false">10–12 jaar<small>groep 7–8</small></button>
+        <button type="button" data-l="3" aria-pressed="false">Kleuters<small>spelletjes, geen leeswerk</small></button>
+        <button type="button" data-l="4" aria-pressed="false">Groep 3<small>spelletjes, korte woordjes</small></button>
+        <button type="button" data-l="0" aria-pressed="false">Groep 4<small>vraag + spelletje</small></button>
+        <button type="button" data-l="1" aria-pressed="true">Groep 5–6<small>vragen en opdrachten</small></button>
+        <button type="button" data-l="2" aria-pressed="false">Groep 7–8<small>vragen en opdrachten</small></button>
       </div>
       <div class="seg" id="dur" aria-label="Lengte">
         <button type="button" data-n="kort" aria-pressed="false">Kort<small>6 tijdvakken · ±40 min</small></button>
@@ -138,7 +141,7 @@
   <div id="toast" hidden></div>
 </div>
 <script src="shared/platform.js?v=mm20"></script>
-<script src="shared/catalog.js?v=mm17"></script>
+<script src="shared/catalog.js?v=mm20"></script>
 <script src="shared/tiles.js?v=1"></script>
 <script src="shared/move.js?v=1"></script>
 <script src="shared/walk.js?v=6"></script>
@@ -147,8 +150,10 @@
 <script src="shared/bonus.js?v=1"></script>
 <script src="shared/voice.js?v=1"></script>
 <script src="shared/meer.js?v=2"></script>
-<script src="games/tijd/data-nl.js?v=10"></script>
-<script src="games/tijd/game.js?v=11"></script>
+<script src="shared/speel.js?v=1"></script>
+<script src="shared/speel-nl.js?v=1"></script>
+<script src="games/tijd/data-nl.js?v=11"></script>
+<script src="games/tijd/game.js?v=12"></script>
 <script src="shared/start.js?v=9" data-game="tr"></script>
 <script id="mm-demo">if(/[?&]oefen\b/.test(location.search)){var b=document.getElementById("bDemo");if(b)setTimeout(function(){b.click()},50)}</script>
 </body>

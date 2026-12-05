@@ -6,14 +6,14 @@
 <title>The Time Travellers – a history walk for school and after-school clubs | MiniMystery Education</title>
 <link rel="icon" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<meta name="description" content="History walk for ages 8–12 and after-school clubs: the school clock turns out to be a time machine. At ten time leaks around (or inside) the school, teams look into an era, do a small investigation in their own neighbourhood and collect time keys. Finale: put the eras in order. With map, without map or inside the building. Case code, leader's sheet with lesson plan, certificate.">
+<meta name="description" content="History walk for ages 4–12 and after-school clubs: the school clock turns out to be a time machine. At ten time leaks around (or inside) the school, teams look into an era, do a small investigation in their own neighbourhood and collect time keys. Finale: put the eras in order. With map, without map or inside the building. Case code, leader's sheet with lesson plan, certificate.">
 <link rel="canonical" href="https://www.minimystery.nl/en/the-time-travellers.html">
 <link rel="alternate" hreflang="en" href="https://www.minimystery.nl/en/the-time-travellers.html">
 <link rel="alternate" hreflang="nl" href="https://www.minimystery.nl/de-tijdreizigers.html">
 <link rel="alternate" hreflang="x-default" href="https://www.minimystery.nl/de-tijdreizigers.html">
 <meta property="og:site_name" content="MiniMystery">
 <meta property="og:title" content="MiniMystery Education – The Time Travellers">
-<meta property="og:description" content="The school clock is a time machine. Ten eras of history in your own neighbourhood, for ages 8–12 and after-school clubs.">
+<meta property="og:description" content="The school clock is a time machine. Ten eras of history in your own neighbourhood, for ages 4–12 and after-school clubs.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.minimystery.nl/en/the-time-travellers.html">
 <meta property="og:locale" content="en_GB">
@@ -23,7 +23,8 @@
 <link rel="stylesheet" href="../shared/platform.css?v=2">
 <link rel="stylesheet" href="../shared/kidsmap.css?v=8">
 <link rel="stylesheet" href="../games/tijd/game.css?v=6">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "The Time Travellers", "url": "https://www.minimystery.nl/en/the-time-travellers.html", "description": "History walk for primary school (ages 8–12) and after-school clubs: the school clock is a time machine. Ten eras of Dutch history, investigations in your own neighbourhood, finale in order. Case code, leader's sheet with lesson plan, certificate.", "inLanguage": "en", "gamePlatform": "Webbrowser", "genre": ["Kinderspel", "Speurtocht", "Educatie", "Geschiedenis"], "audience": {"@type": "EducationalAudience", "educationalRole": "student"}}</script>
+<link rel="stylesheet" href="../shared/speel.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "The Time Travellers", "url": "https://www.minimystery.nl/en/the-time-travellers.html", "description": "History walk for primary school (ages 4–12) and after-school clubs: the school clock is a time machine. Ten eras of Dutch history, investigations in your own neighbourhood, finale in order. Case code, leader's sheet with lesson plan, certificate.", "inLanguage": "en", "gamePlatform": "Webbrowser", "genre": ["Kinderspel", "Speurtocht", "Educatie", "Geschiedenis"], "audience": {"@type": "EducationalAudience", "educationalRole": "student"}}</script>
 </head>
 <body>
 <div id="app">
@@ -37,10 +38,10 @@
         <text x="100" y="150" font-family="Permanent Marker,cursive" font-size="18" fill="#7a5cd6" text-anchor="middle" transform="rotate(-8 100 150)">time leak!</text></svg>
       </div>
       <div class="masthead">
-        <span class="eyebrow" style="color:#7a5cd6">MiniMystery Education · history · ages 8–12</span>
+        <span class="eyebrow" style="color:#7a5cd6">MiniMystery Education · history · ages 4–12</span>
         <h1 id="ttl">The Time Travellers</h1><span class="tape">The school clock is a time machine!</span>
       </div>
-      <p class="lead">The clock in the hall is gone, and an old notebook from 1923 explains why: whoever winds it the wrong way makes a leak in time. There are now time leaks around (or inside) your school. At each leak you look into an era, do an investigation in your own neighbourhood and earn a time key. Put the eras in order and the clock comes back. The ten eras of Dutch history, for ages 8–12 and after-school clubs.</p>
+      <p class="lead">The clock in the hall is gone, and an old notebook from 1923 explains why: whoever winds it the wrong way makes a leak in time. There are now time leaks around (or inside) your school. At each leak you look into an era, do an investigation in your own neighbourhood and earn a time key. Put the eras in order and the clock comes back. The ten eras of Dutch history, for ages 4–12 and after-school clubs.</p>
       <button class="btn ghost sm" id="bHow">How does it work?</button>
       <div class="pline" hidden style="display:none"><b id="pRank">–</b><span><b id="pStreak">0</b> Days in a row</span><span><b id="pSolved">0</b> Solved</span></div>
       <div class="namebox"><label for="name">Team name (optional, goes on the certificate)</label><input id="name" maxlength="24" autocomplete="off" placeholder="e.g. The Time Travellers"></div>
@@ -50,9 +51,11 @@
         <button type="button" data-r="bso" aria-pressed="false">After-school<small>playful, more moving</small></button>
       </div>
       <div class="seg" id="lvl">
-        <button type="button" data-l="0" aria-pressed="false">6–7 years<small>ages 6–8</small></button>
-        <button type="button" data-l="1" aria-pressed="true">8–9 years<small>ages 8–10</small></button>
-        <button type="button" data-l="2" aria-pressed="false">10–12 years<small>ages 10–12</small></button>
+        <button type="button" data-l="3" aria-pressed="false">Ages 4–6<small>games, no reading</small></button>
+        <button type="button" data-l="4" aria-pressed="false">Ages 6–7<small>games, short words</small></button>
+        <button type="button" data-l="0" aria-pressed="false">Ages 7–8<small>question + game</small></button>
+        <button type="button" data-l="1" aria-pressed="true">Ages 8–10<small>questions and tasks</small></button>
+        <button type="button" data-l="2" aria-pressed="false">Ages 10–12<small>questions and tasks</small></button>
       </div>
       <div class="seg" id="dur" aria-label="Length">
         <button type="button" data-n="kort" aria-pressed="false">Short<small>6 eras · ±40 min</small></button>
@@ -141,7 +144,7 @@
   <div id="toast" hidden></div>
 </div>
 <script src="../shared/platform.js?v=mm20"></script>
-<script src="../shared/catalog.js?v=mm17"></script>
+<script src="../shared/catalog.js?v=mm20"></script>
 <script src="../shared/tiles.js?v=1"></script>
 <script src="../shared/move.js?v=1"></script>
 <script src="../shared/walk.js?v=6"></script>
@@ -150,6 +153,8 @@
 <script src="../shared/bonus.js?v=1"></script>
 <script src="../shared/voice.js?v=1"></script>
 <script src="../shared/meer.js?v=2"></script>
+<script src="../shared/speel.js?v=1"></script>
+<script src="../shared/speel-en.js?v=1"></script>
 <script src="../games/tijd/data-en.js?v=7"></script>
 <script src="../games/tijd/game-en.js?v=8"></script>
 <script src="../shared/start.js?v=9" data-game="tr"></script>

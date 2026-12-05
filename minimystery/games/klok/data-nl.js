@@ -28,7 +28,7 @@ var T={
   lockH:"Het hangslot op de zolderdeur",lockT:"Toets de cijfers in de volgorde waarin jullie ze vonden.",lockOk:"Klik! De deur gaat open.",lockBad:"Dat klopt niet. Begin opnieuw bij het eerste cijfer.",lockNone:"Geen hangslot vandaag: de deur stond op een kier.",
   stripT:"Zaak {c}",goldBar:"Letters en cijfers",
   leadH:"Begeleidersblad",leadT:"Alleen voor de begeleider. Dit blad hoort bij deze zaakcode: alle teams met deze code krijgen precies deze zaken, in deze volgorde.",leadTeams:"Teamstand (zelf bijhouden)",leadTeam:"Team",leadDone:"Klaar om",leadPrint:"Printen",leadCode:"Zaakcode",
-  lvl:["6–7 jaar","8–9 jaar","10–12 jaar"],
+  lvl:["groep 4","groep 5–6","groep 7–8","kleuters","groep 3"],
   nw:{8:"acht",10:"tien",12:"twaalf"},
   kv:{fp:["Fietsenstalling","Bushalte","Speeltuin","Schoolplein","Brug","Park","Kerk","Plein","Winkel","Brievenbus","Kiosk","Bankje"],
     all:"Alle zaken opgelost! Naar de zolder.",near:"Zaak op {d} m",cold:"Koud… loop een andere kant op",cool:"Lauw. Dichterbij komt-ie",warm:"Warm! Goed zo!",hot:"HEET! Kijk om je heen!",here:"Hier is de zaak!",first:"Loop maar, het kompas wijst de weg",noDir:"Loop een stukje, dan weet het kompas de richting",

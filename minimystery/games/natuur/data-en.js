@@ -32,7 +32,7 @@ var T={
   gbH:"Inside the building",gbT:"Choose the places in your school. The leader hangs a card with a code at each place (print them from the leader's sheet). Teams go to the place and type in the code. The observations happen at the window, by plants in the classroom, or in the playground.",gbNoCards:"Without cards (teams press 'We're here' themselves)",gbGo:"Start the case",gbMin:"Choose at least {n} places (or the places will be repeated).",
   gbGoto:"Go to:",gbCode:"Type the code from the card at that place",gbHere:"We're here ▸",gbBad:"That code doesn't belong to this place. Have another look at the card.",gbCards:"Place cards (to hang up)",gbCardT:"Nature station",
   leadH:"Leader's sheet",leadT:"For the leader only. This sheet belongs to this case code: all teams with this code get exactly these stations.",leadTeams:"Team scores (keep track yourself)",leadTeam:"Team",leadDone:"Finished at",leadPrint:"Print",leadCode:"Case code",
-  lvl:["ages 6–8","ages 8–10","ages 10–12"],
+  lvl:["ages 7–8","ages 8–10","ages 10–12","ages 4–6","ages 6–7"],
   nw:{6:"six",8:"eight",10:"ten"},
   kv:{fp:["Bike shed","Bus stop","Playground","Schoolyard","Bridge","Park","Church","Square","Shop","Postbox","Kiosk","Bench"],
     all:"All the nature keys! Off to the beehive.",near:"Station in {d} m",cold:"Cold… try walking another way",cool:"Lukewarm. It's getting closer",warm:"Warm! Well done!",hot:"HOT! Look around you!",here:"Here's the station!",first:"Off you go, the compass will show the way",noDir:"Walk a little way, then the compass will know the direction",

@@ -17,7 +17,10 @@ var MBY={};D.M.forEach(function(m){MBY[m.id]=m});
 var ROOMSEL=LS.get("ss_tr_rooms",[0,1,2,3,4,5,6,7,8,9]),NOCARDS=!!LS.get("ss_tr_nocards",false);
 function RR(){return G&&G.R||R0}
 function NN(){return G&&G.c&&G.c.slots?G.c.slots.length:LENN[LEN]}
-function ageI(){return Math.max(0,Math.min(2,+(G&&G.age!=null?G.age:AGE)||0))}
+/* niveaus: 3 = kleuters, 4 = groep 3, 0 = groep 4, 1 = groep 5–6, 2 = groep 7–8. ageI() = de inhoud (kleuters en groep 3 bouwen op niveau 0), lvI() = het gekozen niveau. */
+function lvI(){var a=+(G&&G.age!=null?G.age:AGE)||0;return a>=0&&a<=4?a:0}
+function ageI(){var a=lvI();return a>2?0:a}
+function yng(){return !!(MW.Speel&&MW.Speel.young(lvI())&&MW.Speel.has(ID,L,lvI()))}
 function modus(){return (G&&G.modus)||MODUS}
 function locked(){return !D.FREE&&MW.pro.locked(ID)}
 function cap(s){return s.replace(/^./,function(m){return m.toUpperCase()})}
@@ -49,7 +52,7 @@ function genCase(seed,N){var r=rngOf(seed),ids=N<=6?D.KORT.slice():D.M.slice(0,N
 function b36(n,len){var s=n.toString(36).toUpperCase();while(s.length<len)s="0"+s;return s}
 function makeCode(seed,mode,len,age,modus,rooms,nocards){var mask=0;(rooms||[]).forEach(function(i){mask|=1<<i});if(nocards)mask|=1<<14;
   return"TR"+(len==="kort"?"V":len==="lang"?"L":"N")+(mode==="gebouw"?"G":mode==="in"?(INK.kind==="tap"?"Z":"B"):mode==="map"||mode==="demo"?"K":"S")+(+age+1)+(modus==="bso"?"B":"S")+(mode==="gebouw"?b36(mask,3):"")+seed.toString(36).toUpperCase()}
-function parseCode(v){var c=MW.norm(v),m=/^TR([VNL])([KSGBZ])([123])([SB])([0-9A-Z]+)$/.exec(c);if(!m)return null;var rest=m[5],rooms=null,nocards=false;
+function parseCode(v){var c=MW.norm(v),m=/^TR([VNL])([KSGBZ])([1-5])([SB])([0-9A-Z]+)$/.exec(c);if(!m)return null;var rest=m[5],rooms=null,nocards=false;
   if(m[2]==="G"){if(rest.length<4)return null;var mask=parseInt(rest.slice(0,3),36);rest=rest.slice(3);rooms=[];for(var i=0;i<14;i++)if(mask&(1<<i))rooms.push(i);nocards=!!(mask&(1<<14));if(!rooms.length)return null}
   if(rest.length>8)return null;var seed=parseInt(rest,36);if(!(seed>=0)||seed>4294967295)return null;
   return{len:m[1]==="V"?"kort":m[1]==="L"?"lang":"normaal",mode:m[2]==="G"?"gebouw":m[2]==="Z"?"bank":m[2]==="B"?"in":m[2]==="K"?"map":"street",age:String(+m[3]-1),modus:m[4]==="B"?"bso":"school",seed:seed,rooms:rooms,nocards:nocards}}
@@ -167,7 +170,7 @@ function build(seed,mode,pois,ways,origin,daily,len,virt){len=LENN[len]?len:"nor
 function brief(){
   $("#bfNo").textContent=(G.mode==="demo"?T.demoCase:"");
   $("#bfOpen").innerHTML=(picTag("schrift","erapic"))+bubble(fill(openOf(modus()),{N:T.nw[NN()]||NN()}),D.NOOR,"big")+
-    '<div class="chips"><span class="chip">'+esc(T.lvl[ageI()])+'</span><span class="chip">'+(modus()==="bso"?"After-school mode":"School mode")+'</span><span class="chip">'+NN()+' time leaks</span><span class="chip">'+(inBuilding()?"in the building":G.mode==="street"?"without map":BANK()?"on the sofa":G.mode==="in"?"indoors, on the spot":"with map")+'</span></div>';
+    '<div class="chips"><span class="chip">'+esc(T.lvl[lvI()])+'</span><span class="chip">'+(modus()==="bso"?"After-school mode":"School mode")+'</span><span class="chip">'+NN()+' time leaks</span><span class="chip">'+(inBuilding()?"in the building":G.mode==="street"?"without map":BANK()?"on the sofa":G.mode==="in"?"indoors, on the spot":"with map")+'</span></div>';
   $("#bfTip").innerHTML=MW.codeBox(L,G.code,"zaak");MW.bindCodeBox($("#bfTip"),L);
   show("brief")}
 $("#bGo").onclick=function(){if(!G.t0){G.t0=Date.now();if(G.mode==="map"||G.mode==="street")MW.pro.setFree(ID)}save();hush();enter()};
@@ -231,11 +234,19 @@ function puzzleOf(s){var m=MBY[s.m];return ageI()===0&&m.v0?m.v0:m.lvl[ageI()]}
 function yrs(m){return ageI()===0?"":m.years}
 function introOf(m){return ageI()===0&&m.intro0?m.intro0:m.intro}
 function feitOf(m){return ageI()===0&&m.feit0?m.feit0:m.feit}
-function openOf(md){return ageI()===0&&D.OPEN0?D.OPEN0[md]:D.OPEN[md]}
-function revealOf(md){return ageI()===0&&D.REVEAL0?D.REVEAL0[md]:D.REVEAL[md]}
+function openOf(md){var y=yng()&&MW.Speel.story(ID,L,"open");if(y)return y;return ageI()===0&&D.OPEN0?D.OPEN0[md]:D.OPEN[md]}
+function revealOf(md){var y=yng()&&MW.Speel.story(ID,L,"reveal");if(y)return y;return ageI()===0&&D.REVEAL0?D.REVEAL0[md]:D.REVEAL[md]}
+/* kleuters en groep 3: doe-opdracht + spelletjes (shared/speel.js), geen leeswerk */
+function youngSheet(i,spot,s,m){var n=done()+1,ttl=m.title||m.era;
+  sheet('<div class="eyebrow">'+esc(fill(T.task,{i:n,n:NN()}))+'</div>'+eraPic(m)+'<h2 class="sp-h">'+(m.ico||"")+" "+esc(ttl)+'</h2><div id="pz"></div><button type="button" class="btn ghost dk" id="shX">'+T.back+'</button>',true);
+  $("#shX").onclick=function(){G.force=null;closeSheet()};hush();
+  MW.Speel.station({subj:ID,id:s.m,key:s.m,lv:lvI(),lang:L,seed:G.seed,box:$("#pz"),voice:VOICE,beep:beep,buzz:buzz,ico:m.ico,title:ttl,done:function(st){G.yst=G.yst||{};G.yst[s.m]=st;save();award()}})}
+function youngFinale(){sheet('<div class="eyebrow">'+esc(T.finH)+'</div><div id="pzf"></div><button type="button" class="btn ghost dk" id="shX">'+T.back+'</button>',true);$("#shX").onclick=closeSheet;hush();
+  MW.Speel.finale({keys:G.c.slots.map(function(sl){return sl.key?sl.key.s:(MBY[sl.m].ico||"")}),lv:lvI(),lang:L,box:$("#pzf"),beep:beep,buzz:buzz,done:function(){G.sorted=1;save();revealSheet()}})}
 function taskSheet(i,spot){walkTo=null;
   if(G.mode==="demo"&&!G.ph[i]&&done()>=(window.MMTrial?MMTrial.max:2)&&window.MMTrial&&locked()){var _GK=GK;return MMTrial.end({buy:proSheet,home:function(){leavePlay();try{localStorage.removeItem(_GK)}catch(e){}}})}
   var s=G.c.slots[i],m=MBY[s.m],p=puzzleOf(s),n=done()+1,md=modus(),sch=md==="school",act=(ageI()===0&&m.act0?m.act0:m.act)[inBuilding()||G.mode==="in"?"in":"out"];cur={i:i,spot:spot||null};
+  if(yng())return youngSheet(i,spot,s,m);
   var head='<div class="eyebrow">'+esc(fill(T.task,{i:n,n:NN()}))+(spot?' · '+esc(spot.name):'')+'</div>'+eraPic(m)+'<div class="era" style="--c:'+m.col+'"><span class="ico">'+m.ico+'</span><div><b>'+esc(m.era)+'</b><small>'+esc(yrs(m))+'</small></div></div>'+
     bubble(introOf(m),sch?D.NOOR:D.TIK,"",sch?NOORAV:TIKAV)+
     '<div class="act"><span class="ico">🔎</span><div><b>Investigate</b><br>'+esc(act)+'</div></div>';
@@ -258,9 +269,13 @@ function renderQ(s,p,box){var h='<p class="q">'+esc(p.q)+'</p>',ph=G.photos[s.m]
 $("#file").addEventListener("change",function(){var f=this.files&&this.files[0];if(!f||!cur)return;var img=new Image(),url=URL.createObjectURL(f);img.onload=function(){var mx=800,sc=Math.min(1,mx/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext("2d").drawImage(img,0,0,c.width,c.height);var s=G.c.slots[cur.i];G.photos[s.m]=c.toDataURL("image/jpeg",.6);URL.revokeObjectURL(url);save();renderQ(s,puzzleOf(s),$("#pz"));toast("Saved in the logbook")};img.src=url});
 function moreOf(s){return MW.Meer?MW.Meer.steps(MBY[s.m],ageI()):[]}
 /* na de hoofdvraag: de verdieping (shared/meer.js), daarna pas de sleutel */
-function accept(){var s=G.c.slots[cur.i];if(G.ph[cur.i]||!MW.Meer)return award();MW.Meer.run({G:G,key:s.m,steps:moreOf(s),box:$("#pz"),age:ageI(),lang:L,say:say,save:save,beep:beep,buzz:buzz,done:award})}
+function accept(){var s=G.c.slots[cur.i];
+  if(!G.ph[cur.i]&&MW.Speel&&!MW.Speel.young(lvI())&&MW.Speel.has(ID,L,lvI()))return MW.Speel.extra({subj:ID,id:s.m,key:s.m,lv:lvI(),lang:L,seed:G.seed,box:$("#pz"),voice:VOICE,beep:beep,buzz:buzz,done:function(){award()}});
+  if(G.ph[cur.i]||!MW.Meer)return award();MW.Meer.run({G:G,key:s.m,steps:moreOf(s),box:$("#pz"),age:ageI(),lang:L,say:say,save:save,beep:beep,buzz:buzz,done:award})}
 function award(){var i=cur.i,s=G.c.slots[i],m=MBY[s.m];if(G.ph[i])return;G.ph[i]=1;G.order.push(i);if(cur.spot){cur.spot.done=true;cur.spot.doneAt=Date.now()}G.force=null;if(G.mode!=="map"&&G.mode!=="demo")G.i=i+1;save();buzz([40,30,80]);beep(520,.15);setTimeout(function(){beep(780,.2)},130);
   var N=NN(),n=done(),last=n>=N,cliff=last?D.CLIFFLAST:D.CLIFF[(n-1+(G.seed%5))%D.CLIFF.length];
+  if(yng()){var yk=s.key?s.key.s:((m.ico||"")+" "+(m.era||m.title||""));sheet('<div class="eyebrow">'+esc(fill(T.clue,{n:n,t:N}))+'</div><div class="reward">'+MW.Speel.stars((G.yst||{})[s.m]||3)+'<p>'+esc(T.keyGet)+'</p><div class="sp-key">🗝️ '+esc(yk)+'</div><div class="tiles">'+tilesHTML()+'</div></div><button type="button" class="btn" id="bNext">'+(last?"🔓 "+esc(T.finH):T.next)+'</button>',true);hush();MW.Speel.speak(T.keyGet+" "+yk,L);
+    $("#bNext").onclick=function(){save();closeSheet();sel=null;cur=null;if(G.mode==="map"||G.mode==="demo"||G.mode==="in")chip();else render();if(last)toFinale()};return}
   sheet('<div class="eyebrow">'+esc(fill(T.clue,{n:n,t:N}))+'</div><div class="reward"><p>'+esc(T.keyGet)+'</p><div class="key" style="--c:'+m.col+'"><span class="ico">'+m.ico+'</span><b>'+esc(m.era)+'</b><small>'+esc(yrs(m))+'</small></div><div class="tiles">'+tilesHTML()+'</div></div>'+
     '<div class="feit"><em>'+esc(T.feitH)+'</em><p>'+esc(feitOf(m))+'</p></div>'+
     '<div class="spoor"><em>'+esc(T.spoorH)+'</em><p class="q">'+esc(ageI()===0?T.spoorQ0:T.spoorQ)+'</p>'+(ageI()===0?'':'<p class="note">'+esc(m.spoor)+'</p>')+'<div class="seg two sp"><button type="button" id="spY" aria-pressed="false">'+esc(T.spoorY)+'</button><button type="button" id="spN" aria-pressed="false">'+esc(T.spoorN)+'</button></div><input class="inp" id="spWhat" maxlength="60" placeholder="'+esc(T.spoorWhat)+'" hidden></div>'+
@@ -279,7 +294,7 @@ function menuSheet(){var onMap=G&&(G.mode==="map"||G.mode==="in");sheet('<h2>'+T
 
 /* ---------- finale: de tijdlijn ---------- */
 function toFinale(){if(!G)return;if(done()<NN()){toast(fill(T.finNot,{n:NN()-done()}));return noteSheet()}if(G.sorted)return revealSheet();sortSheet()}
-function sortSheet(){if(ageI()===0)return sortSheet0();var ms=G.c.slots.map(function(s){return MBY[s.m]}).sort(function(a,b){return a.order-b.order}),r=rngOf(G.seed^0x5a5a),pool=shuffle(ms,r),pos=0,showY=ageI()<2;
+function sortSheet(){if(yng())return youngFinale();if(ageI()===0)return sortSheet0();var ms=G.c.slots.map(function(s){return MBY[s.m]}).sort(function(a,b){return a.order-b.order}),r=rngOf(G.seed^0x5a5a),pool=shuffle(ms,r),pos=0,showY=ageI()<2;
   sheet('<div class="eyebrow">'+esc(T.finH)+'</div><h2>'+esc(T.finH)+'</h2><p class="q">'+esc(T.finT)+'</p>'+(showY?'<p class="note">'+esc(T.finYears)+'</p>':'')+'<div class="line" id="line"></div><div class="pool" id="pool"></div><div id="fb"></div><button type="button" class="btn ghost dk sm" id="fHint">'+T.hintBtn+'</button><button type="button" class="btn ghost dk" id="shX">'+T.back+'</button>',true);
   $("#shX").onclick=closeSheet;say(T.finT);
   var paint=function(){$("#line").innerHTML=ms.map(function(m,k){return '<i class="'+(k<pos?"on":"")+'" style="--c:'+m.col+'">'+(k<pos?m.ico:"")+'</i>'}).join("");
@@ -308,7 +323,7 @@ function win(){var min=((G.tEnd||Date.now())-G.t0)/60000,nh=Object.keys(G.hints)
   var a=MW.profile.award({game:ID,xp:xp,stars:stars,gps:G.mode==="map",min:min,km:G.dist/1000,title:"The Time Travellers",code:G.code});
   Wk.stopWatch();buzz([100,50,100,50,300]);
   var eras=G.c.slots.map(function(s){return MBY[s.m]}).sort(function(a,b){return a.order-b.order}).map(function(m){return m.id}),sp=[];Object.keys(G.spoor).forEach(function(k){if(G.spoor[k].y)sp.push({era:MBY[k].era,t:G.spoor[k].t})});
-  RES={code:G.code,stars:stars,min:Math.round(min),secs:Math.round(((G.tEnd||Date.now())-G.t0)/1000),team:NAME,wrong:G.wrong,hints:nh,age:ageI(),modus:modus(),N:NN(),eras:eras,spoor:sp,slots:G.c.slots.slice(),mode:G.mode,rooms:G.rooms,roomOrder:G.roomOrder,nocards:G.nocards,seed:G.seed};
+  RES={code:G.code,stars:stars,min:Math.round(min),secs:Math.round(((G.tEnd||Date.now())-G.t0)/1000),team:NAME,wrong:G.wrong,hints:nh,age:ageI(),lv:lvI(),modus:modus(),N:NN(),eras:eras,spoor:sp,slots:G.c.slots.slice(),mode:G.mode,rooms:G.rooms,roomOrder:G.roomOrder,nocards:G.nocards,seed:G.seed};
   LS.set("ss_tr_last",RES);winBack()}
 function winBack(){var r=RES;sheet('<div class="eyebrow">'+T.won+' · '+esc(r.code)+'</div><div class="stars">'+"★".repeat(r.stars)+"☆".repeat(3-r.stars)+'</div><h2>'+esc(r.team||"The Time Travellers")+'</h2>'+
     '<div class="tags"><i>'+r.min+' min</i><i>'+r.N+' time leaks</i><i>'+(r.hints?r.hints+" hint"+(r.hints>1?"s":""):"no hints")+'</i>'+(r.spoor.length?'<i>'+r.spoor.length+' traces found</i>':'')+'</div>'+(r.stars<3?'<p class="note">'+T.missed1+'</p>':'')+
@@ -341,7 +356,7 @@ function drawDiploma(cv,r){var g=cv.getContext("2d"),W2=cv.width,H=cv.height;
     g.fillStyle="#2b1f4a";g.font="700 18px Fredoka,sans-serif";var w=m.era.split(" ");if(w.length>2){g.fillText(w.slice(0,2).join(" "),cx,cy+92);g.fillText(w.slice(2).join(" "),cx,cy+114)}else g.fillText(m.era,cx,cy+92);if(r.age!==0){g.fillStyle="#6b7280";g.font="500 15px Nunito,sans-serif";g.fillText(m.years,cx,cy+134)}});
   var yy=y0+rows*150+40;
   g.fillStyle="#39436a";g.font="500 30px Nunito,sans-serif";g.fillText("repaired in "+r.min+" minutes · "+r.N+" time leaks · "+(r.hints?r.hints+" hint"+(r.hints>1?"s":""):"no hints")+(r.spoor.length?" · "+r.spoor.length+" traces in the neighbourhood":""),W2/2,yy);
-  g.fillText("level "+T.lvl[r.age]+" · "+(r.modus==="bso"?"after-school":"school")+" · time journey "+r.code,W2/2,yy+46);
+  g.fillText("level "+T.lvl[r.lv!=null?r.lv:r.age]+" · "+(r.modus==="bso"?"after-school":"school")+" · time journey "+r.code,W2/2,yy+46);
   g.fillStyle="#f5b800";g.font="700 70px Fredoka,sans-serif";g.fillText("★".repeat(r.stars)+"☆".repeat(3-r.stars),W2/2,yy+140);
   var d=new Date();g.fillStyle="#39436a";g.font="500 30px Nunito,sans-serif";g.fillText(d.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}),W2/2,yy+200);
   g.fillStyle="#e0584f";g.font="400 50px 'Permanent Marker',cursive";g.save();g.translate(W2/2,yy+310);g.rotate(-.03);g.fillText(r.modus==="bso"?"Mr Tik, caretaker":"Miss Noor and Mr Tik",0,0);g.restore();
@@ -351,14 +366,14 @@ function drawDiploma(cv,r){var g=cv.getContext("2d"),W2=cv.width,H=cv.height;
 /* ---------- begeleidersblad: verhaal, lesbrief, alle missies met antwoorden, plekkaartjes ---------- */
 function answerOf(p){if(p.kind==="choice")return typeof p.c[p.a]==="object"?p.c[p.a].e+" "+p.c[p.a].t:p.c[p.a];if(p.kind==="text")return p.a[0].toUpperCase();if(p.kind==="photo")return "take the photo";return "–"}
 function leadSheet(back){if(typeof back!=="function")back=null;var src=G||LS.get("ss_tr_last",null);if(!src||!(src.c||src.slots)){toast("Start a time journey first; the sheet belongs to a case code.");return}
-  var slots=src.c?src.c.slots:src.slots,age=Math.max(0,Math.min(2,+(src.age||0))),md=src.modus||"school",code=src.code,gb=src.mode==="gebouw",ro=src.roomOrder||[],seed=src.seed;
-  var rows=slots.map(function(s,i){var m=MBY[s.m],p=age===0&&m.v0?m.v0:m.lvl[age],act=(age===0&&m.act0?m.act0:m.act)[gb?"in":"out"];
-    return '<li><b>'+esc(m.era)+'</b> <small>('+esc(m.years)+(gb&&ro[i]!=null?" · "+esc(D.ROOMS[ro[i]])+(src.nocards?"":" · code "+roomCode(seed,ro[i])):G&&G.st&&G.st[i]&&G.mode==="map"?" · "+esc(G.st[i].name):"")+')</small><br><i>Investigate:</i> '+esc(act)+'<br><i>Question:</i> '+esc(p.q)+'<br>Answer: <b>'+esc(answerOf(p))+'</b><br><small>Hint: '+esc(p.hint)+' · Did you know: '+esc(age===0&&m.feit0?m.feit0:m.feit)+'</small>'+(MW.Meer?MW.Meer.lead(MW.Meer.steps(m,age),L):'')+'</li>'}).join("");
+  var slots=src.c?src.c.slots:src.slots,lv=+(src.lv!=null?src.lv:src.age)||0,age=lv>2?0:Math.max(0,Math.min(2,lv)),md=src.modus||"school",code=src.code,gb=src.mode==="gebouw",ro=src.roomOrder||[],seed=src.seed;
+  var rows=slots.map(function(s,i){if(MW.Speel&&MW.Speel.young(lv)&&MW.Speel.has(ID,L,lv)){var m0=MBY[s.m];return '<li><b>'+esc(m0.title||m0.era)+'</b><br>'+MW.Speel.lead(ID,s.m,s.m,lv,L,seed)+(s.key?' · 🗝️ <b>'+esc(s.key.s)+'</b>':'')+'</li>'}var m=MBY[s.m],p=age===0&&m.v0?m.v0:m.lvl[age],act=(age===0&&m.act0?m.act0:m.act)[gb?"in":"out"];
+    return '<li><b>'+esc(m.era)+'</b> <small>('+esc(m.years)+(gb&&ro[i]!=null?" · "+esc(D.ROOMS[ro[i]])+(src.nocards?"":" · code "+roomCode(seed,ro[i])):G&&G.st&&G.st[i]&&G.mode==="map"?" · "+esc(G.st[i].name):"")+')</small><br><i>Investigate:</i> '+esc(act)+'<br><i>Question:</i> '+esc(p.q)+'<br>Answer: <b>'+esc(answerOf(p))+'</b><br><small>Hint: '+esc(p.hint)+' · Did you know: '+esc(age===0&&m.feit0?m.feit0:m.feit)+'</small>'+(MW.Meer?MW.Meer.lead(MW.Meer.steps(m,age),L):'')+(MW.Speel?MW.Speel.lead(ID,s.m,s.m,lv,L,seed):'')+'</li>'}).join("");
   var tl=slots.map(function(s){return MBY[s.m]}).sort(function(a,b){return a.order-b.order}).map(function(m){return '<span class="chip" style="border-color:'+m.col+'">'+m.ico+' '+esc(m.era)+' <small>'+esc(m.years)+'</small></span>'}).join(" ");
   var cards="";if(gb&&!src.nocards){var seen={};ro.forEach(function(ri){if(seen[ri])return;seen[ri]=1;cards+='<div class="pcard"><em>'+esc(T.gbCardT)+' · The Time Travellers</em><b>'+esc(D.ROOMS[ri])+'</b><span class="pc">'+roomCode(seed,ri)+'</span><small>Type this code in the game when your team is here.</small></div>'})}
   var teams="";for(var t=1;t<=8;t++)teams+='<tr><td>'+T.leadTeam+' '+t+'</td><td></td><td></td></tr>';
   sheet('<div class="lead"><div class="eyebrow">'+esc(T.leadH)+' · '+esc(T.leadCode)+' '+esc(code)+'</div><h2>The Time Travellers</h2><p class="note">'+esc(T.leadT)+'</p><p class="note">'+esc(D.LEADNOTE)+'</p>'+
-    '<div class="chips"><span class="chip">'+esc(T.lvl[age])+'</span><span class="chip">'+(md==="bso"?"After-school mode":"School mode")+'</span><span class="chip">'+slots.length+' time leaks</span><span class="chip">'+(gb?"in the building":"outdoors")+'</span></div>'+
+    '<div class="chips"><span class="chip">'+esc(T.lvl[lv])+'</span><span class="chip">'+(md==="bso"?"After-school mode":"School mode")+'</span><span class="chip">'+slots.length+' time leaks</span><span class="chip">'+(gb?"in the building":"outdoors")+'</span></div>'+
     '<h3>Lesson plan · before (10 min)</h3><ol class="ol small">'+(age===0?D.LES.intro0:D.LES.intro).map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ol><p class="small"><b>'+(age===0?"Learning goals":"Curriculum goals")+':</b> '+esc(age===0?D.LES.doelen0:D.LES.doelen)+'</p>'+
     (age===0?'<h3>The finale</h3><p class="small">Three pictures from long ago to now, about <b>'+esc(D.TL0[seed%D.TL0.length].n)+'</b>: '+D.TL0[seed%D.TL0.length].it.map(function(x){return x[0]+" "+esc(x[1])}).join(" → ")+'. No dates.</p><h3>The eras in this game</h3><div class="chips tl">'+tl.replace(/<small>.*?<\/small>/g,"")+'</div>':'<h3>The timeline (the solution to the finale)</h3><div class="chips tl">'+tl+'</div>')+
     '<h3>The story (read aloud)</h3><p class="small">'+fill(age===0&&D.OPEN0?D.OPEN0[md]:D.OPEN[md],{N:T.nw[slots.length]||slots.length})+'</p>'+

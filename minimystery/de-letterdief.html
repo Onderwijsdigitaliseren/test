@@ -6,11 +6,11 @@
 <title>De Letterdief – taal-speurtocht voor school en BSO | MiniMystery Educatie</title>
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="description" content="Taal-speurtocht voor groep 3–8 en BSO: de Letterdief heeft letters gestolen van de school. Bij taalstations rond (of in) de school lezen, spellen en bouwen teams met echte woorden uit de buurt: straatnaamborden, lettergrepen, rijm, samenstellingen, woordsoorten, leestekens. Drie niveaus, zaakcode, begeleidersblad met lesbrief, diploma.">
+<meta name="description" content="Taal-speurtocht voor kleuters t/m groep 8 en BSO: de Letterdief heeft letters gestolen van de school. Bij taalstations rond (of in) de school lezen, spellen en bouwen teams met echte woorden uit de buurt: straatnaamborden, lettergrepen, rijm, samenstellingen, woordsoorten, leestekens. Vijf niveaus, zaakcode, begeleidersblad met lesbrief, diploma.">
 <link rel="canonical" href="https://www.minimystery.nl/de-letterdief.html">
 <meta property="og:site_name" content="MiniMystery">
 <meta property="og:title" content="MiniMystery Educatie – De Letterdief">
-<meta property="og:description" content="De Letterdief stal de letters van de school. Lezen en spellen met echte woorden uit je eigen buurt, voor groep 3–8 en BSO.">
+<meta property="og:description" content="De Letterdief stal de letters van de school. Lezen en spellen met echte woorden uit je eigen buurt, voor kleuters t/m groep 8 en BSO.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.minimystery.nl/de-letterdief.html">
 <meta property="og:locale" content="nl_NL">
@@ -20,7 +20,8 @@
 <link rel="stylesheet" href="shared/platform.css?v=2">
 <link rel="stylesheet" href="shared/kidsmap.css?v=8">
 <link rel="stylesheet" href="games/taal/game.css?v=6">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"De Letterdief","url":"https://www.minimystery.nl/de-letterdief.html","description":"Taal-speurtocht voor basisschool (groep 3–8) en BSO: taalstations in de eigen buurt of in het schoolgebouw, met echte woorden van borden en winkels. Drie niveaus volgens de taalleerlijn. Zaakcode, begeleidersblad met lesbrief, diploma.","inLanguage":"nl","gamePlatform":"Webbrowser","genre":["Kinderspel","Speurtocht","Educatie","Taal"],"audience":{"@type":"EducationalAudience","educationalRole":"student"}}</script>
+<link rel="stylesheet" href="shared/speel.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"De Letterdief","url":"https://www.minimystery.nl/de-letterdief.html","description":"Taal-speurtocht voor basisschool (kleuters t/m groep 8) en BSO: taalstations in de eigen buurt of in het schoolgebouw, met echte woorden van borden en winkels. Vijf niveaus volgens de taalleerlijn. Zaakcode, begeleidersblad met lesbrief, diploma.","inLanguage":"nl","gamePlatform":"Webbrowser","genre":["Kinderspel","Speurtocht","Educatie","Taal"],"audience":{"@type":"EducationalAudience","educationalRole":"student"}}</script>
 </head>
 <body>
 <div id="app">
@@ -32,7 +33,7 @@
         <text x="100" y="172" font-family="Permanent Marker,cursive" font-size="18" fill="#2a9d8f" text-anchor="middle" transform="rotate(-6 100 172)">letters weg!</text></svg>
       </div>
       <div class="masthead">
-        <span class="eyebrow" style="color:#2a9d8f">MiniMystery Educatie · taal · groep 3–8</span>
+        <span class="eyebrow" style="color:#2a9d8f">MiniMystery Educatie · taal · kleuters t/m groep 8</span>
         <h1 id="ttl">De Letterdief</h1><span class="tape">Op de gevel staat S_HO_L!</span>
       </div>
       <p class="lead">Vannacht heeft de Letterdief letters gestolen: van de gevel, van de bordjes op de lokalen, van het bord in de hal. Hij liet een briefje achter: wie mij wil vinden, moet mijn zin maken. Op taalstations rond (of in) de school lezen, spellen en bouwen jullie met echte woorden uit de buurt: straatnaamborden, rijm, lettergrepen, samenstellingen, leestekens. Elk station geeft een woordsleutel; alle woorden op volgorde en zijn zin staat er.</p>
@@ -45,7 +46,9 @@
         <button type="button" data-r="bso" aria-pressed="false">BSO<small>speels, meer bewegen</small></button>
       </div>
       <div class="seg" id="lvl">
-        <button type="button" data-l="0" aria-pressed="false">Groep 3–4<small>letters, klanken, rijm</small></button>
+        <button type="button" data-l="3" aria-pressed="false">Kleuters<small>spelletjes, geen leeswerk</small></button>
+        <button type="button" data-l="4" aria-pressed="false">Groep 3<small>spelletjes, korte woordjes</small></button>
+        <button type="button" data-l="0" aria-pressed="false">Groep 4<small>letters, klanken, rijm</small></button>
         <button type="button" data-l="1" aria-pressed="true">Groep 5–6<small>spelling, woordsoorten</small></button>
         <button type="button" data-l="2" aria-pressed="false">Groep 7–8<small>ontleden, figuurlijk</small></button>
       </div>
@@ -68,7 +71,7 @@
       <button class="btn ghost" id="bCode">Zaakcode invullen</button>
       <button class="btn ghost" id="bPro" hidden></button>
       <p class="note" id="status"></p>
-      <div id="howT" hidden><ol class="how"><li><b>Voor de begeleider:</b> kies School of BSO, de groep en de lengte (6, 8 of 10 stations). Start de zaak op je eigen telefoon: in de briefing staat de <b>zaakcode</b>. Elk team vult die code in en krijgt precies dezelfde zaak. Onder de briefing staat het <b>begeleidersblad</b>: het verhaal, een lesbrief vooraf en achteraf per groep, alle stations met antwoorden, hints en taaltips.</li><li><b>Buiten met kaart:</b> de stations staan dicht bij elkaar (alles binnen ongeveer 300 meter). De kinderen zien een <b>verhaalkaart</b> met een pijl en koud/warm/heet. <b>Buiten zonder kaart:</b> de stations komen achter elkaar, het team loopt zelf naar een nieuwe plek. <b>In het gebouw:</b> de begeleider kiest plekken in de school; per plek een kaartje met een code uit het begeleidersblad.</li><li><b>Elk station gebruikt echte taal uit de buurt:</b> het straatnaambord overtypen en de letters, klinkers of lettergrepen tellen, het langste woord klappen, rijmen op wat je ziet, woorden plakken tot samenstellingen, tegenstellingen zoeken, wie doet wat (woordsoorten), spelling, alfabet, leestekens, een zin bouwen, verkleinwoorden, figuurlijk taalgebruik, woorden uit andere talen, een briefje aan de dief. Bij de bord-stations typt het team eerst het woord over; de vervolgvraag gaat daarmee verder, dus elk team heeft een ander antwoord.</li><li><b>Drie niveaus</b> volgens de taalleerlijn: groep 3–4 (klanken en letters, lettergrepen, rijm, hoofdletter en punt; twee plaatjes als antwoord en alles voorgelezen), groep 5–6 (spellingregels, woordsoorten, samenstellingen, synoniemen en tegenstellingen, alfabet, leestekens) en groep 7–8 (werkwoordspelling, zinsontleding, figuurlijk taalgebruik, leenwoorden, register). Eén hint per station, na elk antwoord een taaltip.</li><li><b>Finale:</b> de woordsleutels in de goede volgorde tot een zin (hoofdletter vooraan, punt achteraan). Dan verschijnt de Letterdief, brengt de letters terug en krijgt het team een <b>diploma Woordspeurder</b> (A4) met zijn zin erop.</li></ol><p class="note">Tip: spreek het speelgebied en een eindtijd af. Teams blijven bij elkaar en op de stoep. Geen account, geen app: werkt in de browser.</p></div>
+      <div id="howT" hidden><ol class="how"><li><b>Voor de begeleider:</b> kies School of BSO, de groep en de lengte (6, 8 of 10 stations). Start de zaak op je eigen telefoon: in de briefing staat de <b>zaakcode</b>. Elk team vult die code in en krijgt precies dezelfde zaak. Onder de briefing staat het <b>begeleidersblad</b>: het verhaal, een lesbrief vooraf en achteraf per groep, alle stations met antwoorden, hints en taaltips.</li><li><b>Buiten met kaart:</b> de stations staan dicht bij elkaar (alles binnen ongeveer 300 meter). De kinderen zien een <b>verhaalkaart</b> met een pijl en koud/warm/heet. <b>Buiten zonder kaart:</b> de stations komen achter elkaar, het team loopt zelf naar een nieuwe plek. <b>In het gebouw:</b> de begeleider kiest plekken in de school; per plek een kaartje met een code uit het begeleidersblad.</li><li><b>Elk station gebruikt echte taal uit de buurt:</b> het straatnaambord overtypen en de letters, klinkers of lettergrepen tellen, het langste woord klappen, rijmen op wat je ziet, woorden plakken tot samenstellingen, tegenstellingen zoeken, wie doet wat (woordsoorten), spelling, alfabet, leestekens, een zin bouwen, verkleinwoorden, figuurlijk taalgebruik, woorden uit andere talen, een briefje aan de dief. Bij de bord-stations typt het team eerst het woord over; de vervolgvraag gaat daarmee verder, dus elk team heeft een ander antwoord.</li><li><b>Vijf niveaus</b>: kleuters en groep 3 (op elke plek een doe-opdracht en twee spelletjes, zonder leeswerk), groep 4 (klanken en letters, lettergrepen, rijm, hoofdletter en punt; twee plaatjes als antwoord en alles voorgelezen), groep 5–6 (spellingregels, woordsoorten, samenstellingen, synoniemen en tegenstellingen, alfabet, leestekens) en groep 7–8 (werkwoordspelling, zinsontleding, figuurlijk taalgebruik, leenwoorden, register). Eén hint per station, na elk antwoord een taaltip.</li><li><b>Finale:</b> de woordsleutels in de goede volgorde tot een zin (hoofdletter vooraan, punt achteraan). Dan verschijnt de Letterdief, brengt de letters terug en krijgt het team een <b>diploma Woordspeurder</b> (A4) met zijn zin erop.</li></ol><p class="note">Tip: spreek het speelgebied en een eindtijd af. Teams blijven bij elkaar en op de stoep. Geen account, geen app: werkt in de browser.</p></div>
       <button class="btn ghost sm" id="bDemo">Proefronde in de binnenstad van Eindhoven</button>
       <button class="btn ghost" id="bArch">Opgeloste zaken</button>
       <button class="btn ghost sm" id="bWipe">Wissen</button>
@@ -136,7 +139,7 @@
   <div id="toast" hidden></div>
 </div>
 <script src="shared/platform.js?v=mm20"></script>
-<script src="shared/catalog.js?v=mm17"></script>
+<script src="shared/catalog.js?v=mm20"></script>
 <script src="shared/tiles.js?v=1"></script>
 <script src="shared/move.js?v=1"></script>
 <script src="shared/walk.js?v=6"></script>
@@ -145,8 +148,10 @@
 <script src="shared/bonus.js?v=1"></script>
 <script src="shared/voice.js?v=1"></script>
 <script src="shared/meer.js?v=2"></script>
-<script src="games/taal/data-nl.js?v=10"></script>
-<script src="games/taal/game.js?v=11"></script>
+<script src="shared/speel.js?v=1"></script>
+<script src="shared/speel-nl.js?v=1"></script>
+<script src="games/taal/data-nl.js?v=11"></script>
+<script src="games/taal/game.js?v=12"></script>
 <script src="shared/start.js?v=9" data-game="tl"></script>
 <script id="mm-demo">if(/[?&]oefen\b/.test(location.search)){var b=document.getElementById("bDemo");if(b)setTimeout(function(){b.click()},50)}</script>
 </body>

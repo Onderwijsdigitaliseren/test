@@ -1,0 +1,154 @@
+/* MiniMystery Educatie – oefenspelletjes (shared/speel.js). Grote knoppen, weinig tekst, veel beweging. */
+.speel{position:relative;margin:10px 0 4px;padding:12px;border-radius:22px;background:linear-gradient(160deg,#eaf4ff,#fff5e0);border:3px solid #ffd45c;font-family:'Fredoka','Arial Rounded MT Bold',system-ui,sans-serif;color:#2b3a67;overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.speel button{font-family:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sp-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.sp-tag{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#3a6fd8}
+.sp-dots i{display:inline-block;width:12px;height:12px;border-radius:50%;background:#d6e0f5;margin-left:5px}
+.sp-dots i.d{background:#6bcb77}.sp-dots i.c{background:#ffb020;transform:scale(1.25)}
+.sp-q{display:flex;align-items:center;gap:10px;min-height:52px;margin-bottom:10px}
+.sp-q span{font-size:21px;font-weight:600;line-height:1.2}
+.tk .sp-q span{font-size:24px}
+.sp-spk{flex:0 0 auto;width:52px;height:52px;border-radius:50%;border:0;background:#4d96ff;font-size:24px;box-shadow:0 4px 0 #2f6fd0}
+.sp-spk:active{transform:translateY(3px);box-shadow:0 1px 0 #2f6fd0}
+.sp-play{min-height:230px}
+.sp-cheer{position:absolute;left:0;right:0;top:44%;text-align:center;font-size:40px;font-weight:700;color:#ff6b6b;text-shadow:0 3px 0 #fff,0 0 18px #fff;opacity:0;pointer-events:none;z-index:5}
+.sp-cheer.on{animation:spCheer .9s ease-out}
+@keyframes spCheer{0%{opacity:0;transform:scale(.3) rotate(-8deg)}25%{opacity:1;transform:scale(1.15) rotate(3deg)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.1) translateY(-30px)}}
+.sp-conf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
+.sp-ok{animation:spOk .45s}.sp-no{animation:spNo .4s}
+@keyframes spOk{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes spNo{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.sp-hint{box-shadow:0 0 0 5px #6bcb77,0 5px 0 #c9d6ee!important;animation:spPulse 1s infinite}
+@keyframes spPulse{50%{transform:scale(1.06)}}
+.sp-e{font-size:54px;line-height:1.1;display:block}
+.sp-t{display:block;font-size:16px;font-weight:600;margin-top:2px}
+.sp-t.big{font-size:26px;margin:0}
+.tk .sp-e{font-size:64px}
+
+/* doe-opdracht */
+.sp-doe{display:flex;gap:12px;align-items:center;background:#fff;border-radius:18px;padding:14px;box-shadow:0 4px 0 #e3e9f6}
+.sp-doe .ico{font-size:50px;animation:spBob 1.6s ease-in-out infinite}
+.sp-doe b{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:#ff7a45}
+.sp-doe p{margin:2px 0 0;font-size:21px;font-weight:600;line-height:1.25}
+.sp-doe>div{flex:1}
+.sp-go{display:block;width:100%;margin-top:12px;padding:18px;border:0;border-radius:18px;background:#6bcb77;color:#fff!important;font-size:24px;font-weight:700;box-shadow:0 6px 0 #3f9f4c}
+.sp-go:active{transform:translateY(4px);box-shadow:0 2px 0 #3f9f4c}
+@keyframes spBob{50%{transform:translateY(-7px) rotate(-5deg)}}
+
+/* tel */
+.sp-field{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:6px 8px;min-height:150px;padding:10px;background:#fff;border-radius:18px;box-shadow:inset 0 0 0 3px #e3e9f6}
+.sp-field .sp-br{flex-basis:100%;height:0}
+.sp-obj{position:relative;border:0;background:none;font-size:46px;line-height:1;padding:4px;animation:spBob 1.8s ease-in-out infinite}
+.sp-field.sm .sp-obj{font-size:32px;padding:2px}
+.sp-obj i{position:absolute;right:-4px;top:-6px;min-width:24px;height:24px;border-radius:12px;background:#ff6b6b;color:#fff;font:700 15px/24px 'Fredoka',sans-serif;text-align:center;transform:scale(0);transition:transform .2s}
+.sp-obj.cnt{animation:none;filter:saturate(.55);transform:scale(.9)}.sp-obj.cnt i{transform:scale(1)}
+.sp-nums{display:flex;gap:10px;margin-top:12px}
+.sp-nums button{flex:1;padding:12px 0;font-size:38px;font-weight:700;background:#fff;border:0;border-radius:18px;box-shadow:0 5px 0 #c9d6ee}
+.sp-nums button:disabled{opacity:.35}
+.sp-nums button.sp-ok{background:#6bcb77;color:#fff;box-shadow:0 5px 0 #3f9f4c}
+
+/* meer */
+.sp-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sp-two button{min-height:200px;display:flex;flex-wrap:wrap;gap:2px;justify-content:center;align-content:center;padding:10px;background:#fff;border:0;border-radius:20px;box-shadow:0 5px 0 #c9d6ee}
+.sp-two span{font-size:38px;line-height:1.15}
+.sp-two button.sp-ok{background:#d9f5dd}
+
+/* kies */
+.sp-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sp-pick.n3{grid-template-columns:1fr 1fr 1fr}
+.sp-pick button{min-height:104px;padding:10px 4px;background:#fff;border:0;border-radius:20px;box-shadow:0 5px 0 #c9d6ee;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.sp-pick.n2 button{min-height:150px}
+.sp-pick button.sp-ok{background:#d9f5dd;box-shadow:0 5px 0 #6bcb77}
+.sp-pick.clk button{padding:6px}.sp-clk{width:100%;max-width:150px;display:block}
+
+/* sorteren */
+.sp-card{height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0}
+.sp-card.in{animation:spDrop .4s cubic-bezier(.3,1.5,.5,1) forwards}
+.sp-card .sp-e{font-size:76px}
+@keyframes spDrop{0%{opacity:0;transform:translateY(-40px) scale(.5)}100%{opacity:1;transform:none}}
+.sp-bins{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sp-bins button{min-height:118px;padding:8px 6px;border:0;border-radius:14px 14px 26px 26px;background:#fff;box-shadow:0 6px 0 #c9d6ee,inset 0 6px 0 #ffd45c}
+.sp-bins button:nth-child(2){box-shadow:0 6px 0 #c9d6ee,inset 0 6px 0 #7fc8ff}
+.sp-bins .sp-e{font-size:40px}
+.sp-bins em{display:block;min-height:22px;font-style:normal;font-size:17px;letter-spacing:1px}
+.sp-bins button.pop{animation:spOk .35s}
+
+/* memory */
+.sp-mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;perspective:700px}
+.sp-mem.c3{grid-template-columns:repeat(3,1fr)}
+.sp-mem button{position:relative;aspect-ratio:1/1;border:0;background:none;padding:0;transform-style:preserve-3d;transition:transform .35s}
+.sp-mem button.on{transform:rotateY(180deg)}
+.sp-mem span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.sp-mem .bk{background:repeating-linear-gradient(45deg,#4d96ff,#4d96ff 10px,#6aa8ff 10px,#6aa8ff 20px);color:#fff;font-size:34px;font-weight:700;box-shadow:0 4px 0 #2f6fd0}
+.sp-mem .ft{background:#fff;transform:rotateY(180deg);font-size:44px;box-shadow:0 4px 0 #c9d6ee}
+.sp-mem .ft.tx{font-size:20px;font-weight:700;padding:2px;text-align:center;line-height:1.1}
+.sp-mem button.hit .ft{background:#d9f5dd;box-shadow:0 4px 0 #6bcb77}
+
+/* rij */
+.sp-line{display:flex;gap:6px;justify-content:center;margin-bottom:14px}
+.sp-line i{flex:1;max-width:76px;min-height:70px;border-radius:14px;border:3px dashed #b9c8e8;display:flex;flex-direction:column;align-items:center;justify-content:center;font-style:normal}
+.sp-line i.on{border:0;background:#d9f5dd;animation:spOk .35s}
+.sp-line .sp-e{font-size:36px}.sp-line .sp-t{font-size:12px}.sp-line .sp-t.big{font-size:24px}
+.sp-pool{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.sp-pool button{min-width:74px;min-height:78px;padding:6px 10px;background:#fff;border:0;border-radius:18px;box-shadow:0 5px 0 #c9d6ee}
+.sp-pool .sp-e{font-size:42px}
+.sp-pool .sp-t.big{font-size:32px;font-weight:700}
+.gone{visibility:hidden}
+
+/* vangen */
+.sp-sky{position:relative;height:270px;border-radius:18px;background:linear-gradient(#bfe3ff,#eaf7ff 70%,#d6f3c9);overflow:hidden}
+.sp-fl{position:absolute;bottom:-90px;min-width:70px;padding:6px 8px;border:0;border-radius:20px;background:rgba(255,255,255,.88);box-shadow:0 3px 0 rgba(60,90,150,.25);animation:spFloat 7s linear forwards}
+.sp-fl .sp-e{font-size:40px}.sp-fl .sp-t{font-size:15px}.sp-fl .sp-t.big{font-size:24px;font-weight:700}
+@keyframes spFloat{to{transform:translateY(-380px)}}
+.sp-fl.pop{animation:spPop .35s forwards}
+@keyframes spPop{to{transform:scale(1.8);opacity:0}}
+.sp-bar{height:14px;border-radius:7px;background:#fff;margin-top:10px;overflow:hidden}
+.sp-bar i{display:block;height:100%;width:0;background:#6bcb77;border-radius:7px;transition:width .3s}
+
+/* woord bouwen */
+.sp-big{font-size:84px;text-align:center;line-height:1.1}
+.sp-slots{display:flex;gap:6px;justify-content:center;margin:8px 0 14px}
+.sp-slots i{width:44px;height:52px;border-radius:12px;border:3px dashed #b9c8e8;font:700 30px/46px 'Fredoka',sans-serif;text-align:center}
+.sp-slots i.on{border:0;background:#d9f5dd;line-height:52px;animation:spOk .3s}
+.sp-tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.sp-tiles button{width:54px;height:58px;border:0;border-radius:14px;background:#ffd45c;font-size:30px;font-weight:700;box-shadow:0 5px 0 #e0a800}
+
+/* ballonsommen */
+.sp-sum{font-size:42px;font-weight:700;text-align:center;background:#fff;border-radius:18px;padding:10px;box-shadow:0 4px 0 #e3e9f6}
+.sp-bal{display:flex;justify-content:space-around;align-items:flex-end;height:170px;padding-top:14px}
+.sp-bal button{position:relative;width:78px;height:96px;border:0;border-radius:50% 50% 50% 50%/45% 45% 55% 55%;background:var(--c);box-shadow:inset -8px -10px 0 rgba(0,0,0,.12),inset 8px 8px 0 rgba(255,255,255,.3);animation:spBal 3s ease-in-out infinite}
+.sp-bal button:after{content:"";position:absolute;left:50%;top:100%;width:2px;height:44px;background:#9aa8c7}
+.sp-bal b{font-size:30px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+.sp-bal button:disabled{opacity:.3}
+.sp-bal button.pop{animation:spPop .3s forwards}
+@keyframes spBal{50%{transform:translateY(-14px) rotate(3deg)}}
+
+/* klok */
+.sp-oneclk{max-width:190px;margin:0 auto 10px}
+.sp-words{display:flex;flex-direction:column;gap:8px}
+.sp-words button{padding:14px;font-size:22px;font-weight:600;background:#fff;border:0;border-radius:16px;box-shadow:0 5px 0 #c9d6ee}
+.sp-words button:disabled{opacity:.35}.sp-words button.sp-ok{background:#d9f5dd}
+
+/* patroon */
+.sp-pat{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;background:#fff;border-radius:18px;padding:12px 6px;margin-bottom:12px;box-shadow:0 4px 0 #e3e9f6}
+.sp-pat span{font-size:36px;animation:spDrop .35s backwards}
+.sp-pat .q{width:44px;text-align:center;border-radius:12px;border:3px dashed #ffb020;color:#ffb020;font-weight:700}
+
+/* het slot */
+.sp-lock{font-size:92px;text-align:center;line-height:1.1}
+.sp-lock.bump{animation:spOk .3s}.sp-lock.open{animation:spOpen .8s}
+@keyframes spOpen{0%{transform:scale(1)}40%{transform:scale(1.5) rotate(-12deg)}100%{transform:scale(1.2)}}
+.sp-keys{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px}
+.sp-keys button{min-width:76px;padding:8px 10px;border:0;border-radius:18px;background:#fff;box-shadow:0 5px 0 #c9d6ee;animation:spBob 1.8s ease-in-out infinite}
+.sp-keys span{display:block;font-size:38px}.sp-keys b{font-size:18px}
+.sp-keys button.gone{visibility:visible;animation:spFly .5s forwards}
+@keyframes spFly{to{transform:translateY(-120px) scale(.2);opacity:0}}
+
+/* sterren en de korte beloning voor de kleintjes */
+.sp-stars{font-size:44px;color:#ffb020;text-align:center;letter-spacing:4px}
+.sp-stars s{text-decoration:none;color:#d6dcea}
+.seg.five{grid-template-columns:1fr 1fr}
+.seg.five button:first-child{grid-column:1/-1}
+@media (prefers-reduced-motion:reduce){.sp-obj,.sp-doe .ico,.sp-keys button,.sp-bal button,.sp-hint{animation:none}}
+.sp-t.big.long{font-size:17px;line-height:1.15}
+.sp-pool .sp-t.big.long{font-size:17px}.sp-fl .sp-t.big.long{font-size:17px}

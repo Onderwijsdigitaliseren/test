@@ -17,7 +17,10 @@ var MBY={};D.S.forEach(function(m){MBY[m.id]=m});
 var ROOMSEL=LS.get("ss_rk_rooms",[0,1,2,3,4,5,6,7,8,9]),NOCARDS=!!LS.get("ss_rk_nocards",false);
 function RR(){return G&&G.R||R0}
 function NN(){return G&&G.c&&G.c.slots?G.c.slots.length:LENN[LEN]}
-function ageI(){return Math.max(0,Math.min(2,+(G&&G.age!=null?G.age:AGE)||0))}
+/* niveaus: 3 = kleuters, 4 = groep 3, 0 = groep 4, 1 = groep 5–6, 2 = groep 7–8. ageI() = de inhoud (kleuters en groep 3 bouwen op niveau 0), lvI() = het gekozen niveau. */
+function lvI(){var a=+(G&&G.age!=null?G.age:AGE)||0;return a>=0&&a<=4?a:0}
+function ageI(){var a=lvI();return a>2?0:a}
+function yng(){return !!(MW.Speel&&MW.Speel.young(lvI())&&MW.Speel.has(ID,L,lvI()))}
 function modus(){return (G&&G.modus)||MODUS}
 function locked(){return !D.FREE&&MW.pro.locked(ID)}
 function cap(s){return s.replace(/^./,function(m){return m.toUpperCase()})}
@@ -50,7 +53,7 @@ function genCase(seed,N,age){var r=rngOf(seed),ids=N<=6?D.KORT.slice():D.S.slice
 function b36(n,len){var s=n.toString(36).toUpperCase();while(s.length<len)s="0"+s;return s}
 function makeCode(seed,mode,len,age,modus,rooms,nocards){var mask=0;(rooms||[]).forEach(function(i){mask|=1<<i});if(nocards)mask|=1<<14;
   return"RK"+(len==="kort"?"V":len==="lang"?"L":"N")+(mode==="gebouw"?"G":mode==="in"?(INK.kind==="tap"?"Z":"B"):mode==="map"||mode==="demo"?"K":"S")+(+age+1)+(modus==="bso"?"B":"S")+(mode==="gebouw"?b36(mask,3):"")+seed.toString(36).toUpperCase()}
-function parseCode(v){var c=MW.norm(v),m=/^RK([VNL])([KSGBZ])([123])([SB])([0-9A-Z]+)$/.exec(c);if(!m)return null;var rest=m[5],rooms=null,nocards=false;
+function parseCode(v){var c=MW.norm(v),m=/^RK([VNL])([KSGBZ])([1-5])([SB])([0-9A-Z]+)$/.exec(c);if(!m)return null;var rest=m[5],rooms=null,nocards=false;
   if(m[2]==="G"){if(rest.length<4)return null;var mask=parseInt(rest.slice(0,3),36);rest=rest.slice(3);rooms=[];for(var i=0;i<14;i++)if(mask&(1<<i))rooms.push(i);nocards=!!(mask&(1<<14));if(!rooms.length)return null}
   if(rest.length>8)return null;var seed=parseInt(rest,36);if(!(seed>=0)||seed>4294967295)return null;
   return{len:m[1]==="V"?"kort":m[1]==="L"?"lang":"normaal",mode:m[2]==="G"?"gebouw":m[2]==="Z"?"bank":m[2]==="B"?"in":m[2]==="K"?"map":"street",age:String(+m[3]-1),modus:m[4]==="B"?"bso":"school",seed:seed,rooms:rooms,nocards:nocards}}
@@ -156,7 +159,7 @@ function begin(seed,mode,daily,len){if(mode==="bank"){INK={kind:"tap",spm:100};r
       build(seed,"map",w.pois,w.ways,w.origin,daily,len);var mine=G;w.later.then(function(ways){if(ways&&G&&G===mine){W=ways;LS.set(WK,W)}})},function(){Wk.loading("");var kx=111320*Math.cos(lat*Math.PI/180);buildVirt(seed,"map",{lat:lat,lon:lon,kx:kx,ky:110540},daily,len)})
   }).catch(function(e){Wk.loading("");noMapSheet(seed,daily,e==="nogps"?T.noGps:T.denied,len)})}
 function build(seed,mode,pois,ways,origin,daily,len,virt){len=LENN[len]?len:"normaal";var N=LENN[len],age=PEND&&PEND.age!=null?PEND.age:AGE,md=PEND&&PEND.modus?PEND.modus:MODUS,rooms=PEND&&PEND.rooms?PEND.rooms:null,nocards=!!(PEND&&PEND.nocards);PEND=null;
-  var c=genCase(seed,N,Math.max(0,Math.min(2,+age||0)));
+  var c=genCase(seed,N,+age>2?0:Math.max(0,Math.min(2,+age||0)));
   G={seed:seed,code:makeCode(seed,mode,len,age,md,rooms,nocards),mode:mode,age:age,modus:md,len:len,R:LENR[len],c:c,i:0,ph:[],order:[],hints:{},spoor:{},photos:{},obs:{},t0:0,daily:!!daily,dist:0,origin:origin,px:0,py:0,st:null,wrong:0};
   if(mode==="gebouw"){var r0=rngOf(seed^0x7777),rs=shuffle(rooms,r0),ro=[];for(var k=0;k<N;k++)ro.push(rs[k%rs.length]);G.rooms=rooms;G.roomOrder=ro;G.nocards=nocards}
   else if(virt||mode==="in"){G.virt=true;G.st=KM.virtSpots(N).map(function(p,i){p.fi=i;p.done=false;return p});W=[];P={x:0,y:0,acc:0};LS.set(WK,W);if(mode==="in")G.in={kind:INK.kind,spm:INK.spm,steps:0,sl:KM.stepLen(G.st,900)}}
@@ -168,7 +171,7 @@ function build(seed,mode,pois,ways,origin,daily,len,virt){len=LENN[len]?len:"nor
 function brief(){
   $("#bfNo").textContent=(G.mode==="demo"?T.demoCase:"");
   $("#bfOpen").innerHTML=(picTag("nul","erapic"))+bubble(fill(openOf(modus()),{N:T.nw[NN()]||NN()}),D.NOOR,"big")+
-    '<div class="chips"><span class="chip">'+esc(T.lvl[ageI()])+'</span><span class="chip">'+(modus()==="bso"?"BSO-modus":"Schoolmodus")+'</span><span class="chip">'+NN()+' stations</span><span class="chip">'+(inBuilding()?"in het gebouw":G.mode==="street"?"zonder kaart":BANK()?"op de bank":G.mode==="in"?"binnen op de plaats":"met kaart")+'</span></div>';
+    '<div class="chips"><span class="chip">'+esc(T.lvl[lvI()])+'</span><span class="chip">'+(modus()==="bso"?"BSO-modus":"Schoolmodus")+'</span><span class="chip">'+NN()+' stations</span><span class="chip">'+(inBuilding()?"in het gebouw":G.mode==="street"?"zonder kaart":BANK()?"op de bank":G.mode==="in"?"binnen op de plaats":"met kaart")+'</span></div>';
   $("#bfTip").innerHTML=MW.codeBox(L,G.code,"zaak");MW.bindCodeBox($("#bfTip"),L);
   show("brief")}
 $("#bGo").onclick=function(){if(!G.t0){G.t0=Date.now();if(G.mode==="map"||G.mode==="street")MW.pro.setFree(ID)}save();hush();enter()};
@@ -232,11 +235,19 @@ function puzzleOf(s){return MBY[s.m].lvl[ageI()]}
 function tipOf(m){return m.tip[ageI()]}
 function introOf(m){return m.intro}
 function feitOf(m){return tipOf(m)}
-function openOf(md){return ageI()===0&&D.OPEN0?D.OPEN0[md]:D.OPEN[md]}
-function revealOf(md){return ageI()===0&&D.REVEAL0?D.REVEAL0[md]:D.REVEAL[md]}
+function openOf(md){var y=yng()&&MW.Speel.story(ID,L,"open");if(y)return y;return ageI()===0&&D.OPEN0?D.OPEN0[md]:D.OPEN[md]}
+function revealOf(md){var y=yng()&&MW.Speel.story(ID,L,"reveal");if(y)return y;return ageI()===0&&D.REVEAL0?D.REVEAL0[md]:D.REVEAL[md]}
+/* kleuters en groep 3: doe-opdracht + spelletjes (shared/speel.js), geen leeswerk */
+function youngSheet(i,spot,s,m){var n=done()+1,ttl=m.title||m.era;
+  sheet('<div class="eyebrow">'+esc(fill(T.task,{i:n,n:NN()}))+'</div>'+eraPic(m)+'<h2 class="sp-h">'+(m.ico||"")+" "+esc(ttl)+'</h2><div id="pz"></div><button type="button" class="btn ghost dk" id="shX">'+T.back+'</button>',true);
+  $("#shX").onclick=function(){G.force=null;closeSheet()};hush();
+  MW.Speel.station({subj:ID,id:s.m,key:s.m,lv:lvI(),lang:L,seed:G.seed,box:$("#pz"),voice:VOICE,beep:beep,buzz:buzz,ico:m.ico,title:ttl,done:function(st){G.yst=G.yst||{};G.yst[s.m]=st;save();award()}})}
+function youngFinale(){sheet('<div class="eyebrow">'+esc(T.finH)+'</div><div id="pzf"></div><button type="button" class="btn ghost dk" id="shX">'+T.back+'</button>',true);$("#shX").onclick=closeSheet;hush();
+  MW.Speel.finale({keys:G.c.slots.map(function(sl){return sl.key?sl.key.s:(MBY[sl.m].ico||"")}),lv:lvI(),lang:L,box:$("#pzf"),beep:beep,buzz:buzz,done:function(){G.sorted=1;save();revealSheet()}})}
 function taskSheet(i,spot){walkTo=null;
   if(G.mode==="demo"&&!G.ph[i]&&done()>=(window.MMTrial?MMTrial.max:2)&&window.MMTrial&&locked()){var _GK=GK;return MMTrial.end({buy:proSheet,home:function(){leavePlay();try{localStorage.removeItem(_GK)}catch(e){}}})}
   var s=G.c.slots[i],m=MBY[s.m],p=puzzleOf(s),n=done()+1,md=modus(),sch=md==="school",act=(ageI()===0&&m.act0?m.act0:m.act)[inBuilding()||G.mode==="in"?"in":"out"];cur={i:i,spot:spot||null};
+  if(yng())return youngSheet(i,spot,s,m);
   var head='<div class="eyebrow">'+esc(fill(T.task,{i:n,n:NN()}))+(spot?' · '+esc(spot.name):'')+'</div>'+eraPic(m)+'<div class="era" style="--c:#3a9be6"><span class="ico">'+m.ico+'</span><div><b>'+esc(m.title)+'</b><small>'+esc(m.dom)+'</small></div></div>'+
     bubble(introOf(m),sch?D.NOOR:D.TIK,"",sch?NOORAV:TIKAV)+
     '<div class="act"><span class="ico">📏</span><div><b>Meten</b><br>'+esc(act)+'</div></div>';
@@ -282,9 +293,13 @@ function renderQ(s,p,box){var h='<p class="q">'+esc(p.q)+'</p>',ph=G.photos[s.m]
 $("#file").addEventListener("change",function(){var f=this.files&&this.files[0];if(!f||!cur)return;var img=new Image(),url=URL.createObjectURL(f);img.onload=function(){var mx=800,sc=Math.min(1,mx/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext("2d").drawImage(img,0,0,c.width,c.height);var s=G.c.slots[cur.i];G.photos[s.m]=c.toDataURL("image/jpeg",.6);URL.revokeObjectURL(url);save();renderQ(s,puzzleOf(s),$("#pz"));toast("Bewaard in het logboek")};img.src=url});
 function moreOf(s){return MW.Meer?MW.Meer.steps(MBY[s.m],ageI()):[]}
 /* na de hoofdvraag: de verdieping (shared/meer.js), daarna pas de sleutel */
-function accept(){var s=G.c.slots[cur.i];if(G.ph[cur.i]||!MW.Meer)return award();MW.Meer.run({G:G,key:s.m,steps:moreOf(s),box:$("#pz"),age:ageI(),lang:L,say:say,save:save,beep:beep,buzz:buzz,done:award})}
+function accept(){var s=G.c.slots[cur.i];
+  if(!G.ph[cur.i]&&MW.Speel&&!MW.Speel.young(lvI())&&MW.Speel.has(ID,L,lvI()))return MW.Speel.extra({subj:ID,id:s.m,key:s.m,lv:lvI(),lang:L,seed:G.seed,box:$("#pz"),voice:VOICE,beep:beep,buzz:buzz,done:function(){award()}});
+  if(G.ph[cur.i]||!MW.Meer)return award();MW.Meer.run({G:G,key:s.m,steps:moreOf(s),box:$("#pz"),age:ageI(),lang:L,say:say,save:save,beep:beep,buzz:buzz,done:award})}
 function award(){var i=cur.i,s=G.c.slots[i],m=MBY[s.m];if(G.ph[i])return;G.ph[i]=1;G.order.push(i);if(cur.spot){cur.spot.done=true;cur.spot.doneAt=Date.now()}G.force=null;if(G.mode!=="map"&&G.mode!=="demo")G.i=i+1;save();buzz([40,30,80]);beep(520,.15);setTimeout(function(){beep(780,.2)},130);
   var N=NN(),n=done(),last=n>=N,cliff=last?D.CLIFFLAST:D.CLIFF[(n-1+(G.seed%5))%D.CLIFF.length];
+  if(yng()){var yk=s.key?s.key.s:((m.ico||"")+" "+(m.era||m.title||""));sheet('<div class="eyebrow">'+esc(fill(T.clue,{n:n,t:N}))+'</div><div class="reward">'+MW.Speel.stars((G.yst||{})[s.m]||3)+'<p>'+esc(T.keyGet)+'</p><div class="sp-key">🗝️ '+esc(yk)+'</div><div class="tiles">'+tilesHTML()+'</div></div><button type="button" class="btn" id="bNext">'+(last?"🔓 "+esc(T.finH):T.next)+'</button>',true);hush();MW.Speel.speak(T.keyGet+" "+yk,L);
+    $("#bNext").onclick=function(){save();closeSheet();sel=null;cur=null;if(G.mode==="map"||G.mode==="demo"||G.mode==="in")chip();else render();if(last)toFinale()};return}
   sheet('<div class="eyebrow">'+esc(fill(T.clue,{n:n,t:N}))+'</div><div class="reward"><p>'+esc(T.keyGet)+'</p><div class="numkey">'+esc(s.key.s)+'</div><p class="note">'+esc(m.title)+'</p><div class="tiles">'+tilesHTML()+'</div></div>'+
     '<div class="feit"><em>'+esc(T.tipH)+'</em><p>'+esc(feitOf(m))+'</p></div>'+
     bubble(cliff,D.TIK,"",TIKAV)+'<button type="button" class="btn" id="bNext">'+(last?T.finH:T.next)+'</button>',true);
@@ -300,7 +315,7 @@ function menuSheet(){var onMap=G&&(G.mode==="map"||G.mode==="in");sheet('<h2>'+T
 
 /* ---------- finale: de tijdlijn ---------- */
 function toFinale(){if(!G)return;if(done()<NN()){toast(fill(T.finNot,{n:NN()-done()}));return noteSheet()}if(G.sorted)return revealSheet();sortSheet()}
-function sortSheet(){var ks=G.c.slots.map(function(sl){return sl.key}).sort(function(a,b){return a.v-b.v}),pool=shuffle(ks,rngOf(G.seed^0x5a5a)),pos=0,lv=ageI();
+function sortSheet(){if(yng())return youngFinale();var ks=G.c.slots.map(function(sl){return sl.key}).sort(function(a,b){return a.v-b.v}),pool=shuffle(ks,rngOf(G.seed^0x5a5a)),pos=0,lv=ageI();
   sheet('<div class="eyebrow">'+esc(T.finH)+'</div><h2>'+esc(T.finH)+'</h2><p class="q">'+esc(lv===0?T.finT0:T.finT)+'</p><div class="line" id="line"></div><div class="pool" id="pool"></div><div id="fb"></div><button type="button" class="btn ghost dk sm" id="fHint">'+T.hintBtn+'</button><button type="button" class="btn ghost dk" id="shX">'+T.back+'</button>',true);
   $("#shX").onclick=closeSheet;say(lv===0?T.finT0:T.finT);
   var paint=function(){$("#line").innerHTML=ks.map(function(k,j){return '<i class="'+(j<pos?"on":"")+'">'+(j<pos?esc(k.s):"")+'</i>'}).join("");
@@ -319,7 +334,7 @@ function win(){var min=((G.tEnd||Date.now())-G.t0)/60000,nh=Object.keys(G.hints)
   var a=MW.profile.award({game:ID,xp:xp,stars:stars,gps:G.mode==="map",min:min,km:G.dist/1000,title:"Professor Nul en de verdwenen cijfers",code:G.code});
   Wk.stopWatch();buzz([100,50,100,50,300]);
   var eras=G.c.slots.map(function(s){return s.key}).sort(function(a,b){return a.v-b.v}),sp=[];Object.keys(G.obs).forEach(function(k){if(MBY[k])sp.push({t:MBY[k].title,v:G.obs[k]})});
-  RES={code:G.code,stars:stars,min:Math.round(min),secs:Math.round(((G.tEnd||Date.now())-G.t0)/1000),team:NAME,wrong:G.wrong,hints:nh,age:ageI(),modus:modus(),N:NN(),eras:eras,spoor:sp,slots:G.c.slots.slice(),mode:G.mode,rooms:G.rooms,roomOrder:G.roomOrder,nocards:G.nocards,seed:G.seed};
+  RES={code:G.code,stars:stars,min:Math.round(min),secs:Math.round(((G.tEnd||Date.now())-G.t0)/1000),team:NAME,wrong:G.wrong,hints:nh,age:ageI(),lv:lvI(),modus:modus(),N:NN(),eras:eras,spoor:sp,slots:G.c.slots.slice(),mode:G.mode,rooms:G.rooms,roomOrder:G.roomOrder,nocards:G.nocards,seed:G.seed};
   LS.set("ss_rk_last",RES);winBack()}
 function winBack(){var r=RES;sheet('<div class="eyebrow">'+T.won+' · '+esc(r.code)+'</div><div class="stars">'+"★".repeat(r.stars)+"☆".repeat(3-r.stars)+'</div><h2>'+esc(r.team||"De Rekenspeurders")+'</h2>'+
     '<div class="tags"><i>'+r.min+' min</i><i>'+r.N+' tijdlekken</i><i>'+(r.hints?r.hints+" hint"+(r.hints>1?"s":""):"geen hints")+'</i>'+(r.spoor.length?'<i>'+r.spoor.length+' metingen</i>':'')+'</div>'+(r.stars<3?'<p class="note">'+T.missed1+'</p>':'')+
@@ -352,7 +367,7 @@ function drawDiploma(cv,r){var g=cv.getContext("2d"),W2=cv.width,H=cv.height;
   var y0b=y0+rows*120;
   var yy=y0b+40;
   g.fillStyle="#39436a";g.font="500 30px Nunito,sans-serif";g.fillText("kluis gekraakt in "+r.min+" minuten · "+r.N+" rekenstations · "+(r.hints?r.hints+" hint"+(r.hints>1?"s":""):"zonder hints")+(r.spoor.length?" · "+r.spoor.length+" echte metingen":""),W2/2,yy);
-  g.fillText(T.lvl[r.age]+" · "+(r.modus==="bso"?"BSO":"school")+" · zaak "+r.code,W2/2,yy+46);
+  g.fillText(T.lvl[r.lv!=null?r.lv:r.age]+" · "+(r.modus==="bso"?"BSO":"school")+" · zaak "+r.code,W2/2,yy+46);
   g.fillStyle="#f5b800";g.font="700 70px Fredoka,sans-serif";g.fillText("★".repeat(r.stars)+"☆".repeat(3-r.stars),W2/2,yy+140);
   var d=new Date();g.fillStyle="#39436a";g.font="500 30px Nunito,sans-serif";g.fillText(d.toLocaleDateString("nl-NL",{day:"numeric",month:"long",year:"numeric"}),W2/2,yy+200);
   g.fillStyle="#e0584f";g.font="400 50px 'Permanent Marker',cursive";g.save();g.translate(W2/2,yy+310);g.rotate(-.03);g.fillText("Juf Noor, meneer Tik en (mopperend) Professor Nul",0,0);g.restore();
@@ -362,15 +377,15 @@ function drawDiploma(cv,r){var g=cv.getContext("2d"),W2=cv.width,H=cv.height;
 /* ---------- begeleidersblad: verhaal, lesbrief, alle missies met antwoorden, plekkaartjes ---------- */
 function answerOf(p){if(p.kind==="choice")return typeof p.c[p.a]==="object"?p.c[p.a].e+" "+p.c[p.a].t:p.c[p.a];if(p.kind==="text")return p.a[0];if(p.kind==="count"||p.kind==="word"){var ex=p.kind==="count"?7:"Kerkstraat",d=p.fn(ex);return "rekent verder met hun eigen getal. Voorbeeld bij "+ex+": \""+d.q+"\" → "+(d.c?(typeof d.c[d.a]==="object"?d.c[d.a].t:d.c[d.a]):d.a[0])}return "–"}
 function leadSheet(back){if(typeof back!=="function")back=null;var src=G||LS.get("ss_rk_last",null);if(!src||!(src.c||src.slots)){toast("Start eerst een zaak; het blad hoort bij een zaakcode.");return}
-  var slots=src.c?src.c.slots:src.slots,age=Math.max(0,Math.min(2,+(src.age||0))),md=src.modus||"school",code=src.code,gb=src.mode==="gebouw",ro=src.roomOrder||[],seed=src.seed,LES=D.LES[age];
+  var slots=src.c?src.c.slots:src.slots,lv=+(src.lv!=null?src.lv:src.age)||0,age=lv>2?0:Math.max(0,Math.min(2,lv)),md=src.modus||"school",code=src.code,gb=src.mode==="gebouw",ro=src.roomOrder||[],seed=src.seed,LES=D.LES[age];
   var ct=G?clockTime():null;
-  var rows=slots.map(function(s,i){var m=MBY[s.m],p=m.lvl[age],act=m.act[gb?"in":"out"],ans=p.kind==="clock"?(ct?ct.h+":"+(ct.m<10?"0":"")+ct.m:"de tijd op de klok (vast per zaakcode)"):answerOf(p);
-    return '<li><b>'+esc(m.title)+'</b> <small>('+esc(m.dom)+(gb&&ro[i]!=null?" · "+esc(D.ROOMS[ro[i]])+(src.nocards?"":" · code "+roomCode(seed,ro[i])):G&&G.st&&G.st[i]&&G.mode==="map"?" · "+esc(G.st[i].name):"")+')</small><br><i>Meten:</i> '+esc(act)+'<br><i>Vraag:</i> '+esc(p.kind==="count"||p.kind==="word"?p.pre+" → vervolgvraag":p.kind==="clock"?T.clockQ[age]:p.q)+'<br>Antwoord: <b>'+esc(ans)+'</b> · getalsleutel <b>'+esc(s.key.s)+'</b><br><small>Hint: '+esc(p.hint)+' · Rekentip: '+esc(m.tip[age])+'</small>'+(MW.Meer?MW.Meer.lead(MW.Meer.steps(m,age),L):'')+'</li>'}).join("");
+  var rows=slots.map(function(s,i){if(MW.Speel&&MW.Speel.young(lv)&&MW.Speel.has(ID,L,lv)){var m0=MBY[s.m];return '<li><b>'+esc(m0.title||m0.era)+'</b><br>'+MW.Speel.lead(ID,s.m,s.m,lv,L,seed)+(s.key?' · 🗝️ <b>'+esc(s.key.s)+'</b>':'')+'</li>'}var m=MBY[s.m],p=m.lvl[age],act=m.act[gb?"in":"out"],ans=p.kind==="clock"?(ct?ct.h+":"+(ct.m<10?"0":"")+ct.m:"de tijd op de klok (vast per zaakcode)"):answerOf(p);
+    return '<li><b>'+esc(m.title)+'</b> <small>('+esc(m.dom)+(gb&&ro[i]!=null?" · "+esc(D.ROOMS[ro[i]])+(src.nocards?"":" · code "+roomCode(seed,ro[i])):G&&G.st&&G.st[i]&&G.mode==="map"?" · "+esc(G.st[i].name):"")+')</small><br><i>Meten:</i> '+esc(act)+'<br><i>Vraag:</i> '+esc(p.kind==="count"||p.kind==="word"?p.pre+" → vervolgvraag":p.kind==="clock"?T.clockQ[age]:p.q)+'<br>Antwoord: <b>'+esc(ans)+'</b> · getalsleutel <b>'+esc(s.key.s)+'</b><br><small>Hint: '+esc(p.hint)+' · Rekentip: '+esc(m.tip[age])+'</small>'+(MW.Meer?MW.Meer.lead(MW.Meer.steps(m,age),L):'')+(MW.Speel?MW.Speel.lead(ID,s.m,s.m,lv,L,seed):'')+'</li>'}).join("");
   var tl=slots.map(function(s){return s.key}).sort(function(a,b){return a.v-b.v}).map(function(k){return '<span class="chip">'+esc(k.s)+'</span>'}).join(" ");
   var cards="";if(gb&&!src.nocards){var seen={};ro.forEach(function(ri){if(seen[ri])return;seen[ri]=1;cards+='<div class="pcard"><em>'+esc(T.gbCardT)+' · Professor Nul</em><b>'+esc(D.ROOMS[ri])+'</b><span class="pc">'+roomCode(seed,ri)+'</span><small>Typ deze code in het spel als je team hier is.</small></div>'})}
   var teams="";for(var t=1;t<=8;t++)teams+='<tr><td>'+T.leadTeam+' '+t+'</td><td></td><td></td></tr>';
   sheet('<div class="lead"><div class="eyebrow">'+esc(T.leadH)+' · '+esc(T.leadCode)+' '+esc(code)+'</div><h2>Professor Nul en de verdwenen cijfers</h2><p class="note">'+esc(T.leadT)+'</p><p class="note">'+esc(D.LEADNOTE)+'</p>'+
-    '<div class="chips"><span class="chip">'+esc(T.lvl[age])+'</span><span class="chip">'+(md==="bso"?"BSO-modus":"Schoolmodus")+'</span><span class="chip">'+slots.length+' stations</span><span class="chip">'+(gb?"in het gebouw":"buiten")+'</span></div>'+
+    '<div class="chips"><span class="chip">'+esc(T.lvl[lv])+'</span><span class="chip">'+(md==="bso"?"BSO-modus":"Schoolmodus")+'</span><span class="chip">'+slots.length+' stations</span><span class="chip">'+(gb?"in het gebouw":"buiten")+'</span></div>'+
     '<h3>Lesbrief · vooraf (10 min)</h3><ol class="ol small">'+LES.intro.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ol><p class="small"><b>Leerdoelen:</b> '+esc(LES.doelen)+'</p>'+
     '<h3>De getallenkluis (de oplossing van de finale, van klein naar groot)</h3><div class="chips tl">'+tl+'</div>'+
     '<h3>Het verhaal (voorlezen)</h3><p class="small">'+fill(age===0?D.OPEN0[md]:D.OPEN[md],{N:T.nw[slots.length]||slots.length})+'</p>'+

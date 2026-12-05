@@ -16,7 +16,10 @@ var COL=["#f5b800","#3a9be6","#7a5cd6"],WORD=D.WORD;
 var ZBY={};D.Z.forEach(function(z){ZBY[z.id]=z});
 function RR(){return G&&G.R||R0}
 function NN(){return G&&G.c&&G.c.slots?G.c.slots.length:LENN[LEN]}
-function ageI(){return Math.max(0,Math.min(2,+(G&&G.age!=null?G.age:AGE)||0))}
+/* niveaus: 3 = kleuters, 4 = groep 3, 0 = groep 4, 1 = groep 5–6, 2 = groep 7–8. ageI() = de inhoud (kleuters en groep 3 bouwen op niveau 0), lvI() = het gekozen niveau. */
+function lvI(){var a=+(G&&G.age!=null?G.age:AGE)||0;return a>=0&&a<=4?a:0}
+function ageI(){var a=lvI();return a>2?0:a}
+function yng(){return !!(MW.Speel&&MW.Speel.young(lvI())&&MW.Speel.has(ID,L,lvI()))}
 function modus(){return (G&&G.modus)||MODUS}
 function locked(){return !D.FREE&&MW.pro.locked(ID)}
 function cap(s){return s.replace(/^./,function(m){return m.toUpperCase()})}
@@ -52,7 +55,7 @@ function genCase(seed,N){var r=rngOf(seed),cats=["kijk","taal","verkeer","plek"]
   var slots=ids.map(function(id,i){var s={z:id};if(lp.indexOf(i)>=0){s.letter=letters[li++]}else{var d=1+Math.floor(r()*9);if(d===prev)d=d%9+1;prev=d;s.digit=d;digits.push(d)}return s});
   return{slots:slots,digits:digits}}
 function makeCode(seed,mode,len,age,modus){return"KL"+(len==="kort"?"V":len==="lang"?"L":"N")+(mode==="in"?(INK.kind==="tap"?"Z":"B"):mode==="map"||mode==="demo"?"K":"S")+(+age+1)+(modus==="bso"?"B":"S")+seed.toString(36).toUpperCase()}
-function parseCode(v){var c=MW.norm(v);var m=/^KL([VNL])([KSBZ])([123])([SB])([0-9A-Z]{1,8})$/.exec(c);if(!m)return null;var seed=parseInt(m[5],36);if(!(seed>=0)||seed>4294967295)return null;
+function parseCode(v){var c=MW.norm(v);var m=/^KL([VNL])([KSBZ])([1-5])([SB])([0-9A-Z]{1,8})$/.exec(c);if(!m)return null;var seed=parseInt(m[5],36);if(!(seed>=0)||seed>4294967295)return null;
   return{len:m[1]==="V"?"kort":m[1]==="L"?"lang":"normaal",mode:m[2]==="Z"?"bank":m[2]==="B"?"in":m[2]==="K"?"map":"street",age:String(+m[3]-1),modus:m[4]==="B"?"bso":"school",seed:seed}}
 function fixG(g){if(!g||!g.c||!g.c.slots)return null;if(!g.R)g.R=LENR[g.len]||R0;if(!Array.isArray(g.ph))g.ph=[];if(!Array.isArray(g.order))g.order=[];if(!g.hints)g.hints={};if(!g.obs)g.obs={};return g}
 function done(){return G.ph.filter(Boolean).length}
@@ -157,8 +160,8 @@ function build(seed,mode,pois,ways,origin,daily,len,virt){len=LENN[len]?len:"nor
   brief()}
 function brief(){
   $("#bfNo").textContent=(G.mode==="demo"?T.demoCase:"");
-  $("#bfOpen").innerHTML=imgOf("briefje")+bubble(fill(D.OPEN[modus()],{N:T.nw[NN()]||NN()}),D.TIK,"big")+
-    '<div class="chips"><span class="chip">'+esc(T.lvl[ageI()])+'</span><span class="chip">'+(modus()==="bso"?"After-school mode":"School mode")+'</span><span class="chip">'+NN()+' places</span></div>';
+  $("#bfOpen").innerHTML=imgOf("briefje")+bubble(fill(storyK("open",D.OPEN[modus()]),{N:T.nw[NN()]||NN()}),D.TIK,"big")+
+    '<div class="chips"><span class="chip">'+esc(T.lvl[lvI()])+'</span><span class="chip">'+(modus()==="bso"?"After-school mode":"School mode")+'</span><span class="chip">'+NN()+' places</span></div>';
   $("#bfTip").innerHTML=MW.codeBox(L,G.code,"zaak");MW.bindCodeBox($("#bfTip"),L);
   show("brief")}
 $("#bGo").onclick=function(){if(!G.t0){G.t0=Date.now();if(G.mode==="map"||G.mode==="street")MW.pro.setFree(ID)}save();hush();enter()};
@@ -215,9 +218,18 @@ $("#mNote").onclick=noteSheet;$("#mAcc").onclick=toFinale;$("#bNote").onclick=no
 
 /* ---------- een zaak: verhaal → (beweegopdracht) → vraag → letter of cijfer ---------- */
 function puzzleOf(s){var z=ZBY[s.z],p=z.lvl[ageI()];return p}
+/* kleuters en groep 3: doe-opdracht + spelletjes (shared/speel.js), geen leeswerk */
+function youngSheet(i,spot,s,z){var n=done()+1;
+  sheet('<div class="eyebrow">'+esc(fill(T.task,{i:n,n:NN()}))+'</div>'+imgOf("st-"+z.id)+'<h2 class="sp-h">'+esc(z.title)+'</h2><div id="pz"></div><button type="button" class="btn ghost dk" id="shX">'+T.back+'</button>',true);
+  $("#shX").onclick=function(){G.force=null;closeSheet()};hush();
+  MW.Speel.station({subj:ID,id:z.cat,key:z.id,lv:lvI(),lang:L,seed:G.seed,box:$("#pz"),voice:VOICE,beep:beep,buzz:buzz,ico:"🔎",title:z.title,done:function(st){G.yst=G.yst||{};G.yst[s.z]=st;save();award()}})}
+function youngFinale(){sheet('<div class="eyebrow">'+esc(T.finH)+'</div><div id="pzf"></div><button type="button" class="btn ghost dk" id="shX">'+T.back+'</button>',true);$("#shX").onclick=closeSheet;hush();
+  MW.Speel.finale({keys:G.c.slots.map(function(sl){return String(sl.letter||sl.digit||"")}),lv:lvI(),lang:L,box:$("#pzf"),beep:beep,buzz:buzz,done:function(){G.word=1;G.lock=1;save();revealSheet()}})}
+function storyK(w,def){var y=yng()&&MW.Speel.story(ID,L,w);return y||def}
 function taskSheet(i,spot){walkTo=null;
   if(G.mode==="demo"&&!G.ph[i]&&done()>=(window.MMTrial?MMTrial.max:2)&&window.MMTrial&&locked()){var _GK=GK;return MMTrial.end({buy:proSheet,home:function(){leavePlay();try{localStorage.removeItem(_GK)}catch(e){}}})}
   var s=G.c.slots[i],z=ZBY[s.z],p=puzzleOf(s),n=done()+1,md=modus(),sch=md==="school";cur={i:i,spot:spot||null};
+  if(yng())return youngSheet(i,spot,s,z);
   var head='<div class="eyebrow">'+esc(fill(T.task,{i:n,n:NN()}))+' · '+esc(T.kinds[z.cat])+(spot?' · '+esc(spot.name):'')+'</div>'+imgOf("st-"+z.id)+'<h2>'+esc(z.title)+'</h2>'+
     (sch?'<div class="chips">'+z.goal.map(function(g){return '<span class="chip g">'+esc(g)+'</span>'}).join("")+'</div>':'')+
     bubble(z.story[md],sch?D.NOOR:D.TIK,"",sch?NOORAV:TIKAV)+
@@ -248,11 +260,14 @@ function renderQ(s,p,box){var h='<p class="q">'+esc(p.q)+'</p>';
   if(p.kind==="choice")$$("#ch button").forEach(function(b){b.onclick=function(){var k=+b.dataset.i;if(k===p.a){b.classList.add("ok");setTimeout(accept,350)}else{b.classList.add("no");b.disabled=true;wrong(s,p)}}});
   if(p.kind==="photo"){$("#bPhoto").onclick=function(){$("#file").value="";$("#file").click()};var ok=$("#bPhotoOk");if(ok)ok.onclick=accept}}
 $("#file").addEventListener("change",function(){var f=this.files&&this.files[0];if(!f||!cur)return;var img=new Image(),url=URL.createObjectURL(f);img.onload=function(){var mx=900,sc=Math.min(1,mx/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext("2d").drawImage(img,0,0,c.width,c.height);G.photo=c.toDataURL("image/jpeg",.7);URL.revokeObjectURL(url);save();var s=G.c.slots[cur.i];renderQ(s,puzzleOf(s),$("#pz"));toast("Lovely clock!")};img.src=url});
-function accept(){var i=cur.i,s=G.c.slots[i],z=ZBY[s.z];if(G.ph[i])return;G.ph[i]=1;G.order.push(i);if(cur.spot){cur.spot.done=true;cur.spot.doneAt=Date.now()}G.force=null;if(G.mode!=="map"&&G.mode!=="demo")G.i=i+1;save();buzz([40,30,80]);beep(520,.15);setTimeout(function(){beep(780,.2)},130);
+function accept(){var s=G.c.slots[cur.i],z=ZBY[s.z];
+  if(!G.ph[cur.i]&&MW.Speel&&!MW.Speel.young(lvI())&&MW.Speel.has(ID,L,lvI()))return MW.Speel.extra({subj:ID,id:z.cat,key:z.id,lv:lvI(),lang:L,seed:G.seed,box:$("#pz"),voice:VOICE,beep:beep,buzz:buzz,done:function(){award()}});
+  award()}
+function award(){var i=cur.i,s=G.c.slots[i],z=ZBY[s.z];if(G.ph[i])return;G.ph[i]=1;G.order.push(i);if(cur.spot){cur.spot.done=true;cur.spot.doneAt=Date.now()}G.force=null;if(G.mode!=="map"&&G.mode!=="demo")G.i=i+1;save();buzz([40,30,80]);beep(520,.15);setTimeout(function(){beep(780,.2)},130);
   var N=NN(),n=done(),last=n>=N,cliff=last?D.CLIFFLAST:D.CLIFF[(n-1+(G.seed%5))%D.CLIFF.length];
   sheet('<div class="eyebrow">'+esc(fill(T.clue,{n:n,t:N}))+'</div><div class="reward"><div class="big">🎉</div><p>'+esc(s.letter?T.letterGet:T.digitGet)+'</p><div class="ltr'+(s.digit?" dg":"")+'">'+(s.letter||s.digit)+'</div><div class="tiles">'+tilesHTML()+'</div></div>'+
-    bubble(cliff,D.TIK)+'<button type="button" class="btn" id="bNext">'+(last?T.finH:T.next)+'</button>',true);
-  say((s.letter?T.letterGet+" "+s.letter:T.digitGet+" "+s.digit)+". "+cliff);
+    (yng()?MW.Speel.stars((G.yst||{})[s.z]||3):bubble(cliff,D.TIK))+'<button type="button" class="btn" id="bNext">'+(last?T.finH:T.next)+'</button>',true);
+  if(yng()){hush();MW.Speel.speak(s.letter?T.letterGet+" "+s.letter:T.digitGet+" "+s.digit,L)}else say((s.letter?T.letterGet+" "+s.letter:T.digitGet+" "+s.digit)+". "+cliff);
   $("#bNext").onclick=function(){closeSheet();sel=null;cur=null;if(G.mode==="map"||G.mode==="demo"||G.mode==="in")chip();else render();if(last)toFinale()}}
 
 /* ---------- speurboekje, menu ---------- */
@@ -265,7 +280,7 @@ function menuSheet(){var onMap=G&&(G.mode==="map"||G.mode==="in");sheet('<h2>'+T
   $("#sheetBody").onclick=function(e){var i=e.target.id;if(i==="mBack")closeSheet();else if(i==="mNoMap"){closeSheet();dropMap()}else if(i==="mLead")leadSheet();else if(i==="mHome"){closeSheet();leavePlay();toast(T.saved)}else if(i==="mWipe")confirmSheet(T.wipeQ,T.wipeT,T.wipeY,wipeGame)}}
 
 /* ---------- finale: het woord, het hangslot, de onthulling ---------- */
-function toFinale(){if(!G)return;if(done()<NN()){toast(fill(T.finNot,{n:NN()-done()}));return noteSheet()}if(G.word)return lockSheet();wordSheet()}
+function toFinale(){if(!G)return;if(done()<NN()){toast(fill(T.finNot,{n:NN()-done()}));return noteSheet()}if(yng()&&!G.lock)return youngFinale();if(G.word)return lockSheet();wordSheet()}
 function wordSheet(){var ls=letters();if(!G.shuf){var r=rngOf(G.seed^0x5a5a);G.shuf=shuffle(ls,r).join("");if(G.shuf===WORD)G.shuf=ls.slice(1).concat(ls[0]).join("");save()}
   sheet('<div class="eyebrow">'+esc(T.finH)+'</div><h2>'+esc(T.finH)+'</h2><div class="ltrbig">'+G.shuf.split("").map(function(c){return "<i>"+c+"</i>"}).join("")+'</div><p class="q">'+esc(T.finT)+'</p><input class="inp code" id="fIn" maxlength="12" autocomplete="off" autocapitalize="characters" placeholder="??????"><div id="fb"></div><button type="button" class="btn" id="bFin">'+T.finGo+'</button><button type="button" class="btn ghost dk sm" id="fHint">'+T.hintBtn+'</button><button type="button" class="btn ghost dk" id="shX">'+T.back+'</button>',true);
   $("#shX").onclick=closeSheet;say(T.finT);
@@ -279,16 +294,16 @@ function lockSheet(){var dg=digitSeq(),N=dg.length;if(!N||G.lock){return revealS
     else{pos=0;G.wrong++;save();buzz(140);beep(180,.25);$("#vMsg").textContent=T.lockBad;paint()}};
   $("#shX").onclick=closeSheet}
 function revealSheet(){G.tEnd=G.tEnd||Date.now();save();var md=modus();
-  sheet('<div class="eyebrow">'+esc(T.won)+'</div><h2>The clock is found</h2>'+imgOf("onthulling")+'<div class="msg">'+(md==="bso"?TIKAV:NOORAV)+'<div class="bub"><em>In the cellar</em>'+D.REVEAL[md]+'</div></div><button type="button" class="btn" id="bWin">'+T.next+'</button>',true);
-  say(D.REVEAL[md]);$("#bWin").onclick=win}
+  sheet('<div class="eyebrow">'+esc(T.won)+'</div><h2>The clock is found</h2>'+imgOf("onthulling")+'<div class="msg">'+(md==="bso"?TIKAV:NOORAV)+'<div class="bub"><em>In the cellar</em>'+storyK("reveal",D.REVEAL[md])+'</div></div><button type="button" class="btn" id="bWin">'+T.next+'</button>',true);
+  say(storyK("reveal",D.REVEAL[md]));$("#bWin").onclick=win}
 
 /* ---------- gewonnen ---------- */
 var RES=null;
 function win(){var min=((G.tEnd||Date.now())-G.t0)/60000,nh=Object.keys(G.hints).length,stars=nh===0?3:nh<=2?2:1,xp=100+stars*50;
   var a=MW.profile.award({game:ID,xp:xp,stars:stars,gps:G.mode==="map",min:min,km:G.dist/1000,title:"The Missing School Clock",code:G.code});
   Wk.stopWatch();buzz([100,50,100,50,300]);
-  RES={code:G.code,stars:stars,min:Math.round(min),secs:Math.round(((G.tEnd||Date.now())-G.t0)/1000),team:NAME,photo:G.photo,wrong:G.wrong,hints:nh,age:ageI(),modus:modus(),N:NN(),slots:G.c.slots.slice(),digits:G.c.digits.slice()};
-  LS.set("ss_kl_last",{code:RES.code,stars:stars,min:RES.min,team:NAME,secs:RES.secs,N:RES.N,age:RES.age,modus:RES.modus,slots:RES.slots,digits:RES.digits});
+  RES={code:G.code,stars:stars,min:Math.round(min),secs:Math.round(((G.tEnd||Date.now())-G.t0)/1000),team:NAME,photo:G.photo,wrong:G.wrong,hints:nh,age:ageI(),lv:lvI(),modus:modus(),N:NN(),slots:G.c.slots.slice(),digits:G.c.digits.slice()};
+  LS.set("ss_kl_last",{code:RES.code,stars:stars,min:RES.min,team:NAME,secs:RES.secs,N:RES.N,age:RES.age,lv:RES.lv,modus:RES.modus,slots:RES.slots,digits:RES.digits});
   winBack()}
 function winBack(){var r=RES;sheet('<div class="eyebrow">'+T.won+' · '+esc(r.code)+'</div><div class="stars">'+"★".repeat(r.stars)+"☆".repeat(3-r.stars)+'</div><h2>'+esc(r.team||"Detective team")+'</h2>'+
     '<div class="tags"><i>'+r.min+' min</i><i>'+r.N+' cases</i><i>'+(r.hints?r.hints+" hint"+(r.hints>1?"s":""):"no hints")+'</i></div>'+(r.stars<3?'<p class="note">'+T.missed1+'</p>':'')+
@@ -317,7 +332,7 @@ function drawDiploma(cv,r){var g=cv.getContext("2d"),W2=cv.width,H=cv.height;
   g.fillStyle="#1b2550";fitText(g,r.team||"the detective team",W2/2,740,W2-260,74,"700 {s} Fredoka,sans-serif");
   g.fillStyle="#1b2550";g.font="700 40px Fredoka,sans-serif";g.fillText("The Mystery of the Missing School Clock",W2/2,860);
   g.fillStyle="#39436a";g.font="500 32px Nunito,sans-serif";g.fillText("solved in "+r.min+" minutes · "+r.N+" cases · "+(r.hints?r.hints+" hint"+(r.hints>1?"s":""):"no hints"),W2/2,920);
-  g.fillText("level "+T.lvl[r.age]+" · "+(r.modus==="bso"?"after-school":"school")+" · case "+r.code,W2/2,970);
+  g.fillText("level "+T.lvl[r.lv!=null?r.lv:r.age]+" · "+(r.modus==="bso"?"after-school":"school")+" · case "+r.code,W2/2,970);
   g.fillStyle="#f5b800";g.font="700 70px Fredoka,sans-serif";g.fillText("★".repeat(r.stars)+"☆".repeat(3-r.stars),W2/2,1070);
   var d=new Date();g.fillStyle="#39436a";g.font="500 30px Nunito,sans-serif";g.fillText(d.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}),W2/2,1140);
   g.fillStyle="#e0584f";g.font="400 52px 'Permanent Marker',cursive";g.save();g.translate(W2/2,1300);g.rotate(-.03);g.fillText(r.modus==="bso"?"Mr Tik, caretaker":"Miss Noor and Mr Tik",0,0);g.restore();
@@ -329,12 +344,12 @@ function drawDiploma(cv,r){var g=cv.getContext("2d"),W2=cv.width,H=cv.height;
 function answerOf(p){if(p.kind==="choice")return p.c[p.a];if(p.kind==="text")return p.a[0].toUpperCase();if(p.kind==="photo")return "take the photo";
   if(p.kind==="count"||p.kind==="word"){var ex=p.kind==="count"?7:"Kerkstraat",d=p.fn(ex);return "depends on what they enter. Example for "+ex+": "+(d.kind==="choice"||d.c?d.c[d.a]:d.a[0])}return "–"}
 function leadSheet(back){if(typeof back!=="function")back=null;var src=G||LS.get("ss_kl_last",null);if(!src||!(src.c||src.slots)){toast("Start a case first; the sheet belongs to a case code.");return}
-  var slots=src.c?src.c.slots:src.slots,digits=src.c?src.c.digits:src.digits,age=Math.max(0,Math.min(2,+(src.age||0))),md=src.modus||"school",code=src.code;
-  var rows=slots.map(function(s,i){var z=ZBY[s.z],p=z.lvl[age],q=p.kind==="count"||p.kind==="word"?p.pre+" → follow-up question with their number/word":p.q;
+  var slots=src.c?src.c.slots:src.slots,digits=src.c?src.c.digits:src.digits,lv=+(src.lv!=null?src.lv:src.age)||0,age=lv>2?0:Math.max(0,Math.min(2,lv)),md=src.modus||"school",code=src.code;
+  var rows=slots.map(function(s,i){if(MW.Speel&&MW.Speel.young(lv)&&MW.Speel.has(ID,L,lv)){var z0=ZBY[s.z];return '<li><b>'+esc(z0.title)+'</b><br>'+MW.Speel.lead(ID,z0.cat,z0.id,lv,L,src.seed)+' · <b>'+(s.letter||s.digit)+'</b></li>'}var z=ZBY[s.z],p=z.lvl[age],q=p.kind==="count"||p.kind==="word"?p.pre+" → follow-up question with their number/word":p.q;
     return '<li><b>'+esc(z.title)+'</b> <small>('+esc(T.kinds[z.cat])+(G&&G.st&&G.st[i]&&G.mode!=="street"?" · "+esc(G.st[i].name):"")+')</small><br>'+esc(q)+'<br>Answer: <b>'+esc(answerOf(p))+'</b> · '+(s.letter?'letter <b>'+s.letter+'</b>':'digit <b>'+s.digit+'</b>')+'<br><small>Hint: '+esc(p.hint)+'</small></li>'}).join("");
   var teams="";for(var t=1;t<=8;t++)teams+='<tr><td>'+T.leadTeam+' '+t+'</td><td></td><td></td></tr>';
   sheet('<div class="lead"><div class="eyebrow">'+esc(T.leadH)+' · '+esc(T.leadCode)+' '+esc(code)+'</div><h2>The Mystery of the Missing School Clock</h2><p class="note">'+esc(T.leadT)+'</p><p class="note">'+esc(D.LEADNOTE)+'</p>'+
-    '<div class="chips"><span class="chip">'+esc(T.lvl[age])+'</span><span class="chip">'+(md==="bso"?"After-school mode":"School mode")+'</span><span class="chip">'+slots.length+' cases</span></div>'+
+    '<div class="chips"><span class="chip">'+esc(T.lvl[lv])+'</span><span class="chip">'+(md==="bso"?"After-school mode":"School mode")+'</span><span class="chip">'+slots.length+' cases</span></div>'+
     '<h3>The story (read aloud)</h3><p class="small">'+fill(D.OPEN[md],{N:T.nw[slots.length]||slots.length})+'</p>'+
     '<h3>The cases, in order</h3><ol class="ol small">'+rows+'</ol>'+
     '<h3>The solution</h3><p class="small">The place: <b>'+WORD+'</b>.'+(digits.length?' The padlock: the digits <b>'+digits.join(", ")+'</b>, to be keyed in in the order the team found them (shown in their notebook; without a map that is the order of the cases above).':'')+' Then the reveal: '+(md==="bso"?"Mr Tik":"Miss Noor Timmers and Mr Tik")+' took the clock down to the cellar to paint a new clock face on it with all the children.</p>'+
