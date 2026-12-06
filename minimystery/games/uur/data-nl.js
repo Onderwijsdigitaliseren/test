@@ -8,11 +8,11 @@ var Y=new Date().getFullYear();
 var T={
   today:"Start de zaak van vandaag",extra:"Extra zaak",voice:"Voorlezen",voiceOn:"Voorlezen staat aan",voiceOff:"Voorlezen staat uit",
   start:"Open het tijdstation",next:"Verder ▸",back:"Terug",close:"Sluiten",cancel:"Annuleren",ok:"Controleer ▸",listen:"Voorlezen",
-  loc:"Waar zijn jullie? De telefoon vraagt om je locatie.",pois:"Juf Noor zoekt rekenstations in de buurt…",nomap:"De kaartdienst is druk. We spelen op een getekende plattegrond.",
+  loc:"Waar zijn jullie? De telefoon vraagt om je locatie.",pois:"Juf Noor zoekt klokstations in de buurt…",nomap:"De kaartdienst is druk. We spelen op een getekende plattegrond.",
   noGps:"Deze telefoon heeft geen gps.",denied:"De locatie staat uit. Zet hem aan in de instellingen, of speel zonder kaart.",fail:"Dat lukte niet",
   corner:"Hoek",task:"Station {i} van {n}",clue:"Tijdsleutel {n} van {t}",
   near:"Volgend station op {d} m",warm:"Warm! Nog {d} m",hot:"Heet! Hier staat een station",radarAll:"Alle tijdsleutels! Naar de grote klok.",
-  here:"Hier is een rekenstation",look:"Open het station",walk:"Loop erheen",gps:"We staan er echt (gps twijfelt)",
+  here:"Hier is een klokstation",look:"Open het station",walk:"Loop erheen",gps:"We staan er echt (gps twijfelt)",
   notebook:"Tijdboekje",nbK:"Tijdsleutels",nbM:"Jullie metingen",nbNone:"Nog niets gevonden. Loop naar het eerste station.",
   menu:"Menu",mBack:"Terug naar de zaak",mHome:"Pauze, later verder",mWipe:"Deze zaak wissen",mLead:"Begeleidersblad",saved:"Opgeslagen. Je kunt later verdergaan.",
   wipe:"Wissen",wipeY:"Deze zaak wissen",wipeAll:"Alles wissen (ook het archief)",wipeQ:"Zaak wissen?",wipeT:"De voortgang is dan weg.",allQ:"Alles wissen?",allT:"Zaak, archief en instellingen worden gewist.",allY:"Ja, alles wissen",wiped:"Gewist",

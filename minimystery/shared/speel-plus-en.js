@@ -145,4 +145,56 @@ x5:{oversteken:ST,stoplicht:STL,zebra:STZ,_:[MAG,VORM,AF,vang(W.fvq,W.fvG,W.fvB)
 x7:{_:[kies(W.exam),MAG,mem(W.snel,{q:W.snelq}),rij(W.lsq,W.ls,{loose:1}),STL,VORM,som("keer10",{max:9,by:[60],q:W.keer60})]}
 };
 })();
+
+/* ================= KAART EN KOMPAS – Kapitein Kompas en de verloren kaart (subj ko) ================= */
+(function(){
+var W={open:"RIP! Captain Compass's treasure map is torn and has blown away. Can you find the way? Help him!",reveal:"The map is whole again! You know it: north, east, south, west. You will never get lost again!",
+ d:["Point with your arm: in front, behind, left and right!","Make a big sun with your arms. Let it rise and set!","Wave your left hand. And now your right hand!","Fly like a bird and look down. What do you see?","Find something blue and something green. Point at it!","Jump from square to square, like hopscotch!","Make yourself very small. And now very big!","Take ten big steps and count out loud!","Walk to the door or the tree and back again. Same way!","Spin round like a compass needle and point one way!","Make waves with your arms: that's the sea!","Make a big round globe with your arms!","Point diagonally forwards. And diagonally backwards!","Look through your telescope like a pirate. Where is the treasure?"],
+ lr:[["Tap left!","⬅️ left*","➡️ right"],["Tap right!","➡️ right*","⬅️ left"],["Which arrow points up?","⬆️ up*","⬇️ down"],["Which arrow points down?","⬇️ down*","⬆️ up"],["Which arrow points left?","⬅️ left*","➡️ right"],["Which arrow points right?","➡️ right*","⬅️ left"]],
+ zon:[["When does the sun rise?","🌅 in the morning*","🌙 at night"],["What do you see at night?","🌙 the moon*","☀️ the sun"],["What does the sun make when you stand in front of it?","👤 a shadow*","🌧️ rain"],["When does the sun set?","🌇 in the evening*","🌅 in the morning"],["What gives us light in the daytime?","☀️ the sun*","⭐ a faraway star"]],
+ boven:[["Who sees the world from above?","🐦 bird*","🐛 worm","🐟 fish"],["What does a ball look like from above?","⚪ circle*","⬜ square","🔺 triangle"],["What does a box look like from above?","⬜ square*","⚪ circle","⭐ star"],["What do you draw a plan with?","✏️ pencil*","🥄 spoon","🧦 sock"],["What is on a plan?","🏠 houses and roads*","🎵 songs","🍎 fruit"]],
+ leg:[["🟦","water"],["🟩","grass and woods"],["🅿️","parking"],["⛪","church"],["🚉","station"],["🏥","hospital"]],legq:"Find the sign and what it means.",
+ kq:"Blue or green on the map?",kA:"🟦 blue",kB:"🟩 green",kIt:["🌊 sea","🏞️ lake","💧 ditch","🛶 river","🏊 swimming pool","🌳 wood!","🌱 grass!","🌲 park!","🍀 meadow!","🌿 garden!"],
+ verq:"From near to far away.",ver:["👃 your nose","🚪 the door","🌙 the moon"],
+ ned:[["What is there a lot of in the Netherlands?","💧 water*","🏔️ high mountains"],["What keeps the water out?","🧱 a dyke*","🧺 a basket"],["What turns in the wind?","🌬️ a windmill*","🪨 a stone"],["Which sea is the Netherlands on?","🌊 North Sea*","🏝️ South Sea"],["Which flower belongs to the Netherlands?","🌷 tulip*","🌵 cactus"]],
+ wq:"Land or sea?",wA:"⛰️ land",wB:"🌊 sea",wIt:["🏠 house","🌳 tree","🐄 cow","🚗 car","🦒 giraffe","🐋 whale!","🐙 octopus!","🚢 ship!","🐬 dolphin!","🦈 shark!"],
+ mq:"Does it stick to a magnet?",mA:"🧲 yes",mB:"❌ no",mIt:["📎 paper clip","🔩 screw","🔑 iron key","🥄 steel spoon","🪛 screwdriver","📄 paper!","🪵 wood!","🧦 sock!","🍎 apple!","🥤 plastic cup!"],
+ sq:"Catch the treasure!",tegen:[["north","south"],["east","west"],["left","right"],["above","below"],["in front","behind"],["near","far"]],tegenq:"Find the opposite.",
+ pq:"Is it a good landmark?",pA:"👍 stays put",pB:"👋 moves away",pIt:["⛪ church","🌉 bridge","🌳 big tree","🗼 tower","🏫 school","🚗 car!","🐦 bird!","☁️ cloud!","🐈 cat!","🚲 bike!"],
+ stapq:"Finding the way: put in order.",stap:["🗺️ get the map","🧭 find north","🚶 start walking"],
+ vakjes:"squares",stappen:"steps",bq:"Catch everything that sails!",
+ sch5:[["Scale 1 : 100. 3 cm on the map is really…","3 metres*","30 metres","3 centimetres"],["Scale 1 : 100. 10 cm on the map is really…","10 metres*","1 metre","100 metres"],["What is a scale?","how much smaller the map is*","how old the map is","how much the map costs"],["Which map fits more land?","the world map*","the school plan","both the same"],["Scale 1 : 100. 1 metre in real life is on the map…","1 cm*","10 cm","1 mm"]],
+ prov:[["Groningen","Groningen"],["Friesland","Leeuwarden"],["Drenthe","Assen"],["Zeeland","Middelburg"],["Limburg","Maastricht"],["North Brabant","Den Bosch"]],provq:"Find the province and its capital.",
+ sch7:[["Scale 1 : 25,000. 4 cm on the map is…","1 km*","4 km","100 m"],["Scale 1 : 50,000. 1 cm on the map is…","500 m*","50 m","5 km"],["Scale 1 : 10,000. 5 cm on the map is…","500 m*","50 m","5 km"],["Scale 1 : 100,000. 3 cm on the map is…","3 km*","300 m","30 km"],["Which map shows the most detail?","1 : 10,000*","1 : 50,000","1 : 250,000"]],
+ grad:[["north","0°"],["east","90°"],["south","180°"],["west","270°"],["north-east","45°"],["south-west","225°"]],gradq:"Find the direction and the degrees.",
+ hoofd:[["Netherlands","Amsterdam"],["Belgium","Brussels"],["Germany","Berlin"],["France","Paris"],["Spain","Madrid"],["Italy","Rome"]],hoofdq:"Find the country and its capital.",
+ hq:"Northern or southern hemisphere?",hA:"⬆️ north",hB:"⬇️ south",hIt:["Netherlands","Canada","Japan","Norway","Egypt","Australia!","New Zealand!","Argentina!","South Africa!","Antarctica!"],keer100:"Scale 1 : 100. Centimetres on the map to centimetres in real life: times 100."};
+var K4=G("kompas",{d8:0,lab:1}),KB=G("kompas",{d8:0,lab:0}),K8=G("kompas",{d8:1,lab:1}),K8B=G("kompas",{d8:1,lab:0}),DRAAI=G("kompas",{draai:1,d8:0,lab:1}),
+ LOOP=G("kaart",{m:"loop"}),LOOP4=G("kaart",{m:"loop",n:4}),VAK=G("kaart",{m:"vak"}),VAK4=G("kaart",{m:"vak",n:4}),ROUTE=G("kaart",{m:"route"}),
+ LR=kies(W.lr,{keep:1,lab:true}),ZON=kies(W.zon,{lab:true}),BOVEN=kies(W.boven),LEG=mem(W.leg,{q:W.legq}),KLEUR=sort(W.kq,W.kA,W.kB,W.kIt),VER=rij(W.verq,W.ver,{n:3,r:1}),
+ NED=kies(W.ned,{lab:true}),WER=sort(W.wq,W.wA,W.wB,W.wIt),MAGN=sort(W.mq,W.mA,W.mB,W.mIt),SCHAT=vang(W.sq,["💰","💎","👑","🗝️"],["🪨","🍂","🥾","🦀"]),TEGEN=mem(W.tegen,{q:W.tegenq}),
+ PUNT=sort(W.pq,W.pA,W.pB,W.pIt),STAP=rij(W.stapq,W.stap,{n:3,r:1});
+D.ko={open:W.open,reveal:W.reveal,
+st:{
+windroos:{d:W.d[0],k:[K4,LOOP4],3:[K4,LOOP]},
+zon:{d:W.d[1],k:[ZON,pat(["🌅","☀️","🌇"])],3:[ZON,K4]},
+linksrechts:{d:W.d[2],k:[LR,LOOP4],3:[LR,LOOP]},
+plattegrond:{d:W.d[3],k:[BOVEN,LOOP4],3:[BOVEN,VAK4]},
+legenda:{d:W.d[4],k:[KLEUR,pat(["🟦","🟩","⬜"])],3:[LEG,KLEUR]},
+vakken:{d:W.d[5],k:[LOOP4,tel("🟩",W.vakjes,6)],3:[VAK4,LOOP]},
+schaal:{d:W.d[6],k:[VER,X({g:"meer",e:"🏠",max:6,e2:"🌳"})],3:[VER,som("plus",{max:10})]},
+stappen:{d:W.d[7],k:[tel("👣",W.stappen,6),LOOP4],3:[tel("👣",W.stappen,10,{grp:5}),som("plus",{max:10})]},
+route:{d:W.d[8],k:[LOOP4,PUNT],3:[LOOP,STAP]},
+kompas:{d:W.d[9],k:[K4,MAGN],3:[KB,MAGN]},
+nederland:{d:W.d[10],k:[NED,vang(W.bq,["⛵","🚢","🛶"],["🚗","🚲","🚌","✈️"])],3:[NED,LEG]},
+wereld:{d:W.d[11],k:[WER,pat(["🌍","🌊","⛰️"])],3:[WER,K4]},
+tussen:{d:W.d[12],k:[K4,LOOP4],3:[K8,LOOP]},
+schat:{d:W.d[13],k:[LOOP4,SCHAT],3:[LOOP,VAK4]}
+},
+plus:{k:[LOOP4,G("spoor"),K4],"3":[LOOP,KB,G("spoor",{of:[5]})]},
+x4:{windroos:KB,vakken:VAK,route:LOOP,schat:LOOP,_:[KB,VAK,LOOP,LEG,TEGEN,DRAAI,PUNT,STAP]},
+x5:{windroos:K8,vakken:VAK,route:ROUTE,schat:ROUTE,tussen:K8B,_:[K8,ROUTE,VAK,DRAAI,TEGEN,kies(W.sch5),mem(W.prov,{q:W.provq}),LEG]},
+x7:{_:[K8B,ROUTE,kies(W.sch7),mem(W.grad,{q:W.gradq}),mem(W.hoofd,{q:W.hoofdq}),sort(W.hq,W.hA,W.hB,W.hIt),som("keer10",{max:9,by:[100],q:W.keer100})]}
+};
+})();
 })();

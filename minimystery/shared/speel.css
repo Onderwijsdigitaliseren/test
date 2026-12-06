@@ -238,3 +238,29 @@
 .sp-cross button.go{grid-column:1/-1;background:#6bcb77;color:#fff!important;box-shadow:0 5px 0 #3f9f4c;font-size:23px}
 .sp-cross button.nx{outline:4px solid #ffb020}
 .sp-cross button:active{transform:translateY(3px)}
+
+/* ---------- kompasroos ---------- */
+.sp-rose{position:relative;width:100%;max-width:300px;aspect-ratio:1/1;margin:0 auto;border-radius:50%;background:radial-gradient(circle,#fff 55%,#e8f1ff);box-shadow:inset 0 0 0 6px #2b3a67,inset 0 0 0 12px #ffd45c}
+.sp-rose button{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:0;background:#4d96ff;color:#fff!important;font-size:24px;font-weight:700;box-shadow:0 4px 0 #2f6fd0}
+.sp-rose button.sm{width:50px;height:50px;margin:-25px 0 0 -25px;font-size:16px;background:#8fb8ff;box-shadow:0 3px 0 #5d8fe0}
+.sp-rose button[data-d="N"]{background:#ff6b6b;box-shadow:0 4px 0 #c94a4a}
+.sp-rose button.sp-ok{background:#6bcb77;box-shadow:0 4px 0 #3f9f4c}
+.sp-rose .ndl{position:absolute;left:50%;top:50%;width:14px;height:27%;border-radius:7px 7px 2px 2px;background:linear-gradient(#ff6b6b,#ff6b6b 70%,#2b3a67 70%);transform-origin:50% 100%;transform:translate(-50%,-100%) rotate(0deg);transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+/* ---------- plattegrond ---------- */
+.sp-map{position:relative;max-width:310px;margin:0 auto;padding:22px 0 0 0}
+.sp-map.ax{padding:44px 0 0 26px}
+.sp-map .nn{position:absolute;right:4px;top:0;font-size:15px;color:#ff6b6b}
+.sp-map .g{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;background:#b9d7a8;padding:3px;border-radius:12px}
+.sp-map.n4 .g{grid-template-columns:repeat(4,1fr)}
+.sp-map .g button{aspect-ratio:1/1;border:0;border-radius:8px;background:#e9f6dc;padding:0;font-size:26px}
+.sp-map .g button i{font-style:normal}
+.sp-map .g button.me{background:#fff3c4;box-shadow:inset 0 0 0 3px #ffb020}
+.sp-map .g button.tg{background:#ffe0e0}
+.sp-map .g button.sp-ok{background:#d9f5dd}
+.sp-map .cx{position:absolute;left:29px;right:3px;top:22px;display:flex}.sp-map .cx span{flex:1;text-align:center;font-weight:700}
+.sp-map .cy{position:absolute;left:0;top:47px;bottom:3px;width:24px;display:flex;flex-direction:column}.sp-map .cy span{flex:1;display:flex;align-items:center;justify-content:center;font-weight:700}
+.sp-dir{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:54px 54px;gap:6px;justify-content:center;margin-top:10px}
+.sp-dir button{border:0;border-radius:14px;background:#4d96ff;color:#fff!important;font-size:24px;font-weight:700;box-shadow:0 4px 0 #2f6fd0;line-height:1}
+.sp-dir button small{font-size:13px;margin-left:3px}
+.sp-dir button[data-d="N"]{grid-column:2;grid-row:1;background:#ff6b6b;box-shadow:0 4px 0 #c94a4a}
+.sp-dir button[data-d="W"]{grid-column:1;grid-row:2}.sp-dir button[data-d="S"]{grid-column:2;grid-row:2}.sp-dir button[data-d="E"]{grid-column:3;grid-row:2}

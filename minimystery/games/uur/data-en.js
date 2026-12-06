@@ -5,11 +5,11 @@ var Y=new Date().getFullYear();
 var T={
   today:"Start today's case",extra:"Extra case",voice:"Read aloud",voiceOn:"Reading aloud is on",voiceOff:"Reading aloud is off",
   start:"Open the time station",next:"Next ▸",back:"Back",close:"Close",cancel:"Cancel",ok:"Check ▸",listen:"Read aloud",
-  loc:"Where are you? The phone will ask for your location.",pois:"Miss Noor is looking for maths stations nearby…",nomap:"The map service is busy. We'll play on a drawn map.",
+  loc:"Where are you? The phone will ask for your location.",pois:"Miss Noor is looking for clock stations nearby…",nomap:"The map service is busy. We'll play on a drawn map.",
   noGps:"This phone has no GPS.",denied:"Location is turned off. Turn it on in the settings, or play without a map.",fail:"That didn't work",
   corner:"Corner",task:"Station {i} of {n}",clue:"Time key {n} of {t}",
   near:"Next station in {d} m",warm:"Warm! {d} m to go",hot:"Hot! There's a station here",radarAll:"All the time keys! Off to the big clock.",
-  here:"Here's a maths station",look:"Open the station",walk:"Walk there",gps:"We're really here (GPS isn't sure)",
+  here:"Here's a clock station",look:"Open the station",walk:"Walk there",gps:"We're really here (GPS isn't sure)",
   notebook:"Time notebook",nbK:"Time keys",nbM:"Your measurements",nbNone:"Nothing found yet. Walk to the first station.",
   menu:"Menu",mBack:"Back to the case",mHome:"Pause, carry on later",mWipe:"Delete this case",mLead:"Leader's sheet",saved:"Saved. You can carry on later.",
   wipe:"Delete",wipeY:"Delete this case",wipeAll:"Delete everything (archive too)",wipeQ:"Delete case?",wipeT:"Your progress will be lost.",allQ:"Delete everything?",allT:"The case, the archive and the settings will be deleted.",allY:"Yes, delete everything",wiped:"Deleted",

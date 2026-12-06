@@ -191,7 +191,7 @@ function render(){hud();while(G.i<NN()&&G.ph[G.i])G.i++;var i=G.i,box=$("#card")
       (G.nocards?'<button type="button" class="btn" id="bHere">'+esc(T.gbHere)+'</button>':'<p class="q">'+esc(T.gbCode)+'</p><input class="inp code" id="rc" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="000"><div id="fb"></div><button type="button" class="btn" id="bHere">'+T.ok+'</button>');
     var go=function(){if(!G.nocards){var v=($("#rc").value||"").replace(/\D/g,"");if(v!==String(roomCode(G.seed,G.roomOrder[i]))){G.wrong++;save();beep(180,.2);$("#fb").innerHTML='<div class="fb no">'+esc(T.gbBad)+'</div>';$("#rc").select();return}}buzz([60,40,60]);beep(660,.2);taskSheet(i)};
     $("#bHere").onclick=go;if($("#rc"))$("#rc").onkeydown=function(e){if(e.key==="Enter")go()};return}
-  box.innerHTML='<div class="pol empty"><div class="ph">'+m.ico+picTag("st-"+m.id,"phimg")+'</div><p class="cap">'+esc(fill(T.task,{i:i+1,n:N}))+'</p></div>'+bubble("Walk together to a new place nearby: a corner, a building, a pavement or a square. The next maths station is there: <b>"+esc(m.title)+"</b>.",D.NOOR)+'<button type="button" class="btn" id="bOpen">▶ '+T.start+'</button>';
+  box.innerHTML='<div class="pol empty"><div class="ph">'+m.ico+picTag("st-"+m.id,"phimg")+'</div><p class="cap">'+esc(fill(T.task,{i:i+1,n:N}))+'</p></div>'+bubble("Walk together to a new place nearby: a corner, a building, a pavement or a square. The next traffic station is there: <b>"+esc(m.title)+"</b>.",D.NOOR)+'<button type="button" class="btn" id="bOpen">▶ '+T.start+'</button>';
   $("#bOpen").onclick=function(){taskSheet(i)}}
 
 /* ---------- spelen met kaart ---------- */
@@ -325,13 +325,13 @@ function sortSheet(){if(yng())return youngFinale();var ks=G.c.slots.map(function
     else{pos=0;G.wrong++;save();b.classList.add("shake");buzz(140);beep(180,.25);$("#fb").innerHTML='<div class="fb no">'+esc(T.finBad)+'</div>';setTimeout(paint,350)}};
   $("#fHint").onclick=function(){G.hints.sort=1;save();this.disabled=true;$("#fb").innerHTML='<div class="fb hint">💡 '+esc(lv===0?T.finHint0:T.finHint)+' Next: '+esc(ks[pos].s)+'.</div>';say(lv===0?T.finHint0:T.finHint)}}
 function revealSheet(){G.tEnd=G.tEnd||Date.now();save();var md=modus();
-  sheet('<div class="eyebrow">'+esc(T.won)+'</div><h2>The numbers are back</h2>'+(picTag("kluis","erapic"))+'<div class="msg">'+(md==="bso"?TIKAV:NOORAV)+'<div class="bub"><em>At the vault</em>'+revealOf(md)+'</div></div><button type="button" class="btn" id="bWin">'+T.next+'</button>',true);
+  sheet('<div class="eyebrow">'+esc(T.won)+'</div><h2>The signs are back up</h2>'+(picTag("kluis","erapic"))+'<div class="msg">'+(md==="bso"?TIKAV:NOORAV)+'<div class="bub"><em>At the sign rack</em>'+revealOf(md)+'</div></div><button type="button" class="btn" id="bWin">'+T.next+'</button>',true);
   say(revealOf(md));$("#bWin").onclick=win}
 
 /* ---------- gewonnen ---------- */
 var RES=null;
 function win(){var min=((G.tEnd||Date.now())-G.t0)/60000,nh=Object.keys(G.hints).length,stars=nh===0?3:nh<=2?2:1,xp=100+stars*50;
-  var a=MW.profile.award({game:ID,xp:xp,stars:stars,gps:G.mode==="map",min:min,km:G.dist/1000,title:"Professor Zero and the Missing Numbers",code:G.code});
+  var a=MW.profile.award({game:ID,xp:xp,stars:stars,gps:G.mode==="map",min:min,km:G.dist/1000,title:"Zebra Zoe and the Blown-Away Signs",code:G.code});
   Wk.stopWatch();buzz([100,50,100,50,300]);
   var eras=G.c.slots.map(function(s){return s.key}).sort(function(a,b){return a.v-b.v}),sp=[];Object.keys(G.obs).forEach(function(k){if(MBY[k])sp.push({t:MBY[k].title,v:G.obs[k]})});
   RES={code:G.code,stars:stars,min:Math.round(min),secs:Math.round(((G.tEnd||Date.now())-G.t0)/1000),team:NAME,wrong:G.wrong,hints:nh,age:ageI(),lv:lvI(),modus:modus(),N:NN(),eras:eras,spoor:sp,slots:G.c.slots.slice(),mode:G.mode,rooms:G.rooms,roomOrder:G.roomOrder,nocards:G.nocards,seed:G.seed};
@@ -348,7 +348,7 @@ function a4Sheet(title,note,fname,drawFn,back){sheet('<h2>'+esc(title)+'</h2><p 
   var cv=$("#a4");drawFn(cv);$("#a4Dl").onclick=function(){var a=document.createElement("a");a.href=cv.toDataURL("image/png");a.download=fname+".png";document.body.appendChild(a);a.click();a.remove()};
   $("#a4Pr").onclick=function(){document.body.classList.add("printA4");window.print();setTimeout(function(){document.body.classList.remove("printA4")},500)};
   $("#shX").onclick=back||closeSheet;if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(cv.isConnected)drawFn(cv)})}
-function dipShow(){a4Sheet(T.dipH,T.dipNote,"diploma-rekenspeurder",function(cv){drawDiploma(cv,RES)},winBack)}
+function dipShow(){a4Sheet(T.dipH,T.dipNote,"road-safety-certificate",function(cv){drawDiploma(cv,RES)},winBack)}
 function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
 function fitText(g,t,x,y,maxW,size,font){g.font=font.replace("{s}",size+"px");while(g.measureText(t).width>maxW&&size>16){size-=2;g.font=font.replace("{s}",size+"px")}g.fillText(t,x,y)}
 function drawDiploma(cv,r){var g=cv.getContext("2d"),W2=cv.width,H=cv.height;
@@ -357,16 +357,16 @@ function drawDiploma(cv,r){var g=cv.getContext("2d"),W2=cv.width,H=cv.height;
   g.fillStyle="#2b1f4a";g.font="700 28px Fredoka,sans-serif";g.textAlign="center";g.textBaseline="middle";[["12",0,-72],["3",72,0],["6",0,72],["9",-72,0]].forEach(function(n){g.fillText(n[0],n[1],n[2])});g.textBaseline="alphabetic";
   g.strokeStyle="#7a5cd6";g.lineWidth=10;g.lineCap="round";g.beginPath();g.moveTo(0,0);g.lineTo(0,-64);g.stroke();g.strokeStyle="#e0584f";g.lineWidth=8;g.beginPath();g.moveTo(0,0);g.lineTo(48,24);g.stroke();g.fillStyle="#2b1f4a";g.beginPath();g.arc(0,0,9,0,7);g.fill();g.restore();
   g.textAlign="center";g.fillStyle="#7a5cd6";g.font="600 30px Fredoka,sans-serif";g.fillText("MINIMYSTERY EDUCATION",W2/2,160);
-  g.fillStyle="#2b1f4a";g.font="700 84px Fredoka,sans-serif";g.fillText("Maths Detective Certificate",W2/2,520);
+  g.fillStyle="#2b1f4a";g.font="700 84px Fredoka,sans-serif";g.fillText("Road Safety Certificate",W2/2,520);
   g.fillStyle="#39436a";g.font="500 34px Nunito,sans-serif";g.fillText("This certificate is awarded to",W2/2,600);
-  g.fillStyle="#2b1f4a";fitText(g,r.team||"the maths detectives",W2/2,690,W2-260,74,"700 {s} Fredoka,sans-serif");
-  g.fillStyle="#39436a";fitText(g,"who proved Professor Zero wrong: counted, measured, estimated and calculated. The number keys:",W2/2,760,W2-220,30,"500 {s} Nunito,sans-serif");
+  g.fillStyle="#2b1f4a";fitText(g,r.team||"the traffic detectives",W2/2,690,W2-260,74,"700 {s} Fredoka,sans-serif");
+  g.fillStyle="#39436a";fitText(g,"who helped Zebra Zoe: stop, look and only then go. The speed signs:",W2/2,760,W2-220,30,"500 {s} Nunito,sans-serif");
   /* de getalsleutels op volgorde */
   var n=r.eras.length,cols=Math.min(n,5),rows=Math.ceil(n/cols),bw=Math.min(190,(W2-160)/cols),y0=820;
   r.eras.forEach(function(k,j){var cx=W2/2-(cols*bw)/2+(j%cols)*bw+bw/2,cy=y0+Math.floor(j/cols)*120;g.fillStyle="#f5b800";rr(g,cx-bw/2+10,cy,bw-20,80,14);g.fill();g.strokeStyle="#2b1f4a";g.lineWidth=4;g.stroke();g.fillStyle="#2b1f4a";g.font="700 40px Fredoka,sans-serif";g.fillText(k.s,cx,cy+54)});
   var y0b=y0+rows*120;
   var yy=y0b+40;
-  g.fillStyle="#39436a";g.font="500 30px Nunito,sans-serif";g.fillText("vault cracked in "+r.min+" minutes · "+r.N+" maths stations · "+(r.hints?r.hints+" hint"+(r.hints>1?"s":""):"no hints")+(r.spoor.length?" · "+r.spoor.length+" real measurements":""),W2/2,yy);
+  g.fillStyle="#39436a";g.font="500 30px Nunito,sans-serif";g.fillText("signs back in "+r.min+" minutes · "+r.N+" traffic stations · "+(r.hints?r.hints+" hint"+(r.hints>1?"s":""):"no hints")+(r.spoor.length?" · "+r.spoor.length+" real measurements":""),W2/2,yy);
   g.fillText(T.lvl[r.lv!=null?r.lv:r.age]+" · "+(r.modus==="bso"?"after-school":"school")+" · case "+r.code,W2/2,yy+46);
   g.fillStyle="#f5b800";g.font="700 70px Fredoka,sans-serif";g.fillText("★".repeat(r.stars)+"☆".repeat(3-r.stars),W2/2,yy+140);
   var d=new Date();g.fillStyle="#39436a";g.font="500 30px Nunito,sans-serif";g.fillText(d.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}),W2/2,yy+200);
@@ -375,21 +375,21 @@ function drawDiploma(cv,r){var g=cv.getContext("2d"),W2=cv.width,H=cv.height;
   g.fillStyle="#9aa3c0";g.font="500 24px Nunito,sans-serif";g.fillText("minimystery.nl/en/education",W2/2,H-120)}
 
 /* ---------- begeleidersblad: verhaal, lesbrief, alle missies met antwoorden, plekkaartjes ---------- */
-function answerOf(p){if(p.kind==="choice")return typeof p.c[p.a]==="object"?p.c[p.a].e+" "+p.c[p.a].t:p.c[p.a];if(p.kind==="text")return p.a[0];if(p.kind==="count"||p.kind==="word"){var ex=p.kind==="count"?7:"Kerkstraat",d=p.fn(ex);return "continues with their own number. Example for "+ex+": \""+d.q+"\" → "+(d.c?(typeof d.c[d.a]==="object"?d.c[d.a].t:d.c[d.a]):d.a[0])}return "–"}
+function answerOf(p){if(p.kind==="choice")return typeof p.c[p.a]==="object"?p.c[p.a].e+" "+p.c[p.a].t:p.c[p.a];if(p.kind==="text")return p.a[0];if(p.kind==="count"||p.kind==="word"){var ex=p.kind==="count"?7:"Kerkstraat",d=p.fn(ex);return "continues with their own count. Example for "+ex+": \""+d.q+"\" → "+(d.c?(typeof d.c[d.a]==="object"?d.c[d.a].t:d.c[d.a]):d.a[0])}return "–"}
 function leadSheet(back){if(typeof back!=="function")back=null;var src=G||LS.get("ss_vk_last",null);if(!src||!(src.c||src.slots)){toast("Start a case first; the sheet belongs to a case code.");return}
   var slots=src.c?src.c.slots:src.slots,lv=+(src.lv!=null?src.lv:src.age)||0,age=lv>2?0:Math.max(0,Math.min(2,lv)),md=src.modus||"school",code=src.code,gb=src.mode==="gebouw",ro=src.roomOrder||[],seed=src.seed,LES=D.LES[age];
   var ct=G?clockTime():null;
   var rows=slots.map(function(s,i){if(MW.Speel&&MW.Speel.young(lv)&&MW.Speel.has(ID,L,lv)){var m0=MBY[s.m];return '<li><b>'+esc(m0.title||m0.era)+'</b><br>'+MW.Speel.lead(ID,s.m,s.m,lv,L,seed)+(s.key?' · 🗝️ <b>'+esc(s.key.s)+'</b>':'')+'</li>'}var m=MBY[s.m],p=m.lvl[age],act=m.act[gb?"in":"out"],ans=p.kind==="clock"?(ct?ct.h+":"+(ct.m<10?"0":"")+ct.m:"the time on the clock (fixed per case code)"):answerOf(p);
-    return '<li><b>'+esc(m.title)+'</b> <small>('+esc(m.dom)+(gb&&ro[i]!=null?" · "+esc(D.ROOMS[ro[i]])+(src.nocards?"":" · code "+roomCode(seed,ro[i])):G&&G.st&&G.st[i]&&G.mode==="map"?" · "+esc(G.st[i].name):"")+')</small><br><i>Measure:</i> '+esc(act)+'<br><i>Question:</i> '+esc(p.kind==="count"||p.kind==="word"?p.pre+" → follow-up question":p.kind==="clock"?T.clockQ[age]:p.q)+'<br>Answer: <b>'+esc(ans)+'</b> · number key <b>'+esc(s.key.s)+'</b><br><small>Hint: '+esc(p.hint)+' · Maths tip: '+esc(m.tip[age])+'</small>'+(MW.Meer?MW.Meer.lead(MW.Meer.steps(m,age),L):'')+(MW.Speel?MW.Speel.lead(ID,s.m,s.m,lv,L,seed):'')+'</li>'}).join("");
+    return '<li><b>'+esc(m.title)+'</b> <small>('+esc(m.dom)+(gb&&ro[i]!=null?" · "+esc(D.ROOMS[ro[i]])+(src.nocards?"":" · code "+roomCode(seed,ro[i])):G&&G.st&&G.st[i]&&G.mode==="map"?" · "+esc(G.st[i].name):"")+')</small><br><i>Measure:</i> '+esc(act)+'<br><i>Question:</i> '+esc(p.kind==="count"||p.kind==="word"?p.pre+" → follow-up question":p.kind==="clock"?T.clockQ[age]:p.q)+'<br>Answer: <b>'+esc(ans)+'</b> · speed sign <b>'+esc(s.key.s)+'</b><br><small>Hint: '+esc(p.hint)+' · Traffic tip: '+esc(m.tip[age])+'</small>'+(MW.Meer?MW.Meer.lead(MW.Meer.steps(m,age),L):'')+(MW.Speel?MW.Speel.lead(ID,s.m,s.m,lv,L,seed):'')+'</li>'}).join("");
   var tl=slots.map(function(s){return s.key}).sort(function(a,b){return a.v-b.v}).map(function(k){return '<span class="chip">'+esc(k.s)+'</span>'}).join(" ");
-  var cards="";if(gb&&!src.nocards){var seen={};ro.forEach(function(ri){if(seen[ri])return;seen[ri]=1;cards+='<div class="pcard"><em>'+esc(T.gbCardT)+' · Professor Zero</em><b>'+esc(D.ROOMS[ri])+'</b><span class="pc">'+roomCode(seed,ri)+'</span><small>Type this code in the game when your team is here.</small></div>'})}
+  var cards="";if(gb&&!src.nocards){var seen={};ro.forEach(function(ri){if(seen[ri])return;seen[ri]=1;cards+='<div class="pcard"><em>'+esc(T.gbCardT)+' · Zebra Zoe</em><b>'+esc(D.ROOMS[ri])+'</b><span class="pc">'+roomCode(seed,ri)+'</span><small>Type this code in the game when your team is here.</small></div>'})}
   var teams="";for(var t=1;t<=8;t++)teams+='<tr><td>'+T.leadTeam+' '+t+'</td><td></td><td></td></tr>';
-  sheet('<div class="lead"><div class="eyebrow">'+esc(T.leadH)+' · '+esc(T.leadCode)+' '+esc(code)+'</div><h2>Professor Zero and the Missing Numbers</h2><p class="note">'+esc(T.leadT)+'</p><p class="note">'+esc(D.LEADNOTE)+'</p>'+
+  sheet('<div class="lead"><div class="eyebrow">'+esc(T.leadH)+' · '+esc(T.leadCode)+' '+esc(code)+'</div><h2>Zebra Zoe and the Blown-Away Signs</h2><p class="note">'+esc(T.leadT)+'</p><p class="note">'+esc(D.LEADNOTE)+'</p>'+
     '<div class="chips"><span class="chip">'+esc(T.lvl[lv])+'</span><span class="chip">'+(md==="bso"?"After-school mode":"School mode")+'</span><span class="chip">'+slots.length+' stations</span><span class="chip">'+(gb?"in the building":"outdoors")+'</span></div>'+
     '<h3>Lesson plan · before (10 min)</h3><ol class="ol small">'+LES.intro.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ol><p class="small"><b>Learning goals:</b> '+esc(LES.doelen)+'</p>'+
-    '<h3>The number vault (the solution to the finale, from small to large)</h3><div class="chips tl">'+tl+'</div>'+
+    '<h3>The sign rack (the solution to the finale, from slow to fast)</h3><div class="chips tl">'+tl+'</div>'+
     '<h3>The story (read aloud)</h3><p class="small">'+fill(age===0?D.OPEN0[md]:D.OPEN[md],{N:T.nw[slots.length]||slots.length})+'</p>'+
-    '<h3>The maths stations, in the order of the game</h3><ol class="ol small">'+rows+'</ol>'+
+    '<h3>The traffic stations, in the order of the game</h3><ol class="ol small">'+rows+'</ol>'+
     '<h3>Lesson plan · follow-up (20 min)</h3><ol class="ol small">'+LES.na.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ol>'+
     '<h3>'+esc(T.leadTeams)+'</h3><table class="teams"><thead><tr><th>'+T.leadTeam+'</th><th>Team name</th><th>'+T.leadDone+'</th></tr></thead><tbody>'+teams+'</tbody></table>'+
     (cards?'<h3 class="pbreak">'+esc(T.gbCards)+'</h3><p class="small noprint">Cut them out and put them up at the places. The code belongs to this case code.</p><div class="pcards">'+cards+'</div>':'')+'</div>'+

@@ -152,4 +152,56 @@ x5:{oversteken:ST,stoplicht:STL,zebra:STZ,_:[MAG,VORM,AF,vang(W.fvq,W.fvG,W.fvB)
 x7:{_:[kies(W.exam),MAG,mem(W.snel,{q:W.snelq}),rij(W.lsq,W.ls,{loose:1}),STL,VORM,som("keer10",{max:9,by:[60],q:W.keer60})]}
 };
 })();
+
+/* ================= KAART EN KOMPAS – Kapitein Kompas en de verloren kaart (subj ko) ================= */
+(function(){
+var W={open:"RATS! De schatkaart van Kapitein Kompas is gescheurd en weggewaaid. Kunnen jullie de weg vinden? Help hem!",reveal:"De kaart is weer heel! Jullie weten het: noord, oost, zuid, west. Jullie verdwalen nooit meer!",
+ d:["Wijs met je arm: voor, achter, links en rechts!","Maak een grote zon met je armen. Laat hem opkomen en ondergaan!","Zwaai met je linkerhand. En nu met je rechterhand!","Vlieg als een vogel en kijk naar beneden. Wat zie je?","Zoek iets blauws en iets groens. Wijs het aan!","Spring van vak naar vak, als op een hinkelbaan!","Maak je heel klein. En nu heel groot!","Zet tien grote stappen en tel hardop!","Loop naar de deur of de boom en weer terug. Zelfde weg!","Draai een rondje als een kompasnaald en wijs één kant op!","Maak golven met je armen: dat is de zee!","Maak met je armen een grote ronde wereldbol!","Wijs schuin naar voren. En schuin naar achteren!","Kijk als een piraat door je verrekijker. Waar is de schat?"],
+ lr:[["Tik links aan!","⬅️ links*","➡️ rechts"],["Tik rechts aan!","➡️ rechts*","⬅️ links"],["Welke pijl wijst naar boven?","⬆️ boven*","⬇️ onder"],["Welke pijl wijst naar beneden?","⬇️ onder*","⬆️ boven"],["Welke pijl wijst naar links?","⬅️ links*","➡️ rechts"],["Welke pijl wijst naar rechts?","➡️ rechts*","⬅️ links"]],
+ zon:[["Wanneer komt de zon op?","🌅 in de ochtend*","🌙 in de nacht"],["Wat zie je in de nacht?","🌙 de maan*","☀️ de zon"],["Wat maakt de zon als jij ervoor staat?","👤 een schaduw*","🌧️ regen"],["Wanneer gaat de zon onder?","🌇 in de avond*","🌅 in de ochtend"],["Wat geeft ons licht overdag?","☀️ de zon*","⭐ een ster ver weg"]],
+ boven:[["Wie ziet de wereld van boven?","🐦 vogel*","🐛 worm","🐟 vis"],["Hoe ziet een bal er van boven uit?","⚪ rondje*","⬜ vierkant","🔺 driehoek"],["Hoe ziet een doos er van boven uit?","⬜ vierkant*","⚪ rondje","⭐ ster"],["Waarmee teken je een plattegrond?","✏️ potlood*","🥄 lepel","🧦 sok"],["Wat staat er op een plattegrond?","🏠 huizen en wegen*","🎵 liedjes","🍎 fruit"]],
+ leg:[["🟦","water"],["🟩","gras en bos"],["🅿️","parkeren"],["⛪","kerk"],["🚉","station"],["🏥","ziekenhuis"]],legq:"Zoek het teken en wat het betekent.",
+ kq:"Blauw of groen op de kaart?",kA:"🟦 blauw",kB:"🟩 groen",kIt:["🌊 zee","🏞️ meer","💧 sloot","🛶 rivier","🏊 zwembad","🌳 bos!","🌱 gras!","🌲 park!","🍀 weiland!","🌿 tuin!"],
+ verq:"Van dichtbij naar ver weg.",ver:["👃 je neus","🚪 de deur","🌙 de maan"],
+ ned:[["Wat is er veel in Nederland?","💧 water*","🏔️ hoge bergen"],["Wat houdt het water tegen?","🧱 een dijk*","🧺 een mand"],["Wat draait er in de wind?","🌬️ een molen*","🪨 een steen"],["Aan welke zee ligt Nederland?","🌊 Noordzee*","🏝️ Zuidzee"],["Welke bloem hoort bij Nederland?","🌷 tulp*","🌵 cactus"]],
+ wq:"Land of zee?",wA:"⛰️ land",wB:"🌊 zee",wIt:["🏠 huis","🌳 boom","🐄 koe","🚗 auto","🦒 giraf","🐋 walvis!","🐙 inktvis!","🚢 schip!","🐬 dolfijn!","🦈 haai!"],
+ mq:"Plakt het aan een magneet?",mA:"🧲 ja",mB:"❌ nee",mIt:["📎 paperclip","🔩 schroef","🔑 ijzeren sleutel","🥄 stalen lepel","🪛 schroevendraaier","📄 papier!","🪵 hout!","🧦 sok!","🍎 appel!","🥤 plastic beker!"],
+ sq:"Vang de schat!",tegen:[["noord","zuid"],["oost","west"],["links","rechts"],["boven","onder"],["voor","achter"],["dichtbij","ver"]],tegenq:"Zoek het tegenovergestelde.",
+ pq:"Is het een goed herkenningspunt?",pA:"👍 blijft staan",pB:"👋 gaat weg",pIt:["⛪ kerk","🌉 brug","🌳 grote boom","🗼 toren","🏫 school","🚗 auto!","🐦 vogel!","☁️ wolk!","🐈 kat!","🚲 fiets!"],
+ stapq:"De weg zoeken: zet op volgorde.",stap:["🗺️ kaart pakken","🧭 noorden zoeken","🚶 gaan lopen"],
+ vakjes:"vakjes",stappen:"stappen",bq:"Vang alles wat vaart!",
+ sch5:[["Schaal 1 : 100. 3 cm op de kaart is in het echt…","3 meter*","30 meter","3 centimeter"],["Schaal 1 : 100. 10 cm op de kaart is in het echt…","10 meter*","1 meter","100 meter"],["Wat is een schaal?","hoeveel kleiner de kaart is*","hoe oud de kaart is","hoe duur de kaart is"],["Op welke kaart past meer land?","de wereldkaart*","de plattegrond van school","allebei evenveel"],["Schaal 1 : 100. 1 meter in het echt is op de kaart…","1 cm*","10 cm","1 mm"]],
+ prov:[["Groningen","Groningen"],["Friesland","Leeuwarden"],["Drenthe","Assen"],["Zeeland","Middelburg"],["Limburg","Maastricht"],["Noord-Brabant","Den Bosch"]],provq:"Zoek de provincie en de hoofdstad.",
+ sch7:[["Schaal 1 : 25.000. 4 cm op de kaart is…","1 km*","4 km","100 m"],["Schaal 1 : 50.000. 1 cm op de kaart is…","500 m*","50 m","5 km"],["Schaal 1 : 10.000. 5 cm op de kaart is…","500 m*","50 m","5 km"],["Schaal 1 : 100.000. 3 cm op de kaart is…","3 km*","300 m","30 km"],["Welke kaart laat het meeste detail zien?","1 : 10.000*","1 : 50.000","1 : 250.000"]],
+ grad:[["noord","0°"],["oost","90°"],["zuid","180°"],["west","270°"],["noordoost","45°"],["zuidwest","225°"]],gradq:"Zoek de windrichting en de graden.",
+ hoofd:[["Nederland","Amsterdam"],["België","Brussel"],["Duitsland","Berlijn"],["Frankrijk","Parijs"],["Spanje","Madrid"],["Italië","Rome"]],hoofdq:"Zoek het land en de hoofdstad.",
+ hq:"Noordelijk of zuidelijk halfrond?",hA:"⬆️ noord",hB:"⬇️ zuid",hIt:["Nederland","Canada","Japan","Noorwegen","Egypte","Australië!","Nieuw-Zeeland!","Argentinië!","Zuid-Afrika!","Antarctica!"],keer100:"Schaal 1 : 100. Centimeters op de kaart naar centimeters in het echt: keer 100."};
+var K4=G("kompas",{d8:0,lab:1}),KB=G("kompas",{d8:0,lab:0}),K8=G("kompas",{d8:1,lab:1}),K8B=G("kompas",{d8:1,lab:0}),DRAAI=G("kompas",{draai:1,d8:0,lab:1}),
+ LOOP=G("kaart",{m:"loop"}),LOOP4=G("kaart",{m:"loop",n:4}),VAK=G("kaart",{m:"vak"}),VAK4=G("kaart",{m:"vak",n:4}),ROUTE=G("kaart",{m:"route"}),
+ LR=kies(W.lr,{keep:1,lab:true}),ZON=kies(W.zon,{lab:true}),BOVEN=kies(W.boven),LEG=mem(W.leg,{q:W.legq}),KLEUR=sort(W.kq,W.kA,W.kB,W.kIt),VER=rij(W.verq,W.ver,{n:3,r:1}),
+ NED=kies(W.ned,{lab:true}),WER=sort(W.wq,W.wA,W.wB,W.wIt),MAGN=sort(W.mq,W.mA,W.mB,W.mIt),SCHAT=vang(W.sq,["💰","💎","👑","🗝️"],["🪨","🍂","🥾","🦀"]),TEGEN=mem(W.tegen,{q:W.tegenq}),
+ PUNT=sort(W.pq,W.pA,W.pB,W.pIt),STAP=rij(W.stapq,W.stap,{n:3,r:1});
+D.ko={open:W.open,reveal:W.reveal,
+st:{
+windroos:{d:W.d[0],k:[K4,LOOP4],3:[K4,LOOP]},
+zon:{d:W.d[1],k:[ZON,pat(["🌅","☀️","🌇"])],3:[ZON,K4]},
+linksrechts:{d:W.d[2],k:[LR,LOOP4],3:[LR,LOOP]},
+plattegrond:{d:W.d[3],k:[BOVEN,LOOP4],3:[BOVEN,VAK4]},
+legenda:{d:W.d[4],k:[KLEUR,pat(["🟦","🟩","⬜"])],3:[LEG,KLEUR]},
+vakken:{d:W.d[5],k:[LOOP4,tel("🟩",W.vakjes,6)],3:[VAK4,LOOP]},
+schaal:{d:W.d[6],k:[VER,X({g:"meer",e:"🏠",max:6,e2:"🌳"})],3:[VER,som("plus",{max:10})]},
+stappen:{d:W.d[7],k:[tel("👣",W.stappen,6),LOOP4],3:[tel("👣",W.stappen,10,{grp:5}),som("plus",{max:10})]},
+route:{d:W.d[8],k:[LOOP4,PUNT],3:[LOOP,STAP]},
+kompas:{d:W.d[9],k:[K4,MAGN],3:[KB,MAGN]},
+nederland:{d:W.d[10],k:[NED,vang(W.bq,["⛵","🚢","🛶"],["🚗","🚲","🚌","✈️"])],3:[NED,LEG]},
+wereld:{d:W.d[11],k:[WER,pat(["🌍","🌊","⛰️"])],3:[WER,K4]},
+tussen:{d:W.d[12],k:[K4,LOOP4],3:[K8,LOOP]},
+schat:{d:W.d[13],k:[LOOP4,SCHAT],3:[LOOP,VAK4]}
+},
+plus:{k:[LOOP4,G("spoor"),K4],"3":[LOOP,KB,G("spoor",{of:[5]})]},
+x4:{windroos:KB,vakken:VAK,route:LOOP,schat:LOOP,_:[KB,VAK,LOOP,LEG,TEGEN,DRAAI,PUNT,STAP]},
+x5:{windroos:K8,vakken:VAK,route:ROUTE,schat:ROUTE,tussen:K8B,_:[K8,ROUTE,VAK,DRAAI,TEGEN,kies(W.sch5),mem(W.prov,{q:W.provq}),LEG]},
+x7:{_:[K8B,ROUTE,kies(W.sch7),mem(W.grad,{q:W.gradq}),mem(W.hoofd,{q:W.hoofdq}),sort(W.hq,W.hA,W.hB,W.hIt),som("keer10",{max:9,by:[100],q:W.keer100})]}
+};
+})();
 })();
