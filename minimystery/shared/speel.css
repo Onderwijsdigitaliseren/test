@@ -264,3 +264,27 @@
 .sp-dir button small{font-size:13px;margin-left:3px}
 .sp-dir button[data-d="N"]{grid-column:2;grid-row:1;background:#ff6b6b;box-shadow:0 4px 0 #c94a4a}
 .sp-dir button[data-d="W"]{grid-column:1;grid-row:2}.sp-dir button[data-d="S"]{grid-column:2;grid-row:2}.sp-dir button[data-d="E"]{grid-column:3;grid-row:2}
+
+/* ---------- wip (hefboom) ---------- */
+.sp-wip{position:relative;height:150px;max-width:320px;margin:26px auto 0}
+.sp-wip .bm{position:absolute;left:2%;right:2%;top:86px;height:12px;border-radius:6px;background:#b9793f;transform-origin:50% 50%;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.sp-wip .pv{position:absolute;left:50%;top:98px;margin-left:-22px;border:22px solid transparent;border-top:0;border-bottom:38px solid #2b3a67}
+.sp-wip .sl{position:absolute;bottom:12px;width:44px;margin:0 -22px;display:flex;flex-direction:column;align-items:center}
+.sp-wip .sl i{position:absolute;top:100%;margin-top:14px;font-style:normal;font-size:13px;font-weight:700;color:#8a93b5}
+.sp-wip .sl button{width:42px;height:42px;border-radius:12px;border:3px dashed #4d96ff;background:#e8f1ff;color:#2f6fd0!important;font-size:18px;font-weight:700;padding:0}
+.sp-wip .st,.sp-wipw .st{display:flex;flex-direction:column-reverse;gap:2px}
+.sp-wip .st u,.sp-wipw .st u{display:block;width:30px;height:13px;border-radius:3px;background:#ff8c42;box-shadow:inset 0 -3px 0 #d96a1f}
+.sp-wipw{display:flex;justify-content:center;margin-top:22px;min-height:20px}.sp-wipw .st{flex-direction:row;gap:4px}
+.sp-two2{display:flex;gap:14px;justify-content:center;margin-top:26px}
+.sp-two2 button{min-width:96px;min-height:70px;border:0;border-radius:18px;background:#4d96ff;color:#fff!important;font-size:34px;font-weight:700;box-shadow:0 5px 0 #2f6fd0;line-height:1.05;padding:8px 12px}
+.sp-two2 button small{display:block;font-size:13px;font-weight:600}
+.sp-two2 button.sp-ok{background:#6bcb77;box-shadow:0 5px 0 #3f9f4c}
+/* ---------- tandwielen ---------- */
+.sp-gear{display:flex;justify-content:center;align-items:center;padding:18px 0 6px}
+.sp-gear .gw{font-size:68px;line-height:1;margin:0 -7px;display:inline-block;filter:grayscale(1) brightness(1.15)}
+.sp-gear.n5 .gw{font-size:56px}.sp-gear.n6 .gw{font-size:48px}
+.sp-gear .gw.a{filter:sepia(1) saturate(9) hue-rotate(-35deg)}
+.sp-gear .gw.z{filter:sepia(1) saturate(9) hue-rotate(170deg)}
+.sp-gear .gw.on{animation:spGear 2.4s linear infinite}
+.sp-gear .gw.on.rv{animation-direction:reverse}
+@keyframes spGear{to{transform:rotate(360deg)}}

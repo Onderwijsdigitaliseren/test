@@ -197,4 +197,54 @@ x5:{windroos:K8,vakken:VAK,route:ROUTE,schat:ROUTE,tussen:K8B,_:[K8,ROUTE,VAK,DR
 x7:{_:[K8B,ROUTE,kies(W.sch7),mem(W.grad,{q:W.gradq}),mem(W.hoofd,{q:W.hoofdq}),sort(W.hq,W.hA,W.hB,W.hIt),som("keer10",{max:9,by:[100],q:W.keer100})]}
 };
 })();
+
+/* ================= TECHNIEK-PROEFJES – Uitvinder Pip en de machine die stilstond (subj tp) ================= */
+(function(){
+var W={open:"CRACK! Inventor Pip's Do-machine has stopped. The gears have jumped out! Do the experiments and help Pip.",reveal:"Click, clack, whirr! The machine is running again. You are real inventors: think first, then do!",
+ d:["Jump as high as you can. You always come down again!","Stand on one leg like a flamingo. Arms out wide!","Shuffle across the ground like a skater. Does it slide?","Put your hand on your throat and growl like a bear. Can you feel it?","In pairs, make a roof with your arms. Sturdy!","Roll your arms like wheels: round and round!","Make a seesaw with your arms: left down, right up!","Blow on your hand. Can you feel the air?","Make a shadow animal with your hands!","Shake like a robot getting electricity. Bzzz!","Float like a little boat: arms wide and rock!","Push your hands against each other. As hard as you can!","Let your hand drive down your arm like a little car!","Stick your hands together like two magnets. Click!"],
+ val:[["Which falls fastest?","🪨 stone*","🪶 feather"],["Which flutters down?","🍂 leaf*","🔨 hammer"],["Which falls slowly?","🪂 parachute*","🧱 brick"],["Which way does a ball fall?","⬇️ down*","⬆️ up"],["Which falls fastest?","🍎 apple*","🎈 balloon"]],
+ dq:"Float or sink?",dA:"⛵ floats",dB:"⚓ sinks",dIt:["🪵 twig","🍂 leaf","🦆 rubber duck","⛵ boat","🏐 ball","🪨 stone!","🔑 key!","🪙 coin!","🔩 screw!","🥄 spoon!"],
+ mq:"Does it stick to a magnet?",mA:"🧲 yes",mB:"❌ no",mIt:["📎 paper clip","🔩 screw","🪛 screwdriver","✂️ scissors","📌 drawing pin","📄 paper!","🪵 wood!","🧦 sock!","🍎 apple!","🥤 plastic cup!"],
+ gq:"Slippery or grippy?",gA:"🧊 slippery",gB:"🧱 grippy",gIt:["🧊 ice","🪞 mirror","🧼 wet soap","🎢 slide","🍌 banana skin","🧱 brick!","🌱 grass!","🧽 sponge!","🪨 rough stone!","🧶 woolly rug!"],
+ hq:"Loud or quiet sound?",hA:"📢 loud",hB:"🤫 quiet",hIt:["🥁 drum","🚒 siren","✈️ aeroplane","🎺 trumpet","⛈️ thunder","🐭 mouse!","🍃 rustling leaf!","🪶 falling feather!","🐈 purring cat!","❄️ snow!"],
+ sq:"Does it run on electricity?",sA:"⚡ yes",sB:"❌ no",sIt:["💡 lamp","📱 phone","📺 television","🚦 traffic light","🧊 fridge","🪁 kite!","⚽ ball!","📕 book!","🪵 block of wood!","🕯️ candle!"],
+ rq:"Does it roll or not?",rA:"⚽ rolls",rB:"📦 doesn't roll",rIt:["⚽ ball","⭕ wheel","🍊 orange","🔮 marble","🥫 can on its side","📦 box!","📕 book!","🧱 brick!","🧊 ice cube!","🎲 dice!"],
+ duw:[["A door with a handle: what do you do?","👐 push or pull*","👃 smell it"],["What do you do with a sledge?","🪢 pull*","😴 sleep"],["What do you do with a pram?","👐 push*","🎵 sing"],["Tug of war is…","🪢 pulling*","👐 pushing"],["Kicking a ball away is…","👐 pushing*","🪢 pulling"]],
+ licht:[["What gives light?","☀️ sun*","🪨 stone"],["What can you see through?","🪟 window*","🧱 wall"],["What makes a shadow?","🌳 tree in the sun*","🌙 dark night"],["What gives light in the dark?","🔦 torch*","🥄 spoon"],["Where do you see yourself?","🪞 mirror*","📕 book"]],
+ vorm:[["Which shape is strongest?","🔺 triangle*","⬜ square","⭕ circle"],["What shape is a pitched roof?","🔺 triangle*","⭕ circle","⬜ square"],["Which shape rolls?","⚽ sphere*","🧊 cube","🔺 pyramid"],["What do you build a tower with?","🧱 blocks*","🎈 balloons","💧 water"],["Which is sturdiest?","🏰 thick wall*","📄 sheet of paper","🕸️ spider's web"]],
+ lq:"Catch what stays up in the air!",pq:"Doing an experiment: put in order.",proef:["🤔 predict","🧪 try","💬 explain"],
+ ger:[["🔨","hammer"],["🪛","screwdriver"],["🪚","saw"],["🔧","spanner"],["📏","ruler"],["✂️","scissors"]],gerq:"Find the tool and its name.",
+ cq:"Does it conduct electricity?",cA:"⚡ conductor",cB:"🧤 insulator",cIt:["copper wire","iron nail","aluminium foil","steel spoon","coin","plastic ruler!","wooden stick!","rubber boot!","glass!","paper!"],
+ kring:[["The switch is off. Is the bulb lit?","no*","yes","a little"],["What do you need for a circuit?","battery, wire and bulb*","only a bulb","water and salt"],["The wire has been cut. What happens?","the bulb goes out*","the bulb gets brighter","nothing happens"],["What supplies the energy in a torch?","the battery*","the bulb","the switch"],["Why should you never touch a damaged cable?","you can get a shock*","it is dirty","it makes a noise"]],
+ eenh:[["force","newton"],["length","metre"],["time","second"],["mass","kilogram"],["temperature","degrees Celsius"],["speed","metres per second"]],eenhq:"Find the quantity and its unit.",
+ eq:"Does it run out, or not?",eA:"♻️ doesn't run out",eB:"⛽ runs out",eIt:["sun","wind","flowing water","geothermal heat","tides","natural gas!","coal!","crude oil!","petrol!","lignite!"],
+ hef:[["Which is a lever?","crowbar*","nail","rope"],["Where is the pivot on a pair of scissors?","at the screw*","at the tip","at the handles"],["You push twice as far from the pivot. The force you need becomes…","half*","double","no different"],["Which is not a lever?","a ball*","a seesaw","a nutcracker"],["A bottle opener is a…","lever*","ramp","pulley"]],
+ driehoeken:"triangles",wielen:"wheels",bq:"Catch everything that floats!",keer10:"From kilos to newtons: times 10."};
+var WIP0=G("wip",{m:"zwaar"}),WIPS=G("wip",{m:"spiegel"}),WIP=G("wip",{m:"wet"}),TAND=G("tandwiel"),TAND2=G("tandwiel",{n:[2,3]}),
+ VAL=kies(W.val,{lab:true}),DRIJF=sort(W.dq,W.dA,W.dB,W.dIt),MAGN=sort(W.mq,W.mA,W.mB,W.mIt),GLAD=sort(W.gq,W.gA,W.gB,W.gIt),HARD=sort(W.hq,W.hA,W.hB,W.hIt),STROOM=sort(W.sq,W.sA,W.sB,W.sIt),
+ ROL=sort(W.rq,W.rA,W.rB,W.rIt),DUW=kies(W.duw,{lab:true}),LICHT=kies(W.licht,{lab:true}),VORM=kies(W.vorm),LUCHT=vang(W.lq,["🎈","🪁","🪂","✈️"],["🪨","🧱","🔨","⚓"]),PROEF=rij(W.pq,W.proef,{n:3,r:1}),
+ GEREED=mem(W.ger,{q:W.gerq}),GELEID=sort(W.cq,W.cA,W.cB,W.cIt),KRING=kies(W.kring),EENH=mem(W.eenh,{q:W.eenhq}),ENERGIE=sort(W.eq,W.eA,W.eB,W.eIt),HEF=kies(W.hef);
+D.tp={open:W.open,reveal:W.reveal,
+st:{
+vallen:{d:W.d[0],k:[VAL,LUCHT],3:[VAL,PROEF]},
+evenwicht:{d:W.d[1],k:[WIP0,pat(["🧍","🦩","🤸"])],3:[WIP0,VAL]},
+wrijving:{d:W.d[2],k:[GLAD,ROL],3:[GLAD,ROL]},
+geluid:{d:W.d[3],k:[HARD,pat(["🥁","🔔","🎺"])],3:[HARD,PROEF]},
+bouwen:{d:W.d[4],k:[VORM,pat(["🔺","⬜","🔺"])],3:[VORM,tel("🔺",W.driehoeken,8)]},
+wiel:{d:W.d[5],k:[tel("⭕",W.wielen,6),ROL],3:[tel("⭕",W.wielen,10,{grp:5}),TAND2]},
+hefboom:{d:W.d[6],k:[WIP0,TAND2],3:[WIP0,WIPS]},
+lucht:{d:W.d[7],k:[LUCHT,VAL],3:[LUCHT,VAL]},
+licht:{d:W.d[8],k:[LICHT,pat(["☀️","🌙","⭐"])],3:[LICHT,STROOM]},
+stroom:{d:W.d[9],k:[STROOM,LICHT],3:[STROOM,PROEF]},
+water:{d:W.d[10],k:[DRIJF,vang(W.bq,["⛵","🦆","🛶","🍂"],["🪨","🔩","🪙","⚓"])],3:[DRIJF,PROEF]},
+duwen:{d:W.d[11],k:[DUW,WIP0],3:[DUW,WIPS]},
+helling:{d:W.d[12],k:[ROL,DUW],3:[ROL,TAND2]},
+magneet:{d:W.d[13],k:[MAGN,VAL],3:[MAGN,STROOM]}
+},
+plus:{k:[TAND2,WIP0,G("spoor")],"3":[TAND2,WIPS,G("spoor",{of:[5]})]},
+x4:{evenwicht:WIPS,hefboom:WIPS,wiel:TAND,_:[TAND,WIPS,DRIJF,MAGN,GEREED,PROEF,GLAD,STROOM]},
+x5:{evenwicht:WIP,hefboom:WIP,wiel:TAND,stroom:KRING,_:[WIP,TAND,GELEID,KRING,GEREED,DRIJF,MAGN,HEF]},
+x7:{_:[WIP,TAND,EENH,ENERGIE,GELEID,HEF,som("keer10",{max:9,by:[10],q:W.keer10})]}
+};
+})();
 })();

@@ -204,4 +204,54 @@ x5:{windroos:K8,vakken:VAK,route:ROUTE,schat:ROUTE,tussen:K8B,_:[K8,ROUTE,VAK,DR
 x7:{_:[K8B,ROUTE,kies(W.sch7),mem(W.grad,{q:W.gradq}),mem(W.hoofd,{q:W.hoofdq}),sort(W.hq,W.hA,W.hB,W.hIt),som("keer10",{max:9,by:[100],q:W.keer100})]}
 };
 })();
+
+/* ================= TECHNIEK-PROEFJES – Uitvinder Pip en de machine die stilstond (subj tp) ================= */
+(function(){
+var W={open:"KRAK! De Doe-machine van Uitvinder Pip staat stil. De tandwielen zijn eruit gesprongen! Doe de proefjes en help Pip.",reveal:"Klik, klak, zoem! De machine draait weer. Jullie zijn echte uitvinders: eerst denken, dan doen!",
+ d:["Spring zo hoog als je kunt. Je komt altijd weer naar beneden!","Ga op één been staan als een flamingo. Armen wijd!","Schuifel als een schaatser over de grond. Glijdt het?","Leg je hand op je keel en brom als een beer. Voel je het?","Maak met z'n tweeën een dak van je armen. Stevig!","Rol met je armen als wielen: rond en rond!","Maak een wip met je armen: links omlaag, rechts omhoog!","Blaas op je hand. Voel je de lucht?","Maak een schaduwdier met je handen!","Tril als een robot die stroom krijgt. Bzzz!","Drijf als een bootje: armen wijd en wiegen!","Duw met je handen tegen elkaar. Zo hard als je kunt!","Laat je hand als een autootje van je arm naar beneden rijden!","Plak je handen aan elkaar als twee magneten. Klik!"],
+ val:[["Wat valt het snelst?","🪨 steen*","🪶 veer"],["Wat dwarrelt naar beneden?","🍂 blaadje*","🔨 hamer"],["Wat valt langzaam?","🪂 parachute*","🧱 baksteen"],["Welke kant valt een bal op?","⬇️ naar beneden*","⬆️ omhoog"],["Wat valt het snelst?","🍎 appel*","🎈 ballon"]],
+ dq:"Drijven of zinken?",dA:"⛵ drijft",dB:"⚓ zinkt",dIt:["🪵 takje","🍂 blaadje","🦆 badeend","⛵ bootje","🏐 bal","🪨 steen!","🔑 sleutel!","🪙 muntje!","🔩 schroef!","🥄 lepel!"],
+ mq:"Plakt het aan een magneet?",mA:"🧲 ja",mB:"❌ nee",mIt:["📎 paperclip","🔩 schroef","🪛 schroevendraaier","✂️ schaar","📌 punaise","📄 papier!","🪵 hout!","🧦 sok!","🍎 appel!","🥤 plastic beker!"],
+ gq:"Glad of stroef?",gA:"🧊 glad",gB:"🧱 stroef",gIt:["🧊 ijs","🪞 spiegel","🧼 natte zeep","🎢 glijbaan","🍌 bananenschil","🧱 baksteen!","🌱 gras!","🧽 spons!","🪨 ruwe steen!","🧶 wollen kleed!"],
+ hq:"Hard of zacht geluid?",hA:"📢 hard",hB:"🤫 zacht",hIt:["🥁 trommel","🚒 sirene","✈️ vliegtuig","🎺 trompet","⛈️ donder","🐭 muis!","🍃 ritselend blad!","🪶 vallende veer!","🐈 spinnende kat!","❄️ sneeuw!"],
+ sq:"Werkt het op stroom?",sA:"⚡ ja",sB:"❌ nee",sIt:["💡 lamp","📱 telefoon","📺 televisie","🚦 stoplicht","🧊 koelkast","🪁 vlieger!","⚽ bal!","📕 boek!","🪵 blok hout!","🕯️ kaars!"],
+ rq:"Rolt het of rolt het niet?",rA:"⚽ rolt",rB:"📦 rolt niet",rIt:["⚽ bal","⭕ wiel","🍊 sinaasappel","🔮 knikker","🥫 blik op zijn kant","📦 doos!","📕 boek!","🧱 baksteen!","🧊 ijsblokje!","🎲 dobbelsteen!"],
+ duw:[["Een deur met een klink: wat doe je?","👐 duwen of trekken*","👃 ruiken"],["Wat doe je met een slee?","🪢 trekken*","😴 slapen"],["Wat doe je met een kinderwagen?","👐 duwen*","🎵 zingen"],["Touwtrekken is…","🪢 trekken*","👐 duwen"],["Een bal wegschoppen is…","👐 duwen*","🪢 trekken"]],
+ licht:[["Wat geeft licht?","☀️ zon*","🪨 steen"],["Waar kun je doorheen kijken?","🪟 raam*","🧱 muur"],["Wat maakt een schaduw?","🌳 boom in de zon*","🌙 donkere nacht"],["Wat geeft licht in het donker?","🔦 zaklamp*","🥄 lepel"],["Waarin zie je jezelf?","🪞 spiegel*","📕 boek"]],
+ vorm:[["Welke vorm is het sterkst?","🔺 driehoek*","⬜ vierkant","⭕ rondje"],["Welke vorm heeft een puntdak?","🔺 driehoek*","⭕ rondje","⬜ vierkant"],["Welke vorm rolt?","⚽ bol*","🧊 kubus","🔺 piramide"],["Waarmee bouw je een toren?","🧱 blokken*","🎈 ballonnen","💧 water"],["Wat is het stevigst?","🏰 dikke muur*","📄 vel papier","🕸️ spinnenweb"]],
+ lq:"Vang wat op de lucht blijft zweven!",pq:"Een proefje doen: zet op volgorde.",proef:["🤔 voorspellen","🧪 proberen","💬 uitleggen"],
+ ger:[["🔨","hamer"],["🪛","schroevendraaier"],["🪚","zaag"],["🔧","sleutel"],["📏","liniaal"],["✂️","schaar"]],gerq:"Zoek het gereedschap en de naam.",
+ cq:"Geleidt het stroom?",cA:"⚡ geleider",cB:"🧤 isolator",cIt:["koperdraad","ijzeren spijker","aluminiumfolie","stalen lepel","muntje","plastic liniaal!","houten stokje!","rubberen laars!","glas!","papier!"],
+ kring:[["De schakelaar staat uit. Brandt het lampje?","nee*","ja","een beetje"],["Wat heb je nodig voor een stroomkring?","batterij, draad en lampje*","alleen een lampje","water en zout"],["De draad is doorgeknipt. Wat gebeurt er?","het lampje gaat uit*","het lampje brandt feller","er gebeurt niets"],["Wat levert de energie in een zaklamp?","de batterij*","het lampje","de schakelaar"],["Waarom raak je een kapot snoer nooit aan?","je kunt een schok krijgen*","het is vies","het maakt lawaai"]],
+ eenh:[["kracht","newton"],["lengte","meter"],["tijd","seconde"],["massa","kilogram"],["temperatuur","graden Celsius"],["snelheid","meter per seconde"]],eenhq:"Zoek de grootheid en de eenheid.",
+ eq:"Raakt het op, of niet?",eA:"♻️ raakt niet op",eB:"⛽ raakt op",eIt:["zon","wind","stromend water","aardwarmte","getijden","aardgas!","steenkool!","aardolie!","benzine!","bruinkool!"],
+ hef:[["Welke is een hefboom?","koevoet*","spijker","touw"],["Waar zit bij een schaar het draaipunt?","bij het schroefje*","bij de punt","bij de ogen"],["Je duwt twee keer zo ver van het draaipunt. De kracht die je nodig hebt wordt…","de helft*","het dubbele","niet anders"],["Wat is geen hefboom?","een bal*","een wip","een notenkraker"],["Een flesopener is een…","hefboom*","helling","katrol"]],
+ driehoeken:"driehoeken",wielen:"wielen",bq:"Vang alles wat blijft drijven!",keer10:"Van kilo naar newton: keer 10."};
+var WIP0=G("wip",{m:"zwaar"}),WIPS=G("wip",{m:"spiegel"}),WIP=G("wip",{m:"wet"}),TAND=G("tandwiel"),TAND2=G("tandwiel",{n:[2,3]}),
+ VAL=kies(W.val,{lab:true}),DRIJF=sort(W.dq,W.dA,W.dB,W.dIt),MAGN=sort(W.mq,W.mA,W.mB,W.mIt),GLAD=sort(W.gq,W.gA,W.gB,W.gIt),HARD=sort(W.hq,W.hA,W.hB,W.hIt),STROOM=sort(W.sq,W.sA,W.sB,W.sIt),
+ ROL=sort(W.rq,W.rA,W.rB,W.rIt),DUW=kies(W.duw,{lab:true}),LICHT=kies(W.licht,{lab:true}),VORM=kies(W.vorm),LUCHT=vang(W.lq,["🎈","🪁","🪂","✈️"],["🪨","🧱","🔨","⚓"]),PROEF=rij(W.pq,W.proef,{n:3,r:1}),
+ GEREED=mem(W.ger,{q:W.gerq}),GELEID=sort(W.cq,W.cA,W.cB,W.cIt),KRING=kies(W.kring),EENH=mem(W.eenh,{q:W.eenhq}),ENERGIE=sort(W.eq,W.eA,W.eB,W.eIt),HEF=kies(W.hef);
+D.tp={open:W.open,reveal:W.reveal,
+st:{
+vallen:{d:W.d[0],k:[VAL,LUCHT],3:[VAL,PROEF]},
+evenwicht:{d:W.d[1],k:[WIP0,pat(["🧍","🦩","🤸"])],3:[WIP0,VAL]},
+wrijving:{d:W.d[2],k:[GLAD,ROL],3:[GLAD,ROL]},
+geluid:{d:W.d[3],k:[HARD,pat(["🥁","🔔","🎺"])],3:[HARD,PROEF]},
+bouwen:{d:W.d[4],k:[VORM,pat(["🔺","⬜","🔺"])],3:[VORM,tel("🔺",W.driehoeken,8)]},
+wiel:{d:W.d[5],k:[tel("⭕",W.wielen,6),ROL],3:[tel("⭕",W.wielen,10,{grp:5}),TAND2]},
+hefboom:{d:W.d[6],k:[WIP0,TAND2],3:[WIP0,WIPS]},
+lucht:{d:W.d[7],k:[LUCHT,VAL],3:[LUCHT,VAL]},
+licht:{d:W.d[8],k:[LICHT,pat(["☀️","🌙","⭐"])],3:[LICHT,STROOM]},
+stroom:{d:W.d[9],k:[STROOM,LICHT],3:[STROOM,PROEF]},
+water:{d:W.d[10],k:[DRIJF,vang(W.bq,["⛵","🦆","🛶","🍂"],["🪨","🔩","🪙","⚓"])],3:[DRIJF,PROEF]},
+duwen:{d:W.d[11],k:[DUW,WIP0],3:[DUW,WIPS]},
+helling:{d:W.d[12],k:[ROL,DUW],3:[ROL,TAND2]},
+magneet:{d:W.d[13],k:[MAGN,VAL],3:[MAGN,STROOM]}
+},
+plus:{k:[TAND2,WIP0,G("spoor")],"3":[TAND2,WIPS,G("spoor",{of:[5]})]},
+x4:{evenwicht:WIPS,hefboom:WIPS,wiel:TAND,_:[TAND,WIPS,DRIJF,MAGN,GEREED,PROEF,GLAD,STROOM]},
+x5:{evenwicht:WIP,hefboom:WIP,wiel:TAND,stroom:KRING,_:[WIP,TAND,GELEID,KRING,GEREED,DRIJF,MAGN,HEF]},
+x7:{_:[WIP,TAND,EENH,ENERGIE,GELEID,HEF,som("keer10",{max:9,by:[10],q:W.keer10})]}
+};
+})();
 })();
