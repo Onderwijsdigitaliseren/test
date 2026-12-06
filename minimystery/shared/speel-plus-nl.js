@@ -56,4 +56,53 @@ put("en",{k:[E(G("spoor",{q:"Tap the dots. Count in English!"})),E(tel(["🍎","
 put("vm",{k:[G("spoor"),G("lijn",{max:10}),G("weeg",{max:5})],"3":[G("lijn",{max:10}),G("weeg",{max:10}),G("betaal"),G("spoor",{of:[2]})]},null);
 put("kl",{k:[G("spoor"),G("lijn",{max:10}),pat(["🕐","🔔","🏫"])],"3":[G("spoor",{of:[5],q:"Tel met sprongen van 5, net als de klok. Begin bij {a}."}),G("weeg",{max:10}),G("lijn",{max:10})]},
  [som("proc",{max:200}),DT7,G("weeg",{t:"keer",of:[6,7,8,9]}),G("betaal"),VERKEER7,FR]);
+
+/* ================= KLOKKIJKEN – Koekoek! Hoe laat is het? (subj kk) ================= */
+(function(){
+function K(step,x){return X({g:"klok",step:step},x)}
+function Z(step,x){return X({g:"zet",step:step},x)}
+function rijN(lo,hi,x){return X({g:"rij",num:[lo,hi]},x)}
+var W={open:"Koekoek is weg! Hij woonde in de grote klok. Nu staan alle klokken stil. Helpen jullie de klok weer te laten lopen?",reveal:"Tik, tak! De klok loopt weer en Koekoek is terug. Jullie zijn echte klokkijkers!",
+ d:["Maak met je armen een klok. Zet hem op 3 uur!","Wijs met één arm recht naar beneden. Dat is half!","Arm naar rechts: kwart over. Arm naar links: kwart voor!","Speel het na: opstaan, eten en slapen.","Roep samen de dagen van de week!","Kijk naar de bomen. Welk seizoen is het?","Zoek een klok met cijfers. Wijs hem aan!","Loop een rondje, net als een wijzer!","Ga op één been staan. Tel samen hoe lang het lukt!","Tel samen tot twaalf en klap bij elk getal.","Speel de bus: instappen, rijden, uitstappen!","Wanneer ben jij jarig? Vertel het elkaar.","Zoek je schaduw en spring erop!","Doe je ogen dicht en tel zachtjes tot tien."],
+ memk:"Zoek de klok en het uur.",jaar:"Het jaar rond.",seiz:["🌷 lente","☀️ zomer","🍂 herfst","⛄ winter"],dagrij:"Zet de dag op volgorde.",dag5:["🌅 opstaan","🥣 ontbijt","🏫 school","🍽️ avondeten","🛏️ slapen"],weekq:"Zet de dagen op volgorde.",week:["maandag","dinsdag","woensdag","donderdag","vrijdag","zaterdag","zondag"],
+ dn:"Dag of nacht?",dnA:"☀️ dag",dnB:"🌙 nacht",dnIt:["🌞 zon","🏫 school","⚽ buiten spelen","🥪 lunch","🚲 fietsen","🌙 maan!","⭐ sterren!","😴 slapen!","🛏️ bed!","🦉 uil!"],
+ lang:[["Wat duurt het langst?","😴 slapen*","👏 klappen","🤧 niezen"],["Wat duurt het kortst?","👏 één klap*","🎬 een film","🏫 school"],["Wat duurt het langst?","🎂 een jaar*","📅 een week","☀️ een dag"],["Wat duurt het kortst?","⏱️ één tel*","🍽️ eten","🛁 in bad"]],
+ wanneer:[["Wanneer eet je ontbijt?","🌅 ochtend*","🌙 nacht"],["Wanneer slaap je?","🌙 nacht*","☀️ middag"],["Wanneer schijnt de maan?","🌙 nacht*","🌅 ochtend"],["Wanneer ga je naar school?","🌅 ochtend*","🌙 nacht"]],
+ seizk:[["Wanneer vallen de blaadjes?","🍂 herfst*","🌷 lente","☀️ zomer"],["Wanneer ligt er sneeuw?","⛄ winter*","☀️ zomer","🌷 lente"],["Wanneer komen de bloemen?","🌷 lente*","⛄ winter","🍂 herfst"],["Wanneer is het lekker warm?","☀️ zomer*","⛄ winter","🍂 herfst"]],
+ zon:[["Wanneer schijnt de zon?","☀️ overdag*","🌙 's nachts"],["Wat zie je 's nachts?","⭐ sterren*","🌈 regenboog"],["Wat geeft schaduw?","🌳 boom*","💨 wind"],["Wanneer is je schaduw lang?","🌅 's ochtends*","☀️ 's middags"]],
+ weekk:[["Welke dag komt na maandag?","dinsdag*","zondag","vrijdag"],["Welke dag komt na vrijdag?","zaterdag*","donderdag","maandag"],["Welke dag komt voor woensdag?","dinsdag*","donderdag","zondag"],["Welke dag komt na zondag?","maandag*","zaterdag","dinsdag"]],
+ klokken:"klokken",dagen:"dagen",zand:"zandlopers",taart:"taarten",na:"Welk uur komt hierna?",vang:"Vang alle klokken!",spoor5:"Tel de minuten in sprongen van 5. Begin bij {a}.",lijn:"Waar staat {n} uur?",
+ mem4:[["🌷","lente"],["☀️","zomer"],["🍂","herfst"],["⛄","winter"],["🌅","ochtend"],["🌙","nacht"]],mem4q:"Zoek het plaatje en het woord.",
+ mem5:[["kwart over 3","3:15"],["half 5","4:30"],["kwart voor 7","6:45"],["10 over 8","8:10"],["5 voor 2","1:55"],["half 12","11:30"]],mem5q:"Zoek twee tijden die hetzelfde zijn.",
+ mem7:[["15:00","3 uur"],["20:30","half 9"],["19:15","kwart over 7"],["23:45","kwart voor 12"],["13:10","10 over 1"],["18:50","10 voor 7"]],
+ maandq:"Zet de maanden op volgorde.",maanden:["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"],min5:"De grote wijzer: elk cijfer is 5 minuten.",
+ om:[["Hoeveel minuten is 1,5 uur?","90*","150","65"],["Hoeveel seconden is 5 minuten?","300*","500","50"],["Hoeveel uur is 180 minuten?","3*","2","18"],["Hoeveel dagen is 72 uur?","3*","7","2"],["Hoeveel minuten is 3/4 uur?","45*","75","34"]],
+ kortlang:"Van kort naar lang.",eenh:["seconde","minuut","uur","dag","week","maand","jaar","eeuw"],uurq:"Korter of langer dan een uur?",uurA:"⏱️ korter",uurB:"🕰️ langer",uurIt:["🦷 tandenpoetsen","🥚 een ei koken","🎵 één liedje","🚿 douchen","👟 veters strikken","🎬 een film!","🏫 een schooldag!","😴 een nacht slapen!","✈️ vliegen naar Spanje!","⚽ een voetbalwedstrijd!"],keer60:"Uren naar minuten: keer 60."};
+var MEMK=mem([["🕐","1"],["🕒","3"],["🕕","6"],["🕘","9"],["🕛","12"],["🕓","4"]],{q:W.memk}),SEIZ=rij(W.jaar,W.seiz,{n:4,r:1}),DAGRIJ=rij(W.dagrij,W.dag5,{n:4}),WEEK=rij(W.weekq,W.week,{n:4}),
+ DAGS=sort(W.dn,W.dnA,W.dnB,W.dnIt),LANG=kies(W.lang),WANNEER=kies(W.wanneer,{lab:true}),SEIZK=kies(W.seizk,{lab:true}),ZON=kies(W.zon,{lab:true}),WEEKK=kies(W.weekk);
+D.kk={open:W.open,reveal:W.reveal,
+st:{
+wijzers:{d:W.d[0],k:[K(60),MEMK],3:[K(60),Z(60)]},
+half:{d:W.d[1],k:[Z(60),tel("🕐",W.klokken,6)],3:[K(30),Z(30)]},
+kwart:{d:W.d[2],k:[K(60),pat(["🕐","🕒","🕕"])],3:[K(15),Z(30)]},
+dag:{d:W.d[3],k:[DAGS,WANNEER],3:[DAGS,DAGRIJ]},
+week:{d:W.d[4],k:[WANNEER,tel("📅",W.dagen,7)],3:[WEEK,WEEKK]},
+maand:{d:W.d[5],k:[SEIZK,SEIZ]},
+digitaal:{d:W.d[6],k:[rijN(1,12,{n:4}),MEMK],3:[K(60,{digi:1}),rijN(1,12,{n:5})]},
+later:{d:W.d[7],k:[som("na",{max:11,r:3,q:W.na}),Z(60)],3:[som("na",{max:11,q:W.na}),Z(30)]},
+duur:{d:W.d[8],k:[LANG,tel("⏳",W.zand,5)],3:[LANG,som("plus",{max:10})]},
+uur24:{d:W.d[9],k:[DAGS,rijN(1,12,{n:3})],3:[K(60,{pick:false}),DAGS]},
+bus:{d:W.d[10],k:[vang(W.vang,["🕐","⏰","🕰️"],["🚌","🌳","⚽","🍎"]),K(60)],3:[K(30),Z(60)]},
+kalender:{d:W.d[11],k:[tel("🎂",W.taart,5),SEIZK],3:[WEEK,SEIZ]},
+zon:{d:W.d[12],k:[ZON,DAGS]},
+secmin:{d:W.d[13],k:[LANG,rijN(1,10)],3:[LANG,G("spoor",{of:[5],q:W.spoor5})]}
+},
+plus:{k:[G("spoor"),MEMK,G("lijn",{max:10,q:W.lijn})],"3":[G("spoor",{of:[5],q:W.spoor5}),G("lijn",{max:10,q:W.lijn}),G("weeg",{max:10})]},
+x4:{wijzers:K(30,{pick:false}),half:Z(30),kwart:K(15,{pick:false}),digitaal:K(30,{digi:1}),later:Z(30),
+  _:[rij(W.weekq,W.week,{n:5}),DAGRIJ,K(15),Z(15),G("spoor",{of:[5],q:W.spoor5}),som("sprong",{of:[5],max:9}),mem(W.mem4,{q:W.mem4q})]},
+x5:{digitaal:K(5,{digi:1}),uur24:K(15,{digi:1,h24:1}),
+  _:[Z(5),K(5,{pick:false}),mem(W.mem5,{q:W.mem5q}),rij(W.maandq,W.maanden,{n:5}),som("tafel",{of:[5],q:W.min5}),K(15,{digi:1,h24:1})]},
+x7:{_:[K(5,{digi:1,h24:1}),Z(5),mem(W.mem7,{q:W.mem5q}),kies(W.om),rij(W.kortlang,W.eenh,{loose:1}),sort(W.uurq,W.uurA,W.uurB,W.uurIt),som("keer10",{max:9,by:[60],q:W.keer60})]}
+};
+})();
 })();

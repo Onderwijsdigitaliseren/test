@@ -222,3 +222,12 @@
 .sp-coins button.note,.sp-pay .tray span.note{width:86px;height:50px;border-radius:8px;border-color:#2f9e44;background:linear-gradient(#c9f2d0,#8fdc9d);color:#17602a;box-shadow:0 4px 0 #2f9e44}
 .sp-pay .tray span{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;font-size:13px;box-shadow:none;border-width:3px}
 .sp-pay .tray span.note{width:60px;height:36px}
+
+/* ---------- klok zetten ---------- */
+.sp-oneclk.big{max-width:210px;margin:0 auto 8px}
+.sp-set{display:flex;gap:10px;justify-content:center;margin-bottom:10px}
+.sp-set>div{display:flex;align-items:center;gap:6px;background:#fff;border-radius:16px;padding:6px 8px;box-shadow:0 4px 0 #e3e9f6}
+.sp-set b{min-width:38px;text-align:center;font-size:16px}
+.sp-set button{width:52px;height:52px;border:0;border-radius:14px;background:#4d96ff;color:#fff!important;font-size:30px;font-weight:700;box-shadow:0 4px 0 #2f6fd0}
+.sp-set>div:nth-child(2) button{background:#ff6b6b;box-shadow:0 4px 0 #c94a4a}
+.sp-set button:active{transform:translateY(3px);box-shadow:none}

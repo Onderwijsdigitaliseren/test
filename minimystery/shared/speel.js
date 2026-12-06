@@ -23,8 +23,8 @@ nl:{doe:"Eerst doen!",done:"Gedaan",next:"Verder",game:"Spelletje",again:"Nog ee
   mem:"Zoek twee kaartjes die bij elkaar horen.",rijN:"Tik de getallen aan. Eerst het kleinste.",rijD:"Tel af! Eerst het grootste.",
   som:"Welke ballon klopt?",klokA:"Welke klok staat op {t}?",klokB:"Hoe laat is het?",pat:"Wat komt er nu?",bouw:"Maak het woord.",
   half:"de helft van {n}",good:["Goed zo!","Knap!","Ja!","Top!","Super!"],fin:"Tik alle sleutels aan!",finOk:"Het slot is open!",
-  names:{tel:"tellen",meer:"meer of minder",kies:"kies het goede plaatje",sort:"sorteren",mem:"memory",rij:"op volgorde",vang:"vangen",bouw:"woord bouwen",som:"ballonsommen",klok:"klokkijken",patroon:"patronen",spoor:"stippen verbinden",lijn:"getallenlijn",weeg:"weegschaal",betaal:"betalen"},
-  spoorQ:"Tik de stippen op volgorde aan. Begin bij {a}.",lijnQ:"Waar staat {n} op de getallenlijn?",weegQ:"Maak de weegschaal recht.",betaalQ:"Betaal precies {n}.",of:"van",cineGo:"▶ Start",cineSkip:"Overslaan",
+  names:{tel:"tellen",meer:"meer of minder",kies:"kies het goede plaatje",sort:"sorteren",mem:"memory",rij:"op volgorde",vang:"vangen",bouw:"woord bouwen",som:"ballonsommen",klok:"klokkijken",patroon:"patronen",spoor:"stippen verbinden",lijn:"getallenlijn",weeg:"weegschaal",betaal:"betalen",zet:"klok zetten"},
+  zetQ:"Zet de klok op {t}.",zetH:"uur",zetM:"min",klokD:"Wat staat er op de digitale klok?",klokPM:"Het is middag. Wat staat er op de digitale klok?",spoorQ:"Tik de stippen op volgorde aan. Begin bij {a}.",lijnQ:"Waar staat {n} op de getallenlijn?",weegQ:"Maak de weegschaal recht.",betaalQ:"Betaal precies {n}.",of:"van",cineGo:"▶ Start",cineSkip:"Overslaan",
   leadDo:"Doe-opdracht",leadG:"Spelletjes",leadX:"Spelletje na de vraag",
   uur:"{h} uur",halfT:"half {h}",ko:"kwart over {h}",kv:"kwart voor {h}",over:"{m} over {h}",voor:"{m} voor {h}",vh:"{m} voor half {h}",oh:"{m} over half {h}"},
 en:{doe:"First, do this!",done:"Done",next:"Next",game:"Mini game",again:"Once more",ready:"Finished!",
@@ -32,8 +32,8 @@ en:{doe:"First, do this!",done:"Done",next:"Next",game:"Mini game",again:"Once m
   mem:"Find two cards that belong together.",rijN:"Tap the numbers. Smallest first.",rijD:"Count down! Biggest first.",
   som:"Which balloon is right?",klokA:"Which clock shows {t}?",klokB:"What time is it?",pat:"What comes next?",bouw:"Build the word.",
   half:"half of {n}",good:["Well done!","Yes!","Great!","Super!","Nice!"],fin:"Tap all the keys!",finOk:"The lock is open!",
-  names:{tel:"counting",meer:"more or fewer",kies:"pick the right picture",sort:"sorting",mem:"memory",rij:"put in order",vang:"catching",bouw:"word building",som:"balloon sums",klok:"telling the time",patroon:"patterns",spoor:"dot to dot",lijn:"number line",weeg:"balance scales",betaal:"paying"},
-  spoorQ:"Tap the dots in order. Start at {a}.",lijnQ:"Where is {n} on the number line?",weegQ:"Make the scales balance.",betaalQ:"Pay exactly {n}.",of:"of",cineGo:"▶ Start",cineSkip:"Skip",
+  names:{tel:"counting",meer:"more or fewer",kies:"pick the right picture",sort:"sorting",mem:"memory",rij:"put in order",vang:"catching",bouw:"word building",som:"balloon sums",klok:"telling the time",patroon:"patterns",spoor:"dot to dot",lijn:"number line",weeg:"balance scales",betaal:"paying",zet:"setting the clock"},
+  zetQ:"Set the clock to {t}.",zetH:"hour",zetM:"min",klokD:"What does the digital clock show?",klokPM:"It is the afternoon. What does the digital clock show?",spoorQ:"Tap the dots in order. Start at {a}.",lijnQ:"Where is {n} on the number line?",weegQ:"Make the scales balance.",betaalQ:"Pay exactly {n}.",of:"of",cineGo:"▶ Start",cineSkip:"Skip",
   leadDo:"Activity",leadG:"Mini games",leadX:"Mini game after the question",
   uur:"{h} o'clock",halfT:"half past {h}",ko:"quarter past {h}",kv:"quarter to {h}",over:"{m} past {h}",voor:"{m} to {h}"}
 };
@@ -228,14 +228,30 @@ function clockSVG(h,m){var s='<svg viewBox="0 0 100 100" class="sp-clk"><circle 
   for(var i=1;i<=12;i++){var a=i/12*Math.PI*2;s+='<text x="'+(50+Math.sin(a)*36).toFixed(1)+'" y="'+(50-Math.cos(a)*36+4.5).toFixed(1)+'" font-size="11" font-weight="700" text-anchor="middle" fill="#2b3a67" font-family="Fredoka,Arial Rounded MT Bold,sans-serif">'+i+'</text>'}
   var ah=((h%12)+m/60)/12*Math.PI*2,am=m/60*Math.PI*2;
   s+='<line x1="50" y1="50" x2="'+(50+Math.sin(ah)*20).toFixed(1)+'" y2="'+(50-Math.cos(ah)*20).toFixed(1)+'" stroke="#2b3a67" stroke-width="5.5" stroke-linecap="round"/><line x1="50" y1="50" x2="'+(50+Math.sin(am)*29).toFixed(1)+'" y2="'+(50-Math.cos(am)*29).toFixed(1)+'" stroke="#ff6b6b" stroke-width="3.5" stroke-linecap="round"/><circle cx="50" cy="50" r="4" fill="#2b3a67"/></svg>';return s}
-GAMES.klok=function(c,x){var step=c.step||60,k=0,seen={},pickClock=c.pick!=null?c.pick:(x.tier==="k"||x.tier==="3");
+GAMES.klok=function(c,x){var step=c.step||60,k=0,seen={},pickClock=c.digi?false:(c.pick!=null?c.pick:(x.tier==="k"||x.tier==="3"));
   function tm(){return{h:ri(x.r,1,12),m:step>=60?0:step*ri(x.r,0,60/step-1)}}
   function round(){var a,g=0;do{a=tm()}while(seen[a.h+":"+a.m]&&g++<30);seen[a.h+":"+a.m]=1;var os=[a],key={};key[a.h+":"+a.m]=1;g=0;
     while(os.length<3&&g++<60){var b=g<3?{h:a.m===0?(a.h%12)+1:a.h,m:a.m===0?0:(a.m+step)%60}:tm();if(!key[b.h+":"+b.m]){key[b.h+":"+b.m]=1;os.push(b)}}
-    os=shuf(os,x.r);var txt=function(o){return timeTxt(o.h,o.m,x.t,x.lang)};
+    os=shuf(os,x.r);var txt=function(o){if(c.digi){var H=c.h24?(o.h%12)+12:o.h;return (H<10?"0":"")+H+":"+(o.m<10?"0":"")+o.m}return timeTxt(o.h,o.m,x.t,x.lang)};
     if(pickClock){x.el.innerHTML='<div class="sp-pick n3 clk">'+os.map(function(o,i){return '<button type="button" data-i="'+i+'">'+clockSVG(o.h,o.m)+'</button>'}).join("")+'</div>';x.ask(x.t.klokA.replace("{t}",txt(a)))}
-    else{x.el.innerHTML='<div class="sp-oneclk">'+clockSVG(a.h,a.m)+'</div><div class="sp-words">'+os.map(function(o,i){return '<button type="button" data-i="'+i+'">'+esc(txt(o))+'</button>'}).join("")+'</div>';x.ask(x.t.klokB)}
+    else{x.el.innerHTML='<div class="sp-oneclk">'+clockSVG(a.h,a.m)+'</div><div class="sp-words">'+os.map(function(o,i){return '<button type="button" data-i="'+i+'">'+esc(txt(o))+'</button>'}).join("")+'</div>';x.ask(c.digi?(c.h24?x.t.klokPM:x.t.klokD):x.t.klokB)}
     [].forEach.call(x.el.querySelectorAll("button"),function(b){if(os[+b.dataset.i]===a)x.mark(b);b.onclick=function(){if(x.lock)return;if(os[+b.dataset.i]===a){x.ok(b);x.cheer();x.win(function(){++k>=x.R?x.end():round()},800)}else{x.bad(b);b.disabled=true}}})}
+  round()};
+
+
+/* zet: zet de klok zelf op de gevraagde tijd met de knoppen (uren, en minuten als step < 60) */
+GAMES.zet=function(c,x){var step=c.step||60,k=0,seen={};
+  function round(){var a,g=0;do{a={h:ri(x.r,1,12),m:step>=60?0:step*ri(x.r,0,60/step-1)}}while(seen[a.h+":"+a.m]&&g++<30);seen[a.h+":"+a.m]=1;
+    var h,m=0;do{h=ri(x.r,1,12)}while(h===a.h);if(step<60&&a.m!==0&&x.r()<.5)m=0;else if(step<60)m=(a.m+step*ri(x.r,1,2))%60;
+    x.el.innerHTML='<div class="sp-oneclk big"></div><div class="sp-set"><div><button type="button" data-d="-60">−</button><b>'+esc(x.t.zetH)+'</b><button type="button" data-d="60">+</button></div>'+(step<60?'<div><button type="button" data-d="-'+step+'">−</button><b>'+esc(x.t.zetM)+'</b><button type="button" data-d="'+step+'">+</button></div>':'')+'</div><button type="button" class="sp-go" data-d="0">✔</button>';
+    x.ask((c.q||x.t.zetQ).replace("{t}",timeTxt(a.h,a.m,x.t,x.lang)));var face=x.el.querySelector(".sp-oneclk"),bs=[].slice.call(x.el.querySelectorAll("button"));
+    function draw(){face.innerHTML=clockSVG(h,m);var ok=h===a.h&&m===a.m,dh=((a.h-h)+12)%12;
+      bs.forEach(function(b){var d=+b.dataset.d,want=ok?d===0:(m!==a.m?(step<60&&d===(((a.m-m+60)%60)<=30?step:-step)):(d===(dh<=6?60:-60)));x.mark(b,want?"1":false)})}
+    draw();
+    bs.forEach(function(b){b.onclick=function(){if(x.lock)return;var d=+b.dataset.d;
+      if(d===0){if(h===a.h&&m===a.m){x.ok(face);x.cheer();x.win(function(){++k>=Math.min(x.R,4)?x.end():round()},900)}else x.bad(face);return}
+      if(Math.abs(d)===60){h=((h-1+(d>0?1:11))%12)+1}else{m=(m+d+60)%60}
+      try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}draw()}})}
   round()};
 
 /* patroon: wat komt er nu? */

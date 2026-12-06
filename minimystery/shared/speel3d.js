@@ -174,7 +174,8 @@ function lock(o){var box=o.box,t=o.t,keys=o.keys||[],n=0,lang=o.lang==="en"?"en"
 
 /* ================= filmische opening: vlucht over het eiland ================= */
 var THEME={rk:{m:"🔢",f:["1","2","3","4","5","7","9","+"]},nt:{m:"🌻",f:["🐝","🐝","🌸","🌼","🦋","🐞","🐝","🌷"]},tl:{m:"✉️",f:["a","b","k","s","m","e","r","?"]},tr:{m:"🕰️",f:["🏰","🦣","🚂","⛵","🏛️","📺","⏳","🏹"]},
-  en:{m:"🐕",f:["🦴","👋","🐾","🎾","❤️","🐾","🦴","👋"]},vm:{m:"🚲",f:["🔒","3","7","⭐","5","🗝️","2","9"]},kl:{m:"🏫",f:["🕰️","🔎","a","5","🚦","📸","🔔","k"]}};
+  en:{m:"🐕",f:["🦴","👋","🐾","🎾","❤️","🐾","🦴","👋"]},vm:{m:"🚲",f:["🔒","3","7","⭐","5","🗝️","2","9"]},kk:{m:"🕰️",f:["🐦","🕐","🕒","🕕","🕘","⏰","🪶","⌛"]},
+  kl:{m:"🏫",f:["🕰️","🔎","a","5","🚦","📸","🔔","k"]}};
 function intro(o){var th=THEME[o.subj]||THEME.rk,t=o.t,ov=document.createElement("div");ov.className="sp-cine";
   var ttl=(document.getElementById("ttl")||{}).textContent||document.title.split(/[–|]/)[0];
   ov.innerHTML='<div class="cv"></div><button type="button" class="skip">'+t.cineSkip+' ✕</button><div class="cap"><h2></h2><p></p><button type="button" class="go">'+t.cineGo+'</button></div>';
