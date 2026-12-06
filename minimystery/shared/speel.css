@@ -319,3 +319,22 @@
 .sp-bit button small{display:block;color:#aab6e0;font-size:16px;font-weight:700}
 .sp-bit button.on{background:#ffd45c;box-shadow:0 5px 0 #d9a91f}.sp-bit button.on span{filter:none}.sp-bit button.on small{color:#2b3a67}
 .sp-bitsum{text-align:center;font-size:30px;font-weight:700;color:#2b3a67;min-height:44px;margin-top:10px}
+
+/* ---------- extra's: wie tikt er, sticker, reeks, weetje ---------- */
+.sp-turn{font-size:13px;color:#5b6690;background:#fff;border-radius:999px;padding:4px 10px;margin:0 0 8px;display:inline-block;box-shadow:inset 0 0 0 1.5px #dbe2f8;animation:spTurn .5s ease-out}
+.sp-turn b{color:#2b3a67}
+@keyframes spTurn{from{transform:translateY(-6px);opacity:0}}
+.sp-rw{text-align:center}
+.sp-rw-h{font-size:24px;font-weight:800;color:#2b3a67;margin:4px 0 6px}
+.sp-rw-big{width:132px;height:132px;margin:0 auto 6px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px #ffd45c,0 0 0 10px #fff,0 8px 18px rgba(43,58,103,.25);display:flex;align-items:center;justify-content:center;animation:spStk .7s cubic-bezier(.3,1.6,.5,1)}
+.sp-rw-big span{font-size:72px;line-height:1}
+@keyframes spStk{from{transform:scale(.1) rotate(-200deg);opacity:0}}
+.sp-rw .sp-stars{font-size:30px;margin:2px 0}
+.sp-rw-run{font-weight:700;color:#e2572b;margin:4px 0}
+.sp-rw-party{font-size:19px;font-weight:700;color:#2b3a67;margin:8px 0}
+.sp-fact{text-align:left;background:#fff;border-radius:14px;padding:10px 12px;margin:10px 0;box-shadow:inset 0 0 0 2px #ffe9a6;font-size:16px;line-height:1.35;color:#2b3a67}
+.sp-fact b{display:block;color:#b07a00;font-size:13px;margin-bottom:2px}
+.sp-rw-alb{margin:8px 0 12px}.sp-rw-alb small{display:block;color:#7480a8;font-size:12px;margin-bottom:4px}
+.sp-rw-alb div{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.sp-rw-alb i{font-style:normal;width:38px;height:38px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #dbe2f8;display:flex;align-items:center;justify-content:center;font-size:21px}
+.sp-rw-alb i.new{box-shadow:0 0 0 3px #ffd45c}
