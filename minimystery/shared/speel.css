@@ -288,3 +288,34 @@
 .sp-gear .gw.on{animation:spGear 2.4s linear infinite}
 .sp-gear .gw.on.rv{animation-direction:reverse}
 @keyframes spGear{to{transform:rotate(360deg)}}
+
+/* ---------- robot programmeren (schuin bord) ---------- */
+.sp-bot{max-width:290px;margin:0 auto;perspective:620px}
+.sp-bot .g{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:6px;border-radius:14px;background:#2b3a67;transform:rotateX(34deg);transform-origin:50% 100%;box-shadow:0 14px 0 #1b2647}
+.sp-bot.n3 .g{grid-template-columns:repeat(3,1fr)}.sp-bot.n4 .g{grid-template-columns:repeat(4,1fr)}
+.sp-bot .g span{position:relative;aspect-ratio:1/1;border-radius:8px;background:#dfe7ff;display:flex;align-items:center;justify-content:center}
+.sp-bot .g span:nth-child(odd){background:#eef2ff}
+.sp-bot .g span i{font-style:normal;font-size:28px;line-height:1;transform:rotateX(-34deg) translateY(-18%) scale(1.25);display:block}
+.sp-bot.n3 .g span i{font-size:38px}
+.sp-bot .g span.tg{background:#fff3c4}.sp-bot .g span.me{background:#c8f0d0;transition:background .2s}
+.sp-bot .g span.me::after{content:"";position:absolute;border:7px solid transparent}
+.sp-bot .g span.me.d0::after{top:-2px;left:50%;margin-left:-7px;border-top:0;border-bottom:9px solid #ff6b6b}
+.sp-bot .g span.me.d2::after{bottom:-2px;left:50%;margin-left:-7px;border-bottom:0;border-top:9px solid #ff6b6b}
+.sp-bot .g span.me.d1::after{right:-2px;top:50%;margin-top:-7px;border-right:0;border-left:9px solid #ff6b6b}
+.sp-bot .g span.me.d3::after{left:-2px;top:50%;margin-top:-7px;border-left:0;border-right:9px solid #ff6b6b}
+.sp-bot .g span.sp-ok{background:#9fe3aa}
+.sp-prog{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;min-height:38px;margin:22px auto 8px;padding:5px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 2px #cfd8f5;max-width:310px}
+.sp-prog b{width:28px;height:28px;border-radius:7px;background:#4d96ff;color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px}
+.sp-prog b.on{background:#ff8c42;transform:scale(1.15)}.sp-prog u{text-decoration:none;color:#9aa5c8;line-height:28px}
+.sp-cmd{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.sp-cmd button{min-width:56px;min-height:54px;border:0;border-radius:14px;background:#4d96ff;color:#fff!important;font-size:24px;font-weight:700;box-shadow:0 4px 0 #2f6fd0;line-height:1.05;padding:6px 10px}
+.sp-cmd button small{display:block;font-size:11px;font-weight:600}
+.sp-cmd button.un{background:#9aa5c8;box-shadow:0 4px 0 #7480a8}
+.sp-cmd button.go{background:#6bcb77;box-shadow:0 4px 0 #3f9f4c;font-size:18px}
+/* ---------- lampjes (bits) ---------- */
+.sp-bit{display:flex;gap:8px;justify-content:center;padding-top:14px}
+.sp-bit button{width:58px;min-height:78px;border:0;border-radius:16px;background:#2b3a67;padding:6px 0;box-shadow:0 5px 0 #1b2647}
+.sp-bit button span{display:block;font-size:34px;line-height:1.1;filter:grayscale(1) brightness(.55)}
+.sp-bit button small{display:block;color:#aab6e0;font-size:16px;font-weight:700}
+.sp-bit button.on{background:#ffd45c;box-shadow:0 5px 0 #d9a91f}.sp-bit button.on span{filter:none}.sp-bit button.on small{color:#2b3a67}
+.sp-bitsum{text-align:center;font-size:30px;font-weight:700;color:#2b3a67;min-height:44px;margin-top:10px}

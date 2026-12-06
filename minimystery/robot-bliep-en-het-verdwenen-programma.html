@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Robot Bliep en het verdwenen programma – programmeren zonder computer voor school en BSO | MiniMystery Educatie</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="description" content="Programmeer-speurtocht voor kleuters t/m groep 8 en BSO: Robot Bliep is zijn programma kwijt. Op codestations spelen teams robot en programmeur en leren ze opdrachten geven, de goede volgorde, herhalen, als-dan, fouten zoeken, patronen, sorteren, sensoren, binair en geheimschrift. Zonder computer, buiten of binnen. Met een robotje dat je op je telefoon programmeert. Vijf niveaus, lesbrief en diploma.">
+<link rel="canonical" href="https://www.minimystery.nl/robot-bliep-en-het-verdwenen-programma.html">
+<meta property="og:site_name" content="MiniMystery">
+<meta property="og:title" content="MiniMystery Educatie – Robot Bliep en het verdwenen programma">
+<meta property="og:description" content="Robot Bliep is zijn programma kwijt. Leer denken als een programmeur, buiten of binnen, voor kleuters t/m groep 8.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.minimystery.nl/robot-bliep-en-het-verdwenen-programma.html">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:image" content="https://www.minimystery.nl/assets/og-image.jpg">
+<meta name="theme-color" content="#cfe6ff">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Permanent+Marker&family=Nunito:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="shared/platform.css?v=2">
+<link rel="stylesheet" href="shared/kidsmap.css?v=8">
+<link rel="stylesheet" href="games/robot/game.css?v=1">
+<link rel="stylesheet" href="shared/speel.css?v=5">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Robot Bliep en het verdwenen programma","url":"https://www.minimystery.nl/robot-bliep-en-het-verdwenen-programma.html","description":"Programmeer-speurtocht voor kleuters t/m groep 8 en BSO: Robot Bliep is zijn programma kwijt. Op codestations spelen teams robot en programmeur en leren ze opdrachten geven, de goede volgorde, herhalen, als-dan, fouten zoeken, patronen, sorteren, sensoren, binair en geheimschrift. Zonder computer, buiten of binnen. Met een robotje dat je op je telefoon programmeert. Vijf niveaus, lesbrief en diploma.","inLanguage":"nl","gamePlatform":"Webbrowser","genre":["Kinderspel","Speurtocht","Educatie","Rekenen"],"audience":{"@type":"EducationalAudience","educationalRole":"student"}}</script>
+</head>
+<body>
+<div id="app">
+  <section class="screen" id="home">
+    <div class="wrap">
+      <div class="row0"><div class="pills"><a class="pill" id="hub" href="educatie/">◂ Educatie</a><button type="button" class="pill" id="lang">English</button></div></div>
+      <div class="hero" aria-hidden="true">
+        <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="#fff" stroke="#13304f" stroke-width="6"/><circle cx="100" cy="100" r="80" fill="#fffaf0" stroke="#f5b800" stroke-width="4" stroke-dasharray="6 10"/>
+        <g font-family="Fredoka,sans-serif" font-weight="700" font-size="22" fill="#b9c8d8" text-anchor="middle"><text x="100" y="40">?</text><text x="166" y="108">?</text><text x="100" y="176">?</text><text x="34" y="108">?</text></g>
+        <path d="M100 100 L100 55" stroke="#1d4a78" stroke-width="8" stroke-linecap="round"/><path d="M100 100 L135 118" stroke="#e0584f" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="100" r="7" fill="#13304f"/>
+        <text x="100" y="150" font-family="Permanent Marker,cursive" font-size="18" fill="#3a9be6" text-anchor="middle" transform="rotate(-8 100 150)">programma weg!</text></svg>
+      </div>
+      <div class="masthead">
+        <span class="eyebrow" style="color:#3a9be6">MiniMystery Educatie · programmeren · kleuters t/m groep 8</span>
+        <h1 id="ttl">Robot Bliep en het verdwenen programma</h1><span class="tape">Stap voor stap!</span>
+      </div>
+      <p class="lead">PIEP… Robot Bliep staat stil: alle opdrachtblokken zijn uit zijn geheugen gevallen. Op codestations spelen jullie robot en programmeur. Eén kind is de robot en doet precies wat de ander zegt: stap vooruit, draai links, draai rechts. Zo leren jullie de goede volgorde, herhalen, als-dan en fouten zoeken. Er is geen computer nodig, alleen ruimte om te lopen. Elk station geeft een opdrachtblok terug.</p>
+      <button class="btn ghost sm" id="bHow">Hoe werkt het?</button>
+      <div class="pline" hidden style="display:none"><b id="pRank">–</b><span><b id="pStreak">0</b> Dagen op rij</span><span><b id="pSolved">0</b> Opgelost</span></div>
+      <div class="namebox"><label for="name">Teamnaam (mag leeg, komt op het diploma)</label><input id="name" maxlength="24" autocomplete="off" placeholder="bijv. De Programmeurs"></div>
+      <div class="seglbl">Voor wie</div>
+      <div class="seg two" id="route">
+        <button type="button" data-r="school" aria-pressed="true">School<small>licht educatief</small></button>
+        <button type="button" data-r="bso" aria-pressed="false">BSO<small>speels, meer bewegen</small></button>
+      </div>
+      <div class="seg" id="lvl">
+        <button type="button" data-l="3" aria-pressed="false">Kleuters<small>spelletjes, geen leeswerk</small></button>
+        <button type="button" data-l="4" aria-pressed="false">Groep 3<small>spelletjes, korte woordjes</small></button>
+        <button type="button" data-l="0" aria-pressed="false">Groep 4<small>opdrachten, volgorde, herhalen</small></button>
+        <button type="button" data-l="1" aria-pressed="true">Groep 5–6<small>lus, als-dan, debuggen</small></button>
+        <button type="button" data-l="2" aria-pressed="false">Groep 7–8<small>binair, functies, code</small></button>
+      </div>
+      <div class="seg" id="dur" aria-label="Lengte">
+        <button type="button" data-n="kort" aria-pressed="false">Kort<small>6 stations · ±40 min</small></button>
+        <button type="button" data-n="normaal" aria-pressed="true">Normaal<small>8 stations · ±50 min</small></button>
+        <button type="button" data-n="lang" aria-pressed="false">Lang<small>10 stations · ±65 min</small></button>
+      </div>
+      <div class="seg ways" id="len">
+        <button type="button" data-m="map" aria-pressed="true">🚶 Buiten<small>met kaart (gps)</small></button>
+        <button type="button" data-m="street" aria-pressed="false">🚶 Buiten<small>zonder kaart</small></button>
+        <button type="button" data-m="gebouw" aria-pressed="false">🏫 In het gebouw<small>met plekkaartjes</small></button>
+        <button type="button" data-m="in" aria-pressed="false">👣 Binnen<small>lopen op de plaats</small></button>
+        <button type="button" data-m="bank" aria-pressed="false">🛋️ Op de bank<small>zonder lopen</small></button>
+      </div>
+      <button class="btn ghost sm" id="bVoice" aria-pressed="true">🔊 Voorlezen</button>
+      <button class="btn" id="bResume" hidden>Verder met de zaak</button>
+      <button class="btn" id="bGps">Start de zaak van vandaag</button>
+      <button class="btn ghost" id="bRandom">Extra zaak</button>
+      <button class="btn ghost" id="bCode">Zaakcode invullen</button>
+      <button class="btn ghost" id="bPro" hidden></button>
+      <p class="note" id="status"></p>
+      <div id="howT" hidden><ol class="how"><li><b>Niets nodig:</b> programmeren zonder computer. Alleen ruimte om te lopen; alle opdrachten kunnen buiten en binnen. De robot (een kind) loopt rustig en doet de ogen alleen dicht met een maatje ernaast.</li><li><b>Voor de begeleider:</b> kies School of BSO, de groep en de lengte (6, 8 of 10 stations). In de briefing staat de <b>zaakcode</b>; elk team met die code krijgt dezelfde zaak. Daaronder het <b>begeleidersblad</b> met lesbrief en antwoorden.</li><li><b>Veertien onderwerpen:</b> opdrachten geven, de goede volgorde, herhalen, als-dan, fouten zoeken, stappen tellen, patronen, sorteren, sensoren, aan en uit (binair), geheimschrift, het netwerk, een opdracht met een naam en programma's om ons heen.</li><li><b>Vijf niveaus:</b> kleuters en groep 3 (doe-opdracht en drie spelletjes, zonder leeswerk), groep 4, groep 5–6 en groep 7–8 (binaire getallen, functies, versleutelen).</li><li><b>Het robotje:</b> zet de opdrachten klaar en druk op Start. Kleuters gebruiken pijlen; vanaf groep 4 is het vooruit, draai links en draai rechts. Mislukt het? Dan blijft het programma staan en verbeter je de fout.</li><li><b>Het programma van Bliep:</b> elk station geeft een opdrachtblok met een regelnummer. Zet ze van klein naar groot en Bliep start weer op. Groep 7–8 krijgt de nummers binair. Diploma op A4.</li></ol><p class="note">Laat kinderen opdrachten letterlijk uitvoeren, ook als het misgaat: de fout zoeken hoort erbij.</p></div>
+      <button class="btn ghost sm" id="bDemo">Proefronde in de binnenstad van Eindhoven</button>
+      <button class="btn ghost" id="bArch">Opgeloste zaken</button>
+      <button class="btn ghost sm" id="bWipe">Wissen</button>
+    </div>
+  </section>
+
+  <section class="screen" id="brief" hidden>
+    <div class="wrap">
+      <div class="paper">
+        <div class="eyebrow" id="bfNo"></div>
+        <div id="bfTip"></div>
+        <h2>De oproep van Robot Bliep</h2>
+        <div id="bfOpen"></div>
+      </div>
+      <button class="btn" id="bGo">We gaan zoeken! ▸</button>
+      <button class="btn ghost" id="bLead">🖨 Begeleidersblad (antwoorden)</button>
+      <button class="btn ghost" id="bBack">Terug</button>
+    </div>
+  </section>
+
+  <section class="screen" id="cards" hidden>
+    <div id="hud">
+      <div><b id="hT">0:00</b><span>Tijd</span></div>
+      <div><b id="hS">0</b><span>Stations</span></div>
+      <div><div class="tiles" id="hM"></div><span>Opdrachtblokken</span></div>
+      <button type="button" id="zM2" aria-label="Menu">☰</button>
+    </div>
+    <div id="card"></div>
+    <div id="bar">
+      <button type="button" id="bNote">Codeboek</button>
+      <button type="button" id="bAcc2" class="red">De kluis</button>
+    </div>
+  </section>
+
+  <section class="screen" id="play" hidden>
+    <canvas id="map"></canvas>
+    <div id="mhud">
+      <div><b id="mT">0:00</b><span>Tijd</span></div>
+      <div><b id="mS">0</b><span>Stations</span></div>
+      <div><div class="tiles" id="mM"></div><span>Opdrachtblokken</span></div>
+      <button type="button" id="zM" aria-label="Menu">☰</button>
+    </div>
+    <div id="zoom">
+      <button type="button" id="zIn" aria-label="Inzoomen">+</button>
+      <button type="button" id="zOut" aria-label="Uitzoomen">−</button>
+      <button type="button" id="zMe" aria-label="Centreer op mij">◎</button>
+    </div>
+    <div id="low">
+      <div id="radar">Op weg naar het eerste station</div>
+      <div id="chip" hidden>
+        <div class="row"><b id="cName"></b><span id="cDist"></span></div>
+        <span id="cHint" class="note"></span>
+        <button class="btn" id="cAct"></button>
+      </div>
+      <div id="mbar">
+        <button type="button" id="mNote">Codeboek</button>
+        <button type="button" id="mAcc" class="red">De kluis</button>
+      </div>
+    </div>
+  </section>
+
+  <input type="file" id="file" accept="image/*" capture="environment" aria-label="Maak de foto">
+  <div class="sheet" id="sheet" hidden><div class="paper" id="sheetBody"></div></div>
+  <div id="load" hidden role="status"><div class="spin"></div><b id="loadT"></b><span>Dit duurt meestal 5 tot 30 seconden. Blijf op deze pagina.</span></div>
+  <div id="toast" hidden></div>
+</div>
+<script src="shared/platform.js?v=mm20"></script>
+<script src="shared/catalog.js?v=mm25"></script>
+<script src="shared/tiles.js?v=1"></script>
+<script src="shared/move.js?v=1"></script>
+<script src="shared/walk.js?v=6"></script>
+<script src="shared/kidsmap.js?v=15"></script>
+<script src="shared/steps.js?v=1"></script>
+<script src="shared/bonus.js?v=1"></script>
+<script src="shared/voice.js?v=1"></script>
+<script src="shared/meer.js?v=2"></script>
+<script src="shared/speel.js?v=5"></script>
+<script src="shared/speel-nl.js?v=2"></script>
+<script src="shared/speel-plus-nl.js?v=4"></script>
+<script src="shared/speel3d.js?v=4"></script>
+<script src="games/robot/data-nl.js?v=1"></script>
+<script src="games/robot/game.js?v=1"></script>
+<script src="shared/start.js?v=9" data-game="rk"></script>
+<script id="mm-demo">if(/[?&]oefen\b/.test(location.search)){var b=document.getElementById("bDemo");if(b)setTimeout(function(){b.click()},50)}</script>
+</body>
+</html>

@@ -254,4 +254,51 @@ x5:{evenwicht:WIP,hefboom:WIP,wiel:TAND,stroom:KRING,_:[WIP,TAND,GELEID,KRING,GE
 x7:{_:[WIP,TAND,EENH,ENERGIE,GELEID,HEF,som("keer10",{max:9,by:[10],q:W.keer10})]}
 };
 })();
+
+/* ================= ROBOTJE – Robot Bliep en het verdwenen programma (subj rb) ================= */
+(function(){
+var W={open:"PIEP… Robot Bliep staat stil. Zijn programma is weg! Speel robot en programmeur en help Bliep.",reveal:"Piep-piep! Programma geladen. Jullie hebben Bliep geprogrammeerd: stap voor stap!",
+ d:["Loop als een robot: stijve armen, stijve benen. Piep!","Doe alsof je je jas aantrekt: eerst de ene mouw, dan de andere!","Spring vier keer. Tel hardop mee!","Als ik klap, dan spring jij. Klaar? Klap!","Loop achteruit als een robot die een foutje maakt. Oeps! En weer vooruit.","Zet vijf robotstappen en tel hardop!","Klap, stamp, klap, stamp. Ga zo door!","Ga op een rij staan van klein naar groot!","Doe je ogen dicht en wijs waar je een geluid hoort!","Knipper met je ogen als een lampje: aan, uit, aan, uit!","Fluister een geheim woord in iemands oor. Sst!","Geef een high five door in de kring, van kind tot kind!","Bedenk een robotdansje en geef het een naam!","Speel een schuifdeur: ga open als er iemand aankomt!"],
+ vq:"Aankleden: zet op volgorde.",volg:["🧦 sokken","👟 schoenen","🚶 naar buiten"],vq2:"Tandenpoetsen: zet op volgorde.",volg2:["🪥 tandpasta erop","😁 poetsen","💧 spoelen"],
+ als:[["Als het regent, dan pak je…","☂️ paraplu*","🕶️ zonnebril"],["Als het licht rood is, dan…","✋ wachten*","🚶 lopen"],["Als het donker is, dan doe je…","💡 de lamp aan*","🚪 de deur dicht"],["Als je dorst hebt, dan ga je…","🥤 drinken*","😴 slapen"],["Als het koud is, dan pak je…","🧣 een sjaal*","🩳 een korte broek"]],
+ rq:"Is het geprogrammeerd of leeft het?",rA:"🤖 geprogrammeerd",rB:"🌱 leeft",rIt:["🤖 robot","🚦 stoplicht","💻 computer","📱 telefoon","🕹️ spelcomputer","🐶 hond!","🌳 boom!","🐦 vogel!","🌷 bloem!","🐟 vis!"],
+ fout:[["Wat klopt hier niet?","👟 schoenen aan, dan sokken*","🧦 sokken aan, dan schoenen"],["Wat doe je als het misgaat?","🔍 de fout zoeken*","🗑️ alles weggooien"],["De robot botst tegen de muur. Wat nu?","🔧 het programma verbeteren*","😡 boos worden"],["Wat klopt hier niet?","🍽️ eerst eten, dan koken*","🍳 eerst koken, dan eten"],["Hoe heet een fout in een programma?","🐞 een bug*","🐘 een olifant"]],
+ sens:[["👀","zien"],["👂","horen"],["👃","ruiken"],["✋","voelen"],["👅","proeven"],["🌡️","warmte meten"]],sensq:"Zoek wat erbij hoort.",
+ gq:"Van klein naar groot.",groot:["🐭 muis","🐶 hond","🐘 olifant"],
+ net:[["Waarmee kun je bellen?","📱 telefoon*","🥄 lepel"],["Waarmee stuur je een bericht?","💬 een appje*","🧱 een baksteen"],["Wat heb je nodig voor internet?","📶 wifi*","🌧️ regen"],["Wie mag je wachtwoord weten?","👪 papa of mama*","📢 iedereen"],["Waarmee typ je?","⌨️ toetsenbord*","🥁 trommel"]],
+ geh:[["Wat houdt een geheim veilig?","🔒 een slot*","📢 een toeter"],["Waarmee open je een slot?","🔑 een sleutel*","🥄 een lepel"],["Wat is een goed wachtwoord?","🔐 moeilijk te raden*","1️⃣ gewoon 1234"],["Wat doe je met een geheim?","🤫 bewaren*","📣 rondroepen"]],
+ sq:"Aan of uit?",sA:"💡 aan",sB:"🌑 uit",sIt:["☀️ dag","💡 lamp brandt","📺 tv speelt","🔦 zaklamp schijnt","🚦 groen licht","🌑 donker!","😴 slapen!","🕯️ kaars uitgeblazen!","📴 telefoon uit!","🔌 stekker eruit!"],
+ cq:"Vang alles met een computer erin!",stappen:"stappen",
+ term:[["algoritme","stappenplan"],["bug","fout in een programma"],["lus","herhalen"],["voorwaarde","als… dan…"],["functie","opdrachten met een naam"],["sensor","meet iets"]],termq:"Zoek het woord en de betekenis.",
+ iq:"Invoer of uitvoer?",iA:"⌨️ invoer",iB:"🖥️ uitvoer",iIt:["toetsenbord","muis","microfoon","camera","sensor","beeldscherm!","luidspreker!","printer!","lampje!","motor!"],
+ wq:"Sterk of zwak wachtwoord?",wA:"💪 sterk",wB:"🙈 zwak",wIt:["Paarse-Olifant-eet-42-taarten","mijnFietsRijdt3xSnellerDanJij","K0ekje$BijDeThee#77","Regen+Zon=Regenboog!9","4BlauweKikkersSpringenVer#","123456!","wachtwoord!","qwerty!","je eigen naam!","000000!"],
+ lus:[["Herhaal 3 keer: 2 stappen. Hoeveel stappen?","6*","5","3"],["Herhaal 4 keer: vooruit, kwartslag. Welke vorm?","vierkant*","driehoek","lijn"],["Wat maakt een programma korter?","een lus*","een bug","een scherm"],["Herhaal 5 keer: klap 2 keer. Hoe vaak klap je?","10*","7","5"],["Herhaal 2 keer: herhaal 3 keer: spring. Hoe vaak spring je?","6*","5","3"]],
+ binm:[["0011","3"],["0101","5"],["0110","6"],["1000","8"],["1001","9"],["1100","12"]],binq:"Zoek het binaire getal en het gewone getal.",keer8:"Een byte is 8 bits. Hoeveel bits zijn dat?"};
+var BOT=G("robot"),BOTA=G("robot",{rel:false}),BIT=G("bit"),BITT=G("bit",{m:"tel"}),BITB=G("bit",{m:"bin"}),
+ VOLG=rij(W.vq,W.volg,{n:3,r:1}),VOLG2=rij(W.vq2,W.volg2,{n:3,r:1}),ALS=kies(W.als,{lab:true}),ROB=sort(W.rq,W.rA,W.rB,W.rIt),FOUT=kies(W.fout),SENS=mem(W.sens,{q:W.sensq}),
+ GROOT=rij(W.gq,W.groot,{n:3,r:1}),NET=kies(W.net,{lab:true}),GEH=kies(W.geh,{lab:true}),STROOM=sort(W.sq,W.sA,W.sB,W.sIt),VANG=vang(W.cq,["🤖","💻","📱","🕹️"],["🍎","🌳","🐶","⚽"]),
+ TERM=mem(W.term,{q:W.termq}),IO=sort(W.iq,W.iA,W.iB,W.iIt),WW=sort(W.wq,W.wA,W.wB,W.wIt),LUS=kies(W.lus),BINM=mem(W.binm,{q:W.binq});
+D.rb={open:W.open,reveal:W.reveal,
+st:{
+opdracht:{d:W.d[0],k:[BOT,ROB],3:[BOT,ROB]},
+volgorde:{d:W.d[1],k:[VOLG,BOT],3:[VOLG,VOLG2]},
+herhaling:{d:W.d[2],k:[pat(["👏","👏","🦶"],{k:["AAB"]}),BOT],3:[pat(["👏","🦶","🙌"]),BOT]},
+alsdan:{d:W.d[3],k:[ALS,BOT],3:[ALS,BOT]},
+fout:{d:W.d[4],k:[FOUT,BOT],3:[FOUT,BOT]},
+tellen:{d:W.d[5],k:[tel("👣",W.stappen,6),BOT],3:[tel("👣",W.stappen,10,{grp:5}),BOT]},
+patroon:{d:W.d[6],k:[pat(["🔴","🔵"]),pat(["⭐","🌙","☀️"])],3:[pat(["🔴","🔵","🟡"]),BITT]},
+sorteren:{d:W.d[7],k:[GROOT,X({g:"meer",e:"🤖",max:6,e2:"⚙️"})],3:[GROOT,VOLG2]},
+sensor:{d:W.d[8],k:[SENS,BOT],3:[SENS,BOT]},
+binair:{d:W.d[9],k:[BITT,STROOM],3:[BITT,STROOM]},
+geheim:{d:W.d[10],k:[GEH,pat(["🔑","🔒"])],3:[GEH,G("spoor",{of:[5]})]},
+netwerk:{d:W.d[11],k:[NET,VANG],3:[NET,VANG]},
+functie:{d:W.d[12],k:[VOLG2,BOT],3:[VOLG2,BOT]},
+slim:{d:W.d[13],k:[ROB,VANG],3:[ROB,ALS]}
+},
+plus:{k:[BOT,BITT,G("spoor")],"3":[BOT,BITT,G("spoor",{of:[5]})]},
+x4:{binair:G("bit",{m:"bin",n:3}),_:[BOT,BOT,G("bit",{m:"bin",n:3}),VOLG2,ALS,FOUT,SENS,BOT]},
+x5:{binair:BITB,_:[BOT,BOT,BITB,TERM,LUS,IO,BOT,FOUT]},
+x7:{_:[BOT,BITB,BINM,TERM,IO,WW,LUS,som("keer10",{max:9,by:[8],q:W.keer8})]}
+};
+})();
 })();

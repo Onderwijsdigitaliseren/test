@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Robot Bleep and the Missing Program – coding without a computer for school and after-school clubs | MiniMystery Education</title>
+<link rel="icon" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="description" content="Coding walk for ages 4–12 and after-school clubs: Robot Bleep has lost his program. At code stations teams play robot and programmer and learn giving commands, the right order, repeating, if-then, finding mistakes, patterns, sorting, sensors, binary and secret codes. No computer needed, outdoors or indoors. With a little robot you program on your phone. Five levels, lesson plan and certificate.">
+<link rel="canonical" href="https://www.minimystery.nl/en/robot-bleep-and-the-missing-program.html">
+<link rel="alternate" hreflang="en" href="https://www.minimystery.nl/en/robot-bleep-and-the-missing-program.html">
+<link rel="alternate" hreflang="nl" href="https://www.minimystery.nl/robot-bliep-en-het-verdwenen-programma.html">
+<link rel="alternate" hreflang="x-default" href="https://www.minimystery.nl/robot-bliep-en-het-verdwenen-programma.html">
+<meta property="og:site_name" content="MiniMystery">
+<meta property="og:title" content="MiniMystery Education – Robot Bleep and the Missing Program">
+<meta property="og:description" content="Robot Bleep has lost his program. Learn to think like a programmer, outdoors or indoors, for ages 4–12.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.minimystery.nl/en/robot-bleep-and-the-missing-program.html">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://www.minimystery.nl/assets/og-image.jpg">
+<meta name="theme-color" content="#cfe6ff">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Permanent+Marker&family=Nunito:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../shared/platform.css?v=2">
+<link rel="stylesheet" href="../shared/kidsmap.css?v=8">
+<link rel="stylesheet" href="../games/robot/game.css?v=1">
+<link rel="stylesheet" href="../shared/speel.css?v=5">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name":"Robot Bleep and the Missing Program", "url": "https://www.minimystery.nl/en/robot-bleep-and-the-missing-program.html", "description":"Coding walk for ages 4–12 and after-school clubs: Robot Bleep has lost his program. At code stations teams play robot and programmer and learn giving commands, the right order, repeating, if-then, finding mistakes, patterns, sorting, sensors, binary and secret codes. No computer needed, outdoors or indoors. With a little robot you program on your phone. Five levels, lesson plan and certificate.", "inLanguage": "en", "gamePlatform": "Webbrowser", "genre": ["Kinderspel", "Speurtocht", "Educatie", "Rekenen"], "audience": {"@type": "EducationalAudience", "educationalRole": "student"}}</script>
+</head>
+<body>
+<div id="app">
+  <section class="screen" id="home">
+    <div class="wrap">
+      <div class="row0"><div class="pills"><a class="pill" id="hub" href="education/">◂ Education</a><button type="button" class="pill" id="lang">Nederlands</button></div></div>
+      <div class="hero" aria-hidden="true">
+        <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="#fff" stroke="#13304f" stroke-width="6"/><circle cx="100" cy="100" r="80" fill="#fffaf0" stroke="#f5b800" stroke-width="4" stroke-dasharray="6 10"/>
+        <g font-family="Fredoka,sans-serif" font-weight="700" font-size="22" fill="#b9c8d8" text-anchor="middle"><text x="100" y="40">?</text><text x="166" y="108">?</text><text x="100" y="176">?</text><text x="34" y="108">?</text></g>
+        <path d="M100 100 L100 55" stroke="#1d4a78" stroke-width="8" stroke-linecap="round"/><path d="M100 100 L135 118" stroke="#e0584f" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="100" r="7" fill="#13304f"/>
+        <text x="100" y="150" font-family="Permanent Marker,cursive" font-size="18" fill="#3a9be6" text-anchor="middle" transform="rotate(-8 100 150)">program gone!</text></svg>
+      </div>
+      <div class="masthead">
+        <span class="eyebrow" style="color:#3a9be6">MiniMystery Education · coding · ages 4–12</span>
+        <h1 id="ttl">Robot Bleep and the Missing Program</h1><span class="tape">Step by step!</span>
+      </div>
+      <p class="lead">BEEP… Robot Bleep is standing still: all the command blocks have fallen out of his memory. At code stations you play robot and programmer. One child is the robot and does exactly what the other says: step forward, turn left, turn right. That is how you learn the right order, repeating, if-then and finding mistakes. No computer needed, just room to walk. Every station gives one command block back.</p>
+      <button class="btn ghost sm" id="bHow">How does it work?</button>
+      <div class="pline" hidden style="display:none"><b id="pRank">–</b><span><b id="pStreak">0</b> Days in a row</span><span><b id="pSolved">0</b> Solved</span></div>
+      <div class="namebox"><label for="name">Team name (optional, goes on the certificate)</label><input id="name" maxlength="24" autocomplete="off" placeholder="e.g. The Programmers"></div>
+      <div class="seglbl">Who is playing</div>
+      <div class="seg two" id="route">
+        <button type="button" data-r="school" aria-pressed="true">School<small>lightly educational</small></button>
+        <button type="button" data-r="bso" aria-pressed="false">After-school<small>playful, more moving</small></button>
+      </div>
+      <div class="seg" id="lvl">
+        <button type="button" data-l="3" aria-pressed="false">Ages 4–6<small>games, no reading</small></button>
+        <button type="button" data-l="4" aria-pressed="false">Ages 6–7<small>games, short words</small></button>
+        <button type="button" data-l="0" aria-pressed="false">Ages 7–8<small>commands, order, repeating</small></button>
+        <button type="button" data-l="1" aria-pressed="true">Ages 8–10<small>loop, if-then, debugging</small></button>
+        <button type="button" data-l="2" aria-pressed="false">Ages 10–12<small>binary, functions, codes</small></button>
+      </div>
+      <div class="seg" id="dur" aria-label="Length">
+        <button type="button" data-n="kort" aria-pressed="false">Short<small>6 stations · ±40 min</small></button>
+        <button type="button" data-n="normaal" aria-pressed="true">Normal<small>8 stations · ±50 min</small></button>
+        <button type="button" data-n="lang" aria-pressed="false">Long<small>10 stations · ±65 min</small></button>
+      </div>
+      <div class="seg ways" id="len">
+        <button type="button" data-m="map" aria-pressed="true">🚶 Outdoors<small>with map (GPS)</small></button>
+        <button type="button" data-m="street" aria-pressed="false">🚶 Outdoors<small>without map</small></button>
+        <button type="button" data-m="gebouw" aria-pressed="false">🏫 In the building<small>with spot cards</small></button>
+        <button type="button" data-m="in" aria-pressed="false">👣 Indoors<small>walk on the spot</small></button>
+        <button type="button" data-m="bank" aria-pressed="false">🛋️ On the sofa<small>no walking</small></button>
+      </div>
+      <button class="btn ghost sm" id="bVoice" aria-pressed="true">🔊 Read aloud</button>
+      <button class="btn" id="bResume" hidden>Continue the case</button>
+      <button class="btn" id="bGps">Start today's case</button>
+      <button class="btn ghost" id="bRandom">Extra case</button>
+      <button class="btn ghost" id="bCode">Enter a case code</button>
+      <button class="btn ghost" id="bPro" hidden></button>
+      <p class="note" id="status"></p>
+      <div id="howT" hidden><ol class="how"><li><b>Nothing needed:</b> coding without a computer. Just room to walk; every task works outdoors and indoors. The robot (a child) walks slowly and only closes its eyes with a buddy alongside.</li><li><b>For the leader:</b> choose School or After-school, the age group and the length (6, 8 or 10 stations). The briefing shows the <b>case code</b>; every team with that code gets the same case. Below it is the <b>leader's sheet</b> with lesson plan and answers.</li><li><b>Fourteen topics:</b> giving commands, the right order, repeating, if-then, finding mistakes, counting steps, patterns, sorting, sensors, on and off (binary), secret codes, the network, a command with a name and programs all around us.</li><li><b>Five levels:</b> ages 4–7 (an activity and three mini games, no reading), ages 7–8, ages 8–10 and ages 10–12 (binary numbers, functions, encryption).</li><li><b>The little robot:</b> line up the commands and press Start. The youngest use arrows; from ages 7–8 it is forward, turn left and turn right. Didn't work? The program stays put and you fix the mistake.</li><li><b>Bleep's program:</b> every station gives a command block with a line number. Put them from small to large and Bleep starts up again. Ages 10–12 get the numbers in binary. A4 certificate.</li></ol><p class="note">Let children carry out commands literally, even when it goes wrong: finding the mistake is part of it.</p></div>
+      <button class="btn ghost sm" id="bDemo">Practice round in Eindhoven city centre</button>
+      <button class="btn ghost" id="bArch">Solved cases</button>
+      <button class="btn ghost sm" id="bWipe">Clear</button>
+    </div>
+  </section>
+
+  <section class="screen" id="brief" hidden>
+    <div class="wrap">
+      <div class="paper">
+        <div class="eyebrow" id="bfNo"></div>
+        <div id="bfTip"></div>
+        <h2>Robot Bleep's call for help</h2>
+        <div id="bfOpen"></div>
+      </div>
+      <button class="btn" id="bGo">Let's go! ▸</button>
+      <button class="btn ghost" id="bLead">🖨 Leader's sheet (answers)</button>
+      <button class="btn ghost" id="bBack">Back</button>
+    </div>
+  </section>
+
+  <section class="screen" id="cards" hidden>
+    <div id="hud">
+      <div><b id="hT">0:00</b><span>Time</span></div>
+      <div><b id="hS">0</b><span>Stations</span></div>
+      <div><div class="tiles" id="hM"></div><span>Command blocks</span></div>
+      <button type="button" id="zM2" aria-label="Menu">☰</button>
+    </div>
+    <div id="card"></div>
+    <div id="bar">
+      <button type="button" id="bNote">Code book</button>
+      <button type="button" id="bAcc2" class="red">The safe</button>
+    </div>
+  </section>
+
+  <section class="screen" id="play" hidden>
+    <canvas id="map"></canvas>
+    <div id="mhud">
+      <div><b id="mT">0:00</b><span>Time</span></div>
+      <div><b id="mS">0</b><span>Stations</span></div>
+      <div><div class="tiles" id="mM"></div><span>Command blocks</span></div>
+      <button type="button" id="zM" aria-label="Menu">☰</button>
+    </div>
+    <div id="zoom">
+      <button type="button" id="zIn" aria-label="Zoom in">+</button>
+      <button type="button" id="zOut" aria-label="Zoom out">−</button>
+      <button type="button" id="zMe" aria-label="Centre on me">◎</button>
+    </div>
+    <div id="low">
+      <div id="radar">On the way to the first station</div>
+      <div id="chip" hidden>
+        <div class="row"><b id="cName"></b><span id="cDist"></span></div>
+        <span id="cHint" class="note"></span>
+        <button class="btn" id="cAct"></button>
+      </div>
+      <div id="mbar">
+        <button type="button" id="mNote">Code book</button>
+        <button type="button" id="mAcc" class="red">The safe</button>
+      </div>
+    </div>
+  </section>
+
+  <input type="file" id="file" accept="image/*" capture="environment" aria-label="Take the photo">
+  <div class="sheet" id="sheet" hidden><div class="paper" id="sheetBody"></div></div>
+  <div id="load" hidden role="status"><div class="spin"></div><b id="loadT"></b><span>This usually takes 5 to 30 seconds. Please stay on this page.</span></div>
+  <div id="toast" hidden></div>
+</div>
+<script src="../shared/platform.js?v=mm20"></script>
+<script src="../shared/catalog.js?v=mm25"></script>
+<script src="../shared/tiles.js?v=1"></script>
+<script src="../shared/move.js?v=1"></script>
+<script src="../shared/walk.js?v=6"></script>
+<script src="../shared/kidsmap.js?v=15"></script>
+<script src="../shared/steps.js?v=1"></script>
+<script src="../shared/bonus.js?v=1"></script>
+<script src="../shared/voice.js?v=1"></script>
+<script src="../shared/meer.js?v=2"></script>
+<script src="../shared/speel.js?v=5"></script>
+<script src="../shared/speel-en.js?v=3"></script>
+<script src="../shared/speel-plus-en.js?v=4"></script>
+<script src="../shared/speel3d.js?v=4"></script>
+<script src="../games/robot/data-en.js?v=1"></script>
+<script src="../games/robot/game-en.js?v=1"></script>
+<script src="../shared/start.js?v=9" data-game="rk"></script>
+<script id="mm-demo">if(/[?&]oefen\b/.test(location.search)){var b=document.getElementById("bDemo");if(b)setTimeout(function(){b.click()},50)}</script>
+</body>
+</html>
