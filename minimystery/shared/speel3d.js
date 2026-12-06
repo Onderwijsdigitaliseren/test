@@ -139,6 +139,44 @@ G3.mik=function(c,x){var I=MW.Speel._i,A=I.opt(c.a),B=I.opt(c.b),n={k:5,"3":6,"4
     else{x.bad(ba.b);var me2=cur,x0=me2.position.x;S.tween(360,function(e,kk){me2.position.x=x0+Math.sin(kk*Math.PI*4)*.25})}}});
   x.ask(c.q);S.after(x.voice()?1400:200,show)};
 
+
+/* ================= steek: veilig oversteken ================= */
+/* Links, rechts, links kijken (de camera kijkt mee) en dan pas oversteken als het vrij is, of als het licht groen is (c.licht). Te vroeg = "Wacht!" en opnieuw kijken. Geen botsingen in beeld. */
+G3.steek=function(c,x){var need=c.n||{k:2,"3":3,"4":3,"5":3,"7":3}[x.tier]||3,got=0,light=!!c.licht,side=1,step=0,cross=false,green=false,lt=0;
+  x.el.innerHTML='<div class="sp-3h"></div><div class="sp-cross"><button type="button" data-a="L">'+x.t.steekL+'</button><button type="button" data-a="R">'+x.t.steekR+'</button><button type="button" data-a="G" class="go">'+x.t.steekGo+'</button></div>';
+  var S=new Stage(x.el.firstChild,250,{cls:"meadow",fov:58});if(S.dead)return MW.Speel.games.kies({g:"kies",R:c.fb||x.t.steekFb,lab:true},x);
+  var gr=mesh(new T3.PlaneGeometry(80,40),0x8bd17c,0,-.02,0);gr.rotation.x=-Math.PI/2;S.scene.add(gr);var rd=mesh(new T3.PlaneGeometry(80,5),0x5c6470,0,0,0);rd.rotation.x=-Math.PI/2;S.scene.add(rd);
+  [-3.2,3.2].forEach(function(z){var pv=mesh(new T3.BoxGeometry(80,.14,1.3),0xd9d3c4,0,.07,z);S.scene.add(pv)});
+  for(var i=-9;i<=9;i++){if(Math.abs(i)<1&&(c.zebra||light))continue;var ln=mesh(new T3.PlaneGeometry(1.6,.14),0xffffff,i*4,.01,0);ln.rotation.x=-Math.PI/2;S.scene.add(ln)}
+  if(c.zebra||light)for(i=-3;i<=3;i++){var zb=mesh(new T3.PlaneGeometry(1.9,.42),0xffffff,0,.012,i*.68);zb.rotation.x=-Math.PI/2;S.scene.add(zb)}
+  [[-7,-6],[8,-7],[-10,6.5],[6,7],[14,-6]].forEach(function(p,j){S.scene.add(mesh(new T3.CylinderGeometry(.14,.18,1,6),0x8a5a2b,p[0],.5,p[1]));S.scene.add(mesh(new T3.ConeGeometry(.9,1.9,7),j%2?0x3fae5a:0x56c271,p[0],1.8,p[1]))});
+  [[-4,-6.5,0xffd166],[4.5,7,0xff8a80]].forEach(function(h){S.scene.add(mesh(new T3.BoxGeometry(2.4,1.8,2),h[2],h[0],.9,h[1]));var rf=mesh(new T3.ConeGeometry(2,1.1,4),0xc0503a,h[0],2.35,h[1]);rf.rotation.y=Math.PI/4;S.scene.add(rf)});
+  var lamp=null;if(light){S.scene.add(mesh(new T3.CylinderGeometry(.07,.07,2.4,6),0x2b3a67,1.6,1.2,-2.8));S.scene.add(mesh(new T3.CylinderGeometry(.07,.07,2.4,6),0x2b3a67,1.6,1.2,2.8));lamp=[sprite({e:"🔴",plate:true,bg:"#1c2440",bd:"#1c2440",s:.9}),sprite({e:"🔴",plate:true,bg:"#1c2440",bd:"#1c2440",s:.9})];lamp[0].position.set(1.6,2.6,-2.8);lamp[1].position.set(1.6,2.6,2.8);S.scene.add(lamp[0]);S.scene.add(lamp[1]);var lampG=[sprite({e:"🟢",plate:true,bg:"#1c2440",bd:"#1c2440",s:.9}),sprite({e:"🟢",plate:true,bg:"#1c2440",bd:"#1c2440",s:.9})];lampG[0].position.copy(lamp[0].position);lampG[1].position.copy(lamp[1].position);S.scene.add(lampG[0]);S.scene.add(lampG[1]);lamp.g=lampG}
+  var H=hero(HERO.rk);H.position.set(0,.72,3.2);H.rotation.y=Math.PI;S.scene.add(H);
+  var cars=[],CC=[0xff6b6b,0x4d96ff,0xffb020,0xb983ff,0xffffff],next=[.6,1.6],gapUntil=[0,0];
+  function car(dir){var g=new T3.Group(),col=CC[Math.floor(x.r()*5)],bus=x.r()<.2;g.add(mesh(new T3.BoxGeometry(bus?3.4:2.2,.7,1.2),col,0,.6,0));g.add(mesh(new T3.BoxGeometry(bus?3:1.2,.55,1.05),bus?col:0xdff3ff,bus?0:-.1,1.2,0));
+    [-.7,.7].forEach(function(wx){[-.55,.55].forEach(function(wz){var w=mesh(new T3.CylinderGeometry(.26,.26,.2,10),0x1c2440,wx*(bus?1.6:1),.26,wz);w.rotation.x=Math.PI/2;g.add(w)})});
+    g.position.set(-dir*22,0,dir>0?1.15:-1.15);if(dir<0)g.rotation.y=Math.PI;S.scene.add(g);cars.push({g:g,dir:dir,v:(x.tier==="k"?5:6.5)+x.r()*1.5})}
+  function safe(){if(light&&!green)return false;for(var i=0;i<cars.length;i++){var q=cars[i],px=q.g.position.x*q.dir;if(px<1.8&&px>(light?-3.2:-q.v*2.6))return false}return true}
+  var camX=0,camTo=0,bs=[].slice.call(x.el.querySelectorAll(".sp-cross button"));
+  function mk(){var want=cross?null:(step===0||step===2)?"L":step===1?"R":(safe()?"G":null);bs.forEach(function(b){x.mark(b,b.dataset.a===want?"1":false);b.classList.toggle("nx",b.dataset.a===(step<3?(step===1?"R":"L"):"G"))})}
+  S.frame(function(T,dt){lt+=dt;if(light){var ph=lt%9;green=ph>4.2&&ph<8.2;lamp[0].visible=lamp[1].visible=!green;lamp.g[0].visible=lamp.g[1].visible=green}
+    for(var l=0;l<2;l++){next[l]-=dt;if(next[l]<=0&&!(light&&green)){if(T>gapUntil[l]){car(l?-1:1);next[l]=1.3+x.r()*1.6;if(x.r()<.34){gapUntil[l]=T+4.2+x.r();next[l]=4.4}}else next[l]=.3}}
+    for(var i=cars.length-1;i>=0;i--){var q=cars[i],px=q.g.position.x*q.dir,stop=light&&green&&px<-3.2&&px>-5.5,blocked=false;
+      for(var j=0;j<cars.length;j++){var o=cars[j];if(o!==q&&o.dir===q.dir){var d=o.g.position.x*o.dir-px;if(d>0&&d<3.6)blocked=true}}
+      if(!stop&&!blocked&&!(cross&&px<-2.2&&px>-6))q.g.position.x+=q.dir*q.v*dt;if(px>24){S.kill(q.g);cars.splice(i,1)}}
+    camX+=(camTo-camX)*.12;var hz=H.position.z,back=side>0?1:-1;S.cam.position.set(H.position.x+camX*.6,2.5,hz+back*4.4);S.cam.lookAt(H.position.x+camX*7,1,hz-back*(6-Math.abs(camX)*5));
+    if(!cross)mk()});
+  x.ask(light?x.t.steekRedQ:x.t.steekQ);
+  function look(dirn,then){camTo=dirn*side;S.after(650,function(){camTo=0;if(then)then()})}
+  bs.forEach(function(b){b.onclick=function(){if(x.lock||cross)return;var a=b.dataset.a;
+    if(a==="L"||a==="R"){var exp=(step===0||step===2)?"L":step===1?"R":null;if(a===exp){step++;x.ok(b)}else if(step>=3){step=a==="L"?1:0}else{x.bad(b);x.say(x.t.steekL+", "+x.t.steekR+", "+x.t.steekL)}look(a==="L"?-1:1);return}
+    if(step<3){x.bad(b);x.say(x.t.steekLook);return}
+    if(!safe()){x.bad(b);step=0;x.say(light?x.t.steekRed:x.t.steekWait);var q=x.el.parentNode.querySelector(".sp-q span");if(q)q.textContent=light?x.t.steekRed:x.t.steekWait;S.tween(380,function(e,kk){H.rotation.z=Math.sin(kk*Math.PI*4)*.25},function(){H.rotation.z=0});return}
+    cross=true;bs.forEach(function(bb){x.mark(bb,false)});x.ok(b);var z0=H.position.z,z1=-z0;
+    S.tween(1500,function(e,kk){H.position.z=z0+(z1-z0)*e;H.position.y=.72+Math.abs(Math.sin(kk*Math.PI*5))*.12},function(){burst(S,new T3.Vector3(0,1.6,z1));side=-side;H.rotation.y=side>0?Math.PI:0;cross=false;step=0;got++;x.cheer();
+      var q=x.el.parentNode.querySelector(".sp-q span");if(q)q.textContent=light?x.t.steekRedQ:x.t.steekQ;if(got>=need)x.win(x.end,800)},function(k){return k})}})};
+
 /* ================= filmpje: de schatkist ================= */
 function chest(o,cb){var box=o.box,doneOnce=false;function fin(){if(doneOnce)return;doneOnce=true;cb()}
   box.innerHTML='<div class="speel d3 tk"><div class="sp-play"></div></div>';var host=box.querySelector(".sp-play"),S=new Stage(host,270,{cls:"night"});if(S.dead)return fin();
@@ -174,7 +212,8 @@ function lock(o){var box=o.box,t=o.t,keys=o.keys||[],n=0,lang=o.lang==="en"?"en"
 
 /* ================= filmische opening: vlucht over het eiland ================= */
 var THEME={rk:{m:"🔢",f:["1","2","3","4","5","7","9","+"]},nt:{m:"🌻",f:["🐝","🐝","🌸","🌼","🦋","🐞","🐝","🌷"]},tl:{m:"✉️",f:["a","b","k","s","m","e","r","?"]},tr:{m:"🕰️",f:["🏰","🦣","🚂","⛵","🏛️","📺","⏳","🏹"]},
-  en:{m:"🐕",f:["🦴","👋","🐾","🎾","❤️","🐾","🦴","👋"]},vm:{m:"🚲",f:["🔒","3","7","⭐","5","🗝️","2","9"]},kk:{m:"🕰️",f:["🐦","🕐","🕒","🕕","🕘","⏰","🪶","⌛"]},
+  en:{m:"🐕",f:["🦴","👋","🐾","🎾","❤️","🐾","🦴","👋"]},vm:{m:"🚲",f:["🔒","3","7","⭐","5","🗝️","2","9"]},vk:{m:"🚦",f:["🚲","🚗","🛑","⚠️","🚌","🦓","🚸","⛑️"]},
+  kk:{m:"🕰️",f:["🐦","🕐","🕒","🕕","🕘","⏰","🪶","⌛"]},
   kl:{m:"🏫",f:["🕰️","🔎","a","5","🚦","📸","🔔","k"]}};
 function intro(o){var th=THEME[o.subj]||THEME.rk,t=o.t,ov=document.createElement("div");ov.className="sp-cine";
   var ttl=(document.getElementById("ttl")||{}).textContent||document.title.split(/[–|]/)[0];

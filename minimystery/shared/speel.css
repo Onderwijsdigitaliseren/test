@@ -231,3 +231,10 @@
 .sp-set button{width:52px;height:52px;border:0;border-radius:14px;background:#4d96ff;color:#fff!important;font-size:30px;font-weight:700;box-shadow:0 4px 0 #2f6fd0}
 .sp-set>div:nth-child(2) button{background:#ff6b6b;box-shadow:0 4px 0 #c94a4a}
 .sp-set button:active{transform:translateY(3px);box-shadow:none}
+
+/* ---------- oversteken ---------- */
+.sp-cross{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.sp-cross button{padding:14px 4px;border:0;border-radius:16px;background:#fff;font-size:21px;font-weight:700;box-shadow:0 5px 0 #c9d6ee}
+.sp-cross button.go{grid-column:1/-1;background:#6bcb77;color:#fff!important;box-shadow:0 5px 0 #3f9f4c;font-size:23px}
+.sp-cross button.nx{outline:4px solid #ffb020}
+.sp-cross button:active{transform:translateY(3px)}

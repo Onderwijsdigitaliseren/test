@@ -23,8 +23,8 @@ nl:{doe:"Eerst doen!",done:"Gedaan",next:"Verder",game:"Spelletje",again:"Nog ee
   mem:"Zoek twee kaartjes die bij elkaar horen.",rijN:"Tik de getallen aan. Eerst het kleinste.",rijD:"Tel af! Eerst het grootste.",
   som:"Welke ballon klopt?",klokA:"Welke klok staat op {t}?",klokB:"Hoe laat is het?",pat:"Wat komt er nu?",bouw:"Maak het woord.",
   half:"de helft van {n}",good:["Goed zo!","Knap!","Ja!","Top!","Super!"],fin:"Tik alle sleutels aan!",finOk:"Het slot is open!",
-  names:{tel:"tellen",meer:"meer of minder",kies:"kies het goede plaatje",sort:"sorteren",mem:"memory",rij:"op volgorde",vang:"vangen",bouw:"woord bouwen",som:"ballonsommen",klok:"klokkijken",patroon:"patronen",spoor:"stippen verbinden",lijn:"getallenlijn",weeg:"weegschaal",betaal:"betalen",zet:"klok zetten"},
-  zetQ:"Zet de klok op {t}.",zetH:"uur",zetM:"min",klokD:"Wat staat er op de digitale klok?",klokPM:"Het is middag. Wat staat er op de digitale klok?",spoorQ:"Tik de stippen op volgorde aan. Begin bij {a}.",lijnQ:"Waar staat {n} op de getallenlijn?",weegQ:"Maak de weegschaal recht.",betaalQ:"Betaal precies {n}.",of:"van",cineGo:"▶ Start",cineSkip:"Overslaan",
+  names:{tel:"tellen",meer:"meer of minder",kies:"kies het goede plaatje",sort:"sorteren",mem:"memory",rij:"op volgorde",vang:"vangen",bouw:"woord bouwen",som:"ballonsommen",klok:"klokkijken",patroon:"patronen",spoor:"stippen verbinden",lijn:"getallenlijn",weeg:"weegschaal",betaal:"betalen",zet:"klok zetten",steek:"oversteken in 3D"},
+  steekQ:"Steek veilig over. Kijk eerst links, rechts en weer links!",steekRedQ:"Steek over bij groen. Kijk toch eerst links, rechts en links!",steekL:"👀 links",steekR:"👀 rechts",steekGo:"🚶 Oversteken",steekWait:"Wacht! Er komt iets aan.",steekRed:"Wacht op groen!",steekLook:"Eerst kijken!",steekFb:[["Wat doe je eerst bij het oversteken?","👀 kijken*","🏃 rennen"],["Het licht is rood. Wat doe je?","✋ wachten*","🚶 lopen"],["Hoe steek je over?","🚶 rustig lopen*","🏃 hard rennen"]],zetQ:"Zet de klok op {t}.",zetH:"uur",zetM:"min",klokD:"Wat staat er op de digitale klok?",klokPM:"Het is middag. Wat staat er op de digitale klok?",spoorQ:"Tik de stippen op volgorde aan. Begin bij {a}.",lijnQ:"Waar staat {n} op de getallenlijn?",weegQ:"Maak de weegschaal recht.",betaalQ:"Betaal precies {n}.",of:"van",cineGo:"▶ Start",cineSkip:"Overslaan",
   leadDo:"Doe-opdracht",leadG:"Spelletjes",leadX:"Spelletje na de vraag",
   uur:"{h} uur",halfT:"half {h}",ko:"kwart over {h}",kv:"kwart voor {h}",over:"{m} over {h}",voor:"{m} voor {h}",vh:"{m} voor half {h}",oh:"{m} over half {h}"},
 en:{doe:"First, do this!",done:"Done",next:"Next",game:"Mini game",again:"Once more",ready:"Finished!",
@@ -32,8 +32,8 @@ en:{doe:"First, do this!",done:"Done",next:"Next",game:"Mini game",again:"Once m
   mem:"Find two cards that belong together.",rijN:"Tap the numbers. Smallest first.",rijD:"Count down! Biggest first.",
   som:"Which balloon is right?",klokA:"Which clock shows {t}?",klokB:"What time is it?",pat:"What comes next?",bouw:"Build the word.",
   half:"half of {n}",good:["Well done!","Yes!","Great!","Super!","Nice!"],fin:"Tap all the keys!",finOk:"The lock is open!",
-  names:{tel:"counting",meer:"more or fewer",kies:"pick the right picture",sort:"sorting",mem:"memory",rij:"put in order",vang:"catching",bouw:"word building",som:"balloon sums",klok:"telling the time",patroon:"patterns",spoor:"dot to dot",lijn:"number line",weeg:"balance scales",betaal:"paying",zet:"setting the clock"},
-  zetQ:"Set the clock to {t}.",zetH:"hour",zetM:"min",klokD:"What does the digital clock show?",klokPM:"It is the afternoon. What does the digital clock show?",spoorQ:"Tap the dots in order. Start at {a}.",lijnQ:"Where is {n} on the number line?",weegQ:"Make the scales balance.",betaalQ:"Pay exactly {n}.",of:"of",cineGo:"▶ Start",cineSkip:"Skip",
+  names:{tel:"counting",meer:"more or fewer",kies:"pick the right picture",sort:"sorting",mem:"memory",rij:"put in order",vang:"catching",bouw:"word building",som:"balloon sums",klok:"telling the time",patroon:"patterns",spoor:"dot to dot",lijn:"number line",weeg:"balance scales",betaal:"paying",zet:"setting the clock",steek:"crossing the road in 3D"},
+  steekQ:"Cross safely. First look left, right and left again!",steekRedQ:"Cross on green. Still look left, right and left first!",steekL:"👀 left",steekR:"👀 right",steekGo:"🚶 Cross",steekWait:"Wait! Something is coming.",steekRed:"Wait for green!",steekLook:"Look first!",steekFb:[["What do you do first when you cross?","👀 look*","🏃 run"],["The light is red. What do you do?","✋ wait*","🚶 walk"],["How do you cross?","🚶 walk calmly*","🏃 run fast"]],zetQ:"Set the clock to {t}.",zetH:"hour",zetM:"min",klokD:"What does the digital clock show?",klokPM:"It is the afternoon. What does the digital clock show?",spoorQ:"Tap the dots in order. Start at {a}.",lijnQ:"Where is {n} on the number line?",weegQ:"Make the scales balance.",betaalQ:"Pay exactly {n}.",of:"of",cineGo:"▶ Start",cineSkip:"Skip",
   leadDo:"Activity",leadG:"Mini games",leadX:"Mini game after the question",
   uur:"{h} o'clock",halfT:"half past {h}",ko:"quarter past {h}",kv:"quarter to {h}",over:"{m} past {h}",voor:"{m} to {h}"}
 };
@@ -253,6 +253,10 @@ GAMES.zet=function(c,x){var step=c.step||60,k=0,seen={};
       if(Math.abs(d)===60){h=((h-1+(d>0?1:11))%12)+1}else{m=(m+d+60)%60}
       try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}draw()}})}
   round()};
+
+/* steek: veilig oversteken in 3D (links-rechts-links, dan pas lopen); zonder 3D een paar keuzevragen */
+GAMES.steek=function(c,x){var fb=function(){GAMES.kies({g:"kies",R:c.fb||x.t.steekFb,lab:true},x)};if(!MW.Speel3D||window.MW_NO3D||!MW.Speel3D.can())return fb();
+  MW.Speel3D.ready(function(ok){if(!x.alive())return;if(ok)MW.Speel3D.games.steek(c,x);else fb()})};
 
 /* patroon: wat komt er nu? */
 GAMES.patroon=function(c,x){var k=0,kinds=c.k||{k:["AB"],"3":["AB","AAB","ABB"],"4":["ABC","AAB","AABB"],"5":["ABC","ABCB","AABC"],"7":["ABC","ABCB","AABC"]}[x.tier];

@@ -105,4 +105,51 @@ x5:{digitaal:K(5,{digi:1}),uur24:K(15,{digi:1,h24:1}),
 x7:{_:[K(5,{digi:1,h24:1}),Z(5),mem(W.mem7,{q:W.mem5q}),kies(W.om),rij(W.kortlang,W.eenh,{loose:1}),sort(W.uurq,W.uurA,W.uurB,W.uurIt),som("keer10",{max:9,by:[60],q:W.keer60})]}
 };
 })();
+
+/* ================= VERKEER – Zebra Zoë en de weggewaaide borden (subj vk) ================= */
+(function(){
+var W={open:"De storm heeft alle borden weggeblazen! Zebra Zoë kan niemand meer helpen oversteken. Kennen jullie de regels? Help haar!",reveal:"Klik! Alle borden hangen weer. Jullie weten het: stilstaan, kijken en dan pas gaan!",
+ d:["Ga stilstaan bij de streep. Kijk links, rechts en weer links!","Speel stoplicht: bij rood sta je stil als een standbeeld!","Loop als een zebra over de strepen. Eerst wachten!","Maak met je armen een rondje. En een driehoek!","Wie het eerst bij de streep is, wacht op de ander.","Rinkel als een fietsbel: tring, tring!","Zoek iets dat glimt of licht geeft. Wijs het aan!","Maak je zo groot als een vrachtwagen. En zo klein als een muis!","Steek je linkerarm uit. En nu je rechterarm!","Loop over de stoep. Blijf ver van de rand!","Doe alsof je je gordel omdoet. Klik!","Speel slagboom: armen omlaag, de trein komt eraan!","Doe een sirene na: tatuu, tatuu! Iedereen aan de kant.","Tel samen wat er voorbijkomt. Turf met je vingers!"],
+ eerst:[["Wat doe je eerst bij het oversteken?","👀 kijken*","🏃 rennen"],["Het licht is rood. Wat doe je?","✋ wachten*","🚶 lopen"],["Wie mag eerst?","🚑 ambulance*","🚗 auto"],["Hoe steek je over?","🚶 rustig lopen*","🏃 hard rennen"],["Er komt een auto aan. Wat doe je?","✋ wachten*","🚶 oversteken"],["Wat doe je om in de auto?","🔗 gordel*","🧣 sjaal"]],
+ bord:[["Welk bord zegt: pas op?","🔺*","🟦","🟢"],["Welk bord zegt: stop?","🛑*","🟦","🔺"],["Welke is rond?","⭕*","🔺","🟦"],["Welk bord zegt: hier mag je niet in?","⛔*","🟦","🅿️"],["Waar mag je parkeren?","🅿️*","⛔","🛑"]],
+ bordm:[["🛑","stop"],["⚠️","pas op"],["🚫","verboden"],["🅿️","parkeren"],["🚸","kinderen"],["⛔","niet inrijden"]],bordq:"Zoek het bord en wat het betekent.",
+ fiets:[["Wat hoort op een fiets?","🔔 bel*","🎺 trompet","🥁 trommel"],["Wat zet je op je hoofd op de fiets?","⛑️ helm*","👑 kroon","🎩 hoed"],["Welke kleur is het achterlicht?","🔴 rood*","🟢 groen","🔵 blauw"],["Wat heeft een fiets nodig in het donker?","💡 licht*","🎈 ballon","🌂 paraplu"],["Waarmee stop je je fiets?","✋ remmen*","🔔 bellen","👋 zwaaien"]],
+ zq:"Zie je het goed in het donker?",zA:"👀 goed",zB:"🌑 slecht",zIt:["💡 lamp","🦺 hesje","⚪ witte jas","🔦 zaklamp","🟡 gele jas","⚫ zwarte jas!","🟤 bruine jas!","🕶️ donkere bril!","🎒 donkere tas!","🟣 paarse jas!"],
+ gq:"Groot of klein in het verkeer?",gA:"🚛 groot",gB:"🚲 klein",gIt:["🚛 vrachtwagen","🚌 bus","🚜 tractor","🚒 brandweerauto","🚚 bestelbus","🚲 fiets!","🛴 step!","🚶 voetganger!","🛹 skateboard!","🐕 hond!"],
+ lr:[["Tik links aan!","⬅️ links*","➡️ rechts"],["Tik rechts aan!","➡️ rechts*","⬅️ links"],["Je gaat naar links. Welke arm?","⬅️ links*","➡️ rechts"],["Je gaat naar rechts. Welke arm?","➡️ rechts*","⬅️ links"]],
+ pq:"Waar hoort het?",pA:"🚶 stoep",pB:"🚗 rijbaan",pIt:["🚶 voetganger","👶 kinderwagen","🐕 hond aan de lijn","🧓 oma","🧒 kind","🚗 auto!","🚌 bus!","🚚 vrachtwagen!","🏍️ motor!","🚓 politieauto!"],
+ trein:[["De bel rinkelt. Wat doe je?","✋ wachten*","🏃 rennen"],["Wat rijdt er over het spoor?","🚆 trein*","🚲 fiets","🚗 auto"],["Welke kleur is het licht als de trein komt?","🔴 rood*","🟢 groen"],["De slagboom is dicht. Wat doe je?","✋ wachten*","🤸 eronderdoor"]],
+ sirq:"Vang de auto's met een sirene!",hulp:[["🚑 ambulance"],["🚒 brandweer"],["🚓 politie"],["🚲 fiets"],["🚌 bus"],["🚛 vrachtwagen"]],volgq:"Oversteken: zet op volgorde.",volg:["🛑 stilstaan","👀 kijken","🚶 lopen"],
+ autos:"auto's",fietsen:"fietsen",fq:"Vang alle fietsen!",tq:"Vang alle treinen!",fvq:"Vang wat op een veilige fiets hoort!",fvG:["🔔 bel","💡 voorlicht","🔴 achterlicht","🟡 reflector"],fvB:["📱 telefoon","🎧 oortjes","🎈 ballon","🧸 knuffel"],
+ mq:"Mag het of mag het niet?",mA:"✅ mag",mB:"❌ mag niet",mIt:["met licht aan fietsen","hand uitsteken","afstappen bij het zebrapad","rechts fietsen","stoppen voor rood","appen op de fiets!","door rood rijden!","zonder licht in het donker!","onder de slagboom door!","met z'n drieën naast elkaar!"],
+ vorm:[["🔺 rode rand","pas op"],["⭕ rode rand","verboden"],["🔵 rond","verplicht"],["🟦 vierkant","informatie"],["🛑 achthoek","stop"],["🦈 tanden","voorrang geven"]],vormq:"Zoek het bord en de betekenis.",afq:"Afslaan: zet op volgorde.",af:["👀 omkijken","👉 hand uitsteken","↪️ afslaan"],
+ voor:[["Haaientanden voor je. Wat doe je?","wachten*","doorrijden","bellen"],["Geen borden. Wie gaat voor?","van rechts*","van links","de snelste"],["Jij gaat rechtdoor, de auto slaat af.","jij gaat voor*","de auto gaat voor","niemand"],["Een ambulance met sirene komt eraan.","die gaat voor*","jij gaat voor","wie groen heeft"]],
+ exam:[["Gelijkwaardig kruispunt, van rechts komt een fietser.","fietser eerst*","jij eerst","de snelste"],["Hoe hard mag een snorfiets?","25 km/u*","45 km/u","30 km/u"],["Hoe hard mag je in de bebouwde kom, als er niets anders staat?","50 km/u*","30 km/u","80 km/u"],["Wat is de stopafstand?","reageren + remmen*","alleen remmen","alleen sturen"],["Hoe hard mag een bromfiets op de rijbaan?","45 km/u*","25 km/u","60 km/u"]],
+ snel:[["🏘️ erf","15"],["🏫 schoolzone","30"],["🏙️ in de kom","50"],["🛣️ buiten de kom","80"],["🛣️ snelweg overdag","100"],["🛵 bromfiets","45"]],snelq:"Zoek de plek en de maximumsnelheid.",lsq:"Van langzaam naar snel.",ls:["🚶 voetganger","🚲 fiets","🛵 snorfiets","🚗 auto in de stad","🚆 trein"],keer60:"Per minuut naar per uur: keer 60."};
+var ST=G("steek"),STL=G("steek",{licht:1}),STZ=G("steek",{zebra:1}),LICHT=pat(["🔴","🟡","🟢"]),EERST=kies(W.eerst,{lab:true}),BORD=kies(W.bord),BORDM=mem(W.bordm,{q:W.bordq}),FIETS=kies(W.fiets),ZICHT=sort(W.zq,W.zA,W.zB,W.zIt),
+ GROOT=sort(W.gq,W.gA,W.gB,W.gIt),LR=kies(W.lr,{keep:1,lab:true}),PLEK=sort(W.pq,W.pA,W.pB,W.pIt),TREIN=kies(W.trein,{lab:true}),SIR=vang(W.sirq,["🚑","🚒","🚓"],["🚗","🚌","🚜","🚕"]),HULP=mem(W.hulp),VOLG=rij(W.volgq,W.volg,{n:3,r:1}),
+ MAG=sort(W.mq,W.mA,W.mB,W.mIt),VORM=mem(W.vorm,{q:W.vormq}),AF=rij(W.afq,W.af,{n:3,r:1});
+D.vk={open:W.open,reveal:W.reveal,
+st:{
+oversteken:{d:W.d[0],k:[ST,EERST],3:[ST,VOLG]},
+stoplicht:{d:W.d[1],k:[STL,LICHT],3:[STL,EERST]},
+zebra:{d:W.d[2],k:[STZ,tel("🚗",W.autos,5)],3:[STZ,VOLG]},
+borden:{d:W.d[3],k:[BORD,pat(["🔺","🟦","⭕"])],3:[BORDM,BORD]},
+voorrang:{d:W.d[4],k:[EERST,pat(["🔺","🚲","🚗"])],3:[EERST,BORDM]},
+fiets:{d:W.d[5],k:[FIETS,tel("🚲",W.fietsen,6)],3:[FIETS,vang(W.fvq,W.fvG,W.fvB)]},
+zichtbaar:{d:W.d[6],k:[ZICHT,FIETS]},
+dodehoek:{d:W.d[7],k:[GROOT,EERST]},
+hand:{d:W.d[8],k:[LR,pat(["⬅️","➡️","⬆️"])]},
+plek:{d:W.d[9],k:[PLEK,vang(W.fq,["🚲"],["🚗","🚌","🛴","🚚"])]},
+auto:{d:W.d[10],k:[EERST,tel("🚗",W.autos,6)],3:[PLEK,som("plus",{max:10})]},
+overweg:{d:W.d[11],k:[TREIN,vang(W.tq,["🚆","🚂","🚃"],["🚗","🚲","🚌","✈️"])]},
+sirene:{d:W.d[12],k:[SIR,HULP]},
+tellen:{d:W.d[13],k:[tel("🚗",W.autos,6),X({g:"meer",e:"🚲",max:6,e2:"🚗"})],3:[tel("🚗",W.autos,10,{grp:5}),som("plus",{max:10})]}
+},
+plus:{k:[ST,G("spoor"),LICHT],"3":[STL,BORDM,G("spoor",{of:[5]})]},
+x4:{oversteken:ST,stoplicht:STL,zebra:STZ,_:[BORDM,PLEK,FIETS,SIR,VOLG,ZICHT,STZ]},
+x5:{oversteken:ST,stoplicht:STL,zebra:STZ,_:[MAG,VORM,AF,vang(W.fvq,W.fvG,W.fvB),kies(W.voor),STL]},
+x7:{_:[kies(W.exam),MAG,mem(W.snel,{q:W.snelq}),rij(W.lsq,W.ls,{loose:1}),STL,VORM,som("keer10",{max:9,by:[60],q:W.keer60})]}
+};
+})();
 })();
