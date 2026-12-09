@@ -32,6 +32,14 @@ const RULES={
   wie:(p,o)=>p[0]==="SINTTXT"?"sinterklaas":"piet",
   waar:(p,o)=>({OPEN:"Opening",CLIFF:"Na een stukje",CLIFFLAST:"Laatste stukje",LETTER:"Finale",SINTTXT:"Sinterklaas",ZOEK:"Zoekopdracht",BOEK:"Het Grote Boek",RIJM:"Rijmpiet",SHAD:"Schaduwen",Z:"Proef"+(o&&o.title?": "+o.title:"")}[p[0]]||p[0])
  },
+ kerst:{
+  skip:["T","X","TYPES","SYM","CODEW","CODEW1","ROOMS","TURNS","SHAD","FACTS","ZOEK","DEFSPOT","LEADNOTE","TWINKEL","KERSTMAN","FLITS"],   // knoppen, sleutels, kamers, keuzes en weetjes staan alleen op het scherm; de zoekopdracht komt via {z} en {h}
+  keep:[["T","voiceOn"],["T","pieceGet"],["T","finT"],["T","shakeH"],["T","shakeT"],["T","cine"]],
+  skipKeys:/^(id|title|ico)$/,
+  expand:D=>({"{N}":[D.T.nw[6],D.T.nw[8],D.T.nw[10]],"{z}":D.ZOEK.map(z=>z[0]),"{h}":D.ZOEK.map(z=>z[1])}),   // de rest ({n}, {i}, {w}…) blijft browserstem
+  wie:(p,o)=>p[0]==="KERSTTXT"?"kerstman":p[0]==="HIJACK"?"flits":p[0]==="T"&&p[1]==="cine"?"verteller":"twinkel",
+  waar:(p,o)=>({OPEN:"Opening",CLIFF:"Na een ster",CLIFFLAST:"Laatste ster",LETTER:"Finale",KERSTTXT:"De Kerstman",KIJK:"Kijk en tel",BOEK:"Het Grote Kerstboek",RIJM:"De Rijm-elf",MOVES:"Elfenfeestje",HIJACK:"Flits steekt zijn neus in beeld",T:p[1]==="cine"?"Openingsfilm":"Spel",Z:"Proef"+(o&&o.title?": "+o.title:"")}[p[0]]||p[0])
+ },
  taart:{
   skip:["T","MISSIONS","ROLES","CV"],                  // knoppen, missiekaartjes en rolbeschrijvingen staan alleen op het scherm
   skipKeys:/^(name|short|kleurNaam|thing|strike|em|word|draw|label|a|o)$/,
@@ -68,6 +76,7 @@ function waarOf(p,o,rule){if(rule.waar){try{const w=rule.waar(p,o);if(w)return w
 function wieOf(p,o,rule){if(rule.wie){try{const w=rule.wie(p,o);if(w)return w}catch(e){}}return "verteller"}
 
 function build(game,lang,force){const D=loadData(game,lang);if(!D)return null;const rule=Object.assign({},RULES[game]||{});if(rule.byLang&&rule.byLang[lang])Object.assign(rule,rule.byLang[lang]);
+  if(typeof rule.expand==="function")rule.expand=rule.expand(D); /* invulwaarden uit de data zelf (per taal) */
   const raw=[];walk(D,[],raw,rule,D);
   const out=[],seen={};
   raw.forEach(r=>{V.split(r.t).forEach(s=>{if(s.indexOf("\u0007")>=0)return;if(!/\s/.test(s.trim())&&!/[.!?…]$/.test(s.trim()))return;const k=V.key(s);if(seen[k])return;seen[k]=1;out.push({k,wie:wieOf(r.p,r.o,rule),waar:waarOf(r.p,r.o,rule),t:s})})});

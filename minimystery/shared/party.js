@@ -112,7 +112,7 @@ function standings(o,key,backHtml,back){var list=LS.get(key,[]);
   $("#mmpB").onclick=function(){if(back)back();else Wk.closeSheet()}}
 
 /* ---------- begeleidersknop: lang drukken op de bovenste regel van een puzzel ---------- */
-function helper(skip,readAgain){var eb=document.querySelector("#sheetBody .eyebrow");if(!eb)return;eb.classList.add("mmp-hold");eb.style.userSelect="none";eb.style.webkitUserSelect="none";var t=0;
+function helper(skip,readAgain){css();var eb=document.querySelector("#sheetBody .eyebrow");if(!eb)return;eb.classList.add("mmp-hold");eb.style.userSelect="none";eb.style.webkitUserSelect="none";var t=0;
   var down=function(e){eb.classList.add("holding");clearTimeout(t);t=setTimeout(function(){eb.classList.remove("holding");open()},1000)},up=function(){clearTimeout(t);eb.classList.remove("holding")};
   eb.addEventListener("pointerdown",down);eb.addEventListener("pointerup",up);eb.addEventListener("pointerleave",up);eb.addEventListener("pointercancel",up);eb.addEventListener("contextmenu",function(e){e.preventDefault()});
   function open(){Wk.buzz(60);var d=document.createElement("div");d.id="mmHelp";d.innerHTML='<div><h3>'+T.hlpH+'</h3>'+(readAgain?'<button type="button" class="btn ghost dk" id="mmhR">'+T.hlpRead+'</button>':'')+'<button type="button" class="btn" id="mmhS">'+T.hlpSkip+'</button><button type="button" class="btn ghost dk" id="mmhX">'+T.hlpClose+'</button></div>';document.body.appendChild(d);

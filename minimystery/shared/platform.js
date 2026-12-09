@@ -17,7 +17,8 @@ var CFG={
     bs:"https://ko-fi.com/s/3a29b71aba",   // Backstage: De Verdwenen Setlist
     gk:"https://ko-fi.com/s/98e137183c",   // De Grote Kraak
     pa:"https://ko-fi.com/s/7cdb8f147d",   // Operatie Pakjesavond / Operation Sinterklaas Eve
-    rn:"https://ko-fi.com/s/b5fc8ea4b6"    // De Schat van Rosse Neel / The Treasure of Red Nell
+    rn:"https://ko-fi.com/s/b5fc8ea4b6",   // De Schat van Rosse Neel / The Treasure of Red Nell
+    ka:""                                  // Operatie Kerstavond / Operation Christmas Eve: alleen nodig als het spel een Feestpas krijgt (catalogus: "access":"pro"); nu gratis
   },
   /* MiniMystery Educatie: één Schoolpas voor alle educatieve wandelingen (catalog "line":"educatie"), codes met "spel":"educatie" */
   edu:{
@@ -113,7 +114,9 @@ var PRO={
   pass:function(game){var all=LS.get("ss_feest",{}),best=null,cg=window.MW_CATALOG&&window.MW_CATALOG.games.filter(function(x){return x.id===game})[0];[game,"alle"].concat(cg&&cg.line==="educatie"?["educatie"]:[]).forEach(function(k){var x=all[k];if(!x)return;var e=entry(x.h);
       if(e&&(e.uit||e.t!=="feest"))return;if(!e&&codesOk)return;
       var end=x.t0+((e&&e.dagen)||CFG.dagen)*864e5;if(end>Date.now()&&(!best||end>best.end))best={spel:k,end:end}});return best},
-  isPro:function(game){if(!game)return false;return !!this.pass(game)},
+  /* gratis spel: "access":"free" in de catalogus = de hele zaak zonder Feestpas, geen koopknop */
+  isFree:function(game){var cg=game&&window.MW_CATALOG&&window.MW_CATALOG.games.filter(function(x){return x.id===game})[0];return !!(cg&&cg.access==="free")},
+  isPro:function(game){if(!game)return false;return this.isFree(game)||!!this.pass(game)},
   /* vrije proefzaak per spel: spel 1 gebruikt het oude ss_free, nieuwe spellen ss_free_<id> */
   freeKey:function(game){return game==="mw"?"ss_free":"ss_free_"+game},
   usedFree:function(game){return true},
@@ -164,7 +167,7 @@ function proHTML(lang,kind,game){var t=T[lang]||T.en,U={p:CFG.price,g:esc(gameNa
     return '<div class="eyebrow">'+t.eName+'</div><h2>'+esc(t.eH)+'</h2><p>'+esc(fill(t.eT,{p:CFG.edu.price,n:eduList(lang)}))+'</p>'+ub+
     '<div class="eyebrow">'+t.pHave+'</div><input class="inp" id="pCode" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="'+t.pHave+'"><button type="button" class="btn ghost dk" id="pOk">'+t.pUse+'</button><p class="note" id="pMsg" style="color:#a5392c"></p>'}
   if(game){var url=CFG.shop[game]||"";btns=url?'<a class="btn" href="'+esc(url)+'" target="_blank" rel="noopener">'+t.pBtn+' · '+esc(CFG.price)+'</a>':''}
-  else btns=(c?c.games.filter(function(x){return x.status!=="soon"&&CFG.shop[x.id]}).map(function(x){return '<a class="btn ghost dk" href="'+esc(CFG.shop[x.id])+'" target="_blank" rel="noopener">'+esc(x[lang==="en"?"en":"nl"].title)+' · '+esc(CFG.price)+'</a>'}).join(""):"")+
+  else btns=(c?c.games.filter(function(x){return x.status!=="soon"&&x.access!=="free"&&CFG.shop[x.id]}).map(function(x){return '<a class="btn ghost dk" href="'+esc(CFG.shop[x.id])+'" target="_blank" rel="noopener">'+esc(x[lang==="en"?"en":"nl"].title)+' · '+esc(CFG.price)+'</a>'}).join(""):"")+
     (CFG.url?'<a class="btn dk" href="'+esc(CFG.url)+'" target="_blank" rel="noopener">'+t.pAll+'</a>':'');
   if(btns)btns+='<p class="note" style="font-size:12.5px;margin:8px 0 4px;opacity:.85">'+t.pFinal+'</p>';
   return '<div class="eyebrow">'+t.pro+'</div><h2>'+(game?fill(t.pH,U):t.pro)+'</h2><p>'+fill(game?t.pT:t.pHub,U)+'</p>'+btns+
@@ -175,7 +178,7 @@ function bindPro(root,lang,done){var L2=lang;var t=T[lang]||T.en,inp=root.queryS
       else{msg.textContent=r==="exp"?t.pExp:r==="used"?t.pUsedC:!codesOk&&CODES.length===0?t.pNoNet:t.pBad;try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}}};
     if(!codesOk){msg.textContent=t.pWait;ready.then(run)}else run()};
   ok.onclick=go;inp.onkeydown=function(e){if(e.key==="Enter")go()}}
-function statusText(lang,game){var t=T[lang]||T.en,ps=game&&PRO.pass(game);return game?(ps?fill(t.pOn,{d:fmtDay(ps.end-864e5/2,lang)}):t.pFree):""}
+function statusText(lang,game){var t=T[lang]||T.en,ps=game&&PRO.pass(game);if(game&&PRO.isFree(game))return lang==="en"?"This game is free: no Party Pass needed.":"Dit spel is gratis: je hebt geen Feestpas nodig.";return game?(ps?fill(t.pOn,{d:fmtDay(ps.end-864e5/2,lang)}):t.pFree):""}
 
 /* ---------- navigatie ---------- */
 function gameUrl(id,lang){var c=window.MW_CATALOG,g=c&&c.games.filter(function(x){return x.id===id})[0];if(!g)return hubUrl(lang);return ROOT+g[lang==="en"?"en":"nl"].slug}

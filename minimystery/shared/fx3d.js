@@ -1,6 +1,6 @@
 /* MiniMystery – gedeelde 3D- en filmeffecten (9 dec 2026) voor álle wandelingen: de feestwandelingen en Educatie.
    Kellie: "3D-effecten erbij en gaver maken, echt animatic". Dit bestand voegt alleen momenten toe; de spellen zelf en hun eigen filmpjes blijven zoals ze zijn.
-     MW.FX.collect(o,cb)  een gevonden ding draait in 3D het beeld in (munt, edelsteen, ster, kaart, sleutel, hoefijzer, scherf, verkeersbord, tandwiel, codeblok) en vliegt naar de balk bovenin
+     MW.FX.collect(o,cb)  een gevonden ding draait in 3D het beeld in (munt, edelsteen, ster, kaart, sleutel, hoefijzer, scherf, verkeersbord, tandwiel, codeblok, sneeuwster) en vliegt naar de balk bovenin
      MW.FX.win(o,cb)      het winmoment: vuurwerk en een gouden beker in 3D, sterren en titel erbij
      automatisch          de kaart vliegt filmisch binnen als #play in beeld komt; de openingsfilmpjes (#cine) krijgen een filmkader en een langzame camerabeweging
    three.js (r149, shared/lib) wordt pas geladen als een zaak begint. Geen WebGL, laden mislukt of "minder beweging" aan → het effect wordt overgeslagen en cb loopt meteen.
@@ -142,6 +142,13 @@ MAKE.block=function(o){var col=o.color||"#2f6fed",G=new T3.Group(),m=mat(col,70)
   var s2=String(o.label!=null&&o.label!==""?o.label:(o.emoji||""));g.textAlign="center";g.textBaseline="middle";var px=92;g.font="700 "+px+"px "+FONT;while(g.measureText(s2).width>266&&px>16){px-=4;g.font="700 "+px+"px "+FONT}
   g.fillStyle="rgba(0,0,0,.3)";g.fillText(s2,162,84);g.fillStyle="#ffffff";g.fillText(s2,160,81);var t=tex(c);
   [1,-1].forEach(function(s){var f=new T3.Mesh(new T3.PlaneGeometry(2.42,1.12),new T3.MeshPhongMaterial({map:t,shininess:50,specular:0x555555}));f.position.z=.205*s;if(s<0)f.rotation.y=Math.PI;G.add(f)});return G};
+/* sneeuwster: zes armen met veertjes, van ijs (Operatie Kerstavond) */
+MAKE.flake=function(o){var col=o.color||"#bfeaff",G=new T3.Group(),m=new T3.MeshPhongMaterial({color:num(col),emissive:num(col,-.62),shininess:170,specular:0xffffff,flatShading:true}),i;
+  for(i=0;i<3;i++){var arm=new T3.Mesh(new T3.BoxGeometry(2.7,.2,.2),m);arm.rotation.z=i*Math.PI/3;G.add(arm)}
+  for(i=0;i<6;i++)(function(a){var ca=Math.cos(a),sa=Math.sin(a);[1,-1].forEach(function(s){var d=a+s*Math.PI/3,b=new T3.Mesh(new T3.BoxGeometry(.52,.15,.15),m);b.position.set(ca*.78+Math.cos(d)*.26,sa*.78+Math.sin(d)*.26,0);b.rotation.z=d;G.add(b)});
+    var tip=new T3.Mesh(new T3.OctahedronGeometry(.17,0),m);tip.position.set(ca*1.4,sa*1.4,0);G.add(tip)})(i*Math.PI/3);
+  var hub=new T3.Mesh(new T3.CylinderGeometry(.36,.36,.28,6),m);hub.rotation.x=Math.PI/2;G.add(hub);
+  var core=new T3.Mesh(new T3.OctahedronGeometry(.2,0),new T3.MeshBasicMaterial({color:0xffffff}));core.position.z=.16;G.add(core);var core2=core.clone();core2.position.z=-.16;G.add(core2);return G};
 /* aanraken: slepen = draaien, kort tikken = onTap; zonder Pointer Events telt alleen de tik */
 function touch(ov,onTap){var st={vel:0,add:0,drag:null,last:0,moved:0};
   if(!window.PointerEvent){ov.onclick=function(e){st.last=Date.now();onTap&&onTap(e)};return st}
@@ -156,7 +163,7 @@ function sparks(S,x,y,z,col,n,spread){for(var i=0;i<(n||10);i++)(function(i){var
     S.tween(700+Math.random()*500,function(e,k){sp.position.set(x+Math.cos(a)*d*e,y+Math.sin(a)*d*e+vy*Math.sin(k*Math.PI)-k*k*.8,z+.2);sp.material.opacity=1-k*k},function(){S.scene.remove(sp);sp.material.map.dispose();sp.material.dispose()},eout)})(i)}
 
 /* ================= collect: het gevonden ding ================= */
-/* o: {kind:"coin|gem|star|card|key|shoe|shard|sign|gear|block", label:"7", emoji:"🧩", img:canvas|img|url (fit:"in" = heel plaatje), color:"#f5b800", color2,
+/* o: {kind:"coin|gem|star|card|key|shoe|shard|sign|gear|block|flake", label:"7", emoji:"🧩", img:canvas|img|url (fit:"in" = heel plaatje), color:"#f5b800", color2,
        title:"…", sub:"…", n:3, total:8 (bolletjes, t/m 14), to:"#hS" (waar het heen vliegt; anders midden bovenin), hold:ms (hoe lang het blijft hangen)}
    Slepen draait het ding, een tik pakt het; onaangeraakt pakt het zichzelf na ruim twee tellen. */
 FX.collect=function(o,cb){o=o||{};var fin=false,ov=null,S=null,tm=0;

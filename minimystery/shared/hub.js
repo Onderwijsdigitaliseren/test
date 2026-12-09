@@ -8,12 +8,12 @@ var MW=window.MW,C=window.MW_CATALOG,L=MW.lang.page(),t=MW.t(L),esc=MW.esc,$=fun
   if(id){location.replace(MW.gameUrl(id,L)+h)}})();
 
 var H={
-  nl:{play:"Spelen",resume:"Ga verder",trial:"Feestpas € 9,99",pro:"Feestpas actief",try:"Proefronde",more2:"Meer over dit spel",ageA:"{a} jaar",ageF:"vanaf {a} jaar",fAll:"Alles",fLbl:"Hoe wil je spelen?",none:"Geen spel met deze keuze.",
+  nl:{play:"Spelen",playFree:"Speel gratis",resume:"Ga verder",trial:"Feestpas € 9,99",pro:"Feestpas actief",try:"Proefronde",more2:"Meer over dit spel",ageA:"{a} jaar",ageF:"vanaf {a} jaar",fAll:"Alles",fLbl:"Hoe wil je spelen?",none:"Geen spel met deze keuze.",
       w:{out:["🚶","Buiten"],in:["👣","Binnen lopen"],sofa:["🛋️","Op de bank"],house:["🏠","Door het huis"],school:["🏫","In het gebouw"],table:["🍰","Aan tafel"]},
       gWalk:"Speurtochten",gWalkS:"Loop van plek naar plek en los het mysterie op. Buiten, binnen of op de bank.",gTable:"Feestspellen aan tafel",gTableS:"Zonder lopen: de telefoon gaat de kring rond.",tryT:"Proefronde",tryD:"Gratis in de binnenstad van Eindhoven, gewoon vanaf de bank. Zo ziet het groepje hoe het werkt.",free:"Gratis",min:"min",km:"km",best:"Beste",more:"Meer over deze zaak",less:"Minder",
       privH:"Hoe met je gegevens wordt omgegaan",
       privT:"<p><b>De spellen.</b> Alles draait in je browser. Voortgang, Pro-status en taalkeuze staan in de lokale opslag van je browser, op je eigen toestel. Ze verlaten het niet; browsergegevens wissen verwijdert ze. Geen cookies, geen analytics, geen tracking.</p><p><b>Locatie en camera.</b> Je locatie wordt alleen op je toestel gebruikt om plekken om je heen te kiezen; voor de kaart worden alleen plekken in de buurt opgevraagd bij kaartdiensten met OpenStreetMap-gegevens (OpenFreeMap, en Overpass als reserve), nooit jij als persoon. Foto's van de groep blijven op de telefoon en worden niet opgeslagen of verstuurd; ook het diploma wordt op de telefoon zelf gemaakt.</p><p><b>Betalen.</b> Pro en de groepspas koop je via Ko-fi; daar gelden de voorwaarden van Ko-fi. Je krijgt een code die alleen op je toestel wordt gecontroleerd.</p><p><b>Hosting.</b> De site staat op GitHub Pages; GitHub kan standaard serverlogboeken bijhouden.</p>"},
-  en:{play:"Play",resume:"Continue",trial:"Party Pass € 9.99",pro:"Party Pass active",try:"Practice round",more2:"More about this game",ageA:"ages {a}",ageF:"ages {a}",fAll:"All",fLbl:"How do you want to play?",none:"No game for this choice.",
+  en:{play:"Play",playFree:"Play free",resume:"Continue",trial:"Party Pass € 9.99",pro:"Party Pass active",try:"Practice round",more2:"More about this game",ageA:"ages {a}",ageF:"ages {a}",fAll:"All",fLbl:"How do you want to play?",none:"No game for this choice.",
       w:{out:["🚶","Outdoors"],in:["👣","Indoor walking"],sofa:["🛋️","On the sofa"],house:["🏠","Around the house"],school:["🏫","In the building"],table:["🍰","Round the table"]},
       gWalk:"Treasure hunts",gWalkS:"Walk from place to place and solve the mystery. Outdoors, indoors or on the sofa.",gTable:"Party games round the table",gTableS:"No walking: the phone goes round the circle.",tryT:"Practice round",tryD:"Free in the centre of Eindhoven, straight from the sofa. The group sees how it works.",free:"Free",min:"min",km:"km",best:"Best",more:"More about this case",less:"Less",
       privH:"How your data is handled",
@@ -33,6 +33,11 @@ function resumeKey(g){return "ss_game_"+g.id+"_"+L}
 /* compacte kaart: plaatje, titel, één zin, leeftijd/duur, hoe je het speelt, twee knoppen. De lange tekst zit achter "Meer". */
 function ageTxt(a){a=String(a||"");return a?MW.fill(/\+$/.test(a)?H.ageF:H.ageA,{a:L==="nl"?a.replace("+",""):a}):""}
 function waysHTML(g){return '<ul class="gw">'+(g.ways||[]).map(function(w){var x=H.w[w];return x?'<li><i aria-hidden="true">'+x[0]+'</i>'+esc(x[1])+'</li>':''}).join("")+'</ul>'}
+/* gratis spel: groot uitgelicht bovenaan, vóór de filters */
+function feat(g){var x=g[L],has=!!MW.LS.get(resumeKey(g),null),url=MW.root+esc(x.slug);
+  return '<article class="feat" style="--c:'+esc(g.theme||"#ffc21a")+'"><a class="fimg" href="'+url+'" tabindex="-1" aria-hidden="true"><img src="'+MW.root+'assets/cover-'+g.id+'.webp" alt="" width="300" height="300"></a>'+
+    '<div class="fb"><b class="ftag">🎁 '+esc(H.free)+'</b><h3><a href="'+url+'">'+esc(x.title)+'</a></h3><p>'+esc(x.tag)+'</p>'+waysHTML(g)+
+    '<a class="btn" href="'+url+'">'+(has?H.resume:H.playFree)+' →</a></div></article>'}
 function card(g){var x=g[L],has=!!MW.LS.get(resumeKey(g),null),url=MW.root+esc(x.slug),pro=g.access!=="free"&&MW.pro.isPro(g.id);
   return '<article class="g" data-ways="'+esc((g.ways||[]).join(" "))+'" style="--c:'+esc(g.theme||"#ffc21a")+'">'+
     '<a class="gimg" href="'+url+'" tabindex="-1" aria-hidden="true"><img src="'+MW.root+'assets/cover-'+g.id+'.webp" alt="" width="300" height="300" loading="lazy">'+(g.badge?'<b class="rib">'+esc(g.badge[L])+'</b>':'')+'</a>'+
@@ -43,9 +48,10 @@ function card(g){var x=g[L],has=!!MW.LS.get(resumeKey(g),null),url=MW.root+esc(x
 function group(h,sub,list){return list.length?'<div class="grp"><h3 class="grph">'+esc(h)+'</h3><p class="grps">'+esc(sub)+'</p><div class="gl">'+list.map(card).join("")+'</div></div>':''}
 var FILTER="";
 function cases(){var el=$("#cases"),live=C.games.filter(function(g){return g.status!=="soon"&&g.line!=="educatie"});
+  var free=live.filter(function(g){return g.access==="free"});live=live.filter(function(g){return g.access!=="free"});
   var walks=live.filter(function(g){return g.kind!=="table"}),tables=live.filter(function(g){return g.kind==="table"});
   var fs=["out","in","sofa","table"];
-  el.innerHTML='<div class="flt" role="group" aria-label="'+esc(H.fLbl)+'"><span>'+esc(H.fLbl)+'</span><button type="button" data-f="" aria-pressed="true">'+H.fAll+'</button>'+fs.map(function(f){return '<button type="button" data-f="'+f+'" aria-pressed="false">'+H.w[f][0]+' '+esc(H.w[f][1])+'</button>'}).join("")+'</div>'+
+  el.innerHTML=free.map(feat).join("")+'<div class="flt" role="group" aria-label="'+esc(H.fLbl)+'"><span>'+esc(H.fLbl)+'</span><button type="button" data-f="" aria-pressed="true">'+H.fAll+'</button>'+fs.map(function(f){return '<button type="button" data-f="'+f+'" aria-pressed="false">'+H.w[f][0]+' '+esc(H.w[f][1])+'</button>'}).join("")+'</div>'+
     group(H.gWalk,H.gWalkS,walks)+group(H.gTable,H.gTableS,tables)+'<p class="note" id="noGame" hidden>'+H.none+'</p>';
   var apply=function(){var any=false;[].forEach.call(el.querySelectorAll(".flt button"),function(b){b.setAttribute("aria-pressed",b.dataset.f===FILTER?"true":"false")});
     [].forEach.call(el.querySelectorAll(".grp"),function(gr){var n=0;[].forEach.call(gr.querySelectorAll(".g"),function(c){var ok=!FILTER||(" "+c.dataset.ways+" ").indexOf(" "+FILTER+" ")>=0;c.hidden=!ok;if(ok)n++});gr.hidden=!n;if(n)any=true});$("#noGame").hidden=any};
