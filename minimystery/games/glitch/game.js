@@ -348,6 +348,10 @@ function paintHearts(){var e=$("#pzH");if(!e||!cur)return;e.innerHTML="";for(var
 function dead(){mg.stop();var box=$("#pz");box.innerHTML='<div class="deadbox"><b>GAME OVER?</b><p>'+esc(T.dead)+'</p><button type="button" class="btn" id="pzR">'+esc(T.retry)+'</button></div>';$("#pzB").innerHTML="";sfx("boss");say(T.dead);
   $("#pzR").onclick=function(){var i=cur.i,sp=cur.spot;cur.retries++;G.retries++;save();var keep=cur;taskSheet(i,sp);cur.retries=keep.retries}}
 function thumb(i,act){var cv=document.createElement("canvas");cv.width=cv.height=240;var g=cv.getContext("2d");scanBg(g,240,240,0);g.fillStyle=C.green;g.font="700 16px 'Press Start 2P',monospace";g.textAlign="center";g.fillText("WORLD 1-"+(i+1),120,40);g.fillStyle="#fff";g.font="700 14px 'Nunito',sans-serif";g.fillText(T.kinds[act],120,64);drawAvatar(g,120,210,8,G.av,0);return cv.toDataURL("image/png")}
+/* 3D-beloning en 3D-winmoment (shared/fx3d.js); zonder dat bestand of zonder WebGL gebeurt er niets extra */
+function FXC(o){try{if(window.MW&&MW.FX&&MW.FX.collect)MW.FX.collect(o)}catch(e){}}
+/* testhaak (alleen met ?debug in de link): het winmoment en de beloning direct aanroepen */
+if(/[?&]debug\b/.test(location.search))window.MM_DBG={win:function(){win()},G:function(){return G},cur:function(){return cur},accept:function(){accept()}};
 function accept(){var i=cur.i,s=G.c.slots[i];G.ph[i]=cur.thumb;if(cur.spot){cur.spot.done=true;cur.spot.doneAt=Date.now();G.kd0=null}G.force=null;if(G.mode!=="map"&&G.mode!=="demo")G.i=i+1;
   var secs=cur.secs,xp=100+cur.h*20+(secs<60?30:0)-Math.min(60,cur.retries*20);if(cur.pu==="xp2")xp*=2;var coins=s.coins+cur.h*5;if(cur.pu==="coin2")coins*=2;
   var oldL=G.tl;G.xp+=xp;G.coins+=coins;G.tl=teamLvl(G.xp);G.times.push(secs);save();buzz([40,30,80]);sfx("clear");
@@ -357,6 +361,7 @@ function accept(){var i=cur.i,s=G.c.slots[i];G.ph[i]=cur.thumb;if(cur.spot){cur.
   else if(kind==="key"){rwH=T.keyH;rwT=T.keyT;rw='<div class="rew key"><b class="pw">'+esc(word())+'</b><p>'+esc(fill(D.KEYT,{w:word()}))+'</p></div>'}
   else{rwH=T.logH;rwT=T.logT;rw='<div class="rew">'+bubble(s.t,D.VILLAIN,"small",GLAV())+'</div>'}
   var cliff=last?D.BIT.cliffLast:D.BIT.cliff[(n-1+G.seed)%D.BIT.cliff.length],react=D.BIT.react[(n+G.seed)%D.BIT.react.length];
+  FXC({kind:"gem",color:"#39ff88",label:"+"+xp,n:n,total:N});
   sheet('<div class="clear"><div class="eyebrow">'+esc(fill(T.world,{i:i+1}))+'</div><h2 class="big">'+esc(T.clear)+'</h2><canvas id="clC" width="320" height="170"></canvas>'+
     crystalHTML(n)+
     '<div class="rep"><em>'+esc(rwH)+'</em>'+rw+'<p class="note">'+esc(rwT)+'</p></div>'+
@@ -574,7 +579,9 @@ function finaleCine(then){var ov=$("#cine"),cv=$("#cineC"),g=cv.getContext("2d")
 
 /* ---------- gewonnen: album, diploma ---------- */
 var RES=null,TEAM=LS.get("ss_gl_team",""),CLUB=LS.get("ss_gl_club","");
-function win(){if(window.MMP&&MMP.hasTreasure()&&!G.trDone){G.trDone=1;G.tEnd=G.tEnd||Date.now();save();return MMP.finale(win)}var c=G.c,min=((G.tEnd||Date.now())-G.t0)/60000,s2=G.tries===1,s3=(G.lost||0)<=NN(),stars=1+(s2?1:0)+(s3?1:0),xp=100+stars*50;
+function win(){if(win.b)return;if(window.MMP&&MMP.hasTreasure()&&!G.trDone){G.trDone=1;G.tEnd=G.tEnd||Date.now();save();return MMP.finale(win)}var c=G.c,min=((G.tEnd||Date.now())-G.t0)/60000,s2=G.tries===1,s3=(G.lost||0)<=NN(),stars=1+(s2?1:0)+(s3?1:0),xp=100+stars*50;
+  /* 3D-winmoment (fx3d.js): beker, vuurwerk en de sterren; de tijd staat dan al stil. Daarna loopt win() gewoon verder */
+  if(!G.fxW&&window.MW&&MW.FX&&MW.FX.win){G.fxW=1;G.tEnd=G.tEnd||Date.now();save();win.b=1;return MW.FX.win({title:T.won,sub:NAME||"",stars:stars,badge:"🎮",colors:["#39ff88","#38e8ff","#ff4fa3","#ffe14d"]},function(){win.b=0;win()})}
   var a=MW.profile.award({game:ID,xp:xp,stars:stars,gps:G.mode==="map",min:min,km:G.dist/1000,title:T.lvl[G.lvl||LEVEL]+" · "+T.lens[lenOf(NN())],code:G.code});
   if(G.daily){var p=MW.profile.get();p.games.gl.day=MW.today();MW.profile.save(p)}Wk.stopWatch();buzz([100,50,100,50,300]);musicStop();
   var tm=window.MMP?MMP.team():{i:-1,name:"",col:null};

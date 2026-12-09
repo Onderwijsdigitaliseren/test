@@ -22,6 +22,11 @@ Zusje van Moordwandeling / Murder Walk: zelfde motor, zelfde Pro/groepspas en de
 /shared/party.js      feestopties voor alle zaken (knop "Feestopties" op het startscherm, opslag ss_mm_party):
                       echte schat (laatste aanwijzing na de ontmaskering, MMP.finale), teamkleur + uitslagcode + teamstand (MMP.result),
                       begeleidersknop (lang drukken op de bovenste regel van een puzzel: overslaan +2 min, MMP.helper)
+/shared/fx3d.js       gedeelde 3D- en filmeffecten voor alle wandelingen (feest en Educatie), three.js uit /shared/lib wordt pas geladen als een zaak begint:
+                      MW.FX.collect (het gevonden ding draait in 3D het beeld in, slepen = draaien, tikken = pakken; munt, edelsteen, ster, kaart, sleutel,
+                      hoefijzer, scherf, verkeersbord, tandwiel, codeblok), MW.FX.win (gouden beker, sterren, vuurwerk op elke tik, knop ▶),
+                      en vanzelf: de kaart vliegt binnen als #play in beeld komt en de openingsfilmpjes (#cine) krijgen een filmkader.
+                      Geen WebGL of "minder beweging" aan → alles wordt overgeslagen. Testhaak in elk spel: ?debug → window.MM_DBG.
 /assets/              logo, iconen, sfeerfoto's, deelplaatje, patroon, hoe-werkt-het-iconen, cover-<id>.webp per zaak
 /sitemap.xml /robots.txt /404.html /CNAME
 ```

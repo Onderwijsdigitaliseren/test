@@ -356,6 +356,7 @@ function moreOf(s){return MW.Meer?MW.Meer.steps(MBY[s.m],ageI()):[]}
 function accept(){return award()}
 function award(){var i=cur.i,s=G.c.slots[i],m=MBY[s.m];if(G.ph[i])return;G.ph[i]=1;G.order.push(i);if(cur.spot){cur.spot.done=true;cur.spot.doneAt=Date.now()}G.force=null;if(G.mode!=="map"&&G.mode!=="demo")G.i=i+1;save();buzz([40,30,80]);beep(520,.15);setTimeout(function(){beep(780,.2)},130);
   var N=NN(),n=done(),last=n>=N,st=((G.fl||{})[s.m]||{}).st||0;
+  if(MW.Speel&&MW.Speel.collect)MW.Speel.collect({subj:ID,key:s.key,m:m,n:n,total:N});
   if(yng()){var yk=s.key?s.key.s:((m.ico||"")+" "+(m.era||m.title||""));sheet('<div class="eyebrow">'+esc(fill(T.clue,{n:n,t:N}))+'</div><div class="reward">'+MW.Speel.stars((G.yst||{})[s.m]||3)+'<p>'+esc(T.keyGet)+'</p><div class="sp-key">🗝️ '+esc(yk)+'</div><div class="tiles">'+tilesHTML()+'</div></div><button type="button" class="btn" id="bNext">'+(last?"🔓 "+esc(T.finH):T.next)+'</button>',true);hush();MW.Speel.speak(T.keyGet+" "+yk,L);
     $("#bNext").onclick=function(){save();closeSheet();sel=null;cur=null;if(G.mode==="map"||G.mode==="demo"||G.mode==="in")chip();else render();if(last)toFinale()};return}
   sheet('<div class="eyebrow">'+esc(fill(T.clue,{n:n,t:N}))+'</div><div class="reward"><div class="stars">'+"★".repeat(st)+"☆".repeat(3-st)+'</div><p>'+esc(T.keyGet)+'</p><div class="numkey">'+esc(s.key.s)+'</div><div class="tiles">'+tilesHTML()+'</div></div>'+
@@ -381,13 +382,13 @@ function sortSheet(){if(yng())return youngFinale();var ks=G.c.slots.map(function
     if(k===ks[pos]){pos++;beep(500+pos*40,.08);buzz(20);paint();if(pos>=ks.length){G.sorted=1;save();$("#fb").innerHTML='<div class="fb ok">'+esc(T.finOk)+'</div>';say(T.finOk);beep(660,.15);setTimeout(function(){beep(880,.15)},150);setTimeout(function(){beep(1320,.35)},300);buzz([60,40,60,40,240]);setTimeout(revealSheet,1200)}}
     else{pos=0;G.wrong++;save();b.classList.add("shake");buzz(140);beep(180,.25);$("#fb").innerHTML='<div class="fb no">'+esc(T.finBad)+'</div>';setTimeout(paint,350)}};
   $("#fHint").onclick=function(){G.hints.sort=1;save();this.disabled=true;$("#fb").innerHTML='<div class="fb hint">💡 '+esc(lv===0?T.finHint0:T.finHint)+' Volgende: '+esc(ks[pos].s)+'.</div>';say(lv===0?T.finHint0:T.finHint)}}
-function revealSheet(){G.tEnd=G.tEnd||Date.now();save();var md=modus();
+function revealSheet(){if(revealSheet.b)return;G.tEnd=G.tEnd||Date.now();if(!G.fx3&&!yng()&&MW.Speel&&MW.Speel.outro){G.fx3=1;save();hush();revealSheet.b=1;return MW.Speel.outro({subj:ID,lang:L,lv:lvI(),voice:VOICE,keys:G.c.slots.map(function(sl){return sl.key?sl.key.s:""}).filter(function(k){return k}),text:T.finOk||T.lockOk||"",beep:beep,buzz:buzz,done:function(){revealSheet.b=0;revealSheet()}})}save();var md=modus();
   sheet('<div class="eyebrow">'+esc(T.won)+'</div><h2>Het slot is open</h2>'+(picTag("open","erapic"))+'<div class="msg">'+(md==="bso"?TIKAV:NOORAV)+'<div class="bub"><em>Bij de fietsenstalling</em>'+revealOf(md)+'</div></div><button type="button" class="btn" id="bWin">'+T.next+'</button>',true);
   say(revealOf(md));$("#bWin").onclick=win}
 
 /* ---------- gewonnen ---------- */
 var RES=null;
-function win(){var min=((G.tEnd||Date.now())-G.t0)/60000,nh=Object.keys(G.hints).length,ss=G.c.slots.map(function(s){return (G.yst||{})[s.m]||((G.fl||{})[s.m]||{}).st||1}),stars=Math.max(1,Math.min(3,Math.round(ss.reduce(function(a,b){return a+b},0)/ss.length))),xp=100+stars*50;
+function win(){if(win.b)return;if(!G.fxW&&window.MW&&MW.FX&&MW.FX.win){G.fxW=1;save();win.b=1;var _h=Object.keys(G.hints).length;return MW.FX.win({title:T.won,sub:NAME||"",stars:_h===0?3:_h<=2?2:1,badge:MW.Speel3D&&MW.Speel3D.emblem?MW.Speel3D.emblem(ID):""},function(){win.b=0;win()})}var min=((G.tEnd||Date.now())-G.t0)/60000,nh=Object.keys(G.hints).length,ss=G.c.slots.map(function(s){return (G.yst||{})[s.m]||((G.fl||{})[s.m]||{}).st||1}),stars=Math.max(1,Math.min(3,Math.round(ss.reduce(function(a,b){return a+b},0)/ss.length))),xp=100+stars*50;
   var a=MW.profile.award({game:ID,xp:xp,stars:stars,gps:G.mode==="map",min:min,km:G.dist/1000,title:"De Sommensprint",code:G.code});
   Wk.stopWatch();buzz([100,50,100,50,300]);
   var eras=G.c.slots.map(function(s){return s.key}).sort(function(a,b){return a.v-b.v}),sp=[];Object.keys(G.obs).forEach(function(k){if(MBY[k])sp.push({t:MBY[k].title,v:G.obs[k]})});

@@ -397,9 +397,14 @@ function codeWord(s){return lvI()?D.CODEW1[s.ci%D.CODEW1.length]:D.CODEW[s.ci%D.
 $("#file").addEventListener("change",function(){var f=this.files&&this.files[0];if(!f)return;var img=new Image(),url=URL.createObjectURL(f);img.onload=function(){var mx=900,sc=Math.min(1,mx/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext("2d").drawImage(img,0,0,c.width,c.height);var data=c.toDataURL("image/jpeg",.7);URL.revokeObjectURL(url);
     if(PHOTO_FOR&&PHOTO_FOR.par!=null){var sp=PAR.spots[PHOTO_FOR.par];if(sp)sp.photo=data;savePar();var af=PHOTO_FOR.after;PHOTO_FOR=null;parentEdit(af);toast(T.prPhotoOk);return}
     if(!G||!cur)return;G.photo=data;save();if(cur.rePaint)cur.rePaint();toast(X.nicePhoto)};img.src=url});
+/* 3D-beloning en 3D-winmoment (shared/fx3d.js); zonder dat bestand of zonder WebGL gebeurt er niets extra */
+function FXC(o){try{if(window.MW&&MW.FX&&MW.FX.collect)MW.FX.collect(o)}catch(e){}}
+/* testhaak (alleen met ?debug in de link): het winmoment en de beloning direct aanroepen */
+if(/[?&]debug\b/.test(location.search))window.MM_DBG={win:function(){win()},G:function(){return G},cur:function(){return cur},accept:function(){accept()}};
 function accept(){if(!cur)return;var i=cur.i,s=G.c.slots[i];if(G.ph[i])return;G.ph[i]=1;if(cur.spot){cur.spot.done=true;cur.spot.doneAt=Date.now()}G.force=null;if(G.mode!=="map"&&G.mode!=="demo")G.i=i+1;
   var pep=10+(G.hints[s.z]?0:5);G.pep+=pep;save();mg.stop();buzz([40,30,80]);SFX.win();
   var N=NN(),n=done(),last=n>=N,cliff=last?D.CLIFFLAST:D.CLIFF[(n-1+(G.seed%5))%D.CLIFF.length];
+  FXC({kind:"card",emoji:"🧩",color:"#fff7e0",color2:"#c8102e",n:n,total:N});
   sheet('<div class="eyebrow">'+esc(fill(T.clue,{n:n,t:N}))+'</div><div class="reward"><div class="big">🧩</div><p>'+esc(T.pieceGet)+'</p><canvas id="pc" class="piece" width="240" height="180"></canvas><p class="pep">🥜 '+esc(fill(T.pepGet,{n:pep}))+'</p><div class="tiles">'+tilesHTML()+'</div></div>'+
     bubble(cliff,D.PIET)+'<button type="button" class="btn" id="bNext">'+(last?T.finH:T.next)+'</button>',true);
   pieceThumb($("#pc"),i);say(T.pieceGet+" "+cliff);
@@ -454,7 +459,9 @@ function treasureSheet(){var spots=spotsReady(),k=G.found.length;
 
 /* ---------- gewonnen ---------- */
 var RES=null;
-function win(){var min=((G.tEnd||Date.now())-G.t0)/60000,nh=Object.keys(G.hints).filter(function(k){return k!=="tr"}).length,stars=nh===0?3:nh<=2?2:1,xp=100+stars*50;
+function win(){if(win.b)return;var min=((G.tEnd||Date.now())-G.t0)/60000,nh=Object.keys(G.hints).filter(function(k){return k!=="tr"}).length,stars=nh===0?3:nh<=2?2:1,xp=100+stars*50;
+  /* 3D-winmoment (fx3d.js): beker, vuurwerk en de sterren; de tijd staat dan al stil. Daarna loopt win() gewoon verder */
+  if(!G.fxW&&window.MW&&MW.FX&&MW.FX.win){G.fxW=1;G.tEnd=G.tEnd||Date.now();save();win.b=1;return MW.FX.win({title:T.won,sub:NAME||"",stars:stars,badge:"🎁",colors:["#c8102e","#ffd23f","#ffffff","#2e8b57"]},function(){win.b=0;win()})}
   MW.profile.award({game:ID,xp:xp,stars:stars,gps:G.mode==="map",min:min,km:G.dist/1000,title:X.title,code:G.code});
   Wk.stopWatch();buzz([100,50,100,50,300]);
   RES={code:G.code,stars:stars,min:Math.round(min),team:NAME,photo:G.photo,wrong:G.wrong,hints:nh,lvl:lvI(),N:NN(),pep:G.pep};

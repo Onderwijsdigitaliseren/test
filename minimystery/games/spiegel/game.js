@@ -208,8 +208,12 @@ function step(){if(G.done)return finish();if(G.i>=7)return G.room&&G.room.door?f
   say(T.passH+" "+who+". "+T.passT);if(G.i>0)taunt();$("#pk").onclick=function(){buzz(30);task(k)}}
 function task(k){G.ph="task";G.pi=0;save();var ing=T.ing[k];hush();
   var fn=[tSterren,tRood,tDruppel,tMist,tRitme,tSelfie,tSpreuk][k];fn(ing,function(){runPuzzles(function(){won(k)})})}
+/* 3D-beloning en 3D-winmoment (shared/fx3d.js); zonder dat bestand of zonder WebGL gebeurt er niets extra */
+function FXC(o){try{if(window.MW&&MW.FX&&MW.FX.collect)MW.FX.collect(o)}catch(e){}}
+/* testhaak (alleen met ?debug in de link): het winmoment en de beloning direct aanroepen */
+if(/[?&]debug\b/.test(location.search))window.MM_DBG={win:function(){finish()},G:function(){return G}};
 function won(k){mg.stop();var ing=T.ing[k];if(G.pot.indexOf(k)<0)G.pot.push(k);var pos=G.c.order.indexOf(k);
-  /* woord/cijfer meteen vastleggen, zodat herladen niets kwijtraakt */var gw=null,gd=null;if(pos===0||pos===2||pos===4){gw=G.c.words[G.words];G.words=Math.min(3,G.words+1)}else if(pos===1||pos===3||pos===5){gd=G.c.digits[G.digits];G.digits=Math.min(3,G.digits+1)}G.ph="won";save();beep(660,.15);setTimeout(function(){beep(880,.15)},150);setTimeout(function(){beep(1320,.3)},300);buzz([60,40,60,40,160]);pot();
+  /* woord/cijfer meteen vastleggen, zodat herladen niets kwijtraakt */var gw=null,gd=null;if(pos===0||pos===2||pos===4){gw=G.c.words[G.words];G.words=Math.min(3,G.words+1)}else if(pos===1||pos===3||pos===5){gd=G.c.digits[G.digits];G.digits=Math.min(3,G.digits+1)}G.ph="won";save();beep(660,.15);setTimeout(function(){beep(880,.15)},150);setTimeout(function(){beep(1320,.3)},300);buzz([60,40,60,40,160]);pot();FXC({kind:"coin",color:"#b983ff",img:ok("ing-"+k)?IMGROOT+"ing-"+k+".webp":null,fit:"in",emoji:ok("ing-"+k)?"":(ing.e||"✨"),n:G.pot.length,total:G.c.order.length});
   var clue=fill(ing.clue,vars());
   glass('<div class="talk"><div class="burst">'+ingIco(k,"bi")+'</div><h2>'+esc(ing.done)+'</h2>'+pic("mira-happy",svgMira("happy"),"av sm")+'<p class="big">'+esc(clue)+'</p><button type="button" class="btn" id="nx">'+T.next+'</button></div>');
   say(ing.done+" "+clue);
@@ -613,7 +617,7 @@ function crown(){var txt=NAME?fill(T.crownT,{j:NAME}):T.crownT0;selfie({e:"👑"
 function treasure(then){if(window.MMP&&MMP.hasTreasure()&&!G.trDone&&!G.demo){G.trDone=1;save();hush();return MMP.finale(then)}then()}
 function award(){if(G.awarded||G.demo)return;G.awarded=1;save();var min=(G.tEnd-G.t0)/60000,bad=2*(G.skips||0),stars=1+(bad===0?1:0)+(bad<=2?1:0);G.stars=stars;save();
   MW.profile.award({game:ID,xp:0,stars:stars,gps:false,min:min,km:0,title:(L==="nl"?"Toverspiegel ":"Mirror ")+G.code,code:G.code})}
-function finish(){G.done=true;save();confetti();var nA=albumItems().length,secs=Math.round(((G.tEnd||Date.now())-G.t0)/1000);
+function finish(){if(finish.b)return;if(!G.fxW&&window.MW&&MW.FX&&MW.FX.win){G.fxW=1;save();finish.b=1;return MW.FX.win({title:T.doneH,sub:NAME||"",stars:G.stars||1,badge:"👑",colors:["#b983ff","#ff8fd8","#ffd45c","#6be3c9"]},function(){finish.b=0;finish()})}G.done=true;save();confetti();var nA=albumItems().length,secs=Math.round(((G.tEnd||Date.now())-G.t0)/1000);
   glass('<div class="talk fin"><span class="eyebrow">🏆 '+esc(T.doneH)+'</span>'+(G.crown?'<img class="shot" src="'+G.crown+'" alt="">':pic("parel-cheer",svgParel({cheer:true}),"av"))+'<p class="big">'+esc(NAME?fill(T.crownOk,{j:NAME}):T.crownOk0)+'</p><p>'+esc(T.doneT)+'</p><p class="stars">'+"★".repeat(G.stars||1)+"☆".repeat(3-(G.stars||1))+' · ⏱ '+Math.max(1,Math.round(secs/60))+' min</p>'+MW.codeBox(L,G.code,"zaak",true)+'<button type="button" class="btn big" id="dp">🎓 '+esc(T.dip)+'</button>'+(nA?'<button type="button" class="btn" id="ab">📷 '+esc(fill(T.albumBtn,{n:nA}))+'</button>':'')+'<button type="button" class="btn ghost" id="hm">'+esc(T.home)+'</button></div>');
   MW.bindCodeBox($("#glass"),L);say(T.doneH+" "+T.doneT);$("#dp").onclick=dipSheet;var ab=$("#ab");if(ab)ab.onclick=albumSheet;$("#hm").onclick=function(){G=null;LS.del(GK);home()};
   if(window.MMP&&!G.demo&&G.stars)MMP.result($("#glass .talk"),{code:G.code,secs:secs,stars:G.stars,back:function(){Wk.closeSheet()}})}

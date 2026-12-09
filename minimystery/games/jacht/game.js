@@ -97,9 +97,9 @@ function done(){return G.ph.filter(Boolean).length}
 /* ---------- startscherm ---------- */
 function home(){
   var p=MW.profile.get();
-  $("#pRank").textContent=MW.profile.rankName(p.xp,L);$("#pStreak").textContent=p.streak||0;$("#pSolved").textContent=(p.games.dr&&p.games.dr.n)||0;
+  $("#pRank").textContent=MW.profile.rankName(p.xp,L);$("#pStreak").textContent=p.streak||0;$("#pSolved").textContent=(p.games[ID]&&p.games[ID].n)||0;
   $("#bResume").hidden=!LS.get(GK,null);
-  var pro=MW.pro.isPro(ID),lk=MW.pro.locked(ID),playedToday=(p.games.dr&&p.games.dr.day)===MW.today();
+  var pro=MW.pro.isPro(ID),lk=MW.pro.locked(ID),playedToday=(p.games[ID]&&p.games[ID].day)===MW.today();
   $("#bGps").textContent=(lk?"🔒 ":"")+(playedToday?T.todayAgain:T.today);$("#bRandom").textContent=(lk?"🔒 ":"")+T.extra;
   $("#bPro").hidden=pro;$("#bPro").textContent=T.pro+" · "+MW.cfg.price;
   $("#status").textContent=pro?T.proOn:lk?T.proUsed:T.proFree;
@@ -346,11 +346,16 @@ function ruilSheet(i,spot){walkTo=null;if(G.mode==="demo"&&!G.ph[i]&&done()>=(wi
   var start=function(){mg.stop();fin=false;o.box.innerHTML="";if(window.MW.Crew)H=MW.Crew.hearts(o.box,function(){G.retries=(G.retries||0)+1;save();start()},{dead:function(){mg.stop()}});(PUZ[s.act]||PUZ.catch)(o)};
   start()}
 function goldOf(i){var s=G.c.slots[i];return s.gold!=null?s.gold:1+(hashStr(G.seed+"|g"+i)%9)}
+/* 3D-beloning en 3D-winmoment (shared/fx3d.js); zonder dat bestand of zonder WebGL gebeurt er niets extra */
+function FXC(o){try{if(window.MW&&MW.FX&&MW.FX.collect)MW.FX.collect(o)}catch(e){}}
+/* testhaak (alleen met ?debug in de link): het winmoment en de beloning direct aanroepen */
+if(/[?&]debug\b/.test(location.search))window.MM_DBG={win:function(){win()},G:function(){return G},cur:function(){return cur},accept:function(){accept()}};
 function accept(seen){var i=cur.i,s=G.c.slots[i];G.ph[i]=cur.thumb;if(cur.spot){cur.spot.done=true;cur.spot.doneAt=Date.now();G.kd0=null}G.force=null;G.miss=0;if(G.mode!=="map"&&G.mode!=="demo")G.i=i+1;
   var gd=null;if(isPuz(s.act)){G.gold=G.gold||[];var had=G.gold.filter(function(x){return x.i===i})[0];if(had)gd=had.d;else{gd=goldOf(i);G.gold.push({i:i,d:gd,id:s.id})}}
   save();buzz([40,30,80]);beep(520,.15);
   var kind=s.kind,head=kind==="ev"?T.slip:kind==="claim"?T.claim:T.gag,sub=kind==="ev"?T.slipT:kind==="claim"?T.claimT:"",txt=kind==="claim"?claimText(G.c.claims[s.w]):s.t,n=done(),t=N();
   var X=D.X,cl=n>=t?X.CLIFF_LAST:X.CLIFF[(G.seed+n*7)%X.CLIFF.length];
+  FXC({kind:"shard",color:"#d4ff3a",label:gd!=null?gd:"",n:n,total:t});
   sheet('<div class="eyebrow">'+esc(fill(T.task,{i:n,N:t}))+' · '+esc(T.reply)+'</div><div class="shardwrap"><canvas id="shardC" width="320" height="200"></canvas><b>'+esc(fill(T.shard,{n:n,N:t}))+'</b></div>'+
     (gd!=null?'<div class="goldget"><span class="coin big">'+gd+'</span><div><b>'+esc(T.goldGot)+'</b><small>'+esc(T.goldGotT)+'</small></div></div>':'')+
     
@@ -638,11 +643,15 @@ function openLock(){G.lockOpen=1;save();hush();closeSheet();var ov=$("#hide"),d=
 function confetti(){var ov=$("#hide");for(var i=0;i<60;i++){var s=document.createElement("i");s.className="cf";s.style.left=50+(Math.random()-.5)*40+"%";s.style.background=COL[i%4];s.style.animationDelay=Math.random()*.4+"s";s.style.setProperty("--dx",(Math.random()-.5)*300+"px");ov.appendChild(s);setTimeout(function(x){x.remove()},1800,s)}}
 
 /* ---------- gewonnen ---------- */
-function win(){if(!G.finDone){G.finDone=1;G.tEnd=G.tEnd||Date.now();save();$("#hide").hidden=true;return finale(win)}
+function win(){if(win.b)return;if(!G.finDone){G.finDone=1;G.tEnd=G.tEnd||Date.now();save();$("#hide").hidden=true;return finale(win)}
   if(window.MMP&&MMP.hasTreasure()&&!G.trDone){G.trDone=1;G.tEnd=G.tEnd||Date.now();save();$("#hide").hidden=true;return MMP.finale(win)}var c=G.c,min=((G.tEnd||Date.now())-G.t0)/60000,s2=G.tries===1&&!G.skips,s3=min<=G.par,stars=1+(s2?1:0)+(s3?1:0),xp=100+stars*50;
+  /* 3D-winmoment (fx3d.js): beker, vuurwerk en de sterren; de tijd staat dan al stil. Daarna loopt win() gewoon verder */
+  if(!G.fxW&&window.MW&&MW.FX&&MW.FX.win){G.fxW=1;G.tEnd=G.tEnd||Date.now();save();win.b=1;return MW.FX.win({title:T.won,sub:NAME||"",stars:stars,badge:"💡",colors:["#d4ff3a","#ffd36a","#38e8ff","#ff5fa2"]},function(){win.b=0;win()})}
   $("#hide").hidden=true;
   var a=MW.profile.award({game:ID,xp:xp,stars:stars,gps:G.mode==="map",min:min,km:G.dist/1000,title:c.sus[c.K].name,code:G.code});
-  if(G.daily){var p=MW.profile.get();p.games.dr.day=MW.today();MW.profile.save(p)}
+  /* 9 dec 2026: hier (en bij de teller, "vandaag al gespeeld" en het archief) stond het vak van een oude spelcode ("dr"). Dat vak bestaat niet,
+     dus de jacht van vandaag liep bij de uitslag vast en het archief bleef leeg. Nu het eigen vak van dit spel. */
+  if(G.daily){var p=MW.profile.get();(p.games[ID]||(p.games[ID]={n:0,best:0,log:[]})).day=MW.today();MW.profile.save(p)}
   Wk.stopWatch();buzz([100,50,100,50,300]);
   var st=a.prof.streak,ph=G.ph.slice(),code=G.code;
   var secs=Math.round(((G.tEnd||Date.now())-G.t0)/1000),tm=Math.floor(secs/60)+":"+String(secs%60).padStart(2,"0");
@@ -803,7 +812,7 @@ function pdfFromJpeg(dataURL,w,h){var b64=dataURL.split(",")[1],bin=atob(b64),n=
 function codeSheet(pre){sheet('<h2>'+T.dH+'</h2><p>'+T.dT+'</p><input class="inp" id="dCode" autocomplete="off" autocapitalize="characters" spellcheck="false" value="'+esc(pre||"")+'"><button type="button" class="btn" id="dOk">'+T.dGo+'</button><p class="note err" id="dMsg"></p><button type="button" class="btn ghost dk" id="shX">'+T.cancel+'</button>');
   var go=function(){var p=parseCode($("#dCode").value);if(!p){$("#dMsg").textContent=T.dBad;buzz(120);return}if(MW.pro.locked(ID)){proSheet();return}setLen(p.len);setLevel(p.level);closeSheet();begin(p.seed,p.mode,false)};
   $("#shX").onclick=closeSheet;$("#dOk").onclick=go;$("#dCode").onkeydown=function(e){if(e.key==="Enter")go()}}
-function archSheet(){var g=MW.profile.get().games.dr,log=(g&&g.log)||[],st=function(k){return"★".repeat(k||0)+"☆".repeat(3-(k||0))};
+function archSheet(){var g=MW.profile.get().games[ID],log=(g&&g.log)||[],st=function(k){return"★".repeat(k||0)+"☆".repeat(3-(k||0))};
   sheet('<h2>'+T.aH+'</h2><div class="list">'+(log.map(function(x){return '<button type="button" class="sus" data-c="'+esc(x.c)+'"><b>'+esc(x.t)+'</b><small>'+esc(String(x.d).split("-").reverse().join("-"))+' · '+x.m+' min</small><div class="tags"><i>'+st(x.st)+'</i><i>'+esc(x.c)+'</i></div></button>'}).join("")||'<p class="note">'+T.aNone+'</p>')+'</div>'+(log.length?'<p class="note">'+T.aTip+'</p>':'')+'<button type="button" class="btn ghost dk" id="shX">'+T.back+'</button>');
   $("#sheetBody").onclick=function(e){if(e.target.id==="shX"){closeSheet();return}var r=e.target.closest("[data-c]");if(r)codeSheet(r.dataset.c)}}
 function confirmSheet(title,text,yes,fn){sheet('<h2>'+title+'</h2><p>'+text+'</p><button type="button" class="btn red" id="cfY">'+yes+'</button><button type="button" class="btn ghost dk" id="shX">'+T.cancel+'</button>');$("#shX").onclick=closeSheet;$("#cfY").onclick=fn}

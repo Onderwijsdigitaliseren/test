@@ -591,9 +591,15 @@ function clueOf(R){var c=R.clue;if(R.part===1){if(c.type==="alibi"){var s=SBY[c.
     var cc=D.C[c.type][c.val];return{t:cc.t,d:cc.d,strike:cc.strike,w:cc.w,ids:D.S.filter(function(x){return !!x[c.type]!==c.val}).map(function(x){return x.id})}}
   if(c.type==="alibi"){var p=PLACES.filter(function(x){return x.id===c.id})[0];return{t:cap(p.name)+": nee",d:p.alibi,strike:null,w:ST.palibiW,ids:[p.id]}}
   var pc=PC[c.type][c.val];return{t:pc.t,d:pc.d,strike:pc.strike,w:pc.w,ids:PLACES.filter(function(x){return !!x[c.type]!==c.val}).map(function(x){return x.id})}}
-function clue(){var R=cur(),c=clueOf(R);if(R.part===1){if(G.seen<=G.r)G.seen=G.r+1}else{var n1=G.c.rounds.filter(function(x){return x.part===1}).length;if(G.pseen<=G.r-n1)G.pseen=G.r-n1+1}save();hud();
+/* 3D-beloning en 3D-winmoment (shared/fx3d.js); zonder dat bestand of zonder WebGL gebeurt er niets extra */
+function FXC(o){try{if(window.MW&&MW.FX&&MW.FX.collect)MW.FX.collect(o)}catch(e){}}
+/* testhaak (alleen met ?debug in de link) */
+if(/[?&]debug\b/.test(location.search))window.MM_DBG={G:function(){return G},clue:function(){clue()},win:function(){finale()}};
+function clue(){var R=cur(),c=clueOf(R),_s0=G.seen,_p0=G.pseen;if(R.part===1){if(G.seen<=G.r)G.seen=G.r+1}else{var n1=G.c.rounds.filter(function(x){return x.part===1}).length;if(G.pseen<=G.r-n1)G.pseen=G.r-n1+1}save();hud();
   var v=cv(R),m=G.media&&(G.media["d"+G.r]||G.media["p"+G.r]);
   var cl=fill(ST.clue,{room:room(R).name});
+  /* alleen de eerste keer dat dit spoor in beeld komt: het spoorkaartje draait in 3D binnen */
+  if(G.seen!==_s0||G.pseen!==_p0)FXC({kind:"card",color:"#fff7e0",color2:"#e0588a",emoji:v.em,n:R.part===1?G.seen:G.pseen,total:G.c.rounds.filter(function(x){return x.part===R.part}).length});
   card('<h2>'+esc(T.clue)+'</h2>'+bubble(esc(cl))+'<div class="cluecard"><span class="cl-em">'+v.em+'</span><span class="eyebrow">'+esc(T.clue)+' '+(R.part===1?G.seen:G.pseen)+'</span><h3>'+esc(c.t)+'</h3><p>'+esc(c.d)+'</p>'+(m?'<img class="drawn sm" src="'+m.src+'" alt=""><small class="c">'+esc(m.who?fill(T.drawBy,{k:m.who}):m.label)+'</small>':'')+'</div>','<button type="button" class="btn" id="bNext">'+esc(T.board)+' ▸</button>');
   say(cl+" "+c.t+". "+c.d);$("#bNext").onclick=function(){hush();nextPhase()}}
 function seenClues(part){return G.c.rounds.filter(function(R,i){return R.part===part&&(part===1?i<G.seen:i-G.c.rounds.filter(function(x){return x.part===1}).length<G.pseen)}).map(function(R){var c=clueOf(R);c.em=cv(R).em;return c})}
@@ -639,7 +645,10 @@ function pfind(){show("play");hud();
     save();sheet('<h2>'+esc(cap(p.name))+'</h2>'+bubble(esc(p.alibi))+'<button type="button" class="btn" id="shX">'+esc(T.again)+'</button>');say(p.alibi);$("#shX").onclick=function(){closeSheet();pfind()}}}
 
 /* ---------- finale ---------- */
-function finale(){clearInterval(tmr);show("play");var c=SBY[G.c.culprit],p=PLACES.filter(function(x){return x.id===G.c.place})[0];
+function finale(){if(finale.b)return;clearInterval(tmr);show("play");
+  /* 3D-winmoment (fx3d.js): beker met de taart, sterren en vuurwerk; daarna loopt finale() gewoon verder */
+  if(!G.fxW&&window.MW&&MW.FX&&MW.FX.win){G.fxW=1;save();finale.b=1;return MW.FX.win({title:T.won,stars:G.stars,badge:"🎂",colors:["#f7a9c2","#ffd23f","#ffffff","#7ad3ff"]},function(){finale.b=0;finale()})}
+  var c=SBY[G.c.culprit],p=PLACES.filter(function(x){return x.id===G.c.place})[0];
   if(!G.logged){G.logged=true;var min=(Date.now()-(G.t0||Date.now()))/6e4;MW.profile.award({game:ID,xp:40+G.stars*20,stars:G.stars,gps:false,min:min,km:0,title:"Wie heeft de taart gepakt?",code:G.code});save()}
   var end=ST.end+(LENR[G.len][1]?" "+fill(ST.endPlace,{p:p.name}):"");
   var h='<h2>'+esc(T.won)+'</h2><div class="stars">'+"★".repeat(G.stars)+"☆".repeat(3-G.stars)+'</div>'+(ok("taart")?'<img class="hero" src="'+IMGROOT+'taart.webp?v=1" alt="">':'<div class="cake dark">🎂</div>')+bubble(esc(end));

@@ -416,9 +416,14 @@ function taskSheet(i,spot){walkTo=null;if(G.mode==="demo"&&!G.ph[i]&&done()>=(wi
   /* hartjes (crew.js): op = puzzel opnieuw, zonder straf */
   var start=function(){mg.stop();fin=false;o.box.innerHTML="";if(window.MW.Crew)H=MW.Crew.hearts(o.box,function(){G.retries=(G.retries||0)+1;save();start()},{dead:function(){mg.stop()}});PUZ[s.act](o)};
   start()}
+/* 3D-beloning en 3D-winmoment (shared/fx3d.js); zonder dat bestand of zonder WebGL gebeurt er niets extra */
+function FXC(o){try{if(window.MW&&MW.FX&&MW.FX.collect)MW.FX.collect(o)}catch(e){}}
+/* testhaak (alleen met ?debug in de link): het winmoment en de beloning direct aanroepen */
+if(/[?&]debug\b/.test(location.search))window.MM_DBG={win:function(){win()},G:function(){return G},cur:function(){return cur},accept:function(){accept()}};
 function accept(){var i=cur.i,s=G.c.slots[i];G.ph[i]=cur.thumb;if(cur.spot){cur.spot.done=true;cur.spot.doneAt=Date.now();G.kd0=null}G.force=null;if(G.mode!=="map"&&G.mode!=="demo")G.i=i+1;save();buzz([40,30,80]);beep(520,.15);
   var N=NN(),kind=s.kind,n=done(),dg=G.c.digits[i],last=n>=N,cliff=last?D.CLIFFLAST:D.CLIFF[(n-1+(G.seed%7))%D.CLIFF.length],
     head=kind==="ev"?T.ev:kind==="claim"?T.wit:T.gag,sub=kind==="ev"?T.evT:kind==="claim"?(HARD()?T.witT8:T.witT):"",txt=kind==="claim"?claimText(G.c.claims[s.w]):s.t,who=kind==="claim"?G.c.claims[s.w].who:D.CHEF,av=kind==="claim"?witAv(who):CHEF;
+  FXC({kind:"coin",label:dg,n:n,total:N});
   sheet('<div class="eyebrow">'+esc(fill(T.clue,{n:n,t:N}))+' · '+esc(T.reply)+'</div><div class="ballwrap"><canvas id="ballC" width="320" height="200"></canvas><b>'+esc(fill(T.balloon,{n:n}))+'</b></div>'+
     '<div class="goldget"><i class="coin big"><span>'+dg+'</span><small>'+(i+1)+'</small></i><p>'+esc(T.goldT)+'</p></div>'+
     '<div class="msg small">'+CHEF+'<div class="bub"><p>'+esc(s.react)+'</p></div></div>'+
@@ -834,7 +839,9 @@ function confess(){var c=G.c,k=c.sus[c.K],w=c.claims[c.Li];G.tEnd=G.tEnd||Date.n
 
 /* ---------- gewonnen ---------- */
 var RES=null,TEAM=LS.get("ss_ag_team","");
-function win(){if(window.MMP&&MMP.hasTreasure()&&!G.trDone){G.trDone=1;G.tEnd=G.tEnd||Date.now();save();$("#hide").hidden=true;return MMP.finale(win)}var c=G.c,min=((G.tEnd||Date.now())-G.t0)/60000,s2=G.tries===1,s3=true,stars=1+(s2?1:0)+(s3?1:0),xp=100+stars*50;
+function win(){if(win.b)return;if(window.MMP&&MMP.hasTreasure()&&!G.trDone){G.trDone=1;G.tEnd=G.tEnd||Date.now();save();$("#hide").hidden=true;return MMP.finale(win)}var c=G.c,min=((G.tEnd||Date.now())-G.t0)/60000,s2=G.tries===1,s3=true,stars=1+(s2?1:0)+(s3?1:0),xp=100+stars*50;
+  /* 3D-winmoment (fx3d.js): beker, vuurwerk en de sterren; de tijd staat dan al stil. Daarna loopt win() gewoon verder */
+  if(!G.fxW&&window.MW&&MW.FX&&MW.FX.win){G.fxW=1;G.tEnd=G.tEnd||Date.now();save();win.b=1;return MW.FX.win({title:T.won,sub:NAME||"",stars:stars,badge:"⭐",colors:["#1d4ed8","#ffc21a","#ffffff","#4fd3ff"]},function(){win.b=0;win()})}
   var a=MW.profile.award({game:ID,xp:xp,stars:stars,gps:G.mode==="map",min:min,km:G.dist/1000,title:c.sus[c.K].name,code:G.code});
   if(G.daily){var p=MW.profile.get();p.games.ag.day=MW.today();MW.profile.save(p)}
   Wk.stopWatch();buzz([100,50,100,50,300]);

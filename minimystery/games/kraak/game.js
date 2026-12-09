@@ -456,6 +456,10 @@ function paintHearts(){var e=$("#pzH");if(!e||!cur)return;e.innerHTML="";for(var
 function dead(){mg.stop();var box=$("#pz");box.innerHTML='<div class="deadbox"><b>'+esc(T.deadH)+'</b><p>'+esc(T.dead)+'</p><button type="button" class="btn" id="pzR">'+esc(T.retry)+'</button></div>';$("#pzB").innerHTML="";sfx("bad");say(T.dead);
   $("#pzR").onclick=function(){var i=cur.i,sp=cur.spot;cur.retries++;G.retries++;save();var keep=cur;taskSheet(i,sp);cur.retries=keep.retries}}
 function thumb(i,act){var cv=document.createElement("canvas");cv.width=cv.height=240;var g=cv.getContext("2d");drawPlan(g,240,240,Math.min(NN(),done()+1),NN(),0);g.fillStyle="rgba(6,11,28,.6)";g.fillRect(0,0,240,74);g.fillStyle="#f2b705";g.font="700 22px 'Bebas Neue','Oswald','Arial Narrow',sans-serif";g.textAlign="center";g.fillText(fill(T.world,{i:i+1}).toUpperCase(),120,32);g.fillStyle="#fff";g.font="700 15px 'Nunito',sans-serif";g.fillText(T.kinds[act],120,58);drawCrew(g,120,232,13,G.av,0,"up");return cv.toDataURL("image/png")}
+/* 3D-beloning en 3D-winmoment (shared/fx3d.js); zonder dat bestand of zonder WebGL gebeurt er niets extra */
+function FXC(o){try{if(window.MW&&MW.FX&&MW.FX.collect)MW.FX.collect(o)}catch(e){}}
+/* testhaak (alleen met ?debug in de link): het winmoment en de beloning direct aanroepen */
+if(/[?&]debug\b/.test(location.search))window.MM_DBG={win:function(){win()},G:function(){return G},cur:function(){return cur},accept:function(){accept()}};
 function accept(){var i=cur.i,s=G.c.slots[i];G.ph[i]=cur.thumb;if(cur.spot){cur.spot.done=true;cur.spot.doneAt=Date.now();G.kd0=null}G.force=null;if(G.mode!=="map"&&G.mode!=="demo")G.i=i+1;
   var secs=cur.secs,xp=100+cur.h*20+(secs<60?30:0)-Math.min(60,cur.retries*20);if(cur.pu==="xp2")xp*=2;var coins=s.coins+cur.h*5;if(cur.pu==="coin2")coins*=2;
   var oldL=G.tl;G.xp+=xp;G.coins+=coins;G.tl=rankOf(G.xp);G.times.push(secs);save();buzz([40,30,80]);sfx("clear");
@@ -466,6 +470,7 @@ function accept(){var i=cur.i,s=G.c.slots[i];G.ph[i]=cur.thumb;if(cur.spot){cur.
   if(s.e>=0){var e=G.c.ev[s.e],et=fill(e.t,{v:D.AT[e.k].v[e.v]});rew+='<div class="rew"><canvas class="evc" data-k="'+e.k+'" data-v="'+e.v+'" width="80" height="80"></canvas><p>'+esc(et)+'</p></div>';said.push(et);G.sn=G.sn||{};if(!G.sn.e){G.sn.e=1;rew+='<p class="why">'+esc(T.evT)+'</p>';said.push(T.evT)}}
   if(s.w>=0){var w=G.c.wits[s.w],wt=witText(w);rew+='<div class="rew">'+bubble(wt,NAMEOF(WITK[w.p])+" · "+D.PEOPLE[WITK[w.p]][1],"small",AV(WITK[w.p]))+'</div>';said.push(wt);G.sn=G.sn||{};if(!G.sn.w){G.sn.w=1;rew+='<p class="why">'+esc(T.witT)+'</p>';said.push(T.witT)}}
   var cliff=last?D.OPA.cliffLast:D.OPA.cliff[(n-1+G.seed)%D.OPA.cliff.length],react=D.OPA.react[(n+G.seed)%D.OPA.react.length];
+  FXC(s.cd>=0?{kind:"coin",label:codeDigit(s.cd),n:n,total:N}:{kind:"gem",color:"#9fe8ff",n:n,total:N});
   sheet('<div class="clear"><div class="eyebrow">'+esc(fill(T.world,{i:i+1}))+'</div><h2 class="big">'+esc(T.clear)+'</h2><canvas id="clC" width="320" height="180"></canvas>'+
     '<div class="rep"><em>'+esc(T.found1)+'</em>'+rew+'</div>'+
     '<div class="msg small">'+AV("opa")+'<div class="bub"><p>'+esc(react)+'</p></div></div><p class="cliff">'+esc(cliff)+'</p><button type="button" class="btn" id="bNext">'+(last?T.toBoss:T.next)+'</button></div>',true);
@@ -824,7 +829,9 @@ function finaleCine(then){var ov=$("#cine"),cv=$("#cineC"),g=cv.getContext("2d")
 
 /* ---------- gewonnen: album, certificaat ---------- */
 var RES=null,TEAM=LS.get("ss_gk_team",""),CLUB=LS.get("ss_gk_club","");
-function win(){if(window.MMP&&MMP.hasTreasure()&&!G.trDone){G.trDone=1;G.tEnd=G.tEnd||Date.now();save();return MMP.finale(win)}G.tEnd=G.tEnd||Date.now();var c=G.c,min=(G.tEnd-G.t0)/60000,es=G.escS||{spotted:0,caught:0},s2=G.tries<=1,s3=(es.caught||0)===0&&(G.lost||0)<=NN(),stars=1+(s2?1:0)+(s3?1:0),xp=100+stars*50;
+function win(){if(win.b)return;if(window.MMP&&MMP.hasTreasure()&&!G.trDone){G.trDone=1;G.tEnd=G.tEnd||Date.now();save();return MMP.finale(win)}G.tEnd=G.tEnd||Date.now();var c=G.c,min=(G.tEnd-G.t0)/60000,es=G.escS||{spotted:0,caught:0},s2=G.tries<=1,s3=(es.caught||0)===0&&(G.lost||0)<=NN(),stars=1+(s2?1:0)+(s3?1:0),xp=100+stars*50;
+  /* 3D-winmoment (fx3d.js): beker, vuurwerk en de sterren; de tijd staat dan al stil. Daarna loopt win() gewoon verder */
+  if(!G.fxW&&window.MW&&MW.FX&&MW.FX.win){G.fxW=1;G.tEnd=G.tEnd||Date.now();save();win.b=1;return MW.FX.win({title:T.won,sub:NAME||"",stars:stars,badge:"👑",colors:["#f2b705","#ffffff","#e63946","#4d96ff"]},function(){win.b=0;win()})}
   var a=MW.profile.award({game:ID,xp:xp,stars:stars,gps:G.mode==="map",min:min,km:G.dist/1000,title:T.lvl[G.lvl||LEVEL]+" · "+T.lens[lenOf(NN())],code:G.code});
   if(G.daily){var p=MW.profile.get();p.games.gk.day=MW.today();MW.profile.save(p)}Wk.stopWatch();buzz([100,50,100,50,300]);musicStop();
   var tm=window.MMP?MMP.team():{i:-1,name:"",col:null};

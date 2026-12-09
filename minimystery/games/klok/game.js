@@ -265,6 +265,7 @@ function accept(){var s=G.c.slots[cur.i],z=ZBY[s.z];
   (function(){if(lvI()===2&&MW.Speel&&MW.Speel.has7&&MW.Speel.has7(ID,L)&&$("#pz"))return MW.Speel.extra7({subj:ID,id:z.cat,key:z.id,lang:L,seed:G.seed,box:$("#pz"),voice:VOICE,beep:beep,buzz:buzz,done:function(){award()}});award()})()}
 function award(){var i=cur.i,s=G.c.slots[i],z=ZBY[s.z];if(G.ph[i])return;G.ph[i]=1;G.order.push(i);if(cur.spot){cur.spot.done=true;cur.spot.doneAt=Date.now()}G.force=null;if(G.mode!=="map"&&G.mode!=="demo")G.i=i+1;save();buzz([40,30,80]);beep(520,.15);setTimeout(function(){beep(780,.2)},130);
   var N=NN(),n=done(),last=n>=N,cliff=last?D.CLIFFLAST:D.CLIFF[(n-1+(G.seed%5))%D.CLIFF.length];
+  if(MW.Speel&&MW.Speel.collect)MW.Speel.collect({subj:ID,key:{s:String(s.letter||s.digit)},m:z,n:n,total:N});
   sheet('<div class="eyebrow">'+esc(fill(T.clue,{n:n,t:N}))+'</div><div class="reward"><div class="big">🎉</div><p>'+esc(s.letter?T.letterGet:T.digitGet)+'</p><div class="ltr'+(s.digit?" dg":"")+'">'+(s.letter||s.digit)+'</div><div class="tiles">'+tilesHTML()+'</div></div>'+
     (yng()?MW.Speel.stars((G.yst||{})[s.z]||3):bubble(cliff,D.TIK))+'<button type="button" class="btn" id="bNext">'+(last?T.finH:T.next)+'</button>',true);
   if(yng()){hush();MW.Speel.speak(s.letter?T.letterGet+" "+s.letter:T.digitGet+" "+s.digit,L)}else say((s.letter?T.letterGet+" "+s.letter:T.digitGet+" "+s.digit)+". "+cliff);
@@ -293,13 +294,13 @@ function lockSheet(){var dg=digitSeq(),N=dg.length;if(!N||G.lock){return revealS
     if(d===dg[pos]){pos++;beep(500+pos*40,.08);buzz(20);paint();if(pos>=N){fin=true;G.lock=1;save();$("#vMsg").textContent=T.lockOk;beep(660,.15);setTimeout(function(){beep(880,.15)},150);setTimeout(function(){beep(1320,.35)},300);buzz([60,40,60,40,240]);setTimeout(revealSheet,900)}}
     else{pos=0;G.wrong++;save();buzz(140);beep(180,.25);$("#vMsg").textContent=T.lockBad;paint()}};
   $("#shX").onclick=closeSheet}
-function revealSheet(){G.tEnd=G.tEnd||Date.now();save();var md=modus();
+function revealSheet(){if(revealSheet.b)return;G.tEnd=G.tEnd||Date.now();if(!G.fx3&&!yng()&&MW.Speel&&MW.Speel.outro){G.fx3=1;save();hush();revealSheet.b=1;return MW.Speel.outro({subj:ID,lang:L,lv:lvI(),voice:VOICE,keys:G.c.slots.map(function(sl){return sl.key?sl.key.s:""}).filter(function(k){return k}),text:T.finOk||T.lockOk||"",beep:beep,buzz:buzz,done:function(){revealSheet.b=0;revealSheet()}})}save();var md=modus();
   sheet('<div class="eyebrow">'+esc(T.won)+'</div><h2>De klok is terecht</h2>'+imgOf("onthulling")+'<div class="msg">'+(md==="bso"?TIKAV:NOORAV)+'<div class="bub"><em>Op zolder</em>'+storyK("reveal",D.REVEAL[md])+'</div></div><button type="button" class="btn" id="bWin">'+T.next+'</button>',true);
   say(storyK("reveal",D.REVEAL[md]));$("#bWin").onclick=win}
 
 /* ---------- gewonnen ---------- */
 var RES=null;
-function win(){var min=((G.tEnd||Date.now())-G.t0)/60000,nh=Object.keys(G.hints).length,stars=nh===0?3:nh<=2?2:1,xp=100+stars*50;
+function win(){if(win.b)return;if(!G.fxW&&window.MW&&MW.FX&&MW.FX.win){G.fxW=1;save();win.b=1;var _h=Object.keys(G.hints).length;return MW.FX.win({title:T.won,sub:NAME||"",stars:_h===0?3:_h<=2?2:1,badge:MW.Speel3D&&MW.Speel3D.emblem?MW.Speel3D.emblem(ID):""},function(){win.b=0;win()})}var min=((G.tEnd||Date.now())-G.t0)/60000,nh=Object.keys(G.hints).length,stars=nh===0?3:nh<=2?2:1,xp=100+stars*50;
   var a=MW.profile.award({game:ID,xp:xp,stars:stars,gps:G.mode==="map",min:min,km:G.dist/1000,title:"De verdwenen schoolklok",code:G.code});
   Wk.stopWatch();buzz([100,50,100,50,300]);
   RES={code:G.code,stars:stars,min:Math.round(min),secs:Math.round(((G.tEnd||Date.now())-G.t0)/1000),team:NAME,photo:G.photo,wrong:G.wrong,hints:nh,age:ageI(),lv:lvI(),modus:modus(),N:NN(),slots:G.c.slots.slice(),digits:G.c.digits.slice()};
