@@ -1,5 +1,6 @@
 # Artwork – Operatie Kerstavond (games/kerst/img)
-Stand 9 december 2026: nog niets geleverd. Het spel tekent alles zelf (canvas, SVG, 3D, emoji).
+Stand 10 december 2026: **compleet geleverd door Kellie** (26 beelden in `img/`, plus `assets/cover-ka.webp` en `assets/og-ka.jpg`). De tekeningen in code blijven als terugval.
+Past een proef niet in één scherm, dan wordt het proefplaatje een smalle strook; past het dan nog niet, dan verschijnt het even groot over de proef en vervaagt het (`flash` in game.js).
 Alles is optioneel: een bestand met de naam hieronder wint van de tekening in code. Formaat: webp, in `games/kerst/img/`.
 
 Stijl: dezelfde warme, vrolijke kinderboekstijl als de andere MiniMystery-spellen. Kerstavond: nachtblauwe lucht, sneeuw op de daken, verlichte raampjes, volle maan, warm licht. Kleuren van het spel: nachtblauw, kerstrood, dennengroen, goud, ijsblauw. Geen zwart.
@@ -48,5 +49,5 @@ Liggend, 1080×400. Staat er geen plaatje, dan toont het spel een blauwe band me
 ## Hoofdpagina
 | Bestand | Wat | Formaat |
 |---|---|---|
-| assets/cover-ka.webp | omslag op de hoofdpagina. Nu een tijdelijk beeld uit het spel zelf (de 3D-sneeuwbol). Voorstel: Twinkel met de gloeiende sneeuwbol in haar handen, Flits kijkt over haar schouder, sneeuwsterren eromheen. | 600×600 |
-| assets/og-ka.jpg | deelplaatje voor sociale media (nu het algemene og-image). Zelfde beeld als de omslag, liggend. | 1200×630 |
+| assets/cover-ka.webp | omslag op de hoofdpagina (geleverd). Was: Twinkel met de gloeiende sneeuwbol in haar handen, Flits kijkt over haar schouder, sneeuwsterren eromheen. | 600×600 |
+| assets/og-ka.jpg | deelplaatje voor sociale media (geleverd, staat in og:image van beide pagina's). Zelfde beeld als de omslag, liggend. | 1200×630 |

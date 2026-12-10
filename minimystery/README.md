@@ -103,4 +103,4 @@ Alle speurtochten op de wandelmotor (feestjes én educatie) hebben op het starts
 - Finale: `globeStage()` (vullen → schudden met `devicemotion`, of vegen en tikken → sneeuwstorm) → brief → `treasureSheet()` (foto van de ouders achter bevroren glas, vrij te wrijven) → winmoment → uitslag → diploma.
 - Het kerstkoor gebruikt de microfoon alleen om het volume te meten (niets wordt opgenomen); zonder microfoon schuift de sneeuw op de tijd.
 - Testhulp: `?debug` geeft `window.MM_DBG` (`go(id,niveau)` opent een proef, `accept()`, `finale()`, `tp()` zet het groepje op de volgende plek).
-- Artwork is optioneel (tekeningen in code als terugval); lijst en prompts in `games/kerst/ARTWORK.md`. `assets/cover-ka.webp` is een tijdelijke omslag (beeld uit het spel zelf).
+- Artwork compleet (10 dec 2026, door Kellie), tekeningen in code blijven als terugval; lijst in `games/kerst/ARTWORK.md`. Omslag `assets/cover-ka.webp`, deelplaatje `assets/og-ka.jpg`.

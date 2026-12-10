@@ -55,7 +55,7 @@ var FACE={
 var IMGROOT=MW.root+"games/kerst/img/",IM={};
 ["hero","twinkel","kerstman","flits","brief","diploma-stempel","finale"].concat(D.Z.map(function(z){return "st-"+z.id})).forEach(function(k){var im=new Image();im.src=IMGROOT+k+".webp?v=1";IM[k]=im});
 function ok(k){var im=IM[k];return !!(im&&im.complete&&im.naturalWidth)}
-function imgOf(k){return ok(k)?'<img class="erapic" src="'+IMGROOT+k+'.webp?v=1" alt="">':''}
+function imgOf(k){return ok(k)?'<img class="erapic" src="'+IMGROOT+k+'.webp?v=2" alt="">':''}
 function avatarHTML(key){return ok(key)?'<span class="avatar" aria-hidden="true" style="background:#fff8ec url('+IMGROOT+key+'.webp?v=1) center 18%/150% auto no-repeat"></span>':'<span class="avatar svg" aria-hidden="true">'+FACE[key]+'</span>'}
 var TWAV=avatarHTML("twinkel"),KMAV=avatarHTML("kerstman");
 function faceUrl(key){return ok(key)?IMGROOT+key+".webp?v=1":"data:image/svg+xml,"+encodeURIComponent(FACE[key].replace("<svg ",'<svg xmlns="http://www.w3.org/2000/svg" '))}
@@ -440,10 +440,17 @@ function taskSheet(i,spot){walkTo=null;
      (nooit verder dan de hartjes). Dat gebeurt ook als er later iets bij komt, zoals de antwoordknoppen na het tellen */
   var pp=document.querySelector("#sheet .paper"),bn=pp&&pp.querySelector(".stban,.erapic"),mo=null;
   var fit=function(){if(!pp||!box.isConnected){if(mo)mo.disconnect();return}
-    if(bn&&!bn.hidden&&pp.scrollHeight>pp.clientHeight+2)bn.hidden=true;
+    /* te hoog: eerst wordt het plaatje een smalle strook; past het dan nog niet, dan gaat het uit het blad (geen verspringen tijdens het spelen)
+       en verschijnt het even groot over de proef heen, tot het vanzelf vervaagt of iemand tikt */
+    if(bn&&!bn.classList.contains("slim")&&pp.scrollHeight>pp.clientHeight+2)bn.classList.add("slim");
+    if(bn&&!bn.hidden&&pp.scrollHeight>pp.clientHeight+2){bn.hidden=true;if(bn.tagName==="IMG")flash(bn.src)}
     var pr=pp.getBoundingClientRect(),need=box.getBoundingClientRect().bottom-(pr.top+pp.clientHeight)+10;
     if(need>0){var hx=$("#hx"),top=(hx&&hx.offsetHeight?hx:box).getBoundingClientRect().top-pr.top+pp.scrollTop-10;pp.scrollTop=Math.min(pp.scrollTop+need,Math.max(0,top))}};
-  fit();
+  function flash(src){var o=document.createElement("div");o.className="artflash";o.innerHTML='<img src="'+src+'" alt="">';document.body.appendChild(o);
+    var off=function(){if(!o.parentNode)return;o.classList.add("out");setTimeout(function(){if(o.parentNode)o.parentNode.removeChild(o)},400)};
+    o.addEventListener("pointerdown",off);document.addEventListener("pointerdown",off,{once:true,capture:true});setTimeout(off,1700);mg.offs.push(function(){if(o.parentNode)o.parentNode.removeChild(o)})}
+  fit();if(bn&&bn.tagName==="IMG"&&!bn.complete)bn.addEventListener("load",function(){requestAnimationFrame(fit)});
+  if(window.ResizeObserver){var ro=new ResizeObserver(function(){if(!box.isConnected){ro.disconnect();return}requestAnimationFrame(fit)});ro.observe(box)}
   if(window.MutationObserver){mo=new MutationObserver(function(ms){for(var a=0;a<ms.length;a++)for(var b=0;b<ms[a].addedNodes.length;b++)if(ms[a].addedNodes[b].nodeType===1){requestAnimationFrame(fit);return}});mo.observe(box,{childList:true,subtree:true})}}
 function hintBox(s,p,h){var used=!!G.hints[s.z];return '<div id="fb">'+(used?'<div class="fb hint">💡 '+esc(h)+'</div>':'')+'</div><button type="button" class="btn ghost dk sm" id="bHint"'+(used?' disabled':'')+'>'+(used?T.hintUsed:T.hintBtn)+'</button>'}
 function bindHint(s,h){var b=$("#bHint");if(!b)return;b.onclick=function(){G.hints[s.z]=1;save();b.disabled=true;b.textContent=T.hintUsed;$("#fb").innerHTML='<div class="fb hint">💡 '+esc(h)+'</div>';say(h)}}

@@ -279,3 +279,13 @@ canvas.g2d{display:block;touch-action:none;border-radius:18px}
 @media (min-width:600px){#home.photo{background:linear-gradient(90deg,var(--night) 0%,rgba(27,37,80,0) 25%,rgba(27,37,80,0) 75%,var(--night) 100%),linear-gradient(180deg,rgba(27,37,80,0) 0,rgba(27,37,80,0) 380px,rgba(27,37,80,.92) 600px,var(--night) 700px),url("img/hero.webp") center 0/min(100%,520px) auto no-repeat,var(--night)}}
 #home.photo .hero{display:none}#home.photo .masthead{padding-top:230px}#home.photo #ttl,#home.photo .lead{color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.5)}#home.photo .eyebrow{color:#dfe8ff!important}
 #home.photo::before{display:none}
+
+/* smalle strook als de proef anders niet in beeld past; past het dan nog niet, dan even groot eroverheen */
+.stban.slim{height:64px}.stban.slim i{font-size:38px}
+.erapic.slim{height:84px;max-height:84px;object-position:center 38%}
+.artflash{position:fixed;left:0;right:0;top:22%;z-index:60;display:grid;place-items:center;padding:0 14px;pointer-events:auto;animation:kaFlashIn .35s ease-out both}
+.artflash img{width:100%;max-width:560px;aspect-ratio:1080/400;object-fit:cover;border-radius:18px;border:4px solid #fff;box-shadow:0 18px 50px rgba(15,24,64,.45)}
+.artflash.out{animation:kaFlashOut .4s ease-in both}
+@keyframes kaFlashIn{from{opacity:0;transform:scale(.86) translateY(12px)}to{opacity:1;transform:none}}
+@keyframes kaFlashOut{to{opacity:0;transform:scale(.94) translateY(-30px)}}
+@media (prefers-reduced-motion:reduce){.artflash,.artflash.out{animation-duration:.01s}}
