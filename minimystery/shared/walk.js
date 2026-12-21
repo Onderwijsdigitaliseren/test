@@ -160,9 +160,10 @@ function createMap(cv,o){var TH={bg:"#101a2b",water:"#0c2036",waterEdge:"#1f4a6e
   cv.addEventListener("pointermove",function(e){if(!pd)return;var dx=e.clientX-pd.x,dy=e.clientY-pd.y;if(!pd.drag&&Math.hypot(dx,dy)>8)pd.drag=true;if(pd.drag){V.follow=false;V.ox=pd.ox-dx/V.s;V.oy=pd.oy-dy/V.s}});
   cv.addEventListener("pointerup",function(e){if(!pd)return;if(!pd.drag){var b=cv.getBoundingClientRect(),mx=e.clientX-b.left,my=e.clientY-b.top,hit=null;
     o.items().forEach(function(it){if(it.tap!==false&&Math.hypot(sx(it.x)-mx,sy(it.y)-my)<30)hit=it});
+    var wx=(mx-cw/2)/V.s+(V.follow?P().x:V.ox),wy=(my-ch/2)/V.s+(V.follow?P().y:V.oy);
     if(MV&&MV.on()){MV.tap({mx:mx,my:my,wx:wx,wy:wy,sx:sx,sy:sy});pd=null;return}
     if(!hit&&MW.Bonus){var bh=null;MW.Bonus.items().forEach(function(it){if(Math.hypot(sx(it.x)-mx,sy(it.y)-my)<30)bh=it});if(bh){MW.Bonus.tap(bh.ref);pd=null;return}}
-    var wx=(mx-cw/2)/V.s+(V.follow?P().x:V.ox),wy=(my-ch/2)/V.s+(V.follow?P().y:V.oy);o.onTap&&o.onTap(hit,{x:wx,y:wy})}pd=null});
+    o.onTap&&o.onTap(hit,{x:wx,y:wy})}pd=null});
   resize();return api}
 
 /* ---------- gps ---------- */

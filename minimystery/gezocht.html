@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gezocht – de jacht met twee teams (testversie)</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="robots" content="noindex">
+<meta name="description" content="Gezocht: een jacht voor twee teams met elk een telefoon. De Vossen kraken codepunten, de Jagers zitten erachteraan. Jullie zien elkaar op de kaart.">
+<meta name="theme-color" content="#123247">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="shared/platform.css?v=2">
+<link rel="stylesheet" href="games/gezocht/game.css?v=1">
+</head>
+<body>
+<div id="app">
+  <section class="screen" id="home">
+    <div class="wrap">
+      <div class="row0"><div class="pills"><a class="pill" id="hub" href="./">◂ Alle zaken</a></div><span class="pill test">Testversie</span></div>
+      <div class="hero" aria-hidden="true">
+        <svg viewBox="0 0 220 150"><defs><radialGradient id="rg" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#1f5b78"/><stop offset="1" stop-color="#123247"/></radialGradient></defs>
+        <rect width="220" height="150" rx="22" fill="url(#rg)"/>
+        <g fill="none" stroke="#4fd1e8" stroke-opacity=".35"><circle cx="110" cy="75" r="26"/><circle cx="110" cy="75" r="50"/><circle cx="110" cy="75" r="74"/><path d="M110 0V150M0 75H220"/></g>
+        <path d="M110 75 L176 38 A76 76 0 0 1 186 75Z" fill="#4fd1e8" fill-opacity=".22"/>
+        <g transform="translate(150 52)"><circle r="15" fill="#ff8a3c" fill-opacity=".25"/><path d="M-9 -9 L-3 -2 H3 L9 -9 L8 3 L0 10 L-8 3Z" fill="#ff8a3c" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></g>
+        <g transform="translate(72 98)"><circle r="15" fill="#4fd1e8" fill-opacity=".22"/><circle r="8" fill="none" stroke="#4fd1e8" stroke-width="2.4"/><path d="M0 -13V-4M0 4V13M-13 0H-4M4 0H13" stroke="#4fd1e8" stroke-width="2.4" stroke-linecap="round"/></g>
+        <g fill="#c6f432"><path d="M40 34l6 6-6 6-6-6z"/><path d="M186 110l6 6-6 6-6-6z"/><path d="M112 22l6 6-6 6-6-6z"/></g></svg>
+      </div>
+      <div class="masthead">
+        <span class="eyebrow">Twee teams · twee telefoons · vanaf 9 jaar</span>
+        <h1>Gezocht: <span id="hName">Floor</span></h1>
+      </div>
+      <p class="lead" id="hLead"></p>
+      <button class="btn" id="bResume" hidden>Verder met het spel</button>
+      <button class="btn" id="bNew">Nieuw spel maken</button>
+      <button class="btn alt" id="bJoin">Meedoen met een spelcode</button>
+      <button class="btn ghost" id="bGm">Spelleider: meekijken en bellen</button>
+      <button class="btn ghost sm" id="bHow">Hoe werkt het?</button>
+      <div id="howT" hidden><ol class="how">
+        <li><b>Twee teams, elk één telefoon.</b> Eén telefoon maakt het spel en krijgt een spelcode. De andere telefoon doet mee met die code. Een derde telefoon kan meekijken als spelleider.</li>
+        <li><b>De Vossen</b> lopen naar de oranje codepunten en kraken daar een opdracht. Elk punt geeft een stuk van de kluiscode.</li>
+        <li><b>De Jagers</b> kraken de blauwe zendmasten. Dat levert een extra peiling, een tip of een stoorzender op. En ze proberen de Vossen te tikken.</li>
+        <li><b>Peiling:</b> om de paar minuten zien de teams elkaar op de kaart (of altijd, als je dat kiest). Komen de teams dicht bij elkaar, dan begint de telefoon te bonzen.</li>
+        <li><b>Gepakt</b> is echt getikt. De Vossen staan dan even stil. Niemand ligt eruit.</li>
+        <li><b>Na de ronde wisselen de rollen.</b> Wie de meeste punten heeft, mag de kluis open maken.</li>
+      </ol><p class="note">Voor de grote mensen: loop met elk team mee, spreek af waar het speelgebied ophoudt en dat er bij oversteken gewoon gelopen wordt. Het spel werkt alleen zolang het scherm aan staat; dat regelt het spel zelf. De posities gaan versleuteld met de spelcode over internet en worden nergens bewaard.</p></div>
+      <button class="btn ghost sm" id="bWipe" hidden>Dit spel wissen</button>
+      <p class="note" id="status"></p>
+    </div>
+  </section>
+
+  <section class="screen" id="lobby" hidden>
+    <div class="wrap">
+      <span class="eyebrow">De spelcode</span>
+      <div class="codebig" id="lCode"></div>
+      <button class="btn ghost sm" id="lShare">Stuur de uitnodiging</button>
+      <div class="teams" id="lTeams"></div>
+      <p class="note" id="lNet"></p>
+      <div class="card" id="lInfo"></div>
+      <button class="btn" id="lStart" hidden>Start ronde 1</button>
+      <button class="btn ghost sm" id="lMap">Bekijk de kaart en verleg punten</button>
+      <button class="btn ghost sm" id="lQuit">Stoppen</button>
+    </div>
+  </section>
+
+  <section class="screen" id="play" hidden>
+    <canvas id="map"></canvas>
+    <div id="jam" hidden><b>STOORZENDER</b><span id="jamT"></span></div>
+    <div id="mhud">
+      <div class="role" id="mRole"></div>
+      <div><b id="mT">0:00</b><span>Tijd</span></div>
+      <div><b id="mA">0</b><span id="mAl">Code</span></div>
+      <div><b id="mB">0</b><span id="mBl">Gepakt</span></div>
+      <button type="button" id="mNet" aria-label="Verbinding"><i></i></button>
+      <button type="button" id="mMenu" aria-label="Menu">☰</button>
+    </div>
+    <div id="radio" hidden></div>
+    <div id="zoom">
+      <button type="button" id="zIn" aria-label="Inzoomen">+</button>
+      <button type="button" id="zOut" aria-label="Uitzoomen">−</button>
+      <button type="button" id="zMe" aria-label="Centreer op mij">◎</button>
+    </div>
+    <div id="low">
+      <div id="radar"></div>
+      <div id="chip" hidden><div class="row"><b id="cName"></b><span id="cDist"></span></div><button class="btn" id="cAct"></button></div>
+      <div id="acts"></div>
+    </div>
+    <div id="hold" hidden><div class="holdIn"><span class="eyebrow" id="holdE"></span><b id="holdT"></b><p id="holdP"></p><div id="holdB"></div></div></div>
+  </section>
+
+  <div id="pz" hidden><div class="pzHead"><span class="eyebrow" id="pzE"></span><h2 id="pzN"></h2><button type="button" class="pill" id="pzX">Later</button></div><div id="pzB"></div><button type="button" class="btn ghost sm" id="pzSkip" hidden>Te lastig? Overslaan</button></div>
+  <div id="call" hidden><div class="callIn"><div class="rings"><i></i><i></i><i></i><b>☎</b></div><span class="eyebrow">Inkomende oproep</span><h2 id="callW">De Centrale</h2><div id="callT"></div><button type="button" class="btn" id="callA">Opnemen</button></div></div>
+  <div class="sheet" id="sheet" hidden><div class="paper" id="sheetBody"></div></div>
+  <div id="load" hidden role="status"><div class="spin"></div><b id="loadT"></b><span>Dit duurt meestal 5 tot 30 seconden. Blijf op deze pagina.</span></div>
+  <div id="toast" hidden></div>
+</div>
+<script src="shared/platform.js?v=mm22"></script>
+<script src="shared/tiles.js?v=1"></script>
+<script src="shared/move.js?v=1"></script>
+<script src="shared/walk.js?v=7"></script>
+<script src="shared/voice.js?v=1"></script>
+<script src="games/gezocht/net.js?v=1"></script>
+<script src="games/gezocht/puz.js?v=1"></script>
+<script src="games/gezocht/game.js?v=1"></script>
+</body>
+</html>
