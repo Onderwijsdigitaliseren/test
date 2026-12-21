@@ -166,3 +166,4 @@ h2,h3{font-family:var(--f-type);font-weight:700;text-transform:uppercase;letter-
 .pzHist div{display:flex;justify-content:space-between;background:#fff;border-radius:10px;padding:6px 12px;font-family:var(--f-type);font-weight:700;font-size:22px}
 .rew{display:flex;flex-direction:column;gap:8px}.rew .btn{text-transform:none;font-family:var(--f-body);font-size:16px;text-align:left}.rew .btn b{font-family:var(--f-type);font-size:20px;text-transform:uppercase;display:block}.rew small{font-weight:600;color:var(--ink2)}
 #acts button small{display:block;font-size:11px;letter-spacing:.04em;line-height:1}
+#acts button.tst{flex:0 0 54px;background:var(--ok)}
