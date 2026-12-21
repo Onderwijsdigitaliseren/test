@@ -12,9 +12,9 @@
 var BROKERS=["wss://broker.hivemq.com:8884/mqtt","wss://broker.emqx.io:8084/mqtt","wss://test.mosquitto.org:8081/mqtt"];
 var te=new TextEncoder(),td=new TextDecoder();
 var ALPHA="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-function norm(c){c=String(c||"").toUpperCase().replace(/[^A-Z0-9]/g,"").replace(/^V0S/,"VOS");return c.length===6?"VOS"+c:c}
+function norm(c){c=String(c||"").toUpperCase().replace(/[^A-Z0-9]/g,"");return c.length===6?"HCK"+c:c}
 function show(c){c=norm(c);return c.slice(0,3)+"-"+c.slice(3,6)+"-"+c.slice(6)}
-function newCode(){var a=new Uint8Array(6);crypto.getRandomValues(a);var s="";for(var i=0;i<6;i++)s+=ALPHA[a[i]%32];return "VOS"+s}
+function newCode(){var a=new Uint8Array(6);crypto.getRandomValues(a);var s="";for(var i=0;i<6;i++)s+=ALPHA[a[i]%32];return "HCK"+s}
 function hex(b){var s="";for(var i=0;i<b.length;i++)s+=("0"+b[i].toString(16)).slice(-2);return s}
 
 function derive(code){

@@ -7,11 +7,11 @@
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="robots" content="noindex">
-<meta name="description" content="Gezocht: een jacht voor twee teams met elk een telefoon. De Vossen kraken codepunten, de Jagers zitten erachteraan. Jullie zien elkaar op de kaart.">
+<meta name="description" content="Gezocht: een jacht voor twee teams met elk een telefoon. De Hackers kraken codepunten, de Agenten zitten erachteraan. Jullie zien elkaar op de kaart.">
 <meta name="theme-color" content="#123247">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="shared/platform.css?v=2">
-<link rel="stylesheet" href="games/gezocht/game.css?v=2">
+<link rel="stylesheet" href="games/gezocht/game.css?v=3">
 </head>
 <body>
 <div id="app">
@@ -23,7 +23,7 @@
         <rect width="220" height="150" rx="22" fill="url(#rg)"/>
         <g fill="none" stroke="#4fd1e8" stroke-opacity=".35"><circle cx="110" cy="75" r="26"/><circle cx="110" cy="75" r="50"/><circle cx="110" cy="75" r="74"/><path d="M110 0V150M0 75H220"/></g>
         <path d="M110 75 L176 38 A76 76 0 0 1 186 75Z" fill="#4fd1e8" fill-opacity=".22"/>
-        <g transform="translate(150 52)"><circle r="15" fill="#ff8a3c" fill-opacity=".25"/><path d="M-9 -9 L-3 -2 H3 L9 -9 L8 3 L0 10 L-8 3Z" fill="#ff8a3c" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></g>
+        <g transform="translate(150 52)"><circle r="15" fill="#ff8a3c" fill-opacity=".25"/><circle r="10" fill="#ff8a3c" stroke="#fff" stroke-width="1.6"/><circle cy="-2" r="3" fill="#123247"/><path d="M-2 0h4l1.5 6h-7z" fill="#123247"/></g>
         <g transform="translate(72 98)"><circle r="15" fill="#4fd1e8" fill-opacity=".22"/><circle r="8" fill="none" stroke="#4fd1e8" stroke-width="2.4"/><path d="M0 -13V-4M0 4V13M-13 0H-4M4 0H13" stroke="#4fd1e8" stroke-width="2.4" stroke-linecap="round"/></g>
         <g fill="#c6f432"><path d="M40 34l6 6-6 6-6-6z"/><path d="M186 110l6 6-6 6-6-6z"/><path d="M112 22l6 6-6 6-6-6z"/></g></svg>
       </div>
@@ -41,10 +41,10 @@
       <button class="btn ghost sm" id="bHow">Hoe werkt het?</button>
       <div id="howT" hidden><ol class="how">
         <li><b>Twee teams, elk één telefoon.</b> Eén telefoon maakt het spel en krijgt een spelcode. De andere telefoon doet mee met die code. Een derde telefoon kan meekijken als spelleider.</li>
-        <li><b>De Vossen</b> lopen naar de oranje codepunten en kraken daar een opdracht. Elk punt geeft een stuk van de kluiscode.</li>
-        <li><b>De Jagers</b> kraken de blauwe zendmasten. Dat levert een extra peiling, een tip of een stoorzender op. En ze proberen de Vossen te tikken.</li>
+        <li><b>De Hackers</b> (het team van de jarige begint) lopen naar de oranje codepunten en kraken daar samen een teamopdracht. Elk punt geeft een stuk van de kluiscode.</li>
+        <li><b>De Agenten</b> kraken de blauwe zendmasten. Dat levert een extra peiling, een tip of een stoorzender op. En ze proberen de Hackers te tikken.</li>
         <li><b>Peiling:</b> om de paar minuten zien de teams elkaar op de kaart (of altijd, als je dat kiest). Komen de teams dicht bij elkaar, dan begint de telefoon te bonzen.</li>
-        <li><b>Gepakt</b> is echt getikt. De Vossen staan dan even stil. Niemand ligt eruit.</li>
+        <li><b>Gepakt</b> is echt getikt. De Hackers staan dan even stil. Niemand ligt eruit.</li>
         <li><b>Na de ronde wisselen de rollen.</b> Wie de meeste punten heeft, mag de kluis open maken.</li>
       </ol><p class="note">Voor de grote mensen: loop met elk team mee, spreek af waar het speelgebied ophoudt en dat er bij oversteken gewoon gelopen wordt. Het spel werkt alleen zolang het scherm aan staat; dat regelt het spel zelf. De posities gaan versleuteld met de spelcode over internet en worden nergens bewaard.</p></div>
       <button class="btn ghost sm" id="bWipe" hidden>Dit spel wissen</button>
@@ -102,8 +102,8 @@
 <script src="shared/move.js?v=1"></script>
 <script src="shared/walk.js?v=7"></script>
 <script src="shared/voice.js?v=1"></script>
-<script src="games/gezocht/net.js?v=2"></script>
-<script src="games/gezocht/puz.js?v=1"></script>
-<script src="games/gezocht/game.js?v=2"></script>
+<script src="games/gezocht/net.js?v=3"></script>
+<script src="games/gezocht/puz.js?v=2"></script>
+<script src="games/gezocht/game.js?v=3"></script>
 </body>
 </html>
