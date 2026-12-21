@@ -6,7 +6,7 @@
    Valt er één uit, dan merkt het spel daar niets van. Daarnaast BroadcastChannel (twee tabbladen op één toestel, handig bij testen).
 
      GZNet.open(code,{onMsg(obj), onState({up,total})}) → Promise<{send(obj), close(), up()}>
-     Andere doorgeefpunten: window.GZ_BROKERS = ["wss://…/mqtt", …]   Zonder tabblad-koppeling: window.GZ_NOBC = true */
+     Andere doorgeefpunten: window.GZ_BROKERS = ["wss://…/mqtt", …]   Zonder tabblad-koppeling: window.GZ_NOBC = true of ?nobc in de link */
 (function(){
 "use strict";
 var BROKERS=["wss://broker.hivemq.com:8884/mqtt","wss://broker.emqx.io:8084/mqtt","wss://test.mosquitto.org:8081/mqtt"];
@@ -57,7 +57,7 @@ function open(code,h){h=h||{};
     function got(bytes){unseal(k.key,bytes).then(function(m){if(m&&m.$&&fresh(m.$)&&m.$.indexOf(me+":")!==0)h.onMsg&&h.onMsg(m.d)},function(){})}
     function state(){h.onState&&h.onState({up:links.filter(function(l){return l.up()}).length,total:links.length,local:!!bc})}
     (window.GZ_BROKERS||BROKERS).forEach(function(u){links.push(Link(u,k.topic,got,state))});
-    if(!window.GZ_NOBC&&window.BroadcastChannel){try{bc=new BroadcastChannel(k.topic);bc.onmessage=function(e){got(new Uint8Array(e.data))}}catch(e){bc=null}}
+    if(!window.GZ_NOBC&&!/[?&]nobc\b/.test(location.search)&&window.BroadcastChannel){try{bc=new BroadcastChannel(k.topic);bc.onmessage=function(e){got(new Uint8Array(e.data))}}catch(e){bc=null}}
     document.addEventListener("visibilitychange",function(){if(!document.hidden)links.forEach(function(l){l.kick()})});
     addEventListener("online",function(){links.forEach(function(l){l.kick()})});
     state();
