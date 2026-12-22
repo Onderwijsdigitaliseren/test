@@ -148,8 +148,11 @@ a{color:var(--goldL);font-weight:800}
 @keyframes cf{to{transform:translateY(108vh) rotate(720deg)}}
 
 /* er wordt gebeld */
-#call{position:fixed;inset:0;z-index:60;background:radial-gradient(90% 70% at 50% 28%,#8b45ff,#2b1466);display:flex;align-items:center;justify-content:center;padding:22px}
-.callIn{width:100%;max-width:420px;display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center}
+#call{position:fixed;inset:0;z-index:60;background:radial-gradient(90% 70% at 50% 28%,#8b45ff,#2b1466);display:flex;align-items:flex-start;justify-content:center;padding:calc(22px + env(safe-area-inset-top,0px)) 22px calc(22px + env(safe-area-inset-bottom,0px));overflow-y:auto;-webkit-overflow-scrolling:touch}
+/* margin:auto houdt het midden als het past en laat scrollen als het niet past; de knop blijft altijd onderin in beeld */
+.callIn{width:100%;max-width:420px;display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center;margin:auto 0}
+#callA{position:sticky;bottom:0;flex:none;z-index:2}
+#call.talk .rings{transform:scale(.55);margin:-34px 0}
 .rings{position:relative;width:160px;height:160px;display:flex;align-items:center;justify-content:center}
 .rings b{width:104px;height:104px;border-radius:50%;background:linear-gradient(#ffe98a,#ffc531);border:5px solid var(--edge);box-shadow:0 6px 0 var(--edge);font-size:54px;display:flex;align-items:center;justify-content:center;z-index:1}
 .rings i{position:absolute;inset:28px;border-radius:50%;border:4px solid var(--gold);opacity:0}
