@@ -77,8 +77,11 @@ function heartbeat(d){var t=T(),gap=350+850*Math.max(0,Math.min(1,(d-15)/(t.beat
   var p=$("#play");p.classList.remove("beat");void p.offsetWidth;p.classList.add("beat")}
 
 /* ---------- koppeling ---------- */
-function connect(){if(net)return Promise.resolve(net);return Net.open(G.code,{onMsg:onMsg,onState:function(s){netUp=s.up;netDot()}}).then(function(n){net=n;return n})}
-function netDot(){var b=$("#mNet");if(b)b.className=netUp?"ok":"";var l=$("#lNet");if(l&&G)l.textContent=netUp?"Verbonden ("+netUp+" van 3 lijnen open).":(net&&net.local()?"Nog geen lijn naar buiten. Even geduld…":"Verbinden…")}
+/* netT0: sinds wanneer er geen enkele lijn open is. Duurt dat lang, dan ligt het meestal aan wifi die de poorten dichthoudt (school, werk). */
+var netT0=0,NOLINE="Geen lijn naar buiten. Zit je op wifi van school of werk? Zet wifi uit en gebruik mobiel internet.";
+function noLine(){return !netUp&&netT0>0&&now()-netT0>12000}
+function connect(){if(net)return Promise.resolve(net);netT0=now();setTimeout(netDot,13000);return Net.open(G.code,{onMsg:onMsg,onState:function(s){if(s.up)netT0=0;else if(!netT0){netT0=now();setTimeout(netDot,13000)}netUp=s.up;netDot()}}).then(function(n){net=n;return n})}
+function netDot(){var b=$("#mNet");if(b)b.className=netUp?"ok":"";var l=$("#lNet");if(l&&G)l.textContent=netUp?"Verbonden ("+netUp+" van 3 lijnen open).":noLine()?NOLINE:(net&&net.local()?"Nog geen lijn naar buiten. Even geduld…":"Verbinden…")}
 function pushSlice(force){if(!net||!G)return;if(!force&&now()-sendT<3800)return;sendT=now();var s=G.sl;if(G.role!=="gm"){s.x=Math.round(P.x);s.y=Math.round(P.y);s.pt=P.ok?now():s.pt||0;s.acc=Math.round(P.acc||0)}s.t=now();net.send({k:"s",s:s});save()}
 function pushCfg(force){if(!net||G.role!=="host")return;if(!force&&now()-cfgT<5000)return;cfgT=now();net.send({k:"c",c:G.cfg})}
 function bump(){G.cfg.v=(G.cfg.v||0)+1;save();pushCfg(true)}
@@ -169,7 +172,7 @@ function joinSheet(gm){var pre=(location.hash.match(/c=([A-Za-z0-9-]+)/)||[])[1]
   bindSegs(b);b.querySelector("#jX").onclick=Wk.closeSheet;
   b.querySelector("#jGo").onclick=function(){var code=Net.norm(b.querySelector("#jCode").value);if(!Net.valid(code)){b.querySelector("#jMsg").textContent="Een spelcode heeft negen tekens, bijvoorbeeld HCK-7K2-M4P.";return}
     unlockAudio();G=freshG(gm?"gm":"join",code,gm?"gm":1,gm?"Spelleider":(b.querySelector("#jTeam").value.trim()||"De Agenten"));if(!gm)G.loc.size=+segVal("jSize")||4;LS.del("ss_gz_ph");save();Wk.closeSheet();Wk.loading("Zoeken naar het spel…");
-    connect().then(function(){var tries=0,iv=setInterval(function(){if(!G||G.cfg){clearInterval(iv);return}net.send({k:"hi"});if(++tries===8)$("#loadT").textContent="Nog geen spel gevonden. Staat de andere telefoon aan, met het spel open?";if(tries>40){clearInterval(iv);Wk.loading("");quitLocal("Geen spel gevonden met deze code.")}},1500);net.send({k:"hi"})},function(e){Wk.loading("");fail(e)})}}
+    connect().then(function(){var tries=0,iv=setInterval(function(){if(!G||G.cfg){clearInterval(iv);return}net.send({k:"hi"});if(++tries>=8)$("#loadT").textContent=noLine()?NOLINE:"Nog geen spel gevonden. Staat de andere telefoon aan, met het spel open?";if(tries>40){clearInterval(iv);var nl=noLine();Wk.loading("");quitLocal(nl?NOLINE:"Geen spel gevonden met deze code.")}},1500);net.send({k:"hi"})},function(e){Wk.loading("");fail(e)})}}
 function quitLocal(msg){try{net&&net.close()}catch(e){}net=null;G=null;LS.del(KEY);Wk.stopWatch();closePz();showScreen("home");home();status(msg||"")}
 
 /* ---------- binnenkomen: lobby of meteen het spel ---------- */
@@ -360,7 +363,7 @@ function gmCallSheet(){var b=Wk.sheet('<span class="eyebrow">Spelleider</span><h
   bindSegs(b);b.querySelector("#xX").onclick=Wk.closeSheet;var snd=function(text){if(!text)return;gmSend({k:"call",to:+segVal("gTo"),text:text});Wk.closeSheet();Wk.toast("De telefoon gaat over…")};
   b.querySelector(".rew").onclick=function(e){var x=e.target.closest("button");if(x)snd(TXT.gmCalls[+x.dataset.n])};b.querySelector("#gGo").onclick=function(){snd(b.querySelector("#gTxt").value.trim())}}
 function menu(){var c=C(),host=G.role==="host";
-  var b=Wk.sheet('<span class="eyebrow">Menu</span><h2>Spelcode '+Net.show(G.code)+'</h2><p class="note">'+(netUp?"Verbonden ("+netUp+" van 3 lijnen).":"Geen verbinding. Het spel probeert het opnieuw.")+(other()&&other().rx?" Het andere team: "+ago(now()-other().rx)+" geleden gehoord.":"")+'</p>'+
+  var b=Wk.sheet('<span class="eyebrow">Menu</span><h2>Spelcode '+Net.show(G.code)+'</h2><p class="note">'+(netUp?"Verbonden ("+netUp+" van 3 lijnen).":noLine()?NOLINE:"Geen verbinding. Het spel probeert het opnieuw.")+(other()&&other().rx?" Het andere team: "+ago(now()-other().rx)+" geleden gehoord.":"")+'</p>'+
     '<button class="btn ghost dk" id="xS">Stuur de uitnodiging</button><button class="btn ghost dk" id="xSnd">Geluid '+(Wk.sound()?"uit":"aan")+'zetten</button>'+
     (host&&c.phase==="play"?'<button class="btn ghost dk" id="xP">'+(c.pauseAt?"Verder spelen":"Pauze")+'</button><button class="btn ghost dk" id="xE">Ronde nu stoppen</button>':"")+
     '<button class="btn ghost dk" id="xQ">'+(host?"Spel afsluiten":"Dit spel verlaten")+'</button><button class="btn dk" id="xX">Terug</button>');
