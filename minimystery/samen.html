@@ -155,9 +155,9 @@ window.addEventListener("message",function(e){if(e.origin!==location.origin||e.s
   if(m.smn==="run")intro(m);else if(m.smn==="back"){if(O&&!fin)ask()}else if(m.smn==="stop")reset()});
 if(/[?&]debug\b/.test(location.search)||(TOP&&(function(){try{return /[?&]debug\b/.test(TOP.location.search)}catch(e){return false}})()))
   window.SMN_DBG={run:function(){return run},o:function(){return O},solve:function(){if(run)run.solve()},own:own};
-/* los openen: samen.html#k=deel&n=4&seed=7 (en eventueel t=titel, w=woorden, art, won, who, wi) */
+/* los openen: samen.html#k=deel&n=4&seed=7 (en eventueel t=titel, w=woorden, th=thema, art, won, who, wi) */
 if(!TOP){var h=location.hash.replace(/^#/,""),q={};h.split("&").forEach(function(p){var a=p.split("=");if(a[0])q[a[0]]=decodeURIComponent(a[1]||"")});
-  if(q.k)intro({kind:q.k,n:Math.max(2,Math.min(6,+q.n||4)),seed:+q.seed||1,lang:q.lang||"nl",title:q.t||"",eyebrow:"Voor de hele groep",intro:"Dit is een opdracht voor de hele groep. Iedereen doet mee.",chips:["Iedereen doet mee"],voice:false,art:q.art||true,wonImg:q.won||"",who:q.who||"",whoImg:q.wi||"",words:(function(){try{return q.w?JSON.parse(q.w):null}catch(e){return null}})()});
+  if(q.k)intro({kind:q.k,n:Math.max(2,Math.min(6,+q.n||4)),seed:+q.seed||1,lang:q.lang||"nl",title:q.t||"",eyebrow:"Voor de hele groep",intro:"Dit is een opdracht voor de hele groep. Iedereen doet mee.",chips:["Iedereen doet mee"],voice:false,art:q.art||true,wonImg:q.won||"",who:q.who||"",whoImg:q.wi||"",words:(function(){try{return q.w?JSON.parse(q.w):null}catch(e){return null}})(),theme:(function(){try{return q.th?JSON.parse(q.th):null}catch(e){return null}})()});
   else{$("#smMiss").hidden=false;$("#smMiss").textContent=TX.nl.miss}}
 else post({smn:"ready"});
 })();

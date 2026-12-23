@@ -222,3 +222,29 @@ html[lang="en"] #cineT:after{content:"tap ▸"}
 /* geen fans/rang/sterren meer in beeld: tijd, stops, menu */
 #hud>div:has(#hX),#hud>div:has(#hL),#hud>div:has(#hC),#mhud>div:has(#mX),#mhud>div:has(#mL),#mhud>div:has(#mC){display:none!important}
 #mhud,#hud{grid-template-columns:1fr 1fr 44px!important}
+
+/* ---------- samen spelen (shared/samen.js, 23 dec 2026): wie doen er mee, wie doet wat, de telefoon doorgeven ---------- */
+:root{--smn-acc:var(--gold)}
+#bfKids{margin-top:14px;padding-top:14px;border-top:1px dashed var(--rule)}
+#bfKids .smnH,#mKids .smnH{font-family:var(--f-type);color:var(--ink2)}
+#bfKids .smnB button,#mKids .smnB button{font-family:var(--f-type);background:rgba(18,2,31,.6);border-color:var(--rule);color:#fff}
+#bfKids .smnB button[aria-pressed=true],#mKids .smnB button[aria-pressed=true]{color:#1a0433}
+#bfKids .smnT,#mKids .smnT{color:var(--ink2)}
+#bfKids .smnI,#mKids .smnI{background:rgba(18,2,31,.6);border:2px solid var(--rule)}
+#bfKids .smnI input,#mKids .smnI input{font-family:var(--f-body);font-weight:700;color:#fff}
+#mKids{margin-bottom:4px}
+.sheet .smnR{margin:0}
+.sheet .smnC{background:var(--night);border-color:var(--rule);font-family:var(--f-body);font-weight:700}
+.smnG{border-color:var(--rule);--smn-bg:var(--night2)}
+.smnG>span,.smnTn span{font-family:var(--f-type);color:var(--ink2)}
+.smnG>small{color:var(--ink2)}
+.smnG>b{font-family:var(--f-type);font-weight:700;color:#fff}
+.smnTn{background:var(--night);border-color:var(--rule);font-family:var(--f-body)}
+.smnK{border-color:var(--rule);background:rgba(18,2,31,.45)}.sheet .paper .smnK p{color:#fff}
+.sheet .paper p.smnx{color:#fff}
+/* wat maar één speler mag zien: de bestelling, wat Fay nog weet, de getallen van Bo */
+.smnS{background:#fffaf5;border-top-color:var(--mag);box-shadow:0 6px 14px rgba(0,0,0,.35)}
+.smnS>span{font-family:var(--f-body);color:#86198f}
+.smnS .clues{transform:none;box-shadow:none;padding:0;background:transparent}
+.smnS .ordcard canvas{transform:none;box-shadow:none;border:1px solid #f3d6e6}.smnS .ordcard p{color:#86198f!important;font-size:15px}
+.smnS .mixwant{width:100%}

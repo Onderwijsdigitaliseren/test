@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800&family=Permanent+Marker&display=swap">
 <link rel="stylesheet" href="../shared/platform.css?v=2">
 <link rel="stylesheet" href="../shared/kidsmap.css?v=8">
-<link rel="stylesheet" href="../games/backstage/game.css?v=6">
+<link rel="stylesheet" href="../games/backstage/game.css?v=7">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Game","name":"Backstage: The Missing Setlist","url":"https://www.minimystery.nl/en/backstage-the-missing-setlist.html","description":"Treasure hunt for kids' parties, ages 8+: one hour before girl band NOVA's show the setlist is gone. Backstage stops in your own neighbourhood, witnesses, a blurry photo and a real show at the end. With a map, without one, or indoors. Free practice round.","inLanguage":"en","genre":["Kids' game","Treasure hunt","Kids' party"],"isAccessibleForFree":false,"offers":{"@type":"Offer","price":"9.99","priceCurrency":"EUR","description":"Party Pass"}}</script>
 </head>
 <body>
@@ -61,7 +61,7 @@
       <button class="btn ghost" id="bCode">Enter a case code</button>
       <button class="btn ghost" id="bPro" hidden></button>
       <p class="note" id="status"></p>
-      <div id="howT" hidden><ol class="how"><li><b>Short, Normal or Long:</b> 5, 8 or 11 backstage stops. The length is in the case code, so other phones get the same case.</li><li><b>With a map:</b> Max places the stops at spots in your neighbourhood. You see a drawn <b>festival map</b>: the crew walks along the path to the next stop, an arrow and cold/warm/hot show the way. The grown-up can look at the real street map. Now and then a bag full of glitter shoots past: tap it for stars. <b>Indoors:</b> walk on the spot, phone in hand. <b>Without a map:</b> the stops one after another, works anywhere.</li><li><b>Every stop is a different game:</b> wiping a glitter trail, copying a dance, styling merch, rebuilding the light show, spotting the fake autograph, scanning tickets with the camera, lip syncing to the beat, guessing the band's food order, the photo booth (spot the differences), turning cables, VIP memory and the mixing desk. Three hearts per stop; none left = simply try again.</li><li><b>Every stop brings something back to the stage.</b> Along with it you find scraps of the setlist, traces of the bag-carrier (glitter, headwear, shoes) or a witness. Traces are always true. One witness has it wrong; at <b>Superstar</b> that witness really lies, and the setlist scraps become a puzzle.</li><li><b>The finale:</b> recognise the bag-carrier on Nour's blurry photo, talk to her, put the setlist in the right order and play the show: jumping, singing, waving, clapping and applause, with the whole group. Then an album with your photos and a <b>Backstage Pass</b> as a PDF to print.</li><li><b>Team vs team:</b> two phones, the same case code, and a team colour and result code for the standings via Party options.</li></ol><p class="note">Tip for the grown-up: the microphone and camera are only used on the phone itself, nothing goes to the internet. One phone per team. Outdoors: stay on the pavement, no running between stops.</p></div>
+      <div id="howT" hidden><ol class="how"><li><b>Short, Normal or Long:</b> 5, 8 or 11 backstage stops. The length is in the case code, so other phones get the same case.</li><li><b>With a map:</b> Max places the stops at spots in your neighbourhood. You see a drawn <b>festival map</b>: the crew walks along the path to the next stop, an arrow and cold/warm/hot show the way. The grown-up can look at the real street map. Now and then a bag full of glitter shoots past: tap it for stars. <b>Indoors:</b> walk on the spot, phone in hand. <b>Without a map:</b> the stops one after another, works anywhere.</li><li><b>Every stop is a different game:</b> wiping a glitter trail, copying a dance, styling merch, rebuilding the light show, spotting the fake autograph, scanning tickets with the camera, lip syncing to the beat, guessing the band's food order, the photo booth (spot the differences), turning cables, VIP memory and the mixing desk. Three hearts per stop; none left = simply try again.</li><li><b>Every stop brings something back to the stage.</b> Along with it you find scraps of the setlist, traces of the bag-carrier (glitter, headwear, shoes) or a witness. Traces are always true. One witness has it wrong; at <b>Superstar</b> that witness really lies, and the setlist scraps become a puzzle.</li><li><b>The finale:</b> recognise the bag-carrier on Nour's blurry photo, talk to her, put the setlist in the right order and play the show: jumping, singing, waving, clapping and applause, with the whole group. Then an album with your photos and a <b>Backstage Pass</b> as a PDF to print.</li><li><b>All together on one phone:</b> at the start you fill in how many of you there are (names are welcome) and you count off. At every stop the game shows who gets the phone and who does what; that moves on one player each time. The games really divide the work: the merch order and Bo's numbers are shown to just one of you, in the lip sync everyone has their own lane, and the dance and the light show you remember together, a piece each. Playing alone? Then this is left out and the games are as always.</li><li><b>Team vs team:</b> two phones, the same case code, and a team colour and result code for the standings via Party options.</li></ol><p class="note">Tip for the grown-up: the microphone and camera are only used on the phone itself, nothing goes to the internet. One phone per team. Outdoors: stay on the pavement, no running between stops.</p></div>
       <button class="btn ghost sm" id="bDemo">Practice round in Eindhoven city centre</button>
       <button class="btn ghost" id="bArch">Solved cases</button>
       <button class="btn ghost sm" id="bWipe">Wipe</button>
@@ -143,12 +143,13 @@
 <script src="../shared/walk.js?v=6"></script>
 <script src="../shared/steps.js?v=1"></script>
 <script src="../shared/kidsmap.js?v=15"></script>
-<script src="../shared/bonus.js?v=1"></script>
+<script src="../shared/bonus.js?v=2"></script>
 <script src="../shared/party.js?v=2"></script>
+<script src="../shared/samen.js?v=3"></script>
 <script src="../shared/voice.js?v=1"></script>
 <script src="../shared/fx3d.js?v=1"></script>
-<script src="../games/backstage/data-en.js?v=7b"></script>
-<script src="../games/backstage/game.js?v=11b"></script>
+<script src="../games/backstage/data-en.js?v=9"></script>
+<script src="../games/backstage/game.js?v=12"></script>
 <script src="../shared/start.js?v=9" data-game="bs"></script>
 <script id="mm-demo">/* MiniMystery: ?oefen start direct de gratis oefenronde (link vanaf Inspiratie op de hub) */
 if(/[?&]oefen\b/.test(location.search)){var b=document.getElementById("bDemo");if(b)setTimeout(function(){b.click()},50)}</script>

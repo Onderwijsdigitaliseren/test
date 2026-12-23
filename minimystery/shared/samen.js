@@ -10,7 +10,7 @@
         var R=MW.Samen.roles(i, n, ["tikt","zegt het getal","telt mee"])   → {a, b, c, html, say}  (null als n < 2)
             ook {a:"legt de telefoon plat", all:"veegt mee"}: iets dat iedereen doet
         MW.Samen.gate(vak, {a, then})              "Geef de telefoon aan Noor" + startknop: zo wisselt de telefoon echt van hand
-        MW.Samen.secret(vak, {who, html, then})    iets dat maar één speler mag zien: eerst "Alleen Sem kijkt", dan de inhoud, dan verbergen
+        MW.Samen.secret(vak, {who, html, onShow, then})   iets dat maar één speler mag zien: eerst "Alleen Sem kijkt", dan de inhoud, dan verbergen
    3. Samen-opdrachten.  Een opdracht voor de hele groep tussendoor: de teamopdrachten uit Gezocht (games/gezocht/puz.js),
       in het jasje van het eigen verhaal. Ze draaien in samen.html, in een venster over het spel heen: het spel zelf hoeft er
       geen code of stijl van Gezocht voor te laden.
@@ -21,12 +21,24 @@
             res = {ok:true} gelukt · {ok:false, skipped:true} overgeslagen · {ok:false, failed:true} kon niet laden (het spel gaat gewoon door)
             res.ms = hoe lang het venster open stond, zodat het spel zijn klok kan stilzetten
         MW.Samen.busy()  staat het venster open?    MW.Samen.back()  de terugknop van de telefoon
+   4. Een speurtocht aansluiten.  MW.Samen.game(cfg) bundelt het bovenstaande voor een spel, zodat elk spel dezelfde paar haken gebruikt:
+        var SK=MW.Samen.game({lang, G:function(){return G}, save, done, total, rol:T.rol, pzT:T.pzT, sheet, close, say, ...})
+        SK.fix(g)                    opgeslagen zaak nalopen (kids, names)
+        SK.brief(vak, startknop)     de keuze "met hoeveel zijn jullie?" op het briefingscherm; SK.start() → false zolang er niets gekozen is
+        SK.use()                     bij verder spelen met een opgeslagen zaak
+        var S=SK.stop(soort)         een stop openen → {TM, html, say, txt} of null (alleen spelen)
+            TM = de groep in deze puzzel: TM.a (heeft de telefoon), TM.b, TM.at(j) = wie er in beurt of ronde j is, TM.name(k), TM.tag(k), TM.col(k)
+        SK.gate(vak, TM, start)      "Geef de telefoon aan Noor"      SK.turn(vak, TM, j)   het kaartje "Aan de beurt: Sem"
+        SK.next(n, laatste)          de regel "Bij de volgende stop krijgt Lina de telefoon."
+        SK.due(n, laatste) / SK.run(n, j, verder)   een opdracht voor de hele groep na n gedane stops (cfg.story, cfg.at)
+        SK.menuBtn() / SK.menu()     onderweg het aantal en de namen aanpassen      SK.back()   de terugknop
+      Het blok "samen spelen" in games/backstage/game.js is het voorbeeld; De Grote Kraak (de eerste) doet hetzelfde nog met eigen code.
    De opdrachten zelf zijn nu alleen Nederlands (Gezocht heeft nog geen Engelse versie): MW.Samen.ready(lang) zegt of het kan.
    Teksten NL/EN van deze laag zitten hierin; het verhaal (wie het vraagt, wat hij zegt, de woorden) komt uit het spel. */
 (function(){
 "use strict";
 var MW=window.MW,LS=MW.LS,esc=MW.esc,fill=MW.fill,Wk=MW.Walk,$=function(s){return document.querySelector(s)};
-var L=(document.documentElement.lang||"nl").slice(0,2)==="en"?"en":"nl",KEY="ss_mm_kids",KEYN="ss_mm_names",VER="2";
+var L=(document.documentElement.lang||"nl").slice(0,2)==="en"?"en":"nl",KEY="ss_mm_kids",KEYN="ss_mm_names",VER="3";
 /* dezelfde kleuren per speler als op de toetsen en sleutels in de opdrachten */
 var COL=["#ffcf3f","#4aa8ff","#4dffa1","#ff5ca3","#c79bff","#ff9a3c"];
 var T={nl:{pickH:"Met hoeveel zijn jullie?",pickT:"Tel af: 1, 2, 3… Onthoud je nummer en je kleur.",pickN:"Namen erbij? Dan noemt het spel jullie bij naam. Mag ook leeg blijven.",namePh:"naam",
@@ -66,6 +78,14 @@ function css(){if($("#mmSamenCss"))return;var s=document.createElement("style");
   ".smnG>span{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.8}.smnG>small{font-size:13.5px;line-height:1.35;opacity:.85}"+
   ".smnG>b{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;font-size:30px;line-height:1.1;font-weight:800;overflow-wrap:anywhere}.smnG>b .smnN{min-width:40px;height:40px;font-size:22px}"+
   ".smnG .btn{width:100%}"+
+  ".smnG{color:#fff}.smnG .smnN{color:#10183f}"+
+  /* wie er nu aan de beurt is (puzzels waar je om de beurt tikt) en wie de telefoon hierna krijgt */
+  ".smnTn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;margin:0 0 8px;padding:6px 12px;border-radius:99px;background:#0f1a3d;border:2px solid rgba(255,255,255,.25);color:#fff;font:800 16px/1.2 system-ui,sans-serif}"+
+  ".smnTn span{font-weight:700;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.75}.smnTn.bump{animation:smnBump .35s ease-out}@keyframes smnBump{0%{transform:scale(1.06);border-color:var(--smn-acc,#f5b800)}100%{transform:none}}"+
+  ".smnx{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:15px;text-align:center}"+
+  ".smnW{text-align:center}.smnW .smnWr{margin:10px 0;font-weight:700;font-size:17px;line-height:1.4}"+
+  ".smnK{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;width:100%;box-sizing:border-box;margin:0 0 10px;padding:10px 12px;border-radius:14px;border:2px dashed rgba(127,140,190,.6);background:rgba(127,140,190,.1)}"+
+  ".smnK p{margin:0;font-weight:700;font-size:15px;line-height:1.35}.smnK .btn{width:auto;margin:0}.smnS canvas{display:block;max-width:100%;margin:0 auto;border-radius:10px}"+
   /* iets dat maar één speler mag zien: een licht vel, zoals een briefje */
   ".smnS{background:#f4f5fb;color:#141b4f;border-radius:14px;border-top:5px solid var(--smn-acc,#f5b800);padding:12px 14px;display:flex;flex-direction:column;gap:8px;width:100%;box-sizing:border-box;text-align:left}"+
   ".smnS>span{display:flex;align-items:center;gap:6px;font:800 12px/1.2 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#555d9a}.smnS p{margin:0;color:#141b4f!important;font-size:18px;line-height:1.4;font-weight:600}"+
@@ -127,6 +147,7 @@ function gate(box,o){css();if(!box)return;box.classList.add("smnGb");box.innerHT
 /* iets dat maar één speler mag zien (een beschrijving, een code): eerst het doorgeven, dan de inhoud op een licht vel, dan verbergen */
 function secret(box,o){css();if(!box)return;gate(box,{a:o.who,sub:fill(T.only,{p:pname(o.who)})+". "+T.away,btn:fill(T.show,{p:pname(o.who)}),then:function(){
   box.innerHTML='<div class="smnS"><span>'+badge(o.who,"s")+esc(fill(T.only,{p:pname(o.who)}))+'</span>'+o.html+'</div><button type="button" class="btn smnSb" id="smnHide">'+esc(T.hide)+'</button>';
+  /* onShow: het spel tekent er zelf iets in (een plaatje in plaats van tekst) */if(o.onShow)try{o.onShow(box.querySelector(".smnS"))}catch(x){}
   box.querySelector("#smnHide").onclick=function(){try{Wk.beep(520,.06)}catch(x){}o.then()}}})}
 
 /* ---------- 3. samen-opdrachten ---------- */
@@ -159,7 +180,7 @@ function wordsFor(c){var w={},k;if(c.words)for(k in c.words)w[k]=c.words[k];for(
 function send(){var c=F.cur;if(!c||c.sent)return;c.sent=true;clearTimeout(F.to);F.ov.querySelector(".smnL").hidden=true;
   post({smn:"run",kind:c.kind,seed:c.seed>>>0,n:Math.max(2,Math.min(6,c.n||2)),lang:L,title:c.title||"",eyebrow:c.eyebrow||"",who:c.who||"",whoImg:c.whoImg||"",intro:c.intro||"",
     chips:c.chips||(c.nr?[fill(T.cNr,{i:c.nr[0],n:c.nr[1]})]:[]).concat([T.cAll,T.cClock]),words:wordsFor(c),voice:!!c.voice,sound:c.sound!==false,name:c.name||"",
-    art:c.art===false?false:(c.art||SKIN.art||true),wonImg:c.wonImg||SKIN.wonImg||"",won:c.won||"",wonS:c.wonS||""})}
+    art:c.art===false?false:(c.art||SKIN.art||true),wonImg:c.wonImg||SKIN.wonImg||"",won:c.won||"",wonS:c.wonS||"",theme:SKIN.theme||null})}
 window.addEventListener("message",function(e){if(!F.fr||e.source!==F.fr.contentWindow||e.origin!==location.origin)return;var m=e.data||{};
   if(m.smn==="ready"){F.ok=true;send()}
   else if(m.smn==="begin"){if(F.cur&&F.cur.onBegin)try{F.cur.onBegin()}catch(x){}}
@@ -171,6 +192,71 @@ function task(o){if(F.cur||!ready()||!fits(o.kind,o.n,{move:true})){if(o.then)o.
 function busy(){return !!F.cur}
 function back(){if(F.cur){if(F.cur.sent)post({smn:"back"});return true}return false}
 
+/* ---------- 4. een speurtocht aansluiten ---------- */
+var GT={nl:{turn:"Aan de beurt",next:"Bij de volgende stop krijgt {p} de telefoon.",first:"Eerst: met hoeveel zijn jullie? ▾",time:"Met een groep komen er opdrachten voor iedereen bij; reken op ongeveer tien minuten extra.",
+    peek:"{p} kijkt nog een keer",clear:"SAMEN GELUKT!",skip:"Opdracht overgeslagen. Jullie gaan verder.",menu:"👥 Wie doen er mee? ({n})",menuOk:"Opslaan",how:"De klok stond stil tijdens deze opdracht.",eb:"Voor de hele groep",nr:"opdracht {i} van {n}",nextBtn:"Verder"},
+  en:{turn:"Your turn",next:"At the next stop {p} gets the phone.",first:"First: how many of you are there? ▾",time:"",
+    peek:"{p} looks once more",clear:"DONE TOGETHER!",skip:"Task skipped. On you go.",menu:"👥 Who is playing? ({n})",menuOk:"Save",how:"The clock was paused during this task.",eb:"For the whole group",nr:"task {i} of {n}",nextBtn:"Continue"}}[L];
+/* cfg: lang · G() de opgeslagen zaak (kids, names, seed, t0, sm, smOk komen erin) · save() · done() aantal gedane stops · total() aantal stops
+        rol {soort: [a, b, rest] of {a, all}} · pzT {soort: uitleg voor een groep} · words {…} eigen woorden voor de vaste teksten hierboven
+        sheet(html), close() het vel van het spel · say(tekst) voorlezen · voice() staat voorlezen aan · quiet()/loud() muziek en stem uit en weer aan
+        story = de opdrachten voor de hele groep, of niets: {eb, nr, words, pools:[[…],[…]] of {niveau:[[…]]}, k:{soort:[titel, wat de verteller zegt]}, react:[…]}
+        at {5:[2,4], 8:[2,5,7], 11:[2,6,9]} na hoeveel gedane stops · level() sleutel in story.pools · move() mag er gelopen worden · drop() soorten die nu afvallen
+        who(soort) → {name, img} de verteller · reward({j, tot, all, kind}) → {html, say}: het spel deelt zelf de beloning uit · bubble(tekst) → html · teamName() */
+function game(c){var X={},k,KP=null;for(k in GT)X[k]=GT[k];if(c.words)for(k in c.words)X[k]=c.words[k];
+  function st(){return c.G()}
+  function on(){var g=st();return !!(g&&g.kids>=2)}
+  function story(){return on()&&!!c.story&&ready(c.lang)}
+  function fix(g){if(!g)return g;g.kids=g.kids>=1&&g.kids<=6?+g.kids:0;g.names=Array.isArray(g.names)?g.names.slice(0,6).map(clean):[];return g}
+  function useNow(){var g=st();if(g)use(g.kids,g.names)}
+  function lbl(btn){if(!btn)return;if(btn.dataset.smn0==null)btn.dataset.smn0=btn.textContent;btn.textContent=st()&&!st().kids?X.first:btn.dataset.smn0}
+  /* briefing: het vak met de keuze (wordt in "waar" gemaakt als het er nog niet is), en de startknop die eerst om het aantal vraagt */
+  function brief(where,btn){var g=st();if(!where||!g)return null;var box=where.id==="bfKids"?where:where.querySelector("#bfKids");
+    if(!box){box=document.createElement("div");box.id="bfKids";where.appendChild(box)}
+    KP=picker(box,{value:g.kids||kids(),names:g.names&&g.names.length?g.names:null,note:c.story&&ready(c.lang)?X.time:"",onPick:function(v,nm){var g=st();if(!g)return;g.kids=v;g.names=nm;lbl(btn)},onNames:function(nm){var g=st();if(g)g.names=nm}});
+    g.kids=KP.value();g.names=KP.names();lbl(btn);return KP}
+  /* de startknop: false = er is nog geen aantal gekozen (de keuze licht dan op) */
+  function start(){var g=st();if(!g)return true;if(KP&&!g.kids){KP.need(true);return false}if(KP)g.names=KP.names();use(g.kids,g.names);return true}
+  /* een stop openen: wie de telefoon heeft, wie wat doet, en de uitleg voor een groep. Wie er aan de beurt is hangt af van het aantal gedane
+     stops (niet van het nummer van de stop): op de kaart kies je zelf de volgorde, en zo komt toch iedereen om de beurt. */
+  function stop(act){if(!on())return null;var g=st(),R=roles(c.done(),g.kids,c.rol&&c.rol[act]);
+    return{R:R,html:R.html,say:R.say,txt:(c.pzT&&c.pzT[act])||"",TM:{n:g.kids,a:R.a,b:R.b,c:R.c,name:pname,named:named,tag:badge,col:col,at:function(j){return((R.a-1+j)%g.kids+g.kids)%g.kids+1}}}}
+  /* het kaartje boven de puzzel: wie is er nu (beurt of ronde j, geteld vanaf de speler met de telefoon) */
+  function turn(box,TM,j,label){if(!TM||!box)return 0;var kk=TM.at(j),e=document.getElementById("pzTn");if(!e||e.parentNode!==box){if(e)e.remove();e=document.createElement("div");e.id="pzTn";e.className="smnTn";box.insertBefore(e,box.firstChild)}
+    e.innerHTML='<span>'+esc(label||X.turn)+'</span>'+badge(kk,"s")+'<b>'+esc(pname(kk))+'</b>';e.dataset.k=kk;e.classList.remove("bump");void e.offsetWidth;e.classList.add("bump");return kk}
+  function gateTM(box,TM,then,o){o=o||{};gate(box,{a:o.who||TM.a,sub:o.sub,btn:o.btn,label:o.label,then:then})}
+  /* een puzzel met een geheim: het vakje dat zegt wie het weet, met de knop "nog een keer kijken" (id smnPeek). only = de tekst, met {p} voor de naam */
+  function known(who,only){return '<div class="smnK">'+badge(who,"s")+'<p>'+esc(fill(only,{p:pname(who)}))+'</p><button type="button" class="btn ghost dk sm" id="smnPeek">'+esc(fill(X.peek,{p:pname(who)}))+'</button></div>'}
+  function next(n,last){if(!on()||last)return "";var g=st(),a=(n%g.kids)+1;return '<p class="note smnx">'+badge(a,"s")+' '+esc(fill(X.next,{p:pname(a)}))+'</p>'}
+  /* onderweg het aantal spelers en de namen aanpassen (menu): er haakt iemand aan of af */
+  function menuBtn(cls){var g=st();return g?'<button type="button" class="'+(cls||"btn ghost dk")+'" id="mKids2">'+esc(fill(X.menu,{n:g.kids||"?"}))+'</button>':""}
+  function menu(){var g=st();if(!g)return;c.sheet('<div id="mKids"></div><button type="button" class="btn" id="mKOk">'+esc(X.menuOk)+'</button>');
+    var p=picker($("#mKids"),{value:g.kids||0,names:g.names,onPick:function(v,nm){var g=st();if(!g)return;g.kids=v;g.names=nm;c.save()},onNames:function(nm){var g=st();if(g){g.names=nm;c.save()}}});
+    $("#mKOk").onclick=function(){var g=st();if(!g)return c.close();if(!g.kids){p.need();return}g.names=p.names();use(g.kids,g.names);c.save();c.close();if(story())warm()}}
+  /* de namen voor het diploma: "Noor, Sem en Lina" (leeg als er geen namen zijn) */
+  function nameList(){var g=st(),a=(g&&g.names||[]).filter(function(x){return !!x});if(a.length<2)return a.join("");return a.slice(0,-1).join(", ")+(c.lang==="en"?" and ":" en ")+a[a.length-1]}
+  /* opdrachten voor de hele groep */
+  function at(){return (c.at&&(c.at[c.total()]||c.at.any))||[]}
+  function due(n,last){if(last||!story())return -1;var j=at().indexOf(n);if(j<0)return -1;var g=st();g.sm=g.sm||{};return g.sm[n]?-1:j}
+  function kindOf(j){var S=c.story,lv=c.level?c.level():"",pools=Array.isArray(S.pools)?S.pools:(S.pools[lv]||S.pools[Object.keys(S.pools)[0]]),dr=c.drop?c.drop():null,g=st();
+    if(dr&&dr.length)pools=pools.map(function(p){var r=p.filter(function(x){return dr.indexOf(x)<0});return r.length?r:p});
+    return deal(g.seed,pools.slice(0,at().length),g.kids,{move:c.move?!!c.move():false})[j]||null}
+  function run(n,j,then){var g=st(),S=c.story,kd=kindOf(j);g.sm=g.sm||{};if(!kd||!S.k[kd]){g.sm[n]="-";c.save();return then()}
+    /* begonnen = geweest: ook na opnieuw laden komt deze opdracht niet terug */
+    g.sm[n]=kd;c.save();var K=S.k[kd],tot=at().length,ebT=S.eb||X.eb,eb=ebT+" · "+fill(S.nr||X.nr,{i:j+1,n:tot}),who=c.who?c.who(kd)||{}:{},vo=c.voice?!!c.voice():false;
+    if(c.quiet)c.quiet();if(vo&&c.say)c.say(K[1]);
+    task({kind:kd,seed:(g.seed*31+n*977)>>>0,n:g.kids,nr:[j+1,tot],title:K[0],eyebrow:ebT,who:who.name||"",whoImg:who.img||"",intro:K[1],words:S.words,voice:vo,sound:Wk.sound?Wk.sound():true,name:c.teamName?c.teamName():"",onBegin:c.quiet||null,
+      then:function(res){if(c.quiet)c.quiet();var g=st();if(!g)return;
+        /* de klok stond stil: zo blijft de stand eerlijk, ook als een andere groep met minder kinderen deze opdracht niet krijgt */
+        if(g.t0&&res.ms>0)g.t0+=res.ms;if(c.loud)c.loud();
+        if(!res.ok){c.save();if(res.skipped)try{Wk.toast(X.skip)}catch(e){}return then()}
+        g.smOk=(g.smOk||0)+1;var rw=(c.reward?c.reward({j:j,tot:tot,all:g.smOk>=tot,kind:kd}):null)||{};c.save();
+        var react=S.react&&S.react.length?S.react[(j+g.seed)%S.react.length]:"";
+        c.sheet('<div class="clear smnW"><div class="eyebrow">'+esc(eb)+'</div><h2 class="big">'+esc(X.clear)+'</h2>'+(rw.html||"")+(react?(c.bubble?c.bubble(react,kd):'<p class="smnWr">'+esc(react)+'</p>'):'')+'<p class="note">'+esc(X.how)+'</p><button type="button" class="btn" id="bNext">'+esc(X.nextBtn)+'</button></div>');
+        if(c.say)c.say(X.clear+" "+react+(rw.say?" "+rw.say:""));$("#bNext").onclick=function(){c.close();then()}}})}
+  return{on:on,story:story,fix:fix,use:useNow,brief:brief,start:start,stop:stop,turn:turn,gate:gateTM,known:known,secret:secret,next:next,menuBtn:menuBtn,menu:menu,names:nameList,due:due,run:run,kind:kindOf,at:at,
+    warm:function(){if(story())warm()},busy:busy,back:back,X:X}}
+
 css();use(kids(),names());
-MW.Samen={kids:kids,setKids:setKids,names:names,setNames:setNames,use:use,named:named,picker:picker,roles:roles,gate:gate,secret:secret,deal:deal,fits:fits,ready:ready,skin:skin,warm:warm,task:task,busy:busy,back:back,COL:COL,col:col,T:T,player:pname,badge:badge};
+MW.Samen={game:game,kids:kids,setKids:setKids,names:names,setNames:setNames,use:use,named:named,picker:picker,roles:roles,gate:gate,secret:secret,deal:deal,fits:fits,ready:ready,skin:skin,warm:warm,task:task,busy:busy,back:back,COL:COL,col:col,T:T,player:pname,badge:badge};
 })();

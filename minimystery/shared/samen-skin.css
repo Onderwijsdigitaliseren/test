@@ -1,0 +1,101 @@
+/* MiniMystery – de ronde, vriendelijke stijl van het venster met de opdrachten voor de hele groep (samen.html?css=shared/samen-skin.css).
+   De opdrachten zelf komen uit Gezocht (games/gezocht/puz.js + game.css). Dit blad geeft ze ronde knoppen en vormen; de kleuren en de
+   lettertypen komen van het spel dat het venster opent: MW.Samen.skin({css, fonts, theme:{"--bg":…, "--gold":…, "--f-type":…}, art, wonImg, bg}).
+   Thema-variabelen (allemaal donker bedoeld: de tekst is wit):
+     --bg, --bg2, --bg3 achtergrond · --panel, --panel2 vlakken en toetsen · --line, --line2 randen · --tx, --dim, --mute tekst
+     --gold, --gold2 de hoofdkleur (titels, accenten) · --btn1, --btn2 de knop (anders de hoofdkleur) · --btnink tekst op de knop · --btnsh schaduw onder de knop · --glow gloed
+     --fox, --hun, --ok, --red signaalkleuren · --okglow, --redglow · --pill achtergrond van pillen · --doc, --docink, --docdim het briefje
+     --f-type koppen · --f-body, --f-cond, --f-mono tekst
+   De Grote Kraak heeft een eigen blad (games/kraak/samen.css); dat was de eerste en staat er los van.
+   Wordt ná de stijl van Gezocht en ná de eigen stijl van samen.html geladen; html heeft dan de klasse "skin". */
+:root{--bg3:#1a2b5e}
+html.skin body{background:var(--bg);font-family:var(--f-body);font-weight:400}
+html.skin body::before{display:none}
+html.skin #pz{background:linear-gradient(180deg,var(--bg2) 0,var(--bg2) 55%,var(--bg) 100%)}
+h1,h2,h3{font-weight:700;letter-spacing:.03em}
+
+/* kop */
+.pzHead{border-bottom:2px solid var(--line2)}
+.pzHead::after{height:3px;bottom:-2px;background:var(--gold)}
+.pzHead .eyebrow,.eyebrow{font-family:var(--f-type);font-weight:700;font-size:15px;letter-spacing:.14em;color:var(--dim)}
+.pzHead h2{font-style:normal;font-weight:700;font-size:clamp(28px,9vw,36px);letter-spacing:.03em;color:var(--gold);line-height:1.05;overflow-wrap:break-word}
+.pill{border-radius:99px;border:2px solid var(--line2);background:var(--pill,rgba(11,20,48,.85));font-family:var(--f-type);font-weight:700;font-size:14px;letter-spacing:.1em}
+.pzTools .pill{padding:6px 12px}
+.pzArt img{-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+.pzNeed{font-family:var(--f-type);font-size:14px}.pzNeed b{font-family:var(--f-body);font-weight:800;border-radius:99px;border-width:2px}
+
+/* knoppen: het ronde goud van De Grote Kraak */
+.btn{font-family:var(--f-type);font-weight:700;font-size:20px;letter-spacing:.06em;color:var(--btnink,var(--bg2));background:linear-gradient(180deg,var(--btn1,var(--gold)),var(--btn2,var(--gold2)));border-radius:14px;clip-path:none;box-shadow:0 5px 0 var(--btnsh,#8a5a00),0 8px 22px var(--glow,rgba(242,183,5,.3));padding:14px 18px;min-height:54px;margin-bottom:5px}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--btnsh,#8a5a00);filter:none}
+.btn.ghost,.btn.dk,.btn.ghost.dk{border-radius:14px;border:2px solid var(--line2);background:var(--pill,rgba(11,20,48,.85));color:#fff;box-shadow:none;margin-bottom:0}
+.btn.ghost:active,.btn.dk:active{background:var(--panel2);transform:none}
+#pz .btn.ghost{font-family:var(--f-type);font-weight:700;font-size:17px;letter-spacing:.06em;min-height:48px}
+.pzHold i{background:var(--ok)}
+
+/* uitleg en regels */
+.pzI{font-size:17px;font-weight:400;line-height:1.45}.pzI b{color:var(--gold);font-weight:800}
+.pzRules{font-weight:400;font-size:16px}.pzRules b{font-weight:800}
+.pzSt{font-family:var(--f-body);font-weight:800;font-size:17px;letter-spacing:0}
+.pzLbl{font-family:var(--f-type);font-weight:700;font-size:14px;letter-spacing:.14em}
+.note{font-weight:400}
+.pzKl{font-weight:800}
+
+/* de telefoon doorgeven en het geheime vel */
+.pzPass{border:2px dashed var(--line2);border-radius:16px;background:var(--pill,rgba(6,11,28,.55));padding:18px 14px}
+.pzPass::before,.pzPass::after{display:none}
+.pzPass>span{font-family:var(--f-type);font-weight:700;font-size:15px;letter-spacing:.12em;color:var(--dim)}
+.pzPass>b{font-style:normal;font-weight:700;font-size:54px;letter-spacing:.04em;overflow-wrap:anywhere}
+.pzPass.sec{border:0;border-top:5px solid var(--gold);border-radius:14px;background:var(--doc);padding-top:14px}
+.pzPass.sec>span:first-child{color:#b45309;font-size:14px}
+.pzPass.sec>.pzDoc{border-color:#ddd3b8}
+.pzPiece span{font-family:var(--f-type);font-weight:700;font-size:15px;letter-spacing:.12em}
+.pzPiece b{font-family:var(--f-type);font-weight:700}.pzPiece.word b{font-weight:700}
+.pzDoc{border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.4)}.pzDoc p{font-weight:700}.pzDoc p b{color:#b91c1c}
+.pzTag{font-family:var(--f-type);font-weight:700;font-size:13px;letter-spacing:.12em;border-radius:5px;padding:2px 8px 1px}
+.pzSteps{border-radius:10px;font-weight:700}.pzSteps b{color:#b91c1c}
+.pzMzT{font-weight:700}
+
+/* toetsen, vakjes, sleutels */
+.pzKeys button{border-radius:12px;border:2px solid var(--line2);background:var(--panel2);font-family:var(--f-type);font-weight:700;font-size:26px;height:50px}
+.pzKeys.num button{height:56px;font-size:28px}
+.pzKeys button.sm{border-color:var(--gold);background:radial-gradient(circle at 50% 55%,var(--glow,rgba(242,183,5,.55)),transparent 70%)}
+.pzSlots span,.pzAns span{border-radius:10px;border:2px solid var(--line2);background:var(--bg);font-family:var(--f-type);font-weight:700;font-size:38px;color:var(--gold)}
+.pzAns span{font-size:30px}
+.pzGrid button{border-radius:18px;border-width:3px;background:var(--bg);min-height:104px}
+.pzGrid button span{font-family:var(--f-type);font-weight:700;font-size:14px;letter-spacing:.12em}
+.pzGrid button b{font-weight:700;font-size:50px}
+.pzChoose button{border-radius:12px;border:2px solid var(--line2);background:var(--panel2);font-weight:700}
+.pzClock{font-family:var(--f-type);font-weight:700;border-radius:14px;border:2px solid var(--line2);background:var(--bg)}
+.pzBar{height:18px;border-radius:99px;border:2px solid var(--line2);background:var(--bg)}.pzBar i{border-radius:99px}
+.pzPads{border-radius:18px;border:2px solid var(--line2);background:var(--bg)}
+.pzPads button{border-color:var(--gold);background:repeating-radial-gradient(circle,var(--bg2) 0 5px,var(--bg3) 5px 8px)}
+.pzPads button.on{border-color:var(--ok);box-shadow:0 0 26px 8px var(--okglow,rgba(57,255,136,.55))}
+
+/* combinatieslot, zekeringkast, luchtkoker, bewakingscamera */
+.pzMM span{border-radius:8px;border-width:2px;background:var(--bg);font-family:var(--f-type);font-weight:700;font-size:24px}
+.pzLamps{border-radius:16px;border:2px solid var(--line2);background:var(--bg)}
+.pzLamps i{background:var(--bg2)}.pzLamps i b{font-family:var(--f-type);font-weight:700;font-size:20px}
+.pzLamps i.on{box-shadow:0 0 22px 4px var(--redglow,rgba(255,59,59,.7))}
+.pzSw button{border-radius:14px;border-width:2px;background:var(--panel2)}.pzSw button b{font-weight:700}
+.pzSw button.on{background:var(--glow,rgba(242,183,5,.18))}
+.pzMaze text{font-family:var(--f-body);font-weight:800}.pzMaze .io{fill:#b91c1c}
+.pzMaze.nav .c{fill:var(--panel);stroke:var(--line)}
+.pzPad4 button{border-radius:14px;border-width:2px;background:var(--panel2)}
+.pzEye{border-radius:20px;border-width:4px}
+.pzEye b{font-style:normal;font-weight:700}.pzEye span{font-family:var(--f-type);font-weight:700;font-size:16px}
+.pzLevel{background:var(--bg)}
+
+/* het verhaal vooraf, gelukt, en "stoppen?" (de eigen onderdelen van samen.html) */
+.smWho img{width:76px;height:76px;border:3px solid var(--gold);background:var(--bg2);object-position:50% 8%}
+.smBub{background:var(--panel2);border:2px solid var(--line2);border-radius:18px 18px 18px 6px}
+.smBub em{font-family:var(--f-type);font-weight:700;font-size:15px;letter-spacing:.1em;color:var(--gold)}
+.smBub p{font-weight:400;font-size:17px;line-height:1.45}
+.smChips li{font-family:var(--f-body);font-weight:800;font-size:14.5px;border:2px solid var(--line2);background:var(--bg)}
+.smChips li:first-child{border-color:var(--gold)}
+.smFoot{background:linear-gradient(180deg,rgba(6,11,28,0),var(--bg) 14px);box-shadow:0 40px 0 0 var(--bg)}
+.smWin b{font-style:normal;font-weight:700;color:#fff;text-shadow:0 0 18px var(--glow,rgba(242,183,5,.6)),0 3px 0 var(--btnsh,#8a5a00);font-size:clamp(40px,13vw,60px)}
+.smWin span{font-family:var(--f-type);font-weight:700;font-size:15px;letter-spacing:.14em;color:var(--dim)}
+#smAsk{background:rgba(3,6,18,.8)}
+#smAsk>div{background:var(--bg2);border:0;border-top:3px solid var(--gold);border-radius:20px 20px 0 0}
+#smAsk h3{font-style:normal;font-weight:700;font-size:26px;color:var(--gold)}
+#smAsk p{font-weight:400}

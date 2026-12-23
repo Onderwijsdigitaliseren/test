@@ -64,7 +64,38 @@ T:{today:"▶ Start de zaak",todayAgain:"▶ Speel de zaak van vandaag nog eens"
   shareTxt:"SHOW GERED op minimystery.nl! Zaakcode {c}, {s}, {m} minuten. ",
   dipH:"Backstage-pas",dipT:"Namen van de crew (met komma's), komen op de pas:",dipP:"Noor, Sem, Lina, …",dipClubT:"Naam van de crew (mag leeg):",dipClubP:"De Glittercrew",dipGo:"Maak de pas",dipPdf:"Opslaan als PDF",dipImg:"Delen als afbeelding",dipNote:"A4 om te printen. Het staat op jouw telefoon, niet op internet.",
   dipTitle:"ALL ACCESS",dipSub:"BACKSTAGE-PAS · NOVA LIVE",dipL1:"Deze crew heeft de setlist gevonden,",dipL2:"Speciale gast: {J}",dipL2b:"Buurtfeest · Live on stage",dipL3:"Pip geholpen en de show van NOVA gered.",dipL4:"Samen gespeeld, samen gewonnen!",dipDate2:"{d} · {m} min · {s} · {n} stops ({l}) · {v}",dipTeam:"CREW",dipClub:"CREWNAAM",dipStamp:"CREW",dipSignN:"Max",dipSign:"Max, tourmanager van NOVA",dipFoot:"Zaakcode {c} · minimystery.nl",
-  ach:{flawless:["Geen valse noot","Een stop zonder hartje te verliezen"],speed:["Snelle roadie","Een stop in minder dan 45 seconden"],dance:["Danskoningin","Choreo zonder fout"],style:["Stylist","Merch in één keer goed"],light:["Lichtmeester","Lichtshow zonder fout"],scan:["Scanner-pro","Alle nep-tickets binnen 40 seconden"],menu:["Menukenner","De goede bon in één keer"],cable:["Kabelkoning","Kabels zonder hint"],mix:["Geluidsheld","Mengtafel in één keer goed"],rich:["Sterrenvanger","150 sterren of meer"],max:["Superster","De hoogste rang"],photo:["Paparazzi","Alle fotomomenten gemaakt"],friend:["Echte vriendin","Pip geholpen"],encore:["Encore!","De hele show gespeeld"]},achGot:"BADGE: {a}",
+  /* samen spelen (shared/samen.js). Speelt er een crew, dan verdeelt de puzzel zelf het werk:
+     - pzT: wat er gezegd wordt als er een crew speelt (anders de tekst uit pz). - rol: wie wat doet, per puzzel:
+       [wie de telefoon heeft, de tweede speler, de rest], of {a, all} als iedereen hetzelfde doet. De rollen schuiven per gedane stop één speler door.
+     - sm: eigen woorden voor de vaste teksten van de laag (zie GT in shared/samen.js). */
+  pzT:{glitter:"Leg de telefoon plat neer en veeg het stof weg, met z'n allen tegelijk. Daaronder liggen hartjes-stickers: tik ze allemaal aan! Zie je de glitter? Die viel uit de tas.",
+    choreo:"Ik doe een dansje voor. Doen jullie het allemaal echt na! Daarna tikken jullie de pijlen om de beurt: ieder onthoudt zijn eigen stap.",
+    style:"De bestelling heeft een kleur, een print en een pet. Maar één van jullie krijgt hem te zien! Die vertelt het, een ander stylet de paspop precies zo.",
+    lights:"De lampen lichten op in een volgorde. Tik ze om de beurt na: ieder onthoudt zijn eigen lamp. Elke ronde komt er één bij.",
+    sign:"Ik heb vijf handtekeningen van Luna. Eén is nep! Vergelijk ze met de echte bovenaan. Zoek met z'n allen; elke ronde tikt een ander de nep-handtekening.",
+    tickets:"Er zijn nep-tickets in omloop! Lees de regel bovenaan. Zoek met z'n allen en tik alleen de tickets die niet kloppen. Niet op de echte tikken!",
+    rhythm:"Zing mee op de beat! Leg de telefoon plat neer. Ieder heeft een eigen baan: tik alleen jouw baan, precies als het nootje de lijn raakt. La, di, da!",
+    menu:"De band heeft eten besteld, maar de bonnen liggen door elkaar. Wat ik nog weet, vertel ik aan één van jullie. Die zegt het hardop, een ander tikt de bon van de band.",
+    diff:"Twee foto's van het podium. Op de onderste is iets anders. Zoek met z'n allen; elk verschil tikt een ander aan.",
+    cables:"De stroom komt niet bij de versterker. Draai om de beurt één tegel, tot de kabel van de gele stekker tot de versterker loopt. Overleg eerst welke tegel.",
+    pairs:"In de VIP-lounge liggen alle spullen door elkaar. Om de beurt draait iemand twee kaartjes om. Zelfde spul? Dan blijven ze liggen. Onthoud samen wat waar ligt.",
+    mixer:"De getallen die ik wil, krijgt maar één van jullie te zien. Die roept ze om, een ander zet de schuiven goed. Daarna op Check."},
+  rol:{glitter:{a:"legt de telefoon plat",all:"veegt en tikt mee"},
+    choreo:{a:"tikt de eerste pijl",all:"danst mee en tikt om de beurt één pijl"},
+    style:["stylet de paspop","ziet als enige de bestelling","luistert en controleert"],
+    lights:{a:"tikt de eerste lamp",all:"onthoudt en tikt om de beurt één lamp"},
+    sign:{a:"tikt in ronde 1",all:"zoekt mee; elke ronde tikt een ander"},
+    tickets:{a:"houdt de telefoon vast",all:"zoekt en tikt de nep-tickets"},
+    rhythm:{a:"legt de telefoon plat",all:"tikt alleen de eigen baan"},
+    menu:["tikt de bon aan","leest als enige wat Fay nog weet","luistert en denkt mee"],
+    diff:{a:"tikt het eerste verschil",all:"zoekt mee; elk verschil tikt een ander"},
+    cables:{a:"draait de eerste tegel",all:"draait om de beurt één tegel"},
+    pairs:{a:"draait de eerste twee kaartjes",all:"draait om de beurt twee kaartjes"},
+    mixer:["zet de schuiven","ziet als enige de getallen","luistert en controleert"]},
+  styOnly:"Alleen {p} kent de bestelling.",menuOnly:"Alleen {p} weet wat Fay nog weet.",mixOnly:"Alleen {p} kent de getallen van Bo.",
+  sm:{eb:"Voor de hele crew",time:"Met een crew komen er opdrachten voor iedereen bij; reken op ongeveer tien minuten extra.",skip:"Opdracht overgeslagen. Verder naar de show."},
+  smGot:"Voor de hele crew",smRew:"+{x} fans en +{c} sterren. Voor iedereen.",
+  ach:{samen:["Echte crew","Alle opdrachten voor de hele crew gehaald"],flawless:["Geen valse noot","Een stop zonder hartje te verliezen"],speed:["Snelle roadie","Een stop in minder dan 45 seconden"],dance:["Danskoningin","Choreo zonder fout"],style:["Stylist","Merch in één keer goed"],light:["Lichtmeester","Lichtshow zonder fout"],scan:["Scanner-pro","Alle nep-tickets binnen 40 seconden"],menu:["Menukenner","De goede bon in één keer"],cable:["Kabelkoning","Kabels zonder hint"],mix:["Geluidsheld","Mengtafel in één keer goed"],rich:["Sterrenvanger","150 sterren of meer"],max:["Superster","De hoogste rang"],photo:["Paparazzi","Alle fotomomenten gemaakt"],friend:["Echte vriendin","Pip geholpen"],encore:["Encore!","De hele show gespeeld"]},achGot:"BADGE: {a}",
   dH:"Zaakcode",dT:"Typ de code van een andere telefoon of van een vorige zaak.",dGo:"Start deze zaak",dBad:"Die code klopt niet. Een zaakcode begint met BS.",
   aH:"Opgeloste zaken",aNone:"Nog geen zaken opgelost.",aTip:"Tik op een zaak om hem opnieuw te spelen.",
   wipe:"Wissen",wipeY:"Deze zaak wissen",wipeAll:"Alles wissen (ook de opgeloste zaken)",wipeQ:"Zaak wissen?",wipeT:"Jullie voortgang in deze zaak gaat verloren.",allQ:"Alles wissen?",allT:"Ook de lijst met opgeloste zaken.",allY:"Ja, alles wissen",
@@ -103,5 +134,17 @@ MAXL:{open:"Crew! Ik ben Max. Over een uur is de show, maar iemand rende weg met
   choA:"Pip haalt diep adem. “Oké. Ik kan het. Als jullie vooraan staan en juichen, dan durf ik.”",choB:"Pip begint te stralen. “Echt? Met de hele Crew op het podium? Dan durf ik alles!”",
   setlist:"Oei, de setlist is gescheurd. Ik heb alleen nog de snippers die jullie vonden. Helpen jullie me de nummers in de goede volgorde te leggen?",
   showIntro:"Het licht gaat aan. Het publiek roept: NO-VA! NO-VA! Bij elk nummer hebben we jullie nodig. Druk op Soundcheck en geef alles!"},
+/* samen spelen: de opdrachten voor de hele crew tussen de stops door (shared/samen.js laat ze zien; ze komen uit games/gezocht/puz.js).
+   Hier staat alleen het verhaal eromheen: eb = regel boven de titel; words = de woorden van Gezocht in het jasje van dit verhaal;
+   pools = per niveau en per moment een lijstje om uit te kiezen; k = per soort [titel, wat Max zegt]; react = wat Max zegt als het gelukt is. */
+SAMEN:{eb:"Voor de hele crew",
+  words:{"Lynx":"Max","De florijn":"De setlist","kluis":"flightcase"},
+  pools:{fan:[["deel"],["toon","sleutels","scanner"],["sleutels","scanner","toon"]],ster:[["deel","combi"],["toon","sleutels","scanner"],["combi","scanner","sleutels"]]},
+  k:{deel:["De code van de kleedkamer","Crew! De kleedkamer zit op slot en ik ben de code kwijt. Gelukkig heb ik hem ooit in stukjes verdeeld. Ieder van jullie krijgt één stukje. Onthoud je cijfer en de plek!"],
+    toon:["Het toonslot","De flightcase van Zoë heeft een toonslot: hij speelt een deuntje. Ieder van jullie krijgt één toets. Speel het samen na, dan springt hij open."],
+    sleutels:["Het tijdslot","Deze flightcase heeft voor ieder een eigen sleutel. Hij gaat alleen open als jullie precies tegelijk draaien. Tel hardop af!"],
+    scanner:["De backstage-scanner","De deur naar het podium heeft een scanner. Die wil de hele crew tegelijk voelen. Niemand laat los!"],
+    combi:["Het combinatieslot","Het slot op de kist met de backstage-passen kleurt wat klopt. Overleg eerst en toets dan om de beurt."]},
+  react:["Yes! Zo werkt een echte crew.","Wauw, strak samengewerkt!","Dat liep als een geoliede tourbus."]},
 POSE:["Pose: de bandfoto. Iedereen schouder aan schouder, armen over elkaar, heel stoer.","Pose: de fan die flauwvalt. Eén iemand valt, de rest vangt op.","Pose: de drumsolo. Iedereen trommelt in de lucht met wilde haren.","Pose: air-guitar! Op je knieën, gitaar omhoog.","Pose: de buiging. Zwaai naar het publiek en buig diep."]
 };

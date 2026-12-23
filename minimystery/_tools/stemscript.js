@@ -28,6 +28,8 @@ const RULES={
      de woordenlijst en de keuzelijstjes van de samen-opdrachten zijn geen spraak */
   skipPaths:[["T","rol"],["T","smMenu"],["T","smMenuOk"],["T","smFirst"],["T","smTurn"],["T","smPeek"],["T","keyHid"],["T","keyPeek"],["T","disOnly"],["T","smNext"],["T","laserNext"],["SAMEN","words"],["SAMEN","pools"],["SAMEN","nr"]]
  },
+ /* samen spelen in de andere speurtochten (zelfde regel als bij kraak): rolteksten, losse knoppen en de keuzelijstjes zijn geen spraak */
+ backstage:{skipPaths:[["T","rol"],["T","sm"],["T","styOnly"],["T","menuOnly"],["T","mixOnly"],["SAMEN","words"],["SAMEN","pools"],["SAMEN","nr"]]},
  pakjes:{
   skip:["T","X","TYPES","SYM","CODEW","CODEW1","ROOMS","KIJK"],   // knoppen, sleutels, kamers en de tel-vragen (die typt de speler zelf in) staan alleen op het scherm
   keep:[["T","voiceOn"],["T","radarAll"],["T","pieceGet"],["T","finT"],["T","trNone"],["T","trExact"],["T","prSaved"]],
