@@ -124,5 +124,35 @@ D.X={NUM:{2:"two",3:"three",4:"four",5:"five",6:"six",7:"seven",8:"eight",11:"el
   LOCK_NO:["“Miss! The lock says no. Look at your golden digits again.”","“Click… clack… no! HAHA. Try again.”","“Almost! Or not. Keep turning.”"],
   FIN:["The lock is open. The present is back!","And look: the Light Thief gives back every light.","One by one they come back on in the street.","“Can I… maybe come to the party?” {K} asks quietly.","Of course! But only with a party hat on."],
   FINT:"LIGHTS ARE BACK!"};
+/* ---------- playing together (shared/samen.js) ----------
+   With a group the puzzle itself divides the work: T.pzT = the explanation for a group ({j, h} = Easy and Tricky differ), T.rol = who does what. */
+T.pzT={catch:"A shadow darts across the screen. Take turns catching it: the card says who taps.",
+  lamp:"Shine the torch on the shadow until the ring is full. Then it is the next one's turn: pass the torch on!",
+  tiles:"His map is torn up. Take turns swapping two pieces, until the picture is right. Talk first.",
+  seq:"The colours light up. Take turns tapping them: everyone remembers their own colour. Every round adds one.",
+  dust:"Lay the phone flat. Wipe the window clean together. Behind it is a light.",
+  shadow:"Look at the shadow together. Take turns tapping the thing that goes with it. Talking it over is fine.",
+  count:{j:"Everyone counts the yellow lights in their own zone. Then add them up together and tap the right number.",h:"Count only the yellow lights. They float and flicker! Everyone counts along, and you take turns tapping the number."},
+  lights:{j:"Lay the phone flat. Everyone has their own lanterns: the ones under your number. Keep them lit! Careful: the thief blows one out now and then.",h:"Each tap flips a lantern and its neighbours. Take turns, one tap each, until they are all lit. Talk first."},
+  memory:"Take turns turning over two cards. Two the same? Then they stay face up. Remember together what is where.",
+  peek:{j:"You see his green eyes for just a moment. Everyone watches the things under their own number. Whoever saw him taps where he was.",h:"Quick! You see his green eyes only briefly. Everyone watches the things under their own number. Watch out for the cat with yellow eyes."},
+  photo:"Look for it together. Whoever sees it, shouts! Then one of you takes the photo.",
+  group:"Everyone has to be in the photo. Ask the grown-up to take it, or put the phone down."};
+T.rol={catch:{a:"catches first",all:"takes turns catching: watch the card"},
+  lamp:{a:"shines first",all:"passes the torch on after every hit"},
+  tiles:{a:"swaps the first two pieces",all:"takes turns swapping two pieces"},
+  seq:{a:"taps the first colour",all:"remembers and takes turns tapping one colour"},
+  dust:{a:"lays the phone flat",all:"wipes the window clean"},
+  shadow:{a:"chooses first",all:"takes turns choosing"},
+  count:{j:{a:"taps the answer",all:"counts the lights in their own zone"},h:{a:"taps the first number",all:"counts along: take turns tapping"}},
+  lights:{j:{a:"lays the phone flat",all:"keeps their own lanterns lit"},h:{a:"makes the first tap",all:"takes turns tapping one lantern"}},
+  memory:{a:"turns over the first two cards",all:"takes turns turning over two cards"},
+  peek:{a:"holds the phone",all:"watches their own things and taps where he was"},
+  photo:{a:"takes the photo",all:"helps look: who sees it first?"},
+  group:{a:"sorts out who takes the photo",all:"gets in the photo"}};
+T.sm={eb:"For the whole group",next:"At the next place {p} gets the phone."};
+T.smStar="An extra light for the lantern! Light {i} of {n}.";T.smTag=["{n} extra light","{n} extra lights"];
+/* the tasks for the whole group are Dutch only for now (games/gezocht/puz.js has no English texts yet) */
+D.SAMEN=null;
 D.CREW={"CREW_HIJACK": ["“I can hear you! Everyone freeze, quiet as a mouse… three, two, one. Whoever moves is out. Ten seconds!”", "“My shadow is everywhere. Walk like a shadow: sneaking, without a sound, until the clock hits zero.”", "“Lights on? Then I'll turn them off. Everyone eyes shut, spin round three times and point to where the lamp post is!”", "“There are too many of you. Hold hands, in a line, and walk like that until the clock hits zero. HAHA.”", "“I'm scared of the dark. Are you? Everyone pull your scariest monster face. NOW.”", "“Psst. Whoever shouts ‘LIGHTS ON!’ the loudest gets to carry the phone. All together. Three, two, one!”", "“You walk like snails. Show me: hop ten times, all of you, then I'll believe you.”", "“I'm a cat tonight. Everyone miaow and sneak, or I'll see you.”"], "CREW_RALLY_T": "Charge the lantern", "CREW_RALLY_TXT": "All the lights are in. Now we need enough light! Everyone taps the screen at the same time, as fast as you can.", "CREW_RALLY_OK": "The lantern is blazing. Shine it in his face!", "CREW_RALLY_FAIL": "It's burning! Shine it in his face!"};
 })(window.SJ_DATA);

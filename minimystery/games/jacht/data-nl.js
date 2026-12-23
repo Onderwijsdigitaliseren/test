@@ -157,5 +157,57 @@ D.X={NUM:{2:"twee",3:"drie",4:"vier",5:"vijf",6:"zes",7:"zeven",8:"acht",11:"elf
   LOCK_NO:["“Mis! Het slot zegt nee. Kijk nog eens naar je gouden cijfers.”","“Klik… klak… nee! HAHA. Probeer opnieuw.”","“Bijna! Of niet. Draai nog maar wat.”"],
   FIN:["Het slot is open. Het cadeau is terug!","En kijk: de Lichtjesdief geeft alle lichtjes terug.","Eén voor één gaan ze weer aan in de straat.","“Mag ik… misschien mee op het feest?” vraagt {K} zachtjes.","Natuurlijk! Maar dan wel met een feestmuts op."],
   FINT:"LICHTJES TERUG!"};
+/* ---------- samen spelen (shared/samen.js) ----------
+   Speelt er een groep, dan verdeelt de puzzel zelf het werk:
+   - T.pzT: de uitleg als er een groep speelt (anders de tekst uit T.pz); {j, h} = Makkelijk en Pittig verschillen.
+   - T.rol: wie wat doet, per soort: [wie de telefoon heeft, de tweede speurneus, de rest], of {a, all} als iedereen hetzelfde doet; {j, h} per niveau.
+     De rollen schuiven per gedane plek één speurneus door. photo en group zijn de foto-opdrachten.
+   - T.sm: eigen woorden voor de vaste teksten van de laag (zie GT in shared/samen.js). */
+T.pzT={catch:"Een schaduw schiet over het scherm. Vang hem om de beurt: het kaartje zegt wie er tikt.",
+  lamp:"Schijn met de zaklamp op de schaduw tot de ring rond is. Daarna is de volgende: geef de zaklamp door!",
+  tiles:"Zijn kaart is verscheurd. Wissel om de beurt twee stukken, tot het plaatje klopt. Overleg eerst.",
+  seq:"De kleuren lichten op. Tik ze om de beurt na: ieder onthoudt zijn eigen kleur. Elke ronde komt er één bij.",
+  dust:"Leg de telefoon plat. Veeg met z'n allen de ruit schoon. Daarachter zit een lichtje.",
+  shadow:"Kijk samen naar de schaduw. Om de beurt tikt er één op het ding dat erbij hoort. Overleggen mag.",
+  count:{j:"Ieder telt de gele lichtjes in zijn eigen vak. Tel ze daarna samen bij elkaar op en tik het goede getal.",h:"Tel alleen de gele lichtjes. Ze zweven en knipperen! Iedereen telt mee, en om de beurt tikt er één het getal."},
+  lights:{j:"Leg de telefoon plat. Ieder heeft eigen lantaarns: die onder jouw nummer. Houd ze aan! Pas op: de dief blaast er soms één uit.",h:"Elke tik zet een lantaarn én zijn buren om. Om de beurt één tik, tot ze allemaal branden. Overleg eerst."},
+  memory:"Om de beurt draait iemand twee kaartjes om. Twee dezelfde? Dan blijven ze liggen. Onthoud samen wat waar ligt.",
+  peek:{j:"Je ziet heel even zijn groene ogen. Ieder let op de dingen onder zijn eigen nummer. Wie hem zag, tikt waar hij zat.",h:"Snel! Zijn groene ogen zie je maar heel kort. Ieder let op de dingen onder zijn eigen nummer. Pas op voor de kat met gele ogen."},
+  photo:"Zoek het met z'n allen. Wie het ziet, roept! Dan maakt er één de foto.",
+  group:"Iedereen moet op de foto. Vraag de begeleider om de foto te maken, of zet de telefoon neer."};
+T.rol={catch:{a:"vangt als eerste",all:"vangt om de beurt: kijk naar het kaartje"},
+  lamp:{a:"schijnt als eerste",all:"geeft de zaklamp door na elke treffer"},
+  tiles:{a:"wisselt de eerste twee stukken",all:"wisselt om de beurt twee stukken"},
+  seq:{a:"tikt de eerste kleur",all:"onthoudt en tikt om de beurt één kleur"},
+  dust:{a:"legt de telefoon plat",all:"veegt de ruit schoon"},
+  shadow:{a:"kiest als eerste",all:"kiest om de beurt"},
+  count:{j:{a:"tikt het antwoord",all:"telt de lichtjes in het eigen vak"},h:{a:"tikt het eerste getal",all:"telt mee: om de beurt tikt er één"}},
+  lights:{j:{a:"legt de telefoon plat",all:"houdt de eigen lantaarns aan"},h:{a:"doet de eerste tik",all:"tikt om de beurt één lantaarn"}},
+  memory:{a:"draait de eerste twee kaartjes",all:"draait om de beurt twee kaartjes"},
+  peek:{a:"houdt de telefoon vast",all:"let op de eigen dingen en tikt waar hij zat"},
+  photo:{a:"maakt de foto",all:"zoekt mee: wie ziet het het eerst?"},
+  group:{a:"regelt wie de foto maakt",all:"gaat op de foto"}};
+T.sm={eb:"Voor de hele groep",next:"Bij de volgende plek krijgt {p} de telefoon.",skip:"Opdracht overgeslagen. Op naar de volgende plek."};
+T.smStar="Een extra lichtje voor de lantaarn! Lichtje {i} van {n}.";T.smTag=["{n} extra lichtje","{n} extra lichtjes"];
+/* de opdrachten voor de hele groep tussen de plekken door (shared/samen.js laat ze zien; ze komen uit games/gezocht/puz.js).
+   Hier staat alleen het verhaal eromheen: eb = regel boven de titel; words = de woorden van Gezocht in het jasje van dit verhaal (ook hele zinnen:
+   de kluis wordt het kistje van de dief, het laserveld zijn lichtstralen, de bewakingscamera zijn lantaarn); pools = per niveau en per moment een lijstje
+   om uit te kiezen; k = per soort [titel, wat de Lichtjesdief zegt]; react = wat hij zegt als het gelukt is.
+   Alleen opdrachten waar je niets voor hoeft te lezen of te rekenen (op Pittig komt de code in stukken erbij). De scanner kan pas vanaf drie
+   speurneuzen en sluipen alleen buiten, dus elk niveau heeft minstens drie soorten die altijd kunnen (sleutels, muziekslot, lichtstralen). */
+D.SAMEN={eb:"Voor de hele groep",
+  words:{"Lynx vertrouwt niemand met de hele code":"De Lichtjesdief heeft de code in stukjes gescheurd","Lynx":"De Lichtjesdief","ieder crewlid":"iedere speurneus","crewleden":"speurneuzen","crewlid":"speurneus","de hele crew":"de hele groep","de crew":"de groep","crew":"groep",
+    "de kluis":"het kistje","kluis":"kistje","Het toonslot":"Het muziekslot",
+    "Biometrisch slot":"Het vingerslot","de scanner":"het slot","een scanner":"een rondje",
+    "Het laserveld":"De lichtstralen",
+    "De bewakingscamera":"De lantaarn die kijkt","de camera":"de lantaarn"},
+  pools:{easy:[["sleutels","scanner"],["toon","laser","scanner"],["bewaker","laser","sleutels","toon","scanner"]],hard:[["deel","sleutels"],["toon","laser","scanner"],["bewaker","deel","toon","laser","scanner"]]},
+  k:{sleutels:["Het kistje met de sleutels","“Dit kistje heeft een sleutel voor ieder van jullie. Het gaat alleen open als jullie precies tegelijk draaien. Dat lukt jullie nooit. HAHA.”"],
+    scanner:["Het vingerslot","“Op dit slot moeten jullie allemaal tegelijk een vinger leggen. En vasthouden! Wie loslaat, verliest. HAHA.”"],
+    toon:["Het muziekslot","“Mijn kistje luistert naar een deuntje. Ieder van jullie krijgt één toets. Speel het samen na. Vals spelen mag niet!”"],
+    laser:["De lichtstralen","“Ik heb lichtstralen gespannen. Twee van jullie sturen samen: de een naar links en rechts, de ander omhoog en omlaag. Raak er één en je begint opnieuw. HAHA.”"],
+    deel:["De code in stukken","“De code van mijn kistje heb ik in stukjes gescheurd. Ieder krijgt één stukje. Onthoud je cijfer en de plek. Als je dat kan.”"],
+    bewaker:["De lantaarn die kijkt","“Mijn lantaarn draait heen en weer. Sluip als hij wegkijkt. Sta stil als hij kijkt. Ik zie alles!”"]},
+  react:["“Hè?! Samen zijn jullie veel te slim.”","“Dat telt niet. Jullie deden het met z'n allen!”","“Grr. Volgende keer verstop ik het beter.”"]};
 D.CREW={"CREW_HIJACK": ["“Ik hoor jullie! Allemaal muisstil staan… drie, twee, één. Wie beweegt, is af. Tien tellen!”", "“Mijn schaduw is overal. Loop als een schaduw: sluipend, zonder geluid, tot het klokje op nul staat.”", "“Licht aan? Dan maak ik het uit. Allemaal ogen dicht, draai drie rondjes en wijs waar de lantaarn staat!”", "“Jullie zijn met te veel. Hand in hand, in een rij, en zo lopen tot het klokje op nul staat. HAHA.”", "“Ik ben bang in het donker. Jullie ook? Doe allemaal je engste monstergezicht. NU.”", "“Psst. Wie het hardst ‘LICHT AAN!’ roept, mag de telefoon dragen. Allemaal tegelijk. Drie, twee, één!”", "“Jullie lopen als slakken. Laat zien: tien keer hinkelen, allemaal, dan geloof ik jullie.”", "“Ik ben een kat vannacht. Allemaal miauwen en sluipen, anders zie ik jullie.”"], "CREW_RALLY_T": "Lantaarn opladen", "CREW_RALLY_TXT": "Alle lichtjes zitten erin. Nu nog genoeg licht! Iedereen tikt tegelijk op het scherm, zo snel als je kunt.", "CREW_RALLY_OK": "De lantaarn brandt fel. Schijn hem in zijn gezicht!", "CREW_RALLY_FAIL": "Hij brandt! Schijn hem in zijn gezicht!"};
 })(window.SJ_DATA);

@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Permanent+Marker&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap">
 <link rel="stylesheet" href="shared/platform.css?v=2">
 <link rel="stylesheet" href="shared/kidsmap.css?v=8">
-<link rel="stylesheet" href="games/jacht/game.css?v=12">
+<link rel="stylesheet" href="games/jacht/game.css?v=13">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"De Lichtjesdief","url":"https://www.minimystery.nl/de-lichtjesdief.html","description":"Kinderspeurtocht voor feestjes: vang de Lichtjesdief op acht plekken, verzamel acht lichtjes in je lantaarn en ontdek wie hij is. Met kaart, zonder kaart of binnen. Proefronde gratis.","inLanguage":"nl","gamePlatform":"Webbrowser","genre":["Kinderspel","Speurtocht","Detective"],"isAccessibleForFree":false,"offers":{"@type":"Offer","price":"3.99","priceCurrency":"EUR","description":"Feestpas"}}</script>
 </head>
 <body>
@@ -64,7 +64,7 @@
       <button class="btn ghost" id="bCode">Jachtcode invoeren</button>
       <button class="btn ghost" id="bPro" hidden></button>
       <p class="note" id="status"></p>
-      <div id="howT" hidden><ol class="how"><li><b>Met kaart:</b> de Lichtjesdief verstopt zich op vijf, acht of elf plekken in de buurt en sluipt over de kaart. Loop ernaartoe en vang hem. <b>Zonder kaart</b> of <b>binnen:</b> je krijgt de opdrachten achter elkaar, zonder plekken. Werkt overal.</li><li>Elke keer daagt hij je anders uit: een foto (een bankje, een brievenbus, de hele groep als schaduw; de telefoon kijkt of het klopt) of een spel op het scherm: hem vangen, hem vinden met de zaklamp, een puzzel, een slot, schaduwen raden, lichtjes tellen, lantaarns aansteken, memory, zijn ogen zoeken in het donker. Elke puzzel geeft een gouden cijfer. Kies <b>Makkelijk</b> (plaatjes, de telefoon leest alles voor) of <b>Pittig</b>.</li><li>Lukt het, dan vlucht hij, laat een lichtje vallen en roept iets. Soms verspreekt hij zich: dat is bewijs en altijd waar. Soms beweert hij iets over zichzelf: allemaal waar, op één leugen na.</li><li>Met alle lichtjes is je lantaarn fel genoeg. Wijs aan wie hij is en welke bewering de leugen was. Open met de gouden cijfers het slot van zijn schuilplaats en vind het cadeau. Jullie foto's worden een album en een diploma.</li></ol><p class="note">Met een volwassene erbij. Eén telefoon per groepje; met de jachtcode spelen meer telefoons dezelfde jacht. De foto's blijven op de telefoon. Buiten: blijf op de stoep, fotografeer geen vreemde mensen.</p></div>
+      <div id="howT" hidden><ol class="how"><li><b>Met kaart:</b> de Lichtjesdief verstopt zich op vijf, acht of elf plekken in de buurt en sluipt over de kaart. Loop ernaartoe en vang hem. <b>Zonder kaart</b> of <b>binnen:</b> je krijgt de opdrachten achter elkaar, zonder plekken. Werkt overal.</li><li>Elke keer daagt hij je anders uit: een foto (een bankje, een brievenbus, de hele groep als schaduw; de telefoon kijkt of het klopt) of een spel op het scherm: hem vangen, hem vinden met de zaklamp, een puzzel, een slot, schaduwen raden, lichtjes tellen, lantaarns aansteken, memory, zijn ogen zoeken in het donker. Elke puzzel geeft een gouden cijfer. Kies <b>Makkelijk</b> (plaatjes, de telefoon leest alles voor) of <b>Pittig</b>.</li><li>Lukt het, dan vlucht hij, laat een lichtje vallen en roept iets. Soms verspreekt hij zich: dat is bewijs en altijd waar. Soms beweert hij iets over zichzelf: allemaal waar, op één leugen na.</li><li>Met alle lichtjes is je lantaarn fel genoeg. Wijs aan wie hij is en welke bewering de leugen was. Open met de gouden cijfers het slot van zijn schuilplaats en vind het cadeau. Jullie foto's worden een album en een diploma.</li><li><b>Met z’n allen op één telefoon:</b> bij de start vul je in met hoeveel jullie zijn (namen mogen erbij) en tellen jullie af. Bij elke plek staat wie de telefoon krijgt en wie wat doet; dat schuift steeds een speurneus door. De spellen verdelen het werk echt: bij de lantaarns en de ogen in het donker let ieder op de dingen onder het eigen nummer, de lichtjes tel je ieder in een eigen vak, de ruit veeg je met z’n allen schoon, bij het kleurenslot onthoudt ieder een eigen kleur, en vangen, de zaklamp, de kaart en memory gaan om de beurt. Tussen de plekken door komen er opdrachten voor de hele groep, zoals een kistje van de dief dat alleen opengaat als iedereen tegelijk een sleutel omdraait. De klok staat dan stil, en elke opdracht levert een extra lichtje op. Speel je alleen, dan vervalt dit en zijn de spellen zoals altijd.</li></ol><p class="note">Met een volwassene erbij. Eén telefoon per groepje; met de jachtcode spelen meer telefoons dezelfde jacht. De foto's blijven op de telefoon. Buiten: blijf op de stoep, fotografeer geen vreemde mensen.</p></div>
       <button class="btn ghost sm" id="bDemo">Proefronde in de binnenstad van Eindhoven</button>
       
       
@@ -145,15 +145,16 @@
 <script src="shared/walk.js?v=6"></script>
 <script src="shared/kidsmap.js?v=15"></script>
 <script src="shared/steps.js?v=1"></script>
-<script src="shared/bonus.js?v=1"></script>
+<script src="shared/bonus.js?v=2"></script>
 <script src="shared/party.js?v=1"></script>
+<script src="shared/samen.js?v=4"></script>
 <script src="shared/crew.js?v=3"></script>
 <script src="shared/voice.js?v=1"></script>
 <script src="shared/ort/ort.wasm.min.js?v=1"></script>
 <script src="games/fotojacht/model/labels.js?v=1"></script>
 <script src="shared/fx3d.js?v=1"></script>
-<script src="games/jacht/data-nl.js?v=15b"></script>
-<script src="games/jacht/game.js?v=20b"></script>
+<script src="games/jacht/data-nl.js?v=16"></script>
+<script src="games/jacht/game.js?v=21"></script>
 <script src="shared/start.js?v=9" data-game="sj"></script>
 <script id="mm-demo">/* MiniMystery: ?oefen start direct de gratis proefronde (link vanaf Inspiratie op de hub) */
 if(/[?&]oefen\b/.test(location.search)){var b=document.getElementById("bDemo");if(b)setTimeout(function(){b.click()},50)}</script>

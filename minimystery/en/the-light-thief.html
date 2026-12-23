@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Permanent+Marker&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap">
 <link rel="stylesheet" href="../shared/platform.css?v=2">
 <link rel="stylesheet" href="../shared/kidsmap.css?v=8">
-<link rel="stylesheet" href="../games/jacht/game.css?v=12">
+<link rel="stylesheet" href="../games/jacht/game.css?v=13">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"The Light Thief","url":"https://www.minimystery.nl/en/the-light-thief.html","description":"A kids' detective hunt for parties: catch the Light Thief at eight places, collect eight lights in your lantern and find out who he is. With a map, without a map or indoors. Practice round free.","inLanguage":"en","gamePlatform":"Web browser","genre":["Kids' game","Scavenger hunt","Detective"],"isAccessibleForFree":false,"offers":{"@type":"Offer","price":"3.99","priceCurrency":"EUR","description":"Party Pass"}}</script>
 </head>
 <body>
@@ -64,7 +64,7 @@
       <button class="btn ghost" id="bCode">Enter hunt code</button>
       <button class="btn ghost" id="bPro" hidden></button>
       <p class="note" id="status"></p>
-      <div id="howT" hidden><ol class="how"><li><b>With map:</b> the Light Thief hides at five, eight or eleven places nearby and creeps across the map. Walk there and catch him. <b>No map</b> or <b>indoors:</b> you get the challenges one after another, without places. Works anywhere.</li><li>Every time he dares you differently: a photo (a bench, a letterbox, the whole group as shadows; the phone checks whether it fits) or a game on the screen: catch him, find him with the torch, a puzzle, a lock, guessing shadows, counting lights, lighting lanterns, memory, finding his eyes in the dark. Every puzzle gives a golden digit. Choose <b>Easy</b> (pictures, the phone reads everything aloud) or <b>Tricky</b>.</li><li>If you succeed he flees, drops a light and shouts something. Sometimes he slips up: that is evidence and always true. Sometimes he claims something about himself: all true except one lie.</li><li>With all the lights your lantern is bright enough. Point out who he is and which claim was the lie. Open the lock of his hideout with the golden digits and find the present. Your photos become an album and a diploma.</li></ol><p class="note">With an adult along. One phone per group; with the hunt code several phones play the same hunt. The photos stay on the phone. Outside: stay on the pavement, do not photograph strangers.</p></div>
+      <div id="howT" hidden><ol class="how"><li><b>With map:</b> the Light Thief hides at five, eight or eleven places nearby and creeps across the map. Walk there and catch him. <b>No map</b> or <b>indoors:</b> you get the challenges one after another, without places. Works anywhere.</li><li>Every time he dares you differently: a photo (a bench, a letterbox, the whole group as shadows; the phone checks whether it fits) or a game on the screen: catch him, find him with the torch, a puzzle, a lock, guessing shadows, counting lights, lighting lanterns, memory, finding his eyes in the dark. Every puzzle gives a golden digit. Choose <b>Easy</b> (pictures, the phone reads everything aloud) or <b>Tricky</b>.</li><li>If you succeed he flees, drops a light and shouts something. Sometimes he slips up: that is evidence and always true. Sometimes he claims something about himself: all true except one lie.</li><li>With all the lights your lantern is bright enough. Point out who he is and which claim was the lie. Open the lock of his hideout with the golden digits and find the present. Your photos become an album and a diploma.</li><li><b>All together on one phone:</b> at the start you fill in how many of you there are (names are welcome) and you count off. At every place the game shows who gets the phone and who does what; that moves on one detective each time. The games really divide the work: with the lanterns and the eyes in the dark everyone watches the things under their own number, you each count the lights in your own zone, you wipe the window clean together, with the colour lock everyone remembers their own colour, and catching, the torch, the map and memory go in turns. Playing alone? Then this is left out and the games are as always.</li></ol><p class="note">With an adult along. One phone per group; with the hunt code several phones play the same hunt. The photos stay on the phone. Outside: stay on the pavement, do not photograph strangers.</p></div>
       <button class="btn ghost sm" id="bDemo">Practice round in Eindhoven city centre</button>
       
       
@@ -145,15 +145,16 @@
 <script src="../shared/walk.js?v=6"></script>
 <script src="../shared/kidsmap.js?v=15"></script>
 <script src="../shared/steps.js?v=1"></script>
-<script src="../shared/bonus.js?v=1"></script>
+<script src="../shared/bonus.js?v=2"></script>
 <script src="../shared/party.js?v=1"></script>
+<script src="../shared/samen.js?v=4"></script>
 <script src="../shared/crew.js?v=3"></script>
 <script src="../shared/voice.js?v=1"></script>
 <script src="../shared/ort/ort.wasm.min.js?v=1"></script>
 <script src="../games/fotojacht/model/labels.js?v=1"></script>
 <script src="../shared/fx3d.js?v=1"></script>
-<script src="../games/jacht/data-en.js?v=14b"></script>
-<script src="../games/jacht/game.js?v=20b"></script>
+<script src="../games/jacht/data-en.js?v=15"></script>
+<script src="../games/jacht/game.js?v=21"></script>
 <script src="../shared/start.js?v=9" data-game="sj"></script>
 <script id="mm-demo">/* MiniMystery: ?oefen start direct de gratis oefenronde (link vanaf Inspiratie op de hub) */
 if(/[?&]oefen\b/.test(location.search)){var b=document.getElementById("bDemo");if(b)setTimeout(function(){b.click()},50)}</script>
