@@ -53,7 +53,36 @@ T:{today:"▶ Start de game",todayAgain:"▶ Speel de game van vandaag nog eens"
   shareTxt:"GAME COMPLETE op minimystery.nl! Gamecode {c}, {s}, {m} minuten. ",
   dipH:"Diploma Level Complete",dipT:"Namen van de spelers (met komma's), komen op het diploma:",dipP:"Noor, Sem, Lina, …",dipClubT:"Teamnaam (mag leeg):",dipClubP:"De Pixelhelden",dipGo:"Maak het diploma",dipPdf:"Opslaan als PDF",dipImg:"Delen als afbeelding",dipNote:"A4 om te printen. Het staat op jouw telefoon, niet op internet.",
   dipTitle:"LEVEL COMPLETE",dipSub:"OFFICIEEL GAME-DIPLOMA · MINIMYSTERY",dipL1:"Dit team heeft de game",dipL2:"{J} vs Glitch",dipL2b:"Glitch in de Buurt",dipL3:"uitgespeeld, het Startknop-kristal hersteld en Glitch gepatcht.",dipL4:"Samen gespeeld, samen gewonnen!",dipDate2:"{d} · {m} min · {s} · {n} levels ({l}) · {v}",dipAch:"ACHIEVEMENTS",dipTeam:"SPELERS",dipClub:"TEAMNAAM",dipStamp:"GEPATCHT",dipSign:"Bit, pixelheld",dipFoot:"Gamecode {c} · minimystery.nl",
-  ach:{flawless:["Onkwetsbaar","Een level zonder hartje te verliezen"],speed:["Speedrunner","Een level in minder dan 45 seconden"],whisper:["Fluisterkampioen","Sluip-level zonder gehoord te worden"],sharp:["Scherpschutter","AR-jacht: alle blokjes binnen 40 seconden"],math:["Rekenwonder","Shop-puzzel in één keer goed"],memory:["Geheugenkampioen","Geheugenbrug zonder fout"],code:["Codekraker","Geheimschrift zonder hint"],rich:["Rijk","150 munten of meer"],max:["Team-level 10","Het hoogste team-level"],boss:["Bazig","Eindbaas zonder schade"],photo:["Fotofan","Alle fotomomenten gemaakt"],patch:["Patcher","Glitch een tweede kans gegeven"]},achGot:"ACHIEVEMENT: {a}",
+  /* samen spelen (shared/samen.js). Speelt er een team, dan verdeelt het level zelf het werk:
+     - pzT: wat Bit zegt als er een team speelt (anders de tekst uit pz). - rol: wie wat doet, per level:
+       [wie de telefoon heeft, de tweede speler, de rest], of {a, all} als iedereen hetzelfde doet. De rollen schuiven per gedaan level één speler door.
+     - sm: eigen woorden voor de vaste teksten van de laag (zie GT in shared/samen.js). */
+  pzT:{bugs:"Glitch heeft dit level vol bugs gezet: kleine roze beestjes. Leg de telefoon plat en tik ze met z'n allen snel weg! Tik niet op de hartjes.",
+    jump:"Bit rent vanzelf. Jullie springen om de beurt: het kaartje zegt wie er tikt. Tik precies op tijd om over het gat te springen. Haal de vlag.",
+    shop:"Glitch heeft de prijzen gehusseld. Koop spullen voor precies het bedrag. Maar het bedrag krijgt maar één van jullie te zien! Die zegt het, een ander koopt.",
+    simon:"De brugtegels lichten op in een volgorde. Tik ze om de beurt na: ieder onthoudt zijn eigen tegel. Het wordt elke ronde langer.",
+    stealth:"Sluip naar de overkant als de bewaker wegkijkt. Eén van jullie houdt ingedrukt om te lopen. Iedereen is muisstil: hoort hij jullie, dan moet je terug!",
+    ar:"Kijk door de camera om je heen: er zweven glitch-blokjes in de straat. Eén houdt de telefoon vast en draait rond, de rest wijst ze aan en tikt ze weg. Alle tien binnen de tijd.",
+    cipher:"Glitch schreef het wachtwoord van Level 0 in pixelsymbolen. Gebruik de sleuteltabel. Ieder ontcijfert één letter, om de beurt, en typt hem in.",
+    pixelfix:"Glitch heeft het plaatje van Bit door elkaar gegooid. Wissel om de beurt twee tegels, tot Bit weer klopt. Overleg eerst.",
+    hack:"Het witte streepje schuift heen en weer. Tik als het in het groene vak staat. Om de beurt: elke treffer is van een ander. Vijf keer raak en de kluis gaat open.",
+    pairs:"Om de beurt draait iemand twee kaarten om. Zelfde plaatje? Dan blijven ze liggen. Onthoud samen wat waar ligt.",
+    rhythm:"De blokjes vallen op de beat. Leg de telefoon plat. Ieder heeft een eigen baan: tik alleen jouw baan, precies als het blokje de lijn raakt."},
+  rol:{bugs:{a:"legt de telefoon plat",all:"tikt de bugs weg, niet de hartjes"},
+    jump:{a:"springt als eerste",all:"springt om de beurt: kijk naar het kaartje"},
+    shop:["koopt de spullen","ziet als enige het bedrag","rekent hardop mee"],
+    simon:{a:"tikt de eerste tegel",all:"onthoudt en tikt om de beurt één tegel"},
+    stealth:{a:"houdt ingedrukt om te sluipen",all:"is muisstil en let op de bewaker"},
+    ar:{a:"houdt de telefoon vast en draait rond",all:"zoekt de blokjes en tikt ze weg"},
+    cipher:{a:"ontcijfert de eerste letter",all:"ontcijfert om de beurt één letter"},
+    pixelfix:{a:"wisselt de eerste twee tegels",all:"wisselt om de beurt twee tegels"},
+    hack:{a:"tikt de eerste treffer",all:"tikt om de beurt één treffer"},
+    pairs:{a:"draait de eerste twee kaarten",all:"draait om de beurt twee kaarten"},
+    rhythm:{a:"legt de telefoon plat",all:"tikt alleen de eigen baan"}},
+  shopOnly:"Alleen {p} weet het bedrag.",
+  sm:{eb:"Voor het hele team",next:"Bij het volgende level krijgt {p} de telefoon.",time:"Met een team komen er opdrachten voor iedereen bij; reken op ongeveer tien minuten extra.",skip:"Opdracht overgeslagen. Op naar het volgende level."},
+  smGot:"Voor het hele team",smRew:"+{x} XP en +{c} munten. Voor iedereen.",
+  ach:{samen:["Co-op","Alle opdrachten voor het hele team gehaald"],flawless:["Onkwetsbaar","Een level zonder hartje te verliezen"],speed:["Speedrunner","Een level in minder dan 45 seconden"],whisper:["Fluisterkampioen","Sluip-level zonder gehoord te worden"],sharp:["Scherpschutter","AR-jacht: alle blokjes binnen 40 seconden"],math:["Rekenwonder","Shop-puzzel in één keer goed"],memory:["Geheugenkampioen","Geheugenbrug zonder fout"],code:["Codekraker","Geheimschrift zonder hint"],rich:["Rijk","150 munten of meer"],max:["Team-level 10","Het hoogste team-level"],boss:["Bazig","Eindbaas zonder schade"],photo:["Fotofan","Alle fotomomenten gemaakt"],patch:["Patcher","Glitch een tweede kans gegeven"]},achGot:"ACHIEVEMENT: {a}",
   dH:"Gamecode",dT:"Typ de code van een andere telefoon of van een vorige game.",dGo:"Start deze game",dBad:"Die code klopt niet. Een gamecode begint met GL.",
   aH:"Uitgespeelde games",aNone:"Nog geen games uitgespeeld.",aTip:"Tik op een game om hem opnieuw te spelen.",
   wipe:"Wissen",wipeY:"Deze game wissen",wipeAll:"Alles wissen (ook de uitgespeelde games)",wipeQ:"Game wissen?",wipeT:"Jullie voortgang in deze game gaat verloren.",allQ:"Alles wissen?",allT:"Ook de lijst met uitgespeelde games.",allY:"Ja, alles wissen",
@@ -86,5 +115,19 @@ BIT:{open:"Hoi speurders, ik ben Bit! Glitch, het foutje uit mijn game, heeft mi
   bossIntro:"GLITCH: “Welkom bij Level 0. Of wat ervan over is. Jullie hebben alles gevonden, hè? Kom dan maar op. Drie fases. Wie wint, krijgt het plein.”",
   end:"Glitch: “Ik was de held van Level 0. Toen hebben ze mijn level gewist. Ik bleef achter in de code, helemaal alleen. Ik wilde niet stelen. Ik wilde… dat iemand met me speelde.”",
   end2:"Bit kijkt naar het team. Het kristal is heel. Hij kan Glitch verwijderen. Of patchen."},
+/* samen spelen: de opdrachten voor het hele team tussen de levels door (shared/samen.js laat ze zien; ze komen uit games/gezocht/puz.js).
+   Hier staat alleen het verhaal eromheen: eb = regel boven de titel; words = de woorden van Gezocht in het jasje van dit verhaal;
+   pools = per niveau en per moment een lijstje om uit te kiezen; k = per soort [titel, wat Bit zegt]; react = wat Bit zegt als het gelukt is. */
+SAMEN:{eb:"Voor het hele team",
+  words:{"Lynx":"Bit","De florijn":"Het kristal","crewleden":"teamleden","crewlid":"teamlid","de hele crew":"het hele team","de crew":"het team","crew":"team"},
+  pools:{normaal:[["deel"],["toon","sleutels","scanner"],["sleutels","scanner","toon"]],hard:[["deel","paneel"],["toon","sleutels","scanner"],["combi","zeker","scanner"]]},
+  k:{deel:["De code in stukken","Glitch heeft een slot op het volgende level gezet! Ik heb de code gevonden, maar hij viel in stukjes. Ieder van jullie krijgt één stukje. Onthoud je cijfer en de plek!"],
+    toon:["Het toonslot","Dit slot luistert naar een deuntje van piepjes. Ieder van jullie krijgt één toets. Speel het samen na, in de goede volgorde."],
+    sleutels:["Het tijdslot","Co-op! Deze kluis heeft voor ieder teamlid een sleutel. Hij gaat alleen open als jullie precies tegelijk draaien. Tel hardop af!"],
+    scanner:["De scanner","Deze poort wil het hele team tegelijk scannen. Iedereen een vinger erop, en niemand laat los!"],
+    paneel:["Het toetsenpaneel","Ik heb Glitch afgeluisterd. Ieder van jullie krijgt een stukje van wat hij zei. Leg het naast elkaar en toets de code in."],
+    zeker:["De firewall","Het alarm van Glitch hangt aan vijf lampen. De schema's zijn in stukken gevallen: ieder krijgt er één. Reken samen uit welke schakelaars om moeten."],
+    combi:["Het combinatieslot","Dit slot kleurt wat klopt. Overleg eerst en toets dan om de beurt."]},
+  react:["Co-op bonus! Zo speel je samen.","Multiplayer-combo! Netjes.","GG, team!"]},
 POSE:["Pose: iedereen bevriest als een game-figuur die net een power-up pakt.","Pose: springen op drie, in de lucht de foto! Als een platformer.","Pose: de eindbaas-blik. Allemaal zo boos mogelijk kijken. Behalve één, die lacht.","Pose: controller in de hand, tong uit de mond, ogen op het scherm.","Pose: de overwinning. Armen omhoog alsof de credits rollen."]
 };

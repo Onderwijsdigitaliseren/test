@@ -30,6 +30,7 @@ const RULES={
  },
  /* samen spelen in de andere speurtochten (zelfde regel als bij kraak): rolteksten, losse knoppen en de keuzelijstjes zijn geen spraak */
  backstage:{skipPaths:[["T","rol"],["T","sm"],["T","styOnly"],["T","menuOnly"],["T","mixOnly"],["SAMEN","words"],["SAMEN","pools"],["SAMEN","nr"]]},
+ glitch:{skipPaths:[["T","rol"],["T","sm"],["T","shopOnly"],["SAMEN","words"],["SAMEN","pools"],["SAMEN","nr"]]},
  pakjes:{
   skip:["T","X","TYPES","SYM","CODEW","CODEW1","ROOMS","KIJK"],   // knoppen, sleutels, kamers en de tel-vragen (die typt de speler zelf in) staan alleen op het scherm
   keep:[["T","voiceOn"],["T","radarAll"],["T","pieceGet"],["T","finT"],["T","trNone"],["T","trExact"],["T","prSaved"]],

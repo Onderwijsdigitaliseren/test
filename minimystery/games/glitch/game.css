@@ -227,3 +227,28 @@ html[lang="en"] #cineT:after{content:"tap ▸"}
 /* geen XP/level/munten meer in beeld: tijd, levels, menu */
 #hud>div:has(#hX),#hud>div:has(#hL),#hud>div:has(#hC),#mhud>div:has(#mX),#mhud>div:has(#mL),#mhud>div:has(#mC){display:none!important}
 #mhud,#hud{grid-template-columns:1fr 1fr 44px!important}
+
+/* ---------- samen spelen (shared/samen.js, 23 dec 2026): wie doen er mee, wie doet wat, de telefoon doorgeven ---------- */
+:root{--smn-acc:var(--neon)}
+#bfKids{margin-top:14px;padding-top:14px;border-top:1px dashed var(--rule)}
+#bfKids .smnH,#mKids .smnH{font-family:var(--f-type);color:var(--ink2)}
+#bfKids .smnB button,#mKids .smnB button{font-family:var(--f-type);background:rgba(0,0,0,.28);border-color:var(--rule);color:#fff}
+#bfKids .smnB button[aria-pressed=true],#mKids .smnB button[aria-pressed=true]{color:#0b0d22}
+#bfKids .smnT,#mKids .smnT{color:var(--ink2)}
+#bfKids .smnI,#mKids .smnI{background:rgba(0,0,0,.28);border:2px solid var(--rule)}
+#bfKids .smnI input,#mKids .smnI input{font-family:var(--f-body);font-weight:700;color:#fff}
+#mKids{margin-bottom:4px}
+.sheet .smnR{margin:0}
+.sheet .smnC{background:var(--night);border-color:var(--rule);font-family:var(--f-body);font-weight:700}
+.smnG{border-color:var(--rule);--smn-bg:var(--night2)}
+.smnG>span,.smnTn span{font-family:var(--f-body);color:var(--ink2)}
+.smnG>small{color:var(--ink2)}
+.smnG>b{font-family:var(--f-body);font-weight:800;color:#fff}
+.smnTn{background:var(--night);border-color:var(--rule);font-family:var(--f-body)}
+.smnK{border-color:var(--rule);background:rgba(0,0,0,.25)}.sheet .paper .smnK p{color:#fff}
+.sheet .paper p.smnx{color:#fff}
+.smnS{background:#f4f6ff;border-top-color:var(--cyan);box-shadow:0 6px 14px rgba(0,0,0,.35)}
+.smnS>span{font-family:var(--f-body);color:#35407a}
+#bfKids .smnH,#mKids .smnH{font-size:11px;letter-spacing:.06em}
+#bfKids .smnB button,#mKids .smnB button{font-size:16px;border-radius:6px}
+.smnS .shopt{color:#12163a;font-size:20px;font-weight:700}.smnS .shopt b{color:#12163a;font-size:22px}

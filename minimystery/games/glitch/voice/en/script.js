@@ -1,4 +1,4 @@
-/* Alle vaste zinnen die dit spel kan uitspreken (434). Gemaakt door _tools/stemscript.js uit data-en.js; k = sleutel uit shared/voice.js. Niet met de hand bewerken: draai het gereedschap opnieuw. */
+/* Alle vaste zinnen die dit spel kan uitspreken (463). Gemaakt door _tools/stemscript.js uit data-en.js; k = sleutel uit shared/voice.js. Niet met de hand bewerken: draai het gereedschap opnieuw. */
 window.MMV_SCRIPT=window.MMV_SCRIPT||{};window.MMV_SCRIPT["glitch_en"]=[
 {"k":"69fd9a87","wie":"verteller","waar":"SJEF","t":"Save Sam"},
 {"k":"8dbc0386","wie":"verteller","waar":"T","t":"▶ Start the game"},
@@ -433,5 +433,34 @@ window.MMV_SCRIPT=window.MMV_SCRIPT||{};window.MMV_SCRIPT["glitch_en"]=[
 {"k":"79eadcea","wie":"verteller","waar":"POSE 3","t":"Except one, who laughs."},
 {"k":"500ba354","wie":"verteller","waar":"POSE 4","t":"Pose: controller in hand, tongue out, eyes on the screen."},
 {"k":"fc093662","wie":"verteller","waar":"POSE 5","t":"Pose: victory."},
-{"k":"db5a5e1e","wie":"verteller","waar":"POSE 5","t":"Arms up as if the credits are rolling."}
+{"k":"db5a5e1e","wie":"verteller","waar":"POSE 5","t":"Arms up as if the credits are rolling."},
+{"k":"cc867510","wie":"verteller","waar":"T","t":"Lay the phone flat and all tap them away fast!"},
+{"k":"4945a800","wie":"verteller","waar":"T","t":"You take turns jumping: the card says who taps."},
+{"k":"27c3d042","wie":"verteller","waar":"T","t":"Tap right on time to jump the gap."},
+{"k":"65b171c4","wie":"verteller","waar":"T","t":"Buy things for exactly the amount."},
+{"k":"456aed12","wie":"verteller","waar":"T","t":"But only one of you gets to see the amount!"},
+{"k":"f5cda04a","wie":"verteller","waar":"T","t":"That player says it, someone else buys."},
+{"k":"083560c0","wie":"verteller","waar":"T","t":"Take turns tapping them: everyone remembers their own tile."},
+{"k":"943ea0f9","wie":"verteller","waar":"T","t":"One of you holds down to walk."},
+{"k":"fb8067be","wie":"verteller","waar":"T","t":"Everyone stays dead quiet: if he hears you, you go back!"},
+{"k":"a7abf0d4","wie":"verteller","waar":"T","t":"Look around through the camera: glitch blocks are floating in the street."},
+{"k":"0f0dea1a","wie":"verteller","waar":"T","t":"One holds the phone and turns round, the rest point them out and tap them away."},
+{"k":"9fddf0cc","wie":"verteller","waar":"T","t":"Glitch wrote the password of Level 0 in pixel symbols."},
+{"k":"7e43ef30","wie":"verteller","waar":"T","t":"Use the key table."},
+{"k":"64db379c","wie":"verteller","waar":"T","t":"Everyone decodes one letter, taking turns, and types it."},
+{"k":"ea891b7e","wie":"verteller","waar":"T","t":"Glitch scrambled the picture of Bit."},
+{"k":"b98281e1","wie":"verteller","waar":"T","t":"Take turns swapping two tiles, until Bit is right again."},
+{"k":"bf38bdf9","wie":"verteller","waar":"T","t":"Talk first."},
+{"k":"7166acdf","wie":"verteller","waar":"T","t":"The white bar slides back and forth."},
+{"k":"5b60a95d","wie":"verteller","waar":"T","t":"Tap when it is in the green box."},
+{"k":"5b958e08","wie":"verteller","waar":"T","t":"Take turns: each hit belongs to someone else."},
+{"k":"fdd1abc4","wie":"verteller","waar":"T","t":"Take turns flipping two cards."},
+{"k":"3251136b","wie":"verteller","waar":"T","t":"Then they stay face up."},
+{"k":"af0531d9","wie":"verteller","waar":"T","t":"Remember together what is where."},
+{"k":"5ff4ec35","wie":"verteller","waar":"T","t":"The blocks fall on the beat."},
+{"k":"c9c0964d","wie":"verteller","waar":"T","t":"Lay the phone flat."},
+{"k":"7f0fbe79","wie":"verteller","waar":"T","t":"Everyone has their own lane: tap only your lane, right when the block hits the line."},
+{"k":"dba55c91","wie":"verteller","waar":"T","t":"For the whole team"},
+{"k":"06d53c91","wie":"verteller","waar":"T","t":"For everyone."},
+{"k":"dabe8019","wie":"verteller","waar":"T","t":"All the tasks for the whole team done"}
 ];
