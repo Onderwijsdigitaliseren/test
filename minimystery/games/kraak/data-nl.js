@@ -55,6 +55,22 @@ T:{today:"▶ Start de zaak",todayAgain:"▶ Speel de zaak van vandaag nog eens"
   lookN:"Ronde {r} van {n}: tik de gouden auto.",lookNo:"Dat is de Baron niet.",lookYes:"Daar rijdt hij!",
   hijackH:"⚠ PAS OP: BEWAKERS VAN DE BARON!",tallyT:"Reputatie is voor de eer: die komt op je certificaat. Goud ruil je voor een hint.",escCaughtH:"🚔 BIJNA GEPAKT!",hijackIntro:"Opa: soms zoeken bewakers naar ons. Doe samen de opdracht, dan zien ze jullie niet.",hijackX:"Gedaan!",glimpse:"Daar rijdt de Baron! Tik zijn auto voor goud. Met goud koop je hints.",glimpseYes:"Gezien! +{n} goud",glimpseNo:"Weg. Hij komt vast nog eens langs.",
   avH:"Jullie bende-look",avT:"Kies een kleur en een accessoire. Zo loopt jullie bende over de kaart.",avC:["Zwart","Groen","Goud","Rood"],avHat:["Bivakmuts","Zonnebril","Pet","Sjaal"],
+  /* samen spelen (shared/samen.js). Per stop wie wat doet: [wie de telefoon heeft, de tweede speler, de rest]; all = iets dat iedereen doet.
+     De rollen schuiven per stop één speler door, zodat iedereen aan de beurt komt. */
+  rol:{scout:["tikt het getal","zegt hoeveel het er zijn","telt de bewakers mee"],
+    laser:["sleept de sluiper","roept: nu!","kijkt naar het ritme"],
+    disguise:["tikt de vermomming","leest voor wat Bas wil","controleert of het klopt"],
+    dial:["draait het slot","roept: vast! bij de klik","is muisstil"],
+    blueprint:["tikt de vakjes","let op de camera's","wijst de weg"],
+    wires:["draait de tegels","zegt welke tegel","kijkt of de kabel doorloopt"],
+    photo:["tikt de nep-foto","beslist welke het is","zoekt de verschillen"],
+    silence:{a:"houdt de telefoon stil",all:"is muisstil"},
+    wipe:["veegt het glas schoon","wijst aan wat er nog zit","kijkt of alles weg is"],
+    keys:["tikt de sleutel","beslist welke past","vergelijkt de tandjes"],
+    alarm:["tikt de code na","zegt de volgorde hardop","onthoudt mee"],
+    lookout:["tikt de gouden auto","roept waar hij rijdt","zoekt mee"]},
+  smClear:"SAMEN GELUKT!",smGot:"Voor de hele bende",smRew:"+{x} reputatie en +{c} goud. Voor iedereen.",smSkip:"Opdracht overgeslagen. Verder met het plan.",
+  smMenu:"👥 Met hoeveel zijn jullie? ({n})",smMenuOk:"Opslaan",smHow:"De klok stond stil tijdens deze opdracht.",
   /* de kraak */
   heistH:"De kraak",heistCine:["Nacht. Het museum van de Baron.","De stroom is eraf. De camera's staan stil. De bewaker slaapt.","Daar ligt hij. De Gouden Kroon… op een kussen van fluweel.","Opa Kluis: “Wacht. Kijk eens goed.”","Hij is te licht. Hij is… van plastic. NEP!","Een briefje: “Dacht je echt dat ik hem HIER zou laten? – B.”","BZZZZT. HET ALARM GAAT AF!","Opa Kluis: “WEGWEZEN! Naar het onderduikadres. Ik zie jullie daar!”"],
   /* de ontsnapping */
@@ -77,7 +93,7 @@ T:{today:"▶ Start de zaak",todayAgain:"▶ Speel de zaak van vandaag nog eens"
   shareTxt:"KROON TERUG op minimystery.nl! Zaakcode {c}, {s}, {m} minuten. ",
   dipH:"Certificaat",dipT:"Namen van de bende (met komma's), komen op het certificaat:",dipP:"Noor, Sem, Lina, …",dipClubT:"Naam van de bende (mag leeg):",dipClubP:"De Nachtkatten",dipGo:"Maak het certificaat",dipPdf:"Opslaan als PDF",dipImg:"Delen als afbeelding",dipNote:"A4 om te printen. Het staat op jouw telefoon, niet op internet.",
   dipTitle:"MEESTERDIEF",dipSub:"CERTIFICAAT · DE GROTE KRAAK",dipL1:"Deze bende heeft Baron Von Glans te slim af geweest,",dipL2:"Breinen van de operatie: {J}",dipL2b:"Operatie Gouden Kroon",dipL3:"de schuilkluis gekraakt en de Gouden Kroon aan de buurt teruggegeven.",dipL4:"Samen gespeeld, samen gewonnen!",dipDate2:"{d} · {m} min · {s} · {n} stops ({l}) · {v}",dipTeam:"DE BENDE",dipClub:"BENDENAAM",dipStamp:"TOP SECRET",dipSignN:"Opa Kluis",dipSign:"Opa Kluis, meesterdief b.d.",dipSign2N:"S. Blauw",dipSign2:"Commissaris Stella Blauw",dipBadge:"POLITIE-EREPENNING",dipBadgeT:"Gezocht… om te bedanken",dipFoot:"Zaakcode {c} · minimystery.nl",
-  ach:{flawless:["Geen kras","Een stop zonder hartje te verliezen"],speed:["Bliksemkraak","Een stop in minder dan 45 seconden"],laser:["Lasersluiper","Laser-doolhof zonder alarm"],dial:["Gouden oren","Kluisslot in één keer"],bp:["Onzichtbaar","Plattegrond zonder gezien te worden"],silence:["Muisstil","Stille tocht in één keer"],keys:["Sleutelmeester","Alle sleutels in één keer goed"],wires:["Draadknipper","Stroom eraf zonder hint"],rich:["Goudkoorts","150 goud of meer"],max:["Grootmeester","De hoogste rang"],photo:["Fotograaf","Alle fotomomenten gemaakt"],ghost:["Fantoom","Ontsnapt zonder gezien te worden"],vault:["Kluiskraker","Schuilkluis en code in één keer"],hero:["Held van de buurt","De Kroon teruggebracht"]},achGot:"BADGE: {a}",
+  ach:{flawless:["Geen kras","Een stop zonder hartje te verliezen"],speed:["Bliksemkraak","Een stop in minder dan 45 seconden"],laser:["Lasersluiper","Laser-doolhof zonder alarm"],dial:["Gouden oren","Kluisslot in één keer"],bp:["Onzichtbaar","Plattegrond zonder gezien te worden"],silence:["Muisstil","Stille tocht in één keer"],keys:["Sleutelmeester","Alle sleutels in één keer goed"],wires:["Draadknipper","Stroom eraf zonder hint"],rich:["Goudkoorts","150 goud of meer"],max:["Grootmeester","De hoogste rang"],photo:["Fotograaf","Alle fotomomenten gemaakt"],ghost:["Fantoom","Ontsnapt zonder gezien te worden"],vault:["Kluiskraker","Schuilkluis en code in één keer"],hero:["Held van de buurt","De Kroon teruggebracht"],samen:["Echte bende","Alle opdrachten voor de hele bende gehaald"]},achGot:"BADGE: {a}",
   dH:"Zaakcode",dT:"Typ de code van een andere telefoon of van een vorige zaak.",dGo:"Start deze zaak",dBad:"Die code klopt niet. Een zaakcode begint met GK.",
   aH:"Opgeloste zaken",aNone:"Nog geen zaken opgelost.",aTip:"Tik op een zaak om hem opnieuw te spelen.",
   wipe:"Wissen",wipeY:"Deze zaak wissen",wipeAll:"Alles wissen (ook de opgeloste zaken)",wipeQ:"Zaak wissen?",wipeT:"Jullie voortgang in deze zaak gaat verloren.",allQ:"Alles wissen?",allT:"Ook de lijst met opgeloste zaken.",allY:"Ja, alles wissen",
@@ -112,5 +128,22 @@ OPA:{open:"Psst. Ik ben Opa Kluis. Veertig jaar niets gestolen, maar de Baron ma
   twist1:"Stella Blauw: “Politie! Handen omhoog… ha, rustig maar. Kluis, jouw bende heeft het geflikt.”",twist2:"Opa Kluis: “Stella en ik werken al weken samen. De politie kon niets bewijzen. Jullie wel: zijn briefje, zijn kluis, zijn nep-kroon.”",twist3:"Stella Blauw: “Baron Von Glans, u bent aangehouden. En jullie… jullie zijn gezocht. Om te bedanken.”",
   choA:"Stella neemt de Kroon aan. “Morgen staat hij weer op het plein. Met jullie namen erbij.”",choB:"Opa Kluis grijnst. “Natuurlijk. Wie hem redt, brengt hem terug. Lopen, bende!”",
   escIn:"Opa Kluis doet de garagedeur dicht. “Gehaald. Hijgen mag. En nu… waar ligt de echte Kroon?”"},
+/* opdrachten voor de hele bende, tussen de stops door (shared/samen.js + samen.html). Het zijn de teamopdrachten uit Gezocht;
+   hier staat alleen het verhaal eromheen. eb = regel boven de titel, nr = de hoeveelste; words = de woorden van Gezocht in het jasje van dit verhaal;
+   pools = per moment een lijstje om uit te kiezen (wat niet bij de groep of de plek past valt af); k = soort: [titel, wat Opa Kluis zegt]. */
+SAMEN:{eb:"Voor de hele bende",nr:"opdracht {i} van {n}",
+  words:{"Lynx":"Opa Kluis","crewleden":"bendeleden","crewlid":"bendelid","crew":"bende","De florijn":"De Kroon"},
+  pools:{rookie:[["deel"],["toon","sleutels","scanner"],["bewaker","sleutels","toon","scanner"]],
+    meester:[["paneel","zeker","deel"],["toon","sleutels","scanner"],["bewaker","lucht","combi"]]},
+  k:{deel:["De code in stukken","Halt, bende. De achterdeur van het museum heeft een code. Ik vertrouw niemand met de hele code, ook jullie niet. Ieder krijgt een stukje."],
+    toon:["Het toonslot","De binnendeur van de Baron luistert naar een deuntje. Ieder van jullie krijgt één toets. Speel het samen na."],
+    sleutels:["Het tijdslot","De kluisdeur van de Baron heeft een tijdslot. Alle sleutels moeten precies tegelijk om. Dat lukt alleen als jullie samen aftellen."],
+    scanner:["De vingerscanner","Een slot met een vingerscanner. Het wil de hele bende tegelijk voelen. Niemand laat los."],
+    bewaker:["De bewakingscamera","Bij het museum hangt een camera die heen en weer draait. Eerst oefenen: sluipen als hij wegkijkt, stilstaan als hij kijkt."],
+    paneel:["Het toetsenpaneel","Ik heb de bewakers afgeluisterd. Ieder van jullie krijgt een stukje van wat ze zeiden. Leg het samen naast elkaar."],
+    zeker:["De zekeringkast","Het alarm hangt aan vijf lampen. De schakelschema's heb ik in losse stukken. Ieder krijgt er één."],
+    lucht:["De luchtkoker","De enige weg naar binnen is de luchtkoker. De bouwtekening heb ik in repen gescheurd, voor de zekerheid. Ieder krijgt een reep."],
+    combi:["Het combinatieslot","Dit slot kleurt wat klopt. Overleg eerst en toets dan om de beurt."]},
+  react:["Zo. Dát is een bende.","Zie je? Samen kraak je alles.","Niemand deed het alleen. Precies goed."]},
 POSE:["Pose: de bendefoto. Iedereen rug aan rug, armen over elkaar, blik op scherp.","Pose: de GEZOCHT-poster. Iedereen kijkt recht in de camera, kraag omhoog, niemand lacht.","Pose: sluipen. Allemaal op je tenen, vinger op de lippen.","Pose: de kluis kraken. Eén iemand luistert aan een denkbeeldige deur, de rest houdt de wacht.","Pose: de ontsnapping. Iedereen kijkt geschrokken over de schouder."]
 };

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MiniMystery – opdracht voor de hele groep</title>
+<link rel="icon" href="assets/favicon.png">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@500;600;700&family=Barlow+Condensed:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="shared/platform.css?v=2">
+<link rel="stylesheet" href="games/gezocht/game.css?v=9">
+<style>
+/* MiniMystery – samen-opdracht. Deze pagina draait één teamopdracht uit games/gezocht/puz.js, in een venster over een
+   speurtocht heen (shared/samen.js zet haar in een iframe en praat ermee). Zo zien de opdrachten er precies zo uit als in
+   Gezocht en verandert er niets aan de stijl of de code van de speurtocht zelf. Verhaal, namen en woorden komen van het spel.
+   Los openen om te kijken kan ook: samen.html#k=deel&n=4&seed=7 (met w={"crew":"bende"} erbij ook de eigen woorden) */
+html,body{height:100%;margin:0;overflow:hidden}
+#pz{gap:12px}
+#pzB{justify-content:flex-start}
+/* het verhaal vooraf: wie geeft de opdracht */
+.smWho{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:end}
+.smWho img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 12%;border:2px solid var(--gold);background:#0b1035}
+.smWho img[hidden]{display:none}
+.smBub{background:var(--panel2);border:1px solid var(--line2);border-radius:14px 14px 14px 4px;padding:12px 14px}
+.smBub em{display:block;font-family:var(--f-mono);font-style:normal;font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.smBub p{margin:0;font-size:17px;font-weight:500;line-height:1.42}
+.smWho.solo{grid-template-columns:minmax(0,1fr)}
+.smChips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.smChips li{font-family:var(--f-cond);font-weight:700;font-size:15px;letter-spacing:.03em;background:rgba(8,12,44,.7);border:1px solid var(--line2);border-radius:99px;padding:4px 12px;color:#fff}
+.smChips li:first-child{border-color:var(--gold);color:var(--gold)}
+#smSkip{border-style:dashed!important}
+/* Begin blijft onderin in beeld, ook op een kleine telefoon waar het verhaal niet op één scherm past */
+.smFoot{margin-top:auto;display:flex;flex-direction:column;gap:8px;position:sticky;bottom:0;padding-top:14px;background:linear-gradient(180deg,rgba(13,20,68,0),#0d1444 14px);box-shadow:0 40px 0 0 #0d1444}
+/* gelukt */
+.smWin{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;min-height:50vh}
+.smWin svg{width:132px;height:132px;fill:none;stroke:var(--gold);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.smWin svg circle{fill:rgba(255,207,63,.1);stroke-width:3}
+.smWin svg path{stroke-dasharray:60;stroke-dashoffset:60;animation:smTick .45s ease-out .25s forwards}
+@keyframes smTick{to{stroke-dashoffset:0}}
+.smWin b{font-family:var(--f-type);font-weight:800;font-style:italic;font-size:clamp(40px,13vw,64px);line-height:1;text-transform:uppercase;color:var(--gold);animation:smUp .45s cubic-bezier(.2,.9,.2,1) .3s both}
+.smWin span{font-family:var(--f-mono);font-weight:700;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+@keyframes smUp{from{opacity:0;transform:translateY(14px) scale(.9)}to{opacity:1;transform:none}}
+/* stoppen? */
+#smAsk{position:fixed;inset:0;z-index:60;background:rgba(6,9,36,.82);display:flex;align-items:flex-end;justify-content:center;padding:14px}
+#smAsk[hidden]{display:none}
+#smAsk>div{width:100%;max-width:460px;background:#141b68;border:1px solid var(--line2);border-top:4px solid var(--gold);padding:18px 16px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px}
+#smAsk h3{font-size:24px;font-style:italic;color:#fff}
+#smAsk p{margin:0;font-size:16px;font-weight:500;line-height:1.4}
+#smMiss{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:#eef1ff;font:500 17px/1.4 system-ui,sans-serif}
+#smMiss[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.smWin svg path,.smWin b{animation:none;stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div id="pz" hidden>
+  <div class="pzArt" id="pzArt" hidden></div>
+  <div class="pzHead"><span class="eyebrow" id="pzE"></span><h2 id="pzN"></h2><div class="pzTools"><button type="button" class="pill" id="pzRead"></button><button type="button" class="pill" id="pzX"></button></div></div>
+  <div class="pzNeed" id="pzNeed" hidden></div>
+  <div id="pzB"></div>
+</div>
+<div id="smAsk" hidden><div><h3 id="smAskH"></h3><p id="smAskT"></p><button type="button" class="btn" id="smAskNo"></button><button type="button" class="btn ghost" id="smAskYes"></button></div></div>
+<p id="smMiss" hidden></p>
+<script src="games/gezocht/puz.js?v=6"></script>
+<script>
+(function(){"use strict";
+var Z=window.GZPuz,$=function(s){return document.querySelector(s)},TOP=window.parent&&window.parent!==window?window.parent:null;
+var TX={nl:{read:"Lees voor",stop:"Stop",go:"▶ Begin",skip:"Sla deze opdracht over",need:"Nodig",won:"Samen gelukt",wonS:"Dat deden jullie met z'n allen",
+    askH:"Stoppen met deze opdracht?",askT:"Jullie gaan verder met de speurtocht. Deze opdracht komt niet terug.",askNo:"Nee, verder spelen",askYes:"Ja, sla over",
+    miss:"Deze pagina hoort bij een speurtocht. Open haar via het spel.",again:"Nog een keer",next:"Volgende"},
+  en:{read:"Read aloud",stop:"Stop",go:"▶ Start",skip:"Skip this task",need:"Needed",won:"Done together",wonS:"You did that as a team",
+    askH:"Stop this task?",askT:"You carry on with the trail. This task will not come back.",askNo:"No, keep playing",askYes:"Yes, skip it",
+    miss:"This page belongs to a trail. Open it from the game.",again:"Once more",next:"Next"}};
+var T=TX.nl,O=null,run=null,AC=null,WORDS=[],t0=0,fin=false,mo=null,SOUND=true,WL=null;
+/* het scherm blijft aan zolang de opdracht loopt (bij het sluipen staat de telefoon een eind verderop) */
+function awake(on){try{if(on){if(navigator.wakeLock&&!WL)navigator.wakeLock.request("screen").then(function(l){WL=l;l.addEventListener("release",function(){if(WL===l)WL=null})}).catch(function(){})}else if(WL){var l=WL;WL=null;l.release().catch(function(){})}}catch(e){}}
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&run&&!fin)awake(true)});
+function post(m){m.smn=m.smn||"";if(TOP){try{TOP.postMessage(m,location.origin)}catch(e){}}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+/* geluid en trillen voor de opdrachten; het geluid mag pas na de tik op Begin */
+function ac(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume()}catch(e){}return AC}
+if(Z){Z.fx.beep=function(f,d){if(!SOUND)return;try{var a=ac();if(!a)return;var o=a.createOscillator(),g=a.createGain();o.frequency.value=f||660;o.type="triangle";g.gain.value=.08;g.gain.exponentialRampToValueAtTime(.001,a.currentTime+(d||.15));o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+(d||.15))}catch(e){}};
+  Z.fx.buzz=function(p){try{navigator.vibrate&&navigator.vibrate(p||60)}catch(e){}}}
+function say(t){try{var ss=window.speechSynthesis;if(!ss||!t)return;ss.cancel();var u=new SpeechSynthesisUtterance(t);u.lang=O&&O.lang==="en"?"en-GB":"nl-NL";u.rate=.95;ss.speak(u)}catch(e){}}
+function hush(){try{window.speechSynthesis&&window.speechSynthesis.cancel()}catch(e){}}
+function readable(){return [].map.call($("#pzB").querySelectorAll(".smBub p,.pzI,.pzRules li,.pzSteps li"),function(e){return e.textContent}).join(" ")}
+
+/* de woorden van het verhaal: de opdrachten komen uit Gezocht (crew, Lynx…); het spel geeft zijn eigen woorden mee */
+function setWords(w){WORDS=[];if(!w)return;Object.keys(w).sort(function(a,b){return b.length-a.length}).forEach(function(k){if(!k)return;
+  var low=k.charAt(0)!==k.charAt(0).toUpperCase(),to=String(w[k]);
+  WORDS.push([new RegExp("(^|[^A-Za-zÀ-ÿ])("+k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")(?![A-Za-zÀ-ÿ])",low?"gi":"g"),function(m,pre,hit){var up=low&&hit.charAt(0)!==hit.charAt(0).toLowerCase();return pre+(up?to.charAt(0).toUpperCase()+to.slice(1):to)}])})}
+function own(s){var t=String(s==null?"":s);WORDS.forEach(function(p){t=t.replace(p[0],p[1])});return t}
+function sweep(root){if(!WORDS.length||!root)return;var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n,a=[];while((n=w.nextNode()))a.push(n);
+  a.forEach(function(n){var s=n.nodeValue;if(!s||s.length<3)return;var t=own(s);if(t!==s)n.nodeValue=t})}
+function watch(){if(mo)mo.disconnect();if(!WORDS.length)return;try{mo=new MutationObserver(function(){sweep($("#pzB"))});mo.observe($("#pzB"),{childList:true,subtree:true,characterData:true})}catch(e){}}
+
+function art(kind,on){var box=$("#pzArt");box.innerHTML="";box.className="pzArt wait";box.style.height="";if(!on){box.hidden=true;return}
+  var im=new Image();im.alt="";im.decoding="async";im.onload=function(){box.classList.remove("wait")};im.onerror=function(){box.hidden=true};box.hidden=false;box.appendChild(im);im.src=Z.art(kind)}
+function artAway(){var box=$("#pzArt");if(!box.hidden)box.classList.add("away")}
+
+/* 1. het verhaal vooraf, met de knop Begin (de tik zet ook het geluid aan) */
+function intro(o){O=o;T=TX[o.lang==="en"?"en":"nl"];fin=false;run=null;SOUND=o.sound!==false;document.documentElement.lang=o.lang==="en"?"en":"nl";
+  if(o.theme)Object.keys(o.theme).forEach(function(k){if(/^--[a-z0-9-]+$/i.test(k))document.documentElement.style.setProperty(k,String(o.theme[k]))});
+  setWords(o.words);var kind=Z.fit(o.kind,o.n);O.kind=kind;
+  $("#pzRead").textContent=T.read;$("#pzX").textContent=T.stop;$("#smAskH").textContent=T.askH;$("#smAskT").textContent=T.askT;$("#smAskNo").textContent=T.askNo;$("#smAskYes").textContent=T.askYes;
+  $("#pzE").textContent=o.eyebrow||"";$("#pzN").textContent=o.title||own(Z.name(kind));
+  var nd=Z.needs(kind),E=$("#pzNeed");E.hidden=!nd.length;E.innerHTML=nd.length?"<span>"+T.need+"</span>"+nd.map(function(p){return"<b>"+p.i+" "+esc(p.n)+"</b>"}).join(""):"";
+  var chips=(o.chips||[]).filter(Boolean);
+  $("#pzB").innerHTML=(o.intro?'<div class="smWho'+(o.whoImg?"":" solo")+'">'+(o.whoImg?'<img src="'+esc(o.whoImg)+'" alt="" onerror="this.hidden=true;this.parentNode.classList.add(\'solo\')">':"")+'<div class="smBub">'+(o.who?"<em>"+esc(o.who)+"</em>":"")+"<p>"+esc(o.intro)+"</p></div></div>":"")+
+    (chips.length?'<ul class="smChips">'+chips.map(function(c){return"<li>"+esc(c)+"</li>"}).join("")+"</ul>":"")+
+    '<div class="smFoot"><button type="button" class="btn" id="smGo">'+T.go+'</button><button type="button" class="btn ghost" id="smSkip">'+T.skip+"</button></div>";
+  $("#pz").hidden=false;$("#pz").scrollTop=0;art(kind,o.art!==false);
+  $("#smGo").onclick=start;$("#smSkip").onclick=function(){ask()}}
+/* 2. de opdracht zelf */
+function start(){if(run||fin)return;ac();hush();artAway();awake(true);t0=Date.now();post({smn:"begin"});var box=$("#pzB");box.innerHTML="";watch();
+  run=Z.run(O.kind,O.seed>>>0,box,function(ok){won(ok!==false)},{n:O.n,name:O.name||""});sweep(box);$("#pz").scrollTop=0;
+  if(O.voice){var t=readable();if(t)setTimeout(function(){say(t)},250)}}
+function stopRun(){if(run){try{run.stop()}catch(e){}run=null}if(mo){mo.disconnect();mo=null}hush();awake(false)}
+/* 3. gelukt: kort laten zien, dan terug naar de speurtocht */
+function won(ok){if(fin)return;fin=true;var ms=t0?Date.now()-t0:0;stopRun();$("#pzNeed").hidden=true;$("#smAsk").hidden=true;
+  $("#pzB").innerHTML='<div class="smWin"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><path d="M38 62l15 15 30-32"/></svg><b>'+esc(O.won||T.won)+"</b><span>"+esc(O.wonS||T.wonS)+"</span></div>";
+  try{Z.fx.beep(660,.12);setTimeout(function(){Z.fx.beep(880,.14)},130);setTimeout(function(){Z.fx.beep(1175,.3)},270);Z.fx.buzz([60,40,60,40,180])}catch(e){}
+  if(TOP)setTimeout(function(){post({smn:"done",ok:true,ms:ms})},1500);
+  else $("#pzB").insertAdjacentHTML("beforeend",'<button type="button" class="btn ghost" onclick="location.reload()">'+T.again+"</button>")}
+function ask(){$("#smAsk").hidden=false}
+function skip(){if(fin)return;fin=true;var ms=t0?Date.now()-t0:0;stopRun();$("#smAsk").hidden=true;post({smn:"done",ok:false,skipped:true,ms:ms});if(!TOP)location.reload()}
+function reset(){stopRun();fin=true;$("#pz").hidden=true;$("#smAsk").hidden=true;$("#pzB").innerHTML="";O=null}
+
+$("#pzX").onclick=ask;$("#smAskNo").onclick=function(){$("#smAsk").hidden=true};$("#smAskYes").onclick=skip;
+$("#pzRead").onclick=function(){var t=readable();if(t)say(t)};
+if(!Z){$("#smMiss").hidden=false;$("#smMiss").textContent=TX.nl.miss;return}
+window.addEventListener("message",function(e){if(e.origin!==location.origin||e.source!==TOP)return;var m=e.data||{};
+  if(m.smn==="run")intro(m);else if(m.smn==="back"){if(O&&!fin)ask()}else if(m.smn==="stop")reset()});
+if(/[?&]debug\b/.test(location.search)||(TOP&&(function(){try{return /[?&]debug\b/.test(TOP.location.search)}catch(e){return false}})()))
+  window.SMN_DBG={run:function(){return run},o:function(){return O},solve:function(){if(run)run.solve()},own:own};
+/* los openen: samen.html#k=deel&n=4&seed=7 */
+if(!TOP){var h=location.hash.replace(/^#/,""),q={};h.split("&").forEach(function(p){var a=p.split("=");if(a[0])q[a[0]]=decodeURIComponent(a[1]||"")});
+  if(q.k)intro({kind:q.k,n:Math.max(2,Math.min(6,+q.n||4)),seed:+q.seed||1,lang:q.lang||"nl",eyebrow:"Voor de hele groep",intro:"Dit is een opdracht voor de hele groep. Iedereen doet mee.",chips:["Iedereen doet mee"],voice:false,words:(function(){try{return q.w?JSON.parse(q.w):null}catch(e){return null}})()});
+  else{$("#smMiss").hidden=false;$("#smMiss").textContent=TX.nl.miss}}
+else post({smn:"ready"});
+})();
+</script>
+</body>
+</html>

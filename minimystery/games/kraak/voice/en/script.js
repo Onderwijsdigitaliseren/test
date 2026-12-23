@@ -1,4 +1,4 @@
-/* Alle vaste zinnen die dit spel kan uitspreken (585). Gemaakt door _tools/stemscript.js uit data-en.js; k = sleutel uit shared/voice.js. Niet met de hand bewerken: draai het gereedschap opnieuw. */
+/* Alle vaste zinnen die dit spel kan uitspreken (593). Gemaakt door _tools/stemscript.js uit data-en.js; k = sleutel uit shared/voice.js. Niet met de hand bewerken: draai het gereedschap opnieuw. */
 window.MMV_SCRIPT=window.MMV_SCRIPT||{};window.MMV_SCRIPT["kraak_en"]=[
 {"k":"e4e79c60","wie":"verteller","waar":"T","t":"▶ Start the case"},
 {"k":"95dc4a05","wie":"verteller","waar":"T","t":"▶ Play today's case again"},
@@ -584,5 +584,13 @@ window.MMV_SCRIPT=window.MMV_SCRIPT||{};window.MMV_SCRIPT["kraak_en"]=[
 {"k":"a4027eae","wie":"verteller","waar":"POSE 4","t":"Pose: cracking the safe."},
 {"k":"37067bd4","wie":"verteller","waar":"POSE 4","t":"One person listens at an imaginary door, the rest keep watch."},
 {"k":"2e920a2e","wie":"verteller","waar":"POSE 5","t":"Pose: the escape."},
-{"k":"686f9897","wie":"verteller","waar":"POSE 5","t":"Everyone looks over their shoulder, startled."}
+{"k":"686f9897","wie":"verteller","waar":"POSE 5","t":"Everyone looks over their shoulder, startled."},
+{"k":"4176e961","wie":"verteller","waar":"T","t":"DONE TOGETHER!"},
+{"k":"48820ceb","wie":"verteller","waar":"T","t":"For the whole gang"},
+{"k":"06d53c91","wie":"verteller","waar":"T","t":"For everyone."},
+{"k":"b856cd48","wie":"verteller","waar":"T","t":"Task skipped."},
+{"k":"8965d7d6","wie":"verteller","waar":"T","t":"On with the plan."},
+{"k":"f897d445","wie":"verteller","waar":"T","t":"The clock was paused during this task."},
+{"k":"f80a9593","wie":"verteller","waar":"T","t":"A real gang"},
+{"k":"7db50c63","wie":"verteller","waar":"T","t":"All the tasks for the whole gang done"}
 ];

@@ -7,7 +7,7 @@
    - Een bestaande script.js blijft leidend: wie/waar van bestaande zinnen worden bewaard, nieuwe zinnen komen erbij,
      zinnen die niet meer in de data staan krijgen een † voor hun onderdeel (de mp3 blijft werken).
    - Lijsten die ooit met de hand zijn samengesteld (pony, jacht, agent, spiegel) worden zonder spelnaam overgeslagen.
-   - Per spel kun je hieronder in RULES aangeven: welke sleutels geen spraak zijn (knoppen, ids), wie wat zegt, en
+   - Per spel kun je hieronder in RULES aangeven: welke sleutels geen spraak zijn (knoppen, ids; skipPaths = een heel onderdeel op een pad), wie wat zegt, en
      hoe {plaatshouders} ingevuld worden. Zonder regel: spreker "verteller", plaatshouder-zinnen worden overgeslagen
      (die blijven browserstem, want ze veranderen per spel). */
 "use strict";
@@ -23,6 +23,11 @@ const SKIP_KEYS=/^(id|slug|img|image|src|file|files|url|href|kleur|color|colour|
 const LOOKS_CODE=/^(#|\.|\/|https?:|www\.|[a-z0-9_-]+\.(webp|png|jpg|svg|mp3|js|html|css)$|[A-Z]{2,}-[A-Z0-9]{4,}$|[0-9a-f]{6}$)/;
 
 const RULES={
+ kraak:{
+  /* samen spelen: de rolteksten ("tikt het getal") zijn losse stukjes die het spel met "Speler 2" ervoor uitspreekt, dus altijd browserstem;
+     de woordenlijst en de keuzelijstjes van de samen-opdrachten zijn geen spraak */
+  skipPaths:[["T","rol"],["T","smMenu"],["T","smMenuOk"],["SAMEN","words"],["SAMEN","pools"],["SAMEN","nr"]]
+ },
  pakjes:{
   skip:["T","X","TYPES","SYM","CODEW","CODEW1","ROOMS","KIJK"],   // knoppen, sleutels, kamers en de tel-vragen (die typt de speler zelf in) staan alleen op het scherm
   keep:[["T","voiceOn"],["T","radarAll"],["T","pieceGet"],["T","finT"],["T","trNone"],["T","trExact"],["T","prSaved"]],
@@ -59,6 +64,7 @@ function walk(obj,p,out,rule,parent){
   if(obj==null)return;
   if(typeof obj==="string"){const key=p[p.length-1];
     if(typeof key==="string"&&(SKIP_KEYS.test(key)||(rule.skipKeys&&rule.skipKeys.test(key))))return;
+    if((rule.skipPaths||[]).some(k=>k.every((x,i)=>String(p[i])===String(x))))return; /* een heel onderdeel overslaan, ook als het dieper zit dan het eerste niveau */
     const skipTop=rule.skip||[]; /* zonder regel wordt alles meegenomen; korte losse labels vallen verderop af */
     if(skipTop.includes(p[0])&&!(rule.keep||[]).some(k=>k.every((x,i)=>String(p[i])===String(x))))return;
     let t=obj.replace(/<[^>]+>/g," ").replace(/&[a-z]+;/g," ").trim();if(t.length<2||LOOKS_CODE.test(t))return;

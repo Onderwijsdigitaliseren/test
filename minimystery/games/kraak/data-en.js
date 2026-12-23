@@ -55,6 +55,21 @@ T:{today:"▶ Start the case",todayAgain:"▶ Play today's case again",extra:"An
   lookN:"Round {r} of {n}: tap the golden car.",lookNo:"That's not the Baron.",lookYes:"There he goes!",
   hijackH:"⚠ WATCH OUT: THE BARON'S GUARDS!",tallyT:"Reputation is for glory: it goes on your certificate. Trade gold for a hint.",escCaughtH:"🚔 NEARLY CAUGHT!",hijackIntro:"Grandpa: sometimes guards come looking for us. Do the task together and they won't spot you.",hijackX:"Done!",glimpse:"There goes the Baron! Tap his car for gold. Gold buys hints.",glimpseYes:"Spotted! +{n} gold",glimpseNo:"Gone. He'll pass by again.",
   avH:"Your gang look",avT:"Pick a colour and an accessory. That's how your gang walks across the map.",avC:["Black","Green","Gold","Red"],avHat:["Balaclava","Sunglasses","Cap","Scarf"],
+  /* playing together (shared/samen.js). Per stop who does what: [who holds the phone, the second player, the rest]; all = something everyone does. */
+  rol:{scout:["taps the number","says how many there are","counts the guards too"],
+    laser:["drags the sneak","shouts: now!","watches the rhythm"],
+    disguise:["taps the disguise","reads out what Bas wants","checks it is right"],
+    dial:["turns the dial","shouts: lock! at the click","stays dead quiet"],
+    blueprint:["taps the squares","watches the cameras","points the way"],
+    wires:["turns the tiles","says which tile","checks the cable runs through"],
+    photo:["taps the fake photo","decides which one it is","looks for the differences"],
+    silence:{a:"holds the phone still",all:"is dead quiet"},
+    wipe:["wipes the glass clean","points at what is left","checks it is all gone"],
+    keys:["taps the key","decides which one fits","compares the teeth"],
+    alarm:["taps the code","says the order out loud","remembers along"],
+    lookout:["taps the golden car","shouts where it is","looks too"]},
+  smClear:"DONE TOGETHER!",smGot:"For the whole gang",smRew:"+{x} reputation and +{c} gold. For everyone.",smSkip:"Task skipped. On with the plan.",
+  smMenu:"👥 How many of you are there? ({n})",smMenuOk:"Save",smHow:"The clock was paused during this task.",
   heistH:"The heist",heistCine:["Night. The Baron's museum.","The power is off. The cameras are still. The guard is asleep.","There it is. The Golden Crown… on a velvet cushion.","Grandpa Vault: “Wait. Look closely.”","It's too light. It's… plastic. FAKE!","A note: “Did you really think I'd leave it HERE? – B.”","BZZZZT. THE ALARM GOES OFF!","Grandpa Vault: “GO! To the hideout. I'll see you there!”"],
   escH:"The escape",escIntro:"The alarm is blaring! The police are coming. Walk (don't run!) to the hideout. See a searchlight on you? Then stand dead still until it's gone. Roadblock? Walk around. Helicopter? Duck! Watch the clock: when it runs out, another police car joins.",escGo:"▶ Let's go!",
   escSpot:"Hideout",escTimer:"Escape: {t}",escRadar:"Hideout: {d} m",escHere:"You're there. Go inside!",
@@ -73,7 +88,7 @@ T:{today:"▶ Start the case",todayAgain:"▶ Play today's case again",extra:"An
   shareTxt:"CROWN BACK on minimystery.nl! Case code {c}, {s}, {m} minutes. ",
   dipH:"Certificate",dipT:"Names of the gang (with commas), go on the certificate:",dipP:"Noor, Sam, Lina, …",dipClubT:"Name of the gang (optional):",dipClubP:"The Night Cats",dipGo:"Make the certificate",dipPdf:"Save as PDF",dipImg:"Share as image",dipNote:"A4 to print. It stays on your phone, not on the internet.",
   dipTitle:"MASTER THIEF",dipSub:"CERTIFICATE · THE BIG HEIST",dipL1:"This gang outsmarted Baron Von Glans,",dipL2:"Brains of the operation: {J}",dipL2b:"Operation Golden Crown",dipL3:"cracked the secret vault and gave the Golden Crown back to the neighbourhood.",dipL4:"Played together, won together!",dipDate2:"{d} · {m} min · {s} · {n} stops ({l}) · {v}",dipTeam:"THE GANG",dipClub:"GANG NAME",dipStamp:"TOP SECRET",dipSignN:"Grandpa Vault",dipSign:"Grandpa Vault, master thief (ret.)",dipSign2N:"S. Blue",dipSign2:"Chief Inspector Stella Blue",dipBadge:"POLICE MEDAL OF HONOUR",dipBadgeT:"Wanted… for a thank-you",dipFoot:"Case code {c} · minimystery.nl",
-  ach:{flawless:["Not a scratch","A stop without losing a heart"],speed:["Lightning heist","A stop in under 45 seconds"],laser:["Laser sneak","Laser maze without an alarm"],dial:["Golden ears","Safe dial first time"],bp:["Invisible","Floor plan without being seen"],silence:["Dead quiet","Silent walk first time"],keys:["Key master","All keys right first time"],wires:["Wire cutter","Power off without a hint"],rich:["Gold fever","150 gold or more"],max:["Grandmaster","The highest rank"],photo:["Photographer","All photo moments taken"],ghost:["Phantom","Escaped without being seen"],vault:["Safecracker","Secret vault and code first time"],hero:["Hero of the neighbourhood","Brought the Crown back"]},achGot:"BADGE: {a}",
+  ach:{flawless:["Not a scratch","A stop without losing a heart"],speed:["Lightning heist","A stop in under 45 seconds"],laser:["Laser sneak","Laser maze without an alarm"],dial:["Golden ears","Safe dial first time"],bp:["Invisible","Floor plan without being seen"],silence:["Dead quiet","Silent walk first time"],keys:["Key master","All keys right first time"],wires:["Wire cutter","Power off without a hint"],rich:["Gold fever","150 gold or more"],max:["Grandmaster","The highest rank"],photo:["Photographer","All photo moments taken"],ghost:["Phantom","Escaped without being seen"],vault:["Safecracker","Secret vault and code first time"],hero:["Hero of the neighbourhood","Brought the Crown back"],samen:["A real gang","All the tasks for the whole gang done"]},achGot:"BADGE: {a}",
   dH:"Case code",dT:"Type the code from another phone or from a previous case.",dGo:"Start this case",dBad:"That code is not right. A case code starts with GK.",
   aH:"Solved cases",aNone:"No cases solved yet.",aTip:"Tap a case to play it again.",
   wipe:"Clear",wipeY:"Clear this case",wipeAll:"Clear everything (solved cases too)",wipeQ:"Clear case?",wipeT:"Your progress in this case will be lost.",allQ:"Clear everything?",allT:"The list of solved cases too.",allY:"Yes, clear everything",
@@ -102,5 +117,7 @@ OPA:{open:"Psst. I'm Grandpa Vault. Forty years without stealing, but the Baron 
   twist1:"Stella Blue: “Police! Hands up… ha, easy now. Vault, your gang pulled it off.”",twist2:"Grandpa Vault: “Stella and I have been working together for weeks. The police couldn't prove anything. You could: his note, his vault, his fake crown.”",twist3:"Stella Blue: “Baron Von Glans, you are under arrest. And you… you are wanted. For a thank-you.”",
   choA:"Stella takes the Crown. “Tomorrow it's back on the square. With your names next to it.”",choB:"Grandpa Vault grins. “Of course. Whoever saves it brings it back. Walk, gang!”",
   escIn:"Grandpa Vault pulls the garage door shut. “Made it. You may pant. And now… where is the real Crown?”"},
+/* tasks for the whole gang between the stops: Dutch only for now (they come from Gezocht, which has no English version yet) */
+SAMEN:null,
 POSE:["Pose: the gang photo. Everyone back to back, arms folded, eyes sharp.","Pose: the WANTED poster. Everyone looks straight into the camera, collar up, nobody smiles.","Pose: sneaking. All on your toes, finger on your lips.","Pose: cracking the safe. One person listens at an imaginary door, the rest keep watch.","Pose: the escape. Everyone looks over their shoulder, startled."]
 };

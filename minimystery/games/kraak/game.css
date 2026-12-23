@@ -255,3 +255,18 @@ html[lang="en"] #cineT:after{content:"tap ▸"}
 .vdoor.imgdoor img{width:100%;height:auto;filter:drop-shadow(0 20px 40px rgba(0,0,0,.6))}
 #room.unlocked .vdoor.imgdoor img{filter:drop-shadow(0 0 24px rgba(57,255,136,.7))}
 .crownIn.hid{display:none}
+
+/* ---------- samen spelen (shared/samen.js, 23 dec 2026): met hoeveel, wie doet wat, de telefoon doorgeven ---------- */
+:root{--smn-acc:var(--gold)}
+#bfKids{margin-top:4px;padding-top:14px;border-top:1px dashed var(--rule)}
+#bfKids .smnH,#mKids .smnH{font-family:var(--f-type);font-size:15px;color:var(--ink2);letter-spacing:.14em}
+#bfKids .smnB button,#mKids .smnB button{font-family:var(--f-type);font-size:26px;background:rgba(11,20,48,.8);border-color:var(--rule);color:#fff}
+#bfKids .smnT,#mKids .smnT{color:var(--ink2)}
+#mKids{margin-bottom:4px}
+.sheet .smnR{margin:0}
+.sheet .smnC{background:#060b1c;border-color:var(--rule);font-family:var(--f-body);font-weight:700}
+.smnG{border-color:var(--rule);--smn-bg:#0b1430;color:#fff}
+.smnG>span{font-family:var(--f-type);font-size:15px;color:var(--ink2)}
+.smnG>b{font-family:var(--f-type);font-weight:700;font-size:34px;letter-spacing:.04em;color:#fff}
+.digit.smd{flex-basis:92px;width:92px}.digit.smd b{font-size:32px}
+
