@@ -26,6 +26,8 @@ p{margin:0}ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:
 .hd{display:flex;gap:12px;align-items:center;border-bottom:3px solid var(--gold);padding-bottom:10px;margin-bottom:12px}
 .hd>b{flex:none;width:52px;height:52px;background:var(--gold);color:var(--ink);font-family:var(--f-mono);font-weight:700;font-size:34px;display:flex;align-items:center;justify-content:center;transform:rotate(45deg) scale(.8)}
 .hd>b i{font-style:normal;transform:rotate(-45deg)}
+.hd .ems{margin-left:auto;flex:none;display:flex;gap:8px}.hd .ems img{width:54px;height:54px;object-fit:contain}
+@media screen and (max-width:560px){.hd .ems{display:none}}
 .hd p{color:var(--ink2);font-weight:600}
 .kick{font-family:var(--f-mono);font-weight:700;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
 #list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -80,7 +82,7 @@ p{margin:0}ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:
 <div class="top noprint"><a href="gezocht.html">◂ Terug naar het spel</a><button type="button" onclick="print()">Print alles</button></div>
 
 <section class="page">
-  <div class="hd"><b><i>ƒ</i></b><div><span class="kick">Gezocht · zaak 1223 · de florijnenroof</span><h1>De uitrusting</h1><p>Dit heeft elk team bij zich, in één tas.</p></div></div>
+  <div class="hd"><b><i>ƒ</i></b><div><span class="kick">Gezocht · zaak 1223 · de florijnenroof</span><h1>De uitrusting</h1><p>Dit heeft elk team bij zich, in één tas.</p></div><span class="ems"><img src="games/gezocht/img/embleem-crew.webp" alt="" onerror="this.remove()"><img src="games/gezocht/img/embleem-recherche.webp" alt="" onerror="this.remove()"></span></div>
   <div id="list"></div>
   <p class="tip">Heb je iets niet? Haal bij Nieuw spel maken het vinkje weg: het spel slaat die opdrachten dan over. Het dossier staat op de volgende bladzijden. Zonder printer kan de begeleider deze pagina op zijn telefoon openen.</p>
   <div class="two">
@@ -109,7 +111,7 @@ p{margin:0}ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:
   <p class="cut">Knip de kaarten los. Elk team krijgt A tot en met F. De begeleider houdt ze bij zich: het team mag ze niet vooraf zien.</p></section>
 <p class="cut noprint">Print het dossier één keer en knip de bladen door: per team één codekaart, één blad vingerafdrukken en zes bewijskaarten.</p>
 
-<script src="games/gezocht/puz.js?v=5"></script>
+<script src="games/gezocht/puz.js?v=6"></script>
 <script>
 (function(){var Z=window.GZPuz,P=Z.PROPS,L=Z.LIST,AB="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
   function names(f){return L.filter(f).map(function(g){return g.n}).join(", ")}

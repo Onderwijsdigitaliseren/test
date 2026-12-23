@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@500;600;700&family=Barlow+Condensed:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <link rel="stylesheet" href="shared/platform.css?v=mm22">
-<link rel="stylesheet" href="games/gezocht/game.css?v=8">
+<link rel="stylesheet" href="games/gezocht/game.css?v=9">
 <style>
 /* Controlepagina bij Gezocht: alle opdrachten los te openen, zonder spel, kaart of tweede telefoon.
    De opdrachten zelf komen uit games/gezocht/puz.js, dus dit is precies wat de teams in het spel zien. */
@@ -26,9 +26,12 @@ body{min-height:100vh}
 .row.r{border-left-color:var(--hun)}
 .row i{grid-row:1/3;font-style:normal;font-family:var(--f-mono);font-weight:700;font-size:15px;width:32px;height:32px;border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;color:var(--dim)}
 .row.ok i{background:var(--ok);border-color:var(--ok);color:#0b1035}
-.row b{font-family:var(--f-type);font-weight:800;font-size:21px;letter-spacing:.03em;text-transform:uppercase;line-height:1.1;color:#fff}
+.row b{font-family:var(--f-type);font-weight:800;font-size:21px;letter-spacing:.03em;text-transform:uppercase;line-height:1.1;color:#fff;overflow-wrap:anywhere}
 .row em{grid-column:2;font-style:normal;font-size:13px;font-weight:500;color:var(--dim)}
-.row u{grid-row:1/3;grid-column:3;text-decoration:none;font-family:var(--f-mono);font-weight:700;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);padding:6px 10px}
+/* rechts het beeld van de opdracht, met Speel eronder; zonder beeld blijft alleen het woord staan */
+.row u{grid-row:1/3;grid-column:3;text-decoration:none;font-family:var(--f-mono);font-weight:700;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);width:96px;height:54px;display:flex;align-items:flex-end;background:rgba(8,12,44,.6) center/cover no-repeat;overflow:hidden}
+.row u span{display:block;width:100%;text-align:center;padding:12px 0 3px;background:linear-gradient(180deg,rgba(8,12,44,0),rgba(8,12,44,.92))}
+@media(max-width:380px){.row u{width:76px;height:43px}.row b{font-size:19px}}
 #rst{align-self:center;background:none;border:0;color:var(--dim);font:inherit;font-weight:600;text-decoration:underline;margin-top:6px}
 #pzFoot{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:auto;padding-top:10px}
 #pzFoot .btn{flex:1 1 150px}
@@ -46,6 +49,7 @@ body{min-height:100vh}
   <p><a href="gezocht-kaart.html">Uitrusting en dossier (printen)</a></p>
 </div>
 <div id="pz" hidden>
+  <div class="pzArt" id="pzArt" hidden></div>
   <div class="pzHead"><span class="eyebrow" id="pzE"></span><h2 id="pzN"></h2><div class="pzTools"><button type="button" class="pill" id="pzRead" aria-label="Lees de opdracht voor">Lees voor</button><button type="button" class="pill" id="pzX">Lijst</button></div></div>
   <div class="pzNeed" id="pzNeed" hidden></div>
   <div id="pzB"></div>
@@ -54,10 +58,10 @@ body{min-height:100vh}
     <button type="button" class="btn ghost" id="pzNext">Volgende opdracht ▸</button>
   </div>
 </div>
-<script src="games/gezocht/puz.js?v=5"></script>
+<script src="games/gezocht/puz.js?v=6"></script>
 <script>
 (function(){"use strict";
-var Z=window.GZPuz,L=Z.LIST,$=function(s){return document.querySelector(s)},KEY="ss_gz_chk2",N=4,seed=1,cur=-1,run=null,AC=null;
+var Z=window.GZPuz,L=Z.LIST,$=function(s){return document.querySelector(s)},KEY="ss_gz_chk2",N=4,seed=1,cur=-1,run=null,AC=null,ban=null;
 function get(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){return{}}}
 function set(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
 /* geluid en trillen, zoals in het spel */
@@ -69,15 +73,16 @@ function sub(g){var k=Z.fit(g.id,N);return k!==g.id?k:null}
 function list(){var done=get(),h="",cat="";
   L.forEach(function(g,i){if(g.cat!==cat){cat=g.cat;h+='<div class="grp '+cat+'">'+(cat==="c"?"Crew · bij de kluizen":"Recherche · bij de sporen")+"</div>"}
     var nd=Z.needs(g.id).map(function(p){return p.n}).join(" · "),s=sub(g);
-    h+='<button type="button" class="row '+g.cat+(done[g.id]?" ok":"")+'" data-i="'+i+'"><i>'+(done[g.id]?"✓":(i+1))+"</i><b>"+g.n+"</b><em>"+(nd||"Geen uitrusting nodig")+(g.min?" · vanaf "+g.min+" kinderen":"")+(s?" · bij "+N+" kinderen wordt dit: "+Z.name(s):"")+"</em><u>Speel</u></button>"});
+    h+='<button type="button" class="row '+g.cat+(done[g.id]?" ok":"")+'" data-i="'+i+'"><i>'+(done[g.id]?"✓":(i+1))+"</i><b>"+g.n+"</b><em>"+(nd||"Geen uitrusting nodig")+(g.min?" · vanaf "+g.min+" kinderen":"")+(s?" · bij "+N+" kinderen wordt dit: "+Z.name(s):"")+"</em><u style=\"background-image:url('"+Z.art(g.id)+"')\"><span>Speel</span></u></button>"});
   $("#rows").innerHTML=h;
   $("#ns").innerHTML=[2,3,4,5,6].map(function(n){return'<button type="button" data-n="'+n+'"'+(n===N?' class="on"':"")+">"+n+"</button>"}).join(" ")}
-function stop(){if(run){try{run.stop()}catch(e){}run=null}hush()}
+function stop(){if(run){try{run.stop()}catch(e){}run=null}if(ban){ban.stop();ban=null}hush()}
 function open(i,keep){stop();cur=i;if(!keep)seed=(Math.random()*1e9)|0;var g=L[i],el=$("#pz");el.hidden=false;el.scrollTop=0;$("#lst").hidden=true;$("#pzB").innerHTML="";
   run=Z.run(g.id,seed,$("#pzB"),function(){var k=run?run.kind:g.id;run=null;var d=get();d[g.id]=1;set(d);$("#pzNeed").hidden=true;Z.stamp($("#pzB"),k)},{n:N,name:"Floor"});
   var crew=Z.cat(run.kind)==="c";el.className=crew?"crew":"rech";
   $("#pzE").textContent=(crew?"Kluis":"Spoor")+" · opdracht "+(i+1)+" van "+L.length+" · team van "+N;$("#pzN").textContent=Z.name(run.kind);
-  var nd=Z.needs(run.kind),E=$("#pzNeed");E.hidden=!nd.length;E.innerHTML=nd.length?"<span>Nodig</span>"+nd.map(function(p){return"<b>"+p.i+" "+p.n+"</b>"}).join(""):""}
+  var nd=Z.needs(run.kind),E=$("#pzNeed");E.hidden=!nd.length;E.innerHTML=nd.length?"<span>Nodig</span>"+nd.map(function(p){return"<b>"+p.i+" "+p.n+"</b>"}).join(""):"";
+  ban=Z.banner($("#pzArt"),$("#pzB"),run.kind)}
 function back(){stop();$("#pz").hidden=true;$("#lst").hidden=false;list()}
 $("#rows").onclick=function(e){var b=e.target.closest(".row");if(b)open(+b.getAttribute("data-i"))};
 $("#ns").onclick=function(e){var b=e.target.closest("button");if(b){N=+b.getAttribute("data-n");list()}};

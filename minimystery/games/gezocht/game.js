@@ -25,6 +25,22 @@ var ALLPROPS=Object.keys(Puz.PROPS),DEF={name:"Floor",team:"",dur:60,ping:3,n:10
 /* bij elke kluis hoort driekwart spoor: 6 kluizen → 5 sporen, 8 → 6, 10 → 8, 12 → 9 */
 function leads(n){return Math.max(4,Math.round(n*.75))}
 var BOSS={fox:{w:"Lynx",a:"L",r:"jullie contact",t:"LYNX"},hun:{w:"Inspecteur Brandt",a:"B",r:"teamleider recherche",t:"BRANDT"},gm:{w:"De spelleider",a:"S",r:"regie",t:"REGIE"}};
+/* ---------- beelden (games/gezocht/img): portretten, titelkaarten, de florijn, emblemen en één beeld per opdracht.
+   Laadt er een niet, dan blijft de getekende versie staan: het spel wacht nergens op een plaatje. ---------- */
+var IMG=Puz.img,FACE={LYNX:"lynx",BRANDT:"brandt"},PORT={fox:"lynx",hun:"brandt"},EMB={fox:"embleem-crew",hun:"embleem-recherche"},artOk={},preQ=[],preOn=false;
+function art(n){return IMG+n+".webp"}
+function imgTag(n,cls){return'<img class="'+cls+'" src="'+art(n)+'" alt="" onerror="this.remove()">'}
+/* het gezicht bij een afzender: alleen bij Lynx en Brandt (teams kiezen hun eigen naam, dus geen losse opzoeking) */
+function faceOf(f){return Object.prototype.hasOwnProperty.call(FACE,f)?FACE[f]:""}
+/* Vast ophalen op de achtergrond, één tegelijk: buiten is het internet traag en dan staat het beeld er al als het nodig is. */
+function preload(list){try{if(navigator.connection&&navigator.connection.saveData)return}catch(e){}
+  list.forEach(function(n){if(n&&!artOk[n]&&preQ.indexOf(n)<0)preQ.push(n)});if(!preOn)preNext()}
+function preNext(){var n=preQ.shift();if(!n){preOn=false;return}preOn=true;artOk[n]=2;var im=new Image();im.onload=function(){artOk[n]=1;preNext()};im.onerror=function(){artOk[n]=0;preNext()};im.src=art(n)}
+/* de beelden van deze ronde voor dit team: de opdrachten die het tegenkomt, en het slot */
+function roundArt(me){var k=me==="fox"?"c":me==="hun"?"m":"",L=k?spotsOf(k).map(function(s){return"op-"+String(Puz.fit(kindOf(s),G.loc.size||4)).toLowerCase()}):[];
+  return(me==="fox"?["gepakt"]:[]).concat(L.filter(function(x,i){return L.indexOf(x)===i}),["buit"])}
+/* de florijn als munt bij de score: pas als het plaatje er is, anders blijft het teken ƒ staan */
+(function(){var f=new Image();f.onload=function(){artOk.florijn=1;document.documentElement.classList.add("hasFl")};f.src=art("florijn")})();
 var TXT={
   lead:"Vannacht is de kluis van de Nationale Bank leeggehaald. De buit: een kist vol gouden florijnen. De crew van {name} heeft alles verdeeld over kluizen in deze buurt en haalt het vandaag op. De recherche weet dat. De ene ronde ben je voortvluchtig, de andere ronde jaag je. Wie de meeste florijnen heeft, krijgt de code van de kist.",
   foxBrief:["Lynx hier. Ik zeg het één keer.","De buit ligt in {k} kluizen in deze buurt. In elke kluis ligt één gouden florijn.","Elke kluis is beveiligd. Je krijgt hem alleen open met de hele crew. Tel eerst af: ieder een nummer.","{pingF}","Jullie hebben {h} seconden voorsprong. Word je getikt, dan ben je een florijn kwijt en sta je vast."],
@@ -76,20 +92,24 @@ function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
 function story(){var c=C(),p={p:c.ping};return{k:c.n,h:c.demo?20:c.head,code:c.name,name:c.name,pingF:fill(TXT.pingF[c.ping?0:1],p),pingH:fill(TXT.pingH[c.ping?0:1],p)}}
 
 /* ---------- oproepen (Lynx belt de crew, Brandt de recherche), meldingen, hartslag ---------- */
-var callQ=[],callOn=false,ringIv=null,callTo=null;
+var callQ=[],callOn=false,ringIv=null,callTo=null,callKill=null;
 function say(t){try{window.MMVoice&&MMVoice.say(t)}catch(e){}}
 /* berichten: alles wat bovenin voorbijkomt staat ook in het berichtenscherm (G.loc.feed) */
 function hhmm(t){var d=new Date(t);return("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)}
 function sender(){var me=G&&C()?role():"fox";return me==="gm"?BOSS.gm.t:me==="fox"?BOSS.fox.t:"MELDKAMER"}
 function log(text,kind,from,mine){if(!G||!G.loc)return;var f=G.loc.feed=G.loc.feed||[];f.push({t:now(),x:text,k:kind||"",f:from||"",me:mine?1:0});if(f.length>40)f.shift();if(!mine)G.loc.unread=(G.loc.unread||0)+1}
-function radio(text,kind,from){from=from||sender();var e=$("#radio");e.innerHTML="<b>"+esc(from)+"</b><span>"+esc(text)+"</span>";e.className=kind||"";e.hidden=false;log(text,kind,from);beep(740,.09);setTimeout(function(){beep(990,.12)},110);Wk.buzz(120);clearTimeout(radio.t);radio.t=setTimeout(function(){e.hidden=true},7000)}
+function radio(text,kind,from){from=from||sender();var e=$("#radio");var fc=faceOf(from);e.innerHTML=(fc?imgTag(fc,"av"):"")+"<b>"+esc(from)+"</b><span>"+esc(text)+"</span>";e.className=(kind||"")+(fc?" pic":"");e.hidden=false;log(text,kind,from);beep(740,.09);setTimeout(function(){beep(990,.12)},110);Wk.buzz(120);clearTimeout(radio.t);radio.t=setTimeout(function(){e.hidden=true},7000)}
 function call(lines,who){if(typeof lines==="string")lines=[lines];who=who||role();var B=BOSS[who]||BOSS.fox;
   if(pz||!$("#hold").hidden&&$("#hold").dataset.k==="catch"){radio(lines.join(" "),"call",B.t);return}
   log(lines.join(" "),"call",B.t);callQ.push({l:lines,b:B,w:BOSS[who]?who:"fox"});if(!callOn&&!cineOn)nextCall()}
-function nextCall(){var c=callQ.shift(),el=$("#call"),tm=[];if(!c){callOn=false;el.hidden=true;return}callOn=true;el.hidden=false;el.scrollTop=0;el.className="ring "+c.w;
+function nextCall(){var c=callQ.shift(),el=$("#call"),tm=[];if(!c){callOn=false;el.hidden=true;return}callKill=function(){tm.forEach(clearTimeout)};callOn=true;el.hidden=false;el.scrollTop=0;el.className="ring "+c.w;
+  /* het portret komt alleen in beeld terwijl de telefoon nog gaat: midden in een gesprek verspringt er niets */
+  var pic=false,PP=$("#callP"),pn=PORT[c.w],seen=function(){return PP.complete&&PP.naturalWidth>0};
+  PP.onload=function(){if(el.classList.contains("ring")){pic=true;el.classList.add("pic")}};PP.onerror=function(){pic=false;el.classList.remove("pic")};
+  if(pn){if(PP.dataset.n!==pn||!seen()){PP.dataset.n=pn;PP.src=art(pn)}if(seen()){pic=true;el.classList.add("pic")}}else{PP.dataset.n="";PP.removeAttribute("src")}
   $("#callW").textContent=c.b.w;$("#callF").textContent=c.b.a;$("#callR").textContent=c.b.r;$("#callE").textContent="Inkomend gesprek";$("#callT").innerHTML="";$("#callA").textContent="Opnemen";
   var ring=function(){beep(880,.16);setTimeout(function(){beep(660,.16)},190);Wk.buzz([180,120,180])};ring();clearInterval(ringIv);ringIv=setInterval(ring,1300);
-  var answer=function(){clearInterval(ringIv);clearTimeout(callTo);el.className="talk "+c.w;$("#callE").textContent="In gesprek";var T=$("#callT"),at=0;T.innerHTML=c.l.map(function(x){return"<p>"+esc(x)+"</p>"}).join("");say(c.l.join(" "));$("#callA").textContent="Ophangen";el.classList.toggle("long",el.scrollHeight>el.clientHeight+2);
+  var answer=function(){clearInterval(ringIv);clearTimeout(callTo);el.className="talk "+c.w+(pic?" pic":"");$("#callE").textContent="In gesprek";var T=$("#callT"),at=0;T.innerHTML=c.l.map(function(x){return"<p>"+esc(x)+"</p>"}).join("");say(c.l.join(" "));$("#callA").textContent="Ophangen";el.classList.toggle("long",el.scrollHeight>el.clientHeight+2);
     /* ondertiteling: de regels lichten één voor één op, ongeveer in het tempo van de stem */
     c.l.forEach(function(x,i){tm.push(setTimeout(function(){[].forEach.call(T.children,function(p,j){p.classList.toggle("now",j<=i)});
       /* past de tekst niet op het scherm, dan schuift de regel die nu klinkt boven de knop */
@@ -97,11 +117,18 @@ function nextCall(){var c=callQ.shift(),el=$("#call"),tm=[];if(!c){callOn=false;
     tm.push(setTimeout(function(){el.classList.add("done")},at));
     $("#callA").onclick=function(){tm.forEach(clearTimeout);try{MMVoice.hush()}catch(e){}nextCall()}};
   $("#callA").onclick=answer;clearTimeout(callTo);callTo=setTimeout(answer,7000)}
+/* Begint er een nieuwe ronde terwijl het vorige gesprek nog openstaat, dan gaat dat gesprek dicht: anders speelt de titelkaart erachter. */
+function callOff(){callQ=[];if(!callOn)return;clearInterval(ringIv);clearTimeout(callTo);if(callKill)callKill();callOn=false;$("#call").hidden=true;try{MMVoice.hush()}catch(e){}}
 /* titelkaart: schermvullend, een paar tellen, tikken slaat over. Oproepen wachten tot hij weg is. */
 var cineOn=false,cineT=null;
-function cine(a,b,c2,d,cls,then){var el=$("#cine");cineOn=true;el.className=cls||"";$("#cineA").textContent=a;$("#cineB").textContent=b;$("#cineC").textContent=c2;$("#cineD").textContent=d;el.hidden=false;beep(196,.6);setTimeout(function(){beep(294,.5)},750);Wk.buzz(200);
+function cineArt(el,cls){var I=$("#cineP"),E=$("#cineE"),n=cls==="fox"?"ronde-crew":cls==="hun"?"ronde-recherche":"",em=EMB[cls],t0=now(),seen=function(){return I.complete&&I.naturalWidth>0};
+  /* komt het beeld te laat binnen, dan blijft de kaart zoals hij is: halverwege verspringen is erger dan geen beeld */
+  I.onload=function(){if(cineOn&&now()-t0<900)el.classList.add("art")};I.onerror=function(){el.classList.remove("art")};
+  if(n){if(I.dataset.n!==n||!seen()){I.dataset.n=n;I.src=art(n)}if(seen())el.classList.add("art")}else{I.dataset.n="";I.removeAttribute("src")}
+  E.hidden=!em;if(em){E.onerror=function(){E.hidden=true};if(E.dataset.n!==em){E.dataset.n=em;E.src=art(em)}}}
+function cine(a,b,c2,d,cls,then){var el=$("#cine");cineOn=true;el.className=cls||"";cineArt(el,cls);$("#cineA").textContent=a;$("#cineB").textContent=b;$("#cineC").textContent=c2;$("#cineD").textContent=d;el.hidden=false;beep(196,.6);setTimeout(function(){beep(294,.5)},750);Wk.buzz(200);
   var end=function(){if(!cineOn)return;cineOn=false;clearTimeout(cineT);el.hidden=true;if(then)then();if(callQ.length&&!callOn)nextCall()};
-  clearTimeout(cineT);cineT=setTimeout(end,4400);el.onclick=end}
+  clearTimeout(cineT);cineT=setTimeout(end,PORT[cls]?5600:4400);el.onclick=end}
 function cineOff(){if(cineOn){cineOn=false;clearTimeout(cineT);$("#cine").hidden=true}}
 function heartbeat(d){var t=T(),gap=350+850*Math.max(0,Math.min(1,(d-10)/(t.beat-10)));if(now()-lastBeat<gap)return;lastBeat=now();beep(150,.07);setTimeout(function(){beep(120,.09)},130);Wk.buzz([45,90,60]);
   var p=$("#play");p.classList.remove("beat");void p.offsetWidth;p.classList.add("beat")}
@@ -217,9 +244,9 @@ function startGps(){if(G.role==="gm")return;var c=C();if(c.demo){P.ok=true;if(!P
   Wk.watch(c.origin,P,function(){P.ok=true});}
 function lobby(){showScreen("lobby");var c=C(),host=G.role==="host";$("#lCode").textContent=Net.show(G.code);
   var o=other(),on=function(s){return s&&s.rx&&now()-s.rx<15000};
-  var rows=[0,1].map(function(t){var mine=G.role!=="gm"&&t===G.team,s=sliceOf(t),live=mine||on(s);return'<div class="team '+(t===0?"fox":"hun")+(live?" on":"")+'"><b>'+esc(tname(t)||"Team "+(t+1))+'</b><span>'+(t===0?"begint als crew":"begint als recherche")+(mine?" · dit zijn jullie":live?" · verbonden":" · nog niet verbonden")+'</span></div>'});
+  var rows=[0,1].map(function(t){var mine=G.role!=="gm"&&t===G.team,s=sliceOf(t),live=mine||on(s);return'<div class="team pic '+(t===0?"fox":"hun")+(live?" on":"")+'">'+imgTag(t===0?EMB.fox:EMB.hun,"em")+'<b>'+esc(tname(t)||"Team "+(t+1))+'</b><span>'+(t===0?"begint als crew":"begint als recherche")+(mine?" · dit zijn jullie":live?" · verbonden":" · nog niet verbonden")+'</span></div>'});
   if(G.oth.gm&&on(G.oth.gm))rows.push('<div class="team gm on"><b>Spelleider</b><span>kijkt mee</span></div>');
-  $("#lTeams").innerHTML=rows.join("");netDot();
+  var th=rows.join(""),LT=$("#lTeams");if(LT._h!==th){LT._h=th;LT.innerHTML=th}netDot();preload(["lynx","brandt","ronde-crew","ronde-recherche","embleem-crew","embleem-recherche"]);
   $("#lInfo").innerHTML='<b>Dit spel</b><span>'+c.n+' kluizen · '+spotsOf("m").length+' sporen · ronde van '+c.dur+' minuten'+(c.swap?" · daarna wisselen":"")+' · '+(c.ping?"peiling elke "+c.ping+" minuten":"jullie zien elkaar altijd")+(c.demo?" · testspel zonder lopen":"")+'</span>'+
     (host?'<span>Laat de andere telefoon meedoen met de spelcode. Daarna start jij de ronde. De crew krijgt '+(c.demo?20:c.head)+' seconden voorsprong.</span>':G.role==="gm"?'<span>Jij ziet straks beide teams en kunt ze bellen, pauzeren en een aanhouding toekennen.</span>':'<span>Wacht tot de andere telefoon de ronde start.</span>');
   var pr=c.props||[];$("#lProps").innerHTML='<b>Uitrusting per team</b>'+(pr.length?'<div class="chips">'+pr.map(function(k){var p=Puz.PROPS[k];return p?"<i>"+p.i+" "+esc(p.n)+"</i>":""}).join("")+'</div>':'<span>Dit spel gebruikt geen uitrusting.</span>')+'<span>Elk team heeft dit bij zich. <a href="gezocht-kaart.html" target="_blank" rel="noopener">Uitrusting en dossier</a></span>';
@@ -232,9 +259,9 @@ function share(){var url=location.origin+location.pathname+"#c="+G.code,txt="Doe
 function startRound(r){var c=C();c.round=r;c.phase="play";c.t0=now();c.pauseAt=null;bump();beginRound()}
 function beginRound(){var c=C(),me=role();G.loc.snap=null;G.loc.pk=0;G.loc.tips=[];G.loc.wait=0;G.loc.cool=0;G.loc.inv={smoke:0,decoy:0,scan:0,jam:0,tip:0};G.loc.warn={};G.loc.nearOn=0;G.loc.pingAt=0;
   G.sl.smokeU=0;G.sl.decoy=null;G.sl.jamU=0;G.sl.freezeU=0;G.sl.immuneU=0;G.sl.catchReq=null;save();
-  closePz();Wk.closeSheet();$("#hold").hidden=true;showScreen("play");fitMap();paint();pushSlice(true);
+  callOff();closePz();Wk.closeSheet();$("#hold").hidden=true;showScreen("play");fitMap();paint();pushSlice(true);
   var o=story(),L;
-  cine("Zaak 1223 · de florijnenroof","Ronde "+(c.round+1),me==="fox"?"Jullie zijn de crew":me==="hun"?"Jullie zijn de recherche":"Regie",c.n+" kluizen · "+c.dur+" minuten · "+(c.ping?"peiling elke "+c.ping+" min":"live in beeld"),me);
+  cine("Zaak 1223 · de florijnenroof","Ronde "+(c.round+1),me==="fox"?"Jullie zijn de crew":me==="hun"?"Jullie zijn de recherche":"Regie",c.n+" kluizen · "+c.dur+" minuten · "+(c.ping?"peiling elke "+c.ping+" min":"live in beeld"),me);preload(roundArt(me));
   if(me==="fox"){L=(c.round?TXT.foxBrief2:TXT.foxBrief).slice();if(!c.round&&G.team===0)L.push(TXT.foxLead);call(L.map(function(x){return fill(x,o)}))}
   else if(me==="hun")call((c.round?TXT.hunBrief2:TXT.hunBrief).map(function(x){return fill(x,o)}))}
 function endRound(why){var c=C();if(c.phase!=="play")return;c.why=why;c.endAt=now();c.phase=(c.swap&&c.round===0)?"break":"end";bump();roundOver()}
@@ -249,7 +276,7 @@ function roundOver(quiet){var c=C(),sc=scores();closePz();callQ=[];cineOff();
     if(!quiet&&G.role!=="gm")call([BOSS[role()].w+". De ronde zit erop.","Terug naar de start. Daarna wisselen jullie van kant."])}
   else{var ph=LS.get("ss_gz_ph",[])||[];$("#holdE").textContent="De jacht is voorbij";$("#holdT").textContent=w<0?"Gelijkspel":tname(w)+" wint";
     $("#holdP").innerHTML=lines+(w<0?"<p>Gelijk. Dan gaat de kist met de buit samen open.</p>":"<p>"+(me===w?"Jullie krijgen de code van de kist met de buit.":"De code van de kist gaat naar "+esc(tname(w))+".")+" Kom allemaal naar de start.</p>")+
-      (c.lock?'<div class="vault" id="vault"><span>De code van de kist</span><div>'+c.lock.split("").map(function(ch,i){return'<b style="animation-delay:'+(1+i*.7)+'s">'+esc(ch)+"</b>"}).join("")+'</div></div>':"<p>De kist staat klaar bij de start.</p>")+
+      imgTag("buit","buit")+(c.lock?'<div class="vault" id="vault"><span>De code van de kist</span><div>'+c.lock.split("").map(function(ch,i){return'<b style="animation-delay:'+(1+i*.7)+'s">'+esc(ch)+"</b>"}).join("")+'</div></div>':"<p>De kist staat klaar bij de start.</p>")+
       '<p class="big">Gefeliciteerd, '+esc(c.name)+'</p>'+(ph.length?'<div class="shots"><span>De foto\'s van dit team</span><div>'+ph.map(function(p){return'<img src="'+p+'" alt="Teamfoto">'}).join("")+'</div></div>':"");
     $("#holdB").innerHTML='<button class="btn ghost" id="hDone">'+(G.role==="host"?"Spel afsluiten":"Terug naar het begin")+'</button>';
     $("#hDone").onclick=function(){if(G.role==="host"){C().phase="over";bump()}quitLocal("")};
@@ -258,14 +285,15 @@ function roundOver(quiet){var c=C(),sc=scores();closePz();callQ=[];cineOff();
 function confetti(){var h=$("#hold");for(var i=0;i<44;i++){var s=document.createElement("i");s.className="cf"+(i%3===0?" coin":"");s.style.left=Math.random()*100+"%";s.style.background=["#ffcf3f","#4aa8ff","#4dffa1","#fff","#ff3d8b"][i%5];s.style.animationDelay=Math.random()*1.5+"s";h.appendChild(s);setTimeout(function(x){x.remove()},5000,s)}}
 
 /* ---------- aangehouden ---------- */
-function askCaught(c){if(G.sl.freezeU>now())return;var h=$("#hold");h.hidden=false;h.dataset.k="catch";h.className="catch";$("#holdE").textContent="De recherche meldt";$("#holdT").textContent="Getikt?";
+function holdArt(){var A=$("#holdA"),i=A.firstChild;if(!i.getAttribute("src")){i.onerror=function(){A.hidden=true};i.src=art("gepakt")}}
+function askCaught(c){if(G.sl.freezeU>now())return;var h=$("#hold");h.hidden=false;h.dataset.k="catch";h.className="catch";holdArt();$("#holdE").textContent="De recherche meldt";$("#holdT").textContent="Getikt?";
   $("#holdP").innerHTML="<p>Zijn jullie echt aangeraakt? Eerlijk zeggen.</p>";$("#holdB").innerHTML='<button class="btn red" id="hYes">Ja, we zijn getikt</button><button class="btn ghost" id="hNo">Nee, niet getikt</button>';
   beep(200,.4);Wk.buzz([200,100,200]);closePz();
   var done=false,ans=function(ok){if(done)return;done=true;clearTimeout(to);G.sl.catchAns={c:c,ok:ok};if(ok)caught(false);else{h.hidden=true;pushSlice(true)}};
   var to=setTimeout(function(){ans(true)},20000);$("#hYes").onclick=function(){ans(true)};$("#hNo").onclick=function(){ans(false)}}
 function caught(byGm){var t=T(),d=G.sl.r[C().round];if(G.sl.freezeU>now())return;var took=d.done.length-tookN(d)>0?1:0;d.caught.push({t:now(),took:took});G.sl.freezeU=now()+t.freeze;G.sl.immuneU=G.sl.freezeU+t.immune;
   if(byGm)G.sl.catchAns={c:"gm"+now(),ok:true,took:took};else if(G.sl.catchAns)G.sl.catchAns.took=took;save();pushSlice(true);closePz();
-  var h=$("#hold");h.hidden=false;h.dataset.k="freeze";h.className="catch";$("#holdE").textContent="Aangehouden";$("#holdT").textContent=mmss(t.freeze);
+  var h=$("#hold");h.hidden=false;h.dataset.k="freeze";h.className="catch";holdArt();$("#holdE").textContent="Aangehouden";$("#holdT").textContent=mmss(t.freeze);
   $("#holdP").innerHTML="<p>"+(took?"De recherche neemt <b>één florijn</b> in beslag.":"Jullie hadden nog geen florijn bij je. Er valt niets in beslag te nemen.")+" Blijf staan tot de teller op nul staat. De recherche moet nu afstand nemen.</p>";$("#holdB").innerHTML="";log(took?"Aangehouden. Eén florijn kwijt.":"Aangehouden.","warn","LYNX");paint()}
 function tryCatch(){var o=other(),t=T();if(!o||!freshPos(o)){Wk.toast("Geen signaal van de crew.");return}
   if(G.loc.cool>now()){Wk.toast("Even wachten: "+mmss(G.loc.cool-now()));return}
@@ -293,17 +321,19 @@ function openPz(sp){if(pz)return;var c=C(),el=$("#pz"),t0=now(),crew=sp.k==="c";
   pz={sp:sp,run:run,iv:setInterval(function(){if(now()-t0>90000)$("#pzSkip").hidden=false},2000)};
   $("#pzN").textContent=Puz.name(run.kind);var nd=Puz.needs(run.kind),N=$("#pzNeed");N.hidden=!nd.length;N.innerHTML=nd.length?"<span>Nodig</span>"+nd.map(function(p){return"<b>"+p.i+" "+esc(p.n)+"</b>"}).join(""):"";
   $("#pzSkip").onclick=function(){pz&&pz.run.solve()};$("#pzX").onclick=function(){closePz()};
-  $("#pzRead").onclick=function(){var t=[].map.call($("#pzB").querySelectorAll(".pzI,.pzRules li,.pzSteps li"),function(e){return e.textContent}).join(" ");if(t)say(t)}}
-function closePz(){if(!pz)return;clearInterval(pz.iv);clearTimeout(pz.won);pz.run.stop();var a=pz.after;pz=null;$("#pz").hidden=true;$("#pzB").innerHTML="";try{MMVoice.hush()}catch(e){}if(a)a()}
+  $("#pzRead").onclick=function(){var t=[].map.call($("#pzB").querySelectorAll(".pzI,.pzRules li,.pzSteps li"),function(e){return e.textContent}).join(" ");if(t)say(t)};
+  /* het beeld als laatste: dan staan titel en uitrusting er al en klopt de meting of alles op het scherm past */
+  pz.art=Puz.banner($("#pzArt"),$("#pzB"),run.kind)}
+function closePz(){if(!pz)return;clearInterval(pz.iv);clearTimeout(pz.won);pz.run.stop();if(pz.art)pz.art.stop();var a=pz.after;pz=null;$("#pz").hidden=true;$("#pzB").innerHTML="";try{MMVoice.hush()}catch(e){}if(a)a()}
 /* De stand is meteen bijgewerkt; daarna draait nog even de kluisdeur open (of komt het stempel), en dan pas het bericht of de beloning. */
-function solved(sp,extra){var c=C(),d=G.sl.r[c.round],kind=pz.run.kind,after;clearInterval(pz.iv);try{MMVoice.hush()}catch(e){}
+function solved(sp,extra){var c=C(),d=G.sl.r[c.round],kind=pz.run.kind,after;clearInterval(pz.iv);if(pz.art)pz.art.stop();try{MMVoice.hush()}catch(e){}
   if(extra&&extra.photo){var ph=LS.get("ss_gz_ph",[])||[];ph.push(extra.photo);if(ph.length>8)ph.shift();LS.set("ss_gz_ph",ph)}
   if(sp.k==="c"){if(d.done.indexOf(sp.id)<0)d.done.push(sp.id);var n=d.done.length,gift=n%2?"smoke":"decoy";G.loc.inv[gift]++;save();pushSlice(true);
     after=function(){if(C().phase!=="play")return;if(n>=c.n){radio("Alle kluizen leeg. De hele buit is binnen.","win");if(G.role==="host")endRound("all")}
       else radio("Florijn "+n+" van "+c.n+" binnen. Erbij: "+(gift==="smoke"?"één keer telefoon uit":"één vals signaal")+".","win")}}
   else{if(d.masts.indexOf(sp.id)<0)d.masts.push(sp.id);save();pushSlice(true);after=function(){if(C().phase==="play")reward()}}
   $("#pzSkip").hidden=true;$("#pzNeed").hidden=true;Puz.stamp($("#pzB"),kind);
-  pz={sp:sp,run:{kind:kind,stop:function(){},solve:function(){}},iv:0,after:after,won:setTimeout(function(){closePz();paint()},1350)};paint()}
+  pz={sp:sp,run:{kind:kind,stop:function(){},solve:function(){}},iv:0,after:after,won:setTimeout(function(){closePz();paint()},1750)};paint()}
 
 /* ---------- wat zie ik van de ander ---------- */
 function shown(o){if(!o||!o.pt)return null;if(o.decoy&&o.decoy.u>now())return{x:o.decoy.x,y:o.decoy.y,t:now()};return{x:o.x,y:o.y,t:o.pt}}
@@ -413,7 +443,7 @@ function beats(){var c=C(),me=role(),w=G.loc.warn=G.loc.warn||{},rm=remain(),D=c
 function gmSend(cmd){cmd.c=rid();cmd.t=now();G.sl.cmds.push(cmd);if(G.sl.cmds.length>6)G.sl.cmds.shift();pushSlice(true)}
 /* het berichtenscherm: alles wat binnenkwam, en onderaan een paar korte berichten voor het andere team */
 function msgSheet(){var me=role(),f=G.loc.feed||[],L=TXT.msgs[me]||[];G.loc.unread=0;
-  var b=Wk.sheet('<span class="eyebrow">Beveiligde lijn</span><h2>Berichten</h2><div class="feed" id="fd">'+f.map(function(m){return'<div class="msg '+(m.me?"me":esc(m.k||""))+'"><b>'+esc(m.f||"")+"<i>"+hhmm(m.t)+"</i></b><span>"+esc(m.x)+"</span></div>"}).join("")+"</div>"+
+  var b=Wk.sheet('<span class="eyebrow">Beveiligde lijn</span><h2>Berichten</h2><div class="feed" id="fd">'+f.map(function(m){var fc=m.me?"":faceOf(m.f);return'<div class="msg '+(m.me?"me":esc(m.k||""))+(fc?" pic":"")+'">'+(fc?imgTag(fc,"av"):"")+'<b>'+esc(m.f||"")+"<i>"+hhmm(m.t)+"</i></b><span>"+esc(m.x)+"</span></div>"}).join("")+"</div>"+
     (L.length?'<p class="lbl">Stuur het andere team een bericht</p><div class="rew" id="fdS">'+L.map(function(m,i){return'<button type="button" class="btn ghost dk" data-n="'+i+'">'+esc(m)+"</button>"}).join("")+"</div>":"")+'<button class="btn ghost dk" id="xX">Terug</button>');
   var fd=b.querySelector("#fd"),S=b.querySelector("#fdS");fd.scrollTop=fd.scrollHeight;b.querySelector("#xX").onclick=Wk.closeSheet;
   if(S)S.onclick=function(e){var x=e.target.closest("button");if(!x)return;if(G.loc.msgT&&now()-G.loc.msgT<20000){Wk.toast("Even wachten met het volgende bericht.");return}G.loc.msgT=now();G.sl.msgs.push({c:rid(),n:+x.dataset.n,t:now()});if(G.sl.msgs.length>3)G.sl.msgs.shift();log(L[+x.dataset.n],"","Jullie",true);save();pushSlice(true);Wk.closeSheet();Wk.toast("Verstuurd")};paint()}

@@ -14,10 +14,31 @@
      GZPuz.PROPS (de uitrusting), GZPuz.LIST (alle opdrachten), GZPuz.name(soort), GZPuz.needs(soort), GZPuz.fit(soort, n)
      GZPuz.MORSE, GZPuz.pig(letter, maat), GZPuz.finger(nr, maat) en GZPuz.TAGS: ook gebruikt door het dossier om te printen
      (gezocht-kaart.html), zodat papier en spel altijd kloppen. GZPuz.stamp(element, soort): het beeld na een gelukte opdracht.
-   Geluid en trillen lopen via GZPuz.fx (zet het spel). Teksten staan hier bij de opdracht zelf. */
+   Geluid en trillen lopen via GZPuz.fx (zet het spel). Teksten staan hier bij de opdracht zelf.
+   Beelden (img/, naast dit bestand): GZPuz.img is de map, GZPuz.art(soort) het beeld van een opdracht (op-<soort>.webp),
+   GZPuz.banner(vak, inhoud, soort) zet dat beeld als strook boven de uitleg en haalt het weg bij de volgende stap. */
 (function(){
 "use strict";
 var FX={beep:function(){},buzz:function(){}};
+/* De beelden staan in img/ naast dit bestand. Laadt er een niet, dan blijft de getekende versie staan. */
+var IMG=(function(){try{var s=document.currentScript.src.split("?")[0];return s.slice(0,s.lastIndexOf("/")+1)+"img/"}catch(e){return"games/gezocht/img/"}})();
+function art(kind){return IMG+"op-"+String(kind).toLowerCase()+".webp"}
+/* Het beeld van een opdracht.
+   - Begint de opdracht met uitleg en een startknop, dan staat het beeld als strook boven de uitleg. De ruimte staat er meteen,
+     zodat de knop niet verspringt als het beeld later binnenkomt. Past de uitleg dan niet meer op het scherm, dan wordt de strook
+     lager. Bij de volgende stap (de inhoud wordt vervangen) schuift hij weg: alle ruimte is dan voor de opdracht.
+   - Begint de opdracht meteen (now:1 in LIST: er zijn direct knoppen om aan te raken), of is het scherm te klein voor een strook,
+     dan komt het beeld een paar tellen over de bovenkant van het scherm en vervaagt het. Er verschuift dan niets onder je vinger.
+     Komt het te laat binnen, dan blijft het weg. */
+function banner(box,body,kind){var im=new Image(),mo=null,off=false,d=def(kind),over=!!(d&&d.now),t0=Date.now(),to=null,sc=box.parentNode;
+  function away(){if(off)return;off=true;box.style.height="";box.classList.add("away");if(mo){mo.disconnect();mo=null}}
+  function gone(){clearTimeout(to);box.hidden=true;away()}
+  box.innerHTML="";box.style.height="";box.className="pzArt wait";box.hidden=false;im.alt="";im.decoding="async";box.appendChild(im);
+  if(!over){try{var ov=sc.scrollHeight-sc.clientHeight,h=box.offsetHeight;if(ov>0){if(h-ov>=72)box.style.height=(h-ov)+"px";else over=true}}catch(e){}}
+  if(over)box.classList.add("over");else{try{mo=new MutationObserver(away);mo.observe(body,{childList:true})}catch(e){}}
+  im.onload=function(){if(over){if(Date.now()-t0>900){gone();return}to=setTimeout(gone,2800)}box.classList.remove("wait")};im.onerror=gone;
+  im.src=art(kind);
+  return{stop:function(){im.onload=im.onerror=null;clearTimeout(to);away();box.hidden=true;box.innerHTML=""}}}
 function rngOf(seed){var a=seed>>>0;return function(){a=(a+0x6D2B79F5)>>>0;var t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
 function shuf(a,r){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function pick(a,r){return a[Math.floor(r()*a.length)]}
@@ -42,20 +63,20 @@ var PROPS={
 var LIST=[
   {id:"kluis",n:"De kluis",cat:"c",props:[],opt:["blind"]},
   {id:"draad",n:"Het alarm",cat:"c",props:[]},
-  {id:"laser",n:"Het laserveld",cat:"c",props:[]},
+  {id:"laser",now:1,n:"Het laserveld",cat:"c",props:[]},
   {id:"paneel",n:"Het toetsenpaneel",cat:"c",props:[],opt:["pen"]},
-  {id:"sleutels",n:"Het tijdslot",cat:"c",props:[]},
-  {id:"scanner",n:"De vingerscanner",cat:"c",props:[]},
+  {id:"sleutels",now:1,n:"Het tijdslot",cat:"c",props:[]},
+  {id:"scanner",now:1,n:"De vingerscanner",cat:"c",props:[]},
   {id:"deel",n:"De code in stukken",cat:"c",props:[]},
   {id:"morse",n:"De uitkijk",cat:"c",props:["dossier"],opt:["lamp"]},
   {id:"drop",n:"De dead drop",cat:"c",props:[],opt:["dossier"]},
   {id:"koerier",n:"De stroomstoring",cat:"c",props:[],opt:["blind"]},
-  {id:"limbo",n:"De lasergang",cat:"c",props:["touw"],min:3,alt:"koerier"},
+  {id:"limbo",now:1,n:"De lasergang",cat:"c",props:["touw"],min:3,alt:"koerier"},
   {id:"foto",n:"De crewfoto",cat:"c",props:[]},
-  {id:"combi",n:"Het combinatieslot",cat:"c",props:[]},
+  {id:"combi",now:1,n:"Het combinatieslot",cat:"c",props:[]},
   {id:"zeker",n:"De zekeringkast",cat:"c",props:[],opt:["pen"]},
   {id:"lucht",n:"De luchtkoker",cat:"c",props:[],opt:["pen"]},
-  {id:"toon",n:"Het toonslot",cat:"c",props:[]},
+  {id:"toon",now:1,n:"Het toonslot",cat:"c",props:[]},
   {id:"bewaker",n:"De bewakingscamera",cat:"c",props:[]},
   {id:"plaat",n:"De drukplaat",cat:"c",props:[]},
   {id:"vinger",n:"De vingerafdruk",cat:"r",props:[],opt:["dossier"]},
@@ -65,7 +86,7 @@ var LIST=[
   {id:"alibi",n:"Het alibi",cat:"r",props:[],opt:["pen"]},
   {id:"peiling",n:"De kruispeiling",cat:"r",props:[]},
   {id:"zoeking",n:"De zoeking",cat:"r",props:[],opt:["dossier"]},
-  {id:"geheim",n:"De telefoontap",cat:"r",props:["dossier"]},
+  {id:"geheim",now:1,n:"De telefoontap",cat:"r",props:["dossier"]},
   {id:"kleur",n:"Sporen scannen",cat:"r",props:[]},
   {id:"fotoR",n:"De teamfoto",cat:"r",props:[]},
   {id:"compo",n:"De compositietekening",cat:"r",props:[]},
@@ -335,7 +356,7 @@ function numPad(c,box,len,cb,smudge){var g="";
 function penalty(c,st,secs,msg,then){var t=secs;st.textContent=msg+" Wacht "+t+" tellen.";var iv=c.every(function(){t--;if(t<=0){c.clear(iv);st.textContent="";then()}else st.textContent=msg+" Wacht "+t+" tellen."},1000)}
 /* het beeld na een gelukte opdracht: de kluisdeur draait open, of het spoor krijgt een stempel */
 function stamp(el,kind){var d=def(kind),crew=!d||d.cat==="c";
-  el.innerHTML=crew?'<div class="pzWin safe"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="d" cx="60" cy="60" r="52"/><circle class="d2" cx="60" cy="60" r="40"/><g class="sp"><circle cx="60" cy="60" r="16"/><path d="M60 26v68M26 60h68M36 36l48 48M84 36l-48 48"/></g></svg><b>Kluis open</b><span>De florijn is binnen</span></div>':'<div class="pzWin spoor"><i>Spoor bevestigd</i><b>Match</b><span>Zaak florijnenroof</span></div>';
+  el.innerHTML=crew?'<div class="pzWin safe"><div class="pzSafe"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="d" cx="60" cy="60" r="52"/><circle class="d2" cx="60" cy="60" r="40"/><g class="sp"><circle cx="60" cy="60" r="16"/><path d="M60 26v68M26 60h68M36 36l48 48M84 36l-48 48"/></g></svg><img class="pzCoin" src="'+IMG+'florijn.webp" alt="" onerror="this.remove()"></div><b>Kluis open</b><span>De florijn is binnen</span></div>':'<div class="pzWin spoor"><img class="pzEm" src="'+IMG+'embleem-recherche.webp" alt="" onerror="this.remove()"><i>Spoor bevestigd</i><b>Match</b><span>Zaak florijnenroof</span></div>';
   FX.beep(520,.1);setTimeout(function(){FX.beep(780,.12)},140);setTimeout(function(){FX.beep(1040,.28)},300);FX.buzz([60,50,140])}
 
 /* ================= RECHERCHE: zo vind je een crew ================= */
@@ -779,5 +800,5 @@ function run(kind,seed,el,done,opt){opt=opt||{};var fin=false,ts=[],stops=[],n=c
   function cleanup(){ts.forEach(function(t){clearTimeout(t);clearInterval(t)});stops.forEach(function(f){try{f()}catch(e){}})}
   if(DOE[kind])doe(c,DOE[kind]);else P[kind](c);
   return{kind:kind,stop:function(){if(fin)return;fin=true;cleanup()},solve:function(){c.done(true)}}}
-window.GZPuz={run:run,deal:deal,fit:fit,needs:needs,PROPS:PROPS,LIST:LIST,MORSE:MORSE,pig:pig,finger:finger,FPS:FPS,TAGS:TAGS,face:face,stamp:stamp,name:function(k){var d=def(k);return d?d.n:k},cat:function(k){var d=def(k);return d?d.cat:"c"},fx:FX,rngOf:rngOf,shuf:shuf,hueMatch:hueMatch};
+window.GZPuz={img:IMG,art:art,banner:banner,run:run,deal:deal,fit:fit,needs:needs,PROPS:PROPS,LIST:LIST,MORSE:MORSE,pig:pig,finger:finger,FPS:FPS,TAGS:TAGS,face:face,stamp:stamp,name:function(k){var d=def(k);return d?d.n:k},cat:function(k){var d=def(k);return d?d.cat:"c"},fx:FX,rngOf:rngOf,shuf:shuf,hueMatch:hueMatch};
 })();
