@@ -26,7 +26,7 @@ const RULES={
  kraak:{
   /* samen spelen: de rolteksten ("tikt het getal") zijn losse stukjes die het spel met "Speler 2" ervoor uitspreekt, dus altijd browserstem;
      de woordenlijst en de keuzelijstjes van de samen-opdrachten zijn geen spraak */
-  skipPaths:[["T","rol"],["T","smMenu"],["T","smMenuOk"],["SAMEN","words"],["SAMEN","pools"],["SAMEN","nr"]]
+  skipPaths:[["T","rol"],["T","smMenu"],["T","smMenuOk"],["T","smFirst"],["T","smTurn"],["T","smPeek"],["T","keyHid"],["T","keyPeek"],["T","disOnly"],["T","smNext"],["T","laserNext"],["SAMEN","words"],["SAMEN","pools"],["SAMEN","nr"]]
  },
  pakjes:{
   skip:["T","X","TYPES","SYM","CODEW","CODEW1","ROOMS","KIJK"],   // knoppen, sleutels, kamers en de tel-vragen (die typt de speler zelf in) staan alleen op het scherm

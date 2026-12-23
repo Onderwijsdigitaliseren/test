@@ -61,6 +61,7 @@ function tick(){if(!H||busy)return;var G=H.G();if(!G||!G.st||!playing()){if(hud)
   var m=H.mode&&H.mode();if(m==="street"){if(hud)hud.hidden=true;return}
   if(!G.bx)make(G);var bx=list();ui(bx);if(!bx.length)return;
   var sh=$("#sheet");if(sh&&!sh.hidden)return;
+  if(MW.Samen&&MW.Samen.busy&&MW.Samen.busy())return; /* niet over een opdracht voor de hele groep heen (shared/samen.js) */
   var p=H.P(),acc=Math.min((p&&p.acc)||0,60),here=bx.filter(function(b){return !b.done&&Math.hypot(b.x-p.x,b.y-p.y)<=Math.max(40,acc)})[0];
   if(here)open(here)}
 function ui(bx){if(!hud){css();hud=document.createElement("button");hud.type="button";hud.id="mmBxHud";hud.onclick=function(){var b=list(),n=b.filter(function(x){return !x.done}).length,p=H.P(),nb=null,nd=1e9;b.forEach(function(x){if(x.done)return;var d=Math.hypot(x.x-p.x,x.y-p.y);if(d<nd){nd=d;nb=x}});toast(nb?fill(X.near,{d:Math.round(nd)}):X.got)};var pl=$("#play");if(pl)pl.appendChild(hud)}

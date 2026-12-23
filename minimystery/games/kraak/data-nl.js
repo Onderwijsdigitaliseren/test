@@ -41,7 +41,7 @@ T:{today:"▶ Start de zaak",todayAgain:"▶ Speel de zaak van vandaag nog eens"
     alarm:["Alarmcode","Het alarmpaneel knippert een code. Tik hem na. Elke ronde komt er een lampje bij.","opa"],
     lookout:["Uitkijkpost","Door de verrekijker: het verkeer bij het museum. Zoek de gouden auto van de Baron, met de kroon op de motorkap, en tik erop. Snel, hij rijdt door!","opa"]},
   scoutQ:"Hoeveel bewakers liepen er langs?",scoutWatch:"Kijk… nog {s} s",scoutNo:"Dat waren er niet. Nog een keer kijken.",scoutYes:"Precies! {n} bewakers.",
-  laserGo:"Sleep de sluiper naar boven.",laserHit:"ALARM! Terug naar de start.",laserOk:"Binnen zonder alarm!",
+  laserGo:"Sleep de sluiper naar boven.",laserHit:"ALARM! Terug naar de start.",laserHitT:"ALARM! Terug naar je plek.",laserNext:"Veilig! Nu {p}.",laserOk:"Binnen zonder alarm!",
   disRule:"Bewaker Bas laat alleen mensen door met {a} en {b}, en {c}.",disRuleX:"Bas laat alleen mensen door met {a}, {b}, {c}, maar zonder {d}.",disOk:"Klaar!",disNo:"Bas schudt zijn hoofd. Dat klopt niet met de beschrijving.",disYes:"Bas knikt en doet de deur open.",
   disCat:["Hoofd","Bril","Jas","Snor"],disOpt:{hoofd:["een pet","een hoge hoed","een helm","niets op het hoofd"],bril:["een zonnebril","een leesbril","geen bril"],jas:["een gele jas","een rode jas","een blauwe jas"],snor:["een snor","geen snor"]},disNeg:{hoofd:"iets op het hoofd",bril:"bril",jas:"jas",snor:"snor"},
   dialGo:"Draai langzaam. Getal {k} van 3.",dialFix:"Vast!",dialNo:"Nee, dat was hem niet. Luister naar de klik.",dialYes:"Klik! Getal {k} zit.",dialWarm:"warmer",dialCold:"kouder",dialOpen:"De kluis gaat open!",
@@ -55,22 +55,38 @@ T:{today:"▶ Start de zaak",todayAgain:"▶ Speel de zaak van vandaag nog eens"
   lookN:"Ronde {r} van {n}: tik de gouden auto.",lookNo:"Dat is de Baron niet.",lookYes:"Daar rijdt hij!",
   hijackH:"⚠ PAS OP: BEWAKERS VAN DE BARON!",tallyT:"Reputatie is voor de eer: die komt op je certificaat. Goud ruil je voor een hint.",escCaughtH:"🚔 BIJNA GEPAKT!",hijackIntro:"Opa: soms zoeken bewakers naar ons. Doe samen de opdracht, dan zien ze jullie niet.",hijackX:"Gedaan!",glimpse:"Daar rijdt de Baron! Tik zijn auto voor goud. Met goud koop je hints.",glimpseYes:"Gezien! +{n} goud",glimpseNo:"Weg. Hij komt vast nog eens langs.",
   avH:"Jullie bende-look",avT:"Kies een kleur en een accessoire. Zo loopt jullie bende over de kaart.",avC:["Zwart","Groen","Goud","Rood"],avHat:["Bivakmuts","Zonnebril","Pet","Sjaal"],
-  /* samen spelen (shared/samen.js). Per stop wie wat doet: [wie de telefoon heeft, de tweede speler, de rest]; all = iets dat iedereen doet.
-     De rollen schuiven per stop één speler door, zodat iedereen aan de beurt komt. */
-  rol:{scout:["tikt het getal","zegt hoeveel het er zijn","telt de bewakers mee"],
-    laser:["sleept de sluiper","roept: nu!","kijkt naar het ritme"],
-    disguise:["tikt de vermomming","leest voor wat Bas wil","controleert of het klopt"],
-    dial:["draait het slot","roept: vast! bij de klik","is muisstil"],
-    blueprint:["tikt de vakjes","let op de camera's","wijst de weg"],
-    wires:["draait de tegels","zegt welke tegel","kijkt of de kabel doorloopt"],
-    photo:["tikt de nep-foto","beslist welke het is","zoekt de verschillen"],
+  /* samen spelen (shared/samen.js). In de bendestand verdeelt de puzzel zelf het werk:
+     - pzT: wat Opa zegt als er een bende speelt (anders de tekst uit pz). Staat een puzzel er niet bij, dan is de uitleg gelijk.
+     - rol: wie wat doet, per puzzel: [wie de telefoon heeft, de tweede speler, de rest], of {a, all} als iedereen hetzelfde doet.
+       De rollen schuiven per gedane stop één speler door, zodat iedereen aan de beurt komt. */
+  pzT:{laser:"Rode laserstralen! Ieder neemt één straal: bij elke straal staat het nummer van wie hem neemt. Sleep de sluiper erlangs als de straal uit is. Daarna blijft hij staan en pakt de volgende hem op. Raak je een straal, dan gaat het alarm. De rest roept: nu!",
+    scout:"Dit is het bewakingsbeeld van het museum. Er lopen bewakers langs, van links en van rechts. Verdeel het tellen: ieder een kant. Let op: achter de pilaar zie je ze even niet. Aan het eind vraag ik twee getallen.",
+    disguise:"Bewaker Bas laat alleen mensen door die eruitzien zoals in de beschrijving. Die beschrijving krijgt maar één van jullie te lezen. Die vertelt het, de ander stelt de vermomming samen. Dan op Klaar.",
+    dial:"Draai het slot langzaam rond. Bij het goede getal trilt de telefoon en hoor je een klik. Wie draait, drukt niet: een ander drukt op dat moment op Vast. Drie getallen.",
+    blueprint:"De blauwdruk van het museum. Zet om de beurt één stap naar een vakje ernaast. De camera's draaien: sta je in het licht, dan moet je terug naar de start. Kijk samen wanneer het veilig is.",
+    wires:"Het alarm hangt aan deze kast. Draai om de beurt één tegel, tot de kabel van de stekker tot de schakelaar loopt. Overleg eerst welke tegel.",
+    photo:"De Baron heeft foto's van het museum rondgestuurd, maar één is bewerkt. Zoek met z'n allen. Elke ronde tikt een ander de nep-foto aan.",
+    wipe:"Jullie vingerafdrukken staan op het glas! Leg de telefoon plat neer en veeg met z'n allen tegelijk. Alles moet weg voordat iemand het ziet.",
+    keys:"Een bos sleutels van de schoonmaak. Het slot zie je alleen door het sleutelgat: houd de knop ingedrukt. Dan zijn de sleutels even weg. Onthoud de tandjes en zeg ze voor.",
+    alarm:"Het alarmpaneel knippert een code. Leg de telefoon plat in het midden. Ieder heeft een eigen lampje en tikt alleen dat. Elke ronde komt er een lampje bij.",
+    lookout:"Door de verrekijker: het verkeer bij het museum. Zoek de gouden auto van de Baron, met de kroon op de motorkap. Elke ronde tikt een ander. De rest roept waar hij rijdt."},
+  rol:{scout:["telt wie van rechts komt en tikt","telt wie van links komt","telt mee en controleert"],
+    laser:{a:"neemt de eerste straal",all:"neemt om de beurt één straal"},
+    disguise:["stelt de vermomming samen","leest als enige wat Bas wil","luistert en controleert"],
+    dial:["draait het slot","drukt op Vast bij de klik","is muisstil"],
+    blueprint:{a:"zet de eerste stap",all:"zet om de beurt één stap"},
+    wires:{a:"draait de eerste tegel",all:"draait om de beurt één tegel"},
+    photo:{a:"tikt in ronde 1",all:"zoekt mee; elke ronde tikt een ander"},
     silence:{a:"houdt de telefoon stil",all:"is muisstil"},
-    wipe:["veegt het glas schoon","wijst aan wat er nog zit","kijkt of alles weg is"],
-    keys:["tikt de sleutel","beslist welke past","vergelijkt de tandjes"],
-    alarm:["tikt de code na","zegt de volgorde hardop","onthoudt mee"],
-    lookout:["tikt de gouden auto","roept waar hij rijdt","zoekt mee"]},
+    wipe:{a:"legt de telefoon plat",all:"veegt mee"},
+    keys:["kiest de sleutel","kijkt door het sleutelgat","onthoudt de tandjes mee"],
+    alarm:{a:"legt de telefoon plat",all:"tikt alleen het eigen lampje"},
+    lookout:{a:"tikt in ronde 1",all:"zoekt mee; elke ronde tikt een ander"}},
+  scoutQL:"Hoeveel bewakers kwamen er van links?",scoutQR:"Goed. En hoeveel van rechts?",scoutYes2:"Precies! {l} van links en {r} van rechts.",scoutHintT:"Van links kwamen er {l}.",
+  disOnly:"Alleen {p} weet wat Bas wil.",smPeek:"{p} kijkt nog een keer",keyHid:"Sleutelgat",keyPeek:"{p}: houd vast en kijk",
+  smTurn:"Aan de beurt",smNext:"Bij de volgende stop krijgt {p} de telefoon.",smFirst:"Eerst: met hoeveel zijn jullie? ▾",smTime:"Met een bende komen er opdrachten voor iedereen bij; reken op ongeveer tien minuten extra.",
   smClear:"SAMEN GELUKT!",smGot:"Voor de hele bende",smRew:"+{x} reputatie en +{c} goud. Voor iedereen.",smSkip:"Opdracht overgeslagen. Verder met het plan.",
-  smMenu:"👥 Met hoeveel zijn jullie? ({n})",smMenuOk:"Opslaan",smHow:"De klok stond stil tijdens deze opdracht.",
+  smMenu:"👥 Wie doen er mee? ({n})",smMenuOk:"Opslaan",smHow:"De klok stond stil tijdens deze opdracht.",
   /* de kraak */
   heistH:"De kraak",heistCine:["Nacht. Het museum van de Baron.","De stroom is eraf. De camera's staan stil. De bewaker slaapt.","Daar ligt hij. De Gouden Kroon… op een kussen van fluweel.","Opa Kluis: “Wacht. Kijk eens goed.”","Hij is te licht. Hij is… van plastic. NEP!","Een briefje: “Dacht je echt dat ik hem HIER zou laten? – B.”","BZZZZT. HET ALARM GAAT AF!","Opa Kluis: “WEGWEZEN! Naar het onderduikadres. Ik zie jullie daar!”"],
   /* de ontsnapping */
@@ -129,10 +145,11 @@ OPA:{open:"Psst. Ik ben Opa Kluis. Veertig jaar niets gestolen, maar de Baron ma
   choA:"Stella neemt de Kroon aan. “Morgen staat hij weer op het plein. Met jullie namen erbij.”",choB:"Opa Kluis grijnst. “Natuurlijk. Wie hem redt, brengt hem terug. Lopen, bende!”",
   escIn:"Opa Kluis doet de garagedeur dicht. “Gehaald. Hijgen mag. En nu… waar ligt de echte Kroon?”"},
 /* opdrachten voor de hele bende, tussen de stops door (shared/samen.js + samen.html). Het zijn de teamopdrachten uit Gezocht;
-   hier staat alleen het verhaal eromheen. eb = regel boven de titel, nr = de hoeveelste; words = de woorden van Gezocht in het jasje van dit verhaal;
+   hier staat alleen het verhaal eromheen. eb = regel boven de titel, nr = de hoeveelste; words = de woorden van Gezocht in het jasje van dit verhaal
+   (roze → rood: in de stijl van De Grote Kraak is het alarm rood, zie games/kraak/samen.css);
    pools = per moment een lijstje om uit te kiezen (wat niet bij de groep of de plek past valt af); k = soort: [titel, wat Opa Kluis zegt]. */
 SAMEN:{eb:"Voor de hele bende",nr:"opdracht {i} van {n}",
-  words:{"Lynx":"Opa Kluis","crewleden":"bendeleden","crewlid":"bendelid","crew":"bende","De florijn":"De Kroon"},
+  words:{"Lynx":"Opa Kluis","crewleden":"bendeleden","crewlid":"bendelid","crew":"bende","De florijn":"De Kroon","roze":"rood"},
   pools:{rookie:[["deel"],["toon","sleutels","scanner"],["bewaker","sleutels","toon","scanner"]],
     meester:[["paneel","zeker","deel"],["toon","sleutels","scanner"],["bewaker","lucht","combi"]]},
   k:{deel:["De code in stukken","Halt, bende. De achterdeur van het museum heeft een code. Ik vertrouw niemand met de hele code, ook jullie niet. Ieder krijgt een stukje."],
