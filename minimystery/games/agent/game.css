@@ -318,3 +318,35 @@ html[lang="en"] #cine:not(.fin) #cineT:after{content:"tap ▸"}
 #cineT:empty{visibility:hidden}
 /* briefing: tekst groter en luchtiger */
 #bfOpen .bub p{font-size:19px;line-height:1.55}
+
+/* ---------- samen spelen (shared/samen.js, 23 dec 2026): wie doen er mee, wie doet wat, de telefoon doorgeven.
+   Het vel is hier licht (papier): donkerblauwe pillen en vakken met geel, zoals het afzetlint. ---------- */
+:root{--smn-acc:var(--lamp)}
+#bfKids{margin-top:14px;padding-top:14px;border-top:2px dashed var(--rule)}
+#bfKids .smnH,#mKids .smnH{font-family:var(--f-type);color:var(--ink);font-size:15px;opacity:1}
+#bfKids .smnB button,#mKids .smnB button{font-family:var(--f-type);font-size:24px;color:var(--ink);background:#fff;border-color:var(--rule)}
+#bfKids .smnB button[aria-pressed=true],#mKids .smnB button[aria-pressed=true]{background:var(--lamp);border-color:var(--lamp);color:#0d2a66}
+#bfKids .smnT,#mKids .smnT{color:var(--ink2)}
+#bfKids .smnI,#mKids .smnI{background:#fff;border:2px solid var(--rule)}
+#bfKids .smnI input,#mKids .smnI input{font-family:var(--f-hand);color:var(--ink)}
+#mKids{margin-bottom:6px}
+.sheet .smnR{margin:2px auto 0;align-items:center}
+.smnC{background:var(--night);font-family:var(--f-hand);font-size:15px}
+.smnGb{background:var(--paper)}
+.smnG{--smn-bg:var(--night);border-color:var(--lamp);box-shadow:0 -10px 14px -8px rgba(13,42,102,.3)}
+.smnG>span{font-family:var(--f-type);font-size:14px}.smnG>b{font-family:var(--f-type)}
+.smnTn{background:var(--night);font-family:var(--f-type);font-size:18px}.smnTn span{font-size:13px}
+.sheet .paper p.smnx{color:var(--ink);font-family:var(--f-type);font-size:17px}
+.smnK{border-color:var(--rule);background:#fff}.smnK p{color:var(--ink);font-family:var(--f-type);font-size:16px}
+.smnPk{flex-direction:row;flex-wrap:wrap;justify-content:center}.smnPk p{flex:1 0 100%}
+.smnS{background:#fff;border:2px solid var(--rule);border-top:6px solid var(--lamp);box-shadow:0 6px 14px rgba(13,42,102,.18)}
+.smnS>span{font-family:var(--f-type);font-size:13px;color:var(--ink2)}
+.smnS p{font-family:var(--f-type);font-size:22px;text-align:center}
+.smnZ span{font-family:var(--f-type);font-size:14px;color:var(--ink)}
+.smnZ.bagz{width:min(100%,320px);gap:10px}
+.lown{display:flex;align-items:center;justify-content:center;gap:4px;max-width:100%;font:700 14px/1.2 var(--f-type);color:#3b1a00}
+.lown b:not(.smnN){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.arrows.team span{align-items:center;opacity:.5}.arrows.team .smnN{margin-right:4px}
+.arrows.team span.now{opacity:1;background:rgba(255,194,26,.3);box-shadow:0 0 0 2px var(--lamp)}.arrows.team span.ok{opacity:.85;background:rgba(74,222,128,.28)}
+.goldget.smst{margin:10px 0;text-align:left}
+.smnW .eyebrow{margin-bottom:4px}

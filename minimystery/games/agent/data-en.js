@@ -32,7 +32,39 @@ T:{today:"▶ Start the case",todayAgain:"▶ Play today's case again",extra:"An
       bagOk:"In the bag!",bagNo:"No, another bag.",bagLeft:"{n} pieces to go",bagCat:["clothes","tools","sweets"],
       tYes:"True",tNo:"Not true",tLie:"A fib! Well spotted.",tTrue:"Yes, that is true.",tWrong:"Look at the photo again.",tNext:"Next sentence",tPhoto:"CAMERA PHOTO",
       mGo:"Tap where the car ends up",mDirs:["up","to the right","down","to the left"],mN:["","once","twice","three times","four times"],
-      lOpen:"Open the lock",lBad:"The lock stays shut. Count again.",lOk:"Open!"},
+      lOpen:"Open the lock",lBad:"The lock stays shut. Count again.",lOk:"Open!",
+      radKeep:"Remember this one",mazeNext:"{p} drives on!",mLeg:"Tap where your bit ends",faceOnly:"Forgot what you saw? Then that witness looks once more.",faceAnd:" and "},
+  /* playing together (shared/samen.js). With a team the puzzle itself divides the work:
+     - pzT: the explanation when a team plays (otherwise the text from pz); {j, h} = Junior and Detective differ.
+     - rol: who does what, per puzzle: [who holds the phone, the second officer, the rest], or {a, all} when everyone does the same; {j, h} per level. */
+  pzT:{print:"Lay the phone flat. Wipe the powder away together. Which print is it? Talk first, then one of you taps.",
+    face:"The example is secret! Each of you gets to see one bit: the hat, the shirt or the shoes. Remember it and tell the sketch artist.",
+    shoe:"Look closely at the print together. Which shoe made it? Everyone points, then one of you taps.",
+    siren:"Watch which lights come on. Take turns tapping them: everyone remembers their own light. Every round adds one.",
+    diff:"Top: yesterday. Bottom: today. Take turns finding one difference and tap it. The rest may point.",
+    radio:"Listen to the colour code. Everyone remembers one colour: the card says which one is yours. Then take turns tapping them.",
+    maze:"Drag the police car through the streets to the thief. Take turns: after a few streets the next one takes the wheel.",
+    crowd:"Find the one with exactly this hat and shirt. Everyone searches their own zone. Found him? Tap him!",
+    plate:{j:"Here comes the getaway car! Share the work: one watches the colour, the rest the number plate. Then find it again together.",h:"You only see the number plate for a moment! Share the work: one remembers the letters, one the numbers. Then find the right car together."},
+    bag:{j:"Everyone has their own bag. Lay the phone flat. Does the evidence belong in your bag? Then tap your bag. Look at the colour.",h:"Everyone has their own bag: clothes, tools or sweets. Lay the phone flat. Does the evidence belong in your bag? Then tap your bag. The colour does not matter."},
+    talk:"The neighbour says what he saw. Look at the photo together. Take turns deciding: is it true, or not?",
+    mapr:"Follow the arrows from the police car. Everyone drives one bit: tap the square where your bit ends.",
+    lock:{j:"Everyone has their own window. Count the dots in your window and set your wheel. Then one of you opens the lock.",h:"Everyone has their own window. Count only the red dots in your window and set your wheel. Then one of you opens the lock."}},
+  rol:{print:{a:"picks the right print",all:"wipes the powder away"},
+    face:{a:"makes the sketch",all:"sees one bit of the example and tells it"},
+    shoe:{a:"taps the shoe",all:"points at the shoe they think it is"},
+    siren:{a:"taps the first light",all:"remembers and takes turns tapping one light"},
+    diff:{a:"finds the first difference",all:"takes turns finding one difference"},
+    radio:{a:"remembers the first colour",all:"remembers one colour and taps it"},
+    maze:{a:"drives the first bit",all:"takes turns driving a bit"},
+    crowd:{a:"holds the phone",all:"searches their own zone"},
+    plate:{j:["watches the colour of the car","remembers the number plate","helps remember the number plate"],h:["remembers the letters","remembers the numbers","helps remember"]},
+    bag:{a:"lays the phone flat",all:"taps only their own bag"},
+    talk:{a:"decides on the first sentence",all:"takes turns deciding: true or not?"},
+    mapr:{a:"drives the first bit",all:"takes turns driving one bit"},
+    lock:{a:"opens the lock",all:"counts their own window and sets their own wheel"}},
+  sm:{eb:"For the whole team",next:"At the next lead {p} gets the phone."},
+  smStar:"Team star {i} of {n}. For all officers!",smTag:["{n} team star","{n} team stars"],
   notebook:"Notebook",nbE:"Evidence (always true)",nbW:"Witnesses (not always right)",nbNone:"Nothing yet. Go and look.",people:"Who is the Sign Thief?",peopleT:"One of these five suspects. Look at hat, shirt and shoes.",
   menu:"Menu",mBack:"Keep investigating",mHome:"To the start (case stays saved)",mWipe:"Wipe this case",
   acH:"The line-up",acT:"All leads are in. Check your notebook: which hat, which shirt, which shoes? Five suspects stand in a row. Swipe to look around and tap the culprit.",acGo:"To the line-up",
@@ -117,5 +149,7 @@ TYPES:{kerk:"the church",hotel:"the hotel",bank:"the bank",apotheek:"the pharmac
 ICON:{print:"M12 2a7 7 0 0 1 7 7v2M12 5a4 4 0 0 1 4 4v4M12 8a1.5 1.5 0 0 1 1.5 1.5V17M9 9a3 3 0 0 1 .3-1.3M8 12v5a4 4 0 0 0 4 4M5 9a7 7 0 0 1 1-3.6M5 13v3a7 7 0 0 0 3 5.7",face:"M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM4 21c0-4 4-6 8-6s8 2 8 6M6 4h12l-1 3H7z",shoe:"M3 17h18v3H3zM3 17c0-5 3-8 6-8l3 3h4l5 5",siren:"M5 20h14M7 20v-7a5 5 0 0 1 10 0v7M12 3v3M4 7l2 2M20 7l-2 2",diff:"M3 10a4 4 0 1 0 8 0 4 4 0 0 0-8 0zM13 10a4 4 0 1 0 8 0 4 4 0 0 0-8 0zM11 10h2M7 6V3M17 6V3",radio:"M8 2h8v20H8zM10 6h4M10 9h4M11 14h2M12 2V0M6 10l2 1M18 10l-2 1",maze:"M3 3h18v18H3zM7 3v10M11 7v14M15 3v10M19 11h-8M3 15h4",crowd:"M6 9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM12 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM18 9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM2 20c0-4 2-6 4-6s4 2 4 6M8 19c0-5 2-7 4-7s4 2 4 7M14 20c0-4 2-6 4-6s4 2 4 6",
       team:"M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-4 3-6 6-6s6 2 6 6M12 20c0-4 2-6 4-6s6 2 6 6"}
 ,
+/* the tasks for the whole team are Dutch only for now (games/gezocht/puz.js has no English texts yet) */
+SAMEN:null,
 CREW:{"WHO": "the Sign Thief", "CREW_HIJACK": ["“Pssst. The Sign Thief here. Officers, are you? Show me: everyone pull your toughest police face, all at once. Ten seconds.”", "“I hear sirens! Everyone do the siren, as loud as you can, until the clock hits zero. WEE-OO WEE-OO.”", "“Without the signs nobody knows the way. Not you either. Everyone spin round three times and point to the station!”", "“Officers march in step. Left, right, left, right. All together, until the clock hits zero.”", "“I'm hiding behind a tree. Everyone freeze, quiet as a mouse, and listen. Whoever moves is out!”", "“You're too slow for me. Jump ten times, all of you, then I'll believe you're real officers.”", "“A thief sneaks. Show me you can too: on tiptoe, without a sound, until the clock hits zero.”", "“Everyone shout together: HANDS UP! So loud it scares me. Three, two, one!”"], "CREW_RALLY_T": "Open the evidence locker", "CREW_RALLY_TXT": "The locker is stuck fast. Everyone taps the screen at the same time, as fast as you can, until it comes loose!", "CREW_RALLY_OK": "It's coming loose! Now the golden numbers.", "CREW_RALLY_FAIL": "It's wobbling! Now the golden numbers."}
 };

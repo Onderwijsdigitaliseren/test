@@ -30,6 +30,7 @@
             TM = de groep in deze puzzel: TM.a (heeft de telefoon), TM.b, TM.at(j) = wie er in beurt of ronde j is, TM.name(k), TM.tag(k), TM.col(k)
         SK.gate(vak, TM, start)      "Geef de telefoon aan Noor"      SK.turn(vak, TM, j)   het kaartje "Aan de beurt: Sem"
         SK.next(n, laatste)          de regel "Bij de volgende stop krijgt Lina de telefoon."
+        SK.own(TM, K) / SK.zones(TM, K)   ieder een eigen vak, baan, zak of raampje: wie welk vak heeft, en de rij met de rondjes
         SK.due(n, laatste) / SK.run(n, j, verder)   een opdracht voor de hele groep na n gedane stops (cfg.story, cfg.at)
         SK.menuBtn() / SK.menu()     onderweg het aantal en de namen aanpassen      SK.back()   de terugknop
       Het blok "samen spelen" in games/backstage/game.js is het voorbeeld; De Grote Kraak (de eerste) doet hetzelfde nog met eigen code.
@@ -83,6 +84,8 @@ function css(){if($("#mmSamenCss"))return;var s=document.createElement("style");
   ".smnTn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;margin:0 0 8px;padding:6px 12px;border-radius:99px;background:#0f1a3d;border:2px solid rgba(255,255,255,.25);color:#fff;font:800 16px/1.2 system-ui,sans-serif}"+
   ".smnTn span{font-weight:700;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.75}.smnTn.bump{animation:smnBump .35s ease-out}@keyframes smnBump{0%{transform:scale(1.06);border-color:var(--smn-acc,#f5b800)}100%{transform:none}}"+
   ".smnx{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:15px;text-align:center}"+
+  /* ieder een eigen vak: de rij met rondjes boven of onder de puzzel, even breed als de puzzel */
+  ".smnZ{display:grid;width:min(100%,300px);margin:0;gap:0}.smnZ span{display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;padding:0 2px;font:700 13px/1.2 system-ui,sans-serif}.smnZ span b:not(.smnN){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"+
   ".smnW{text-align:center}.smnW .smnWr{margin:10px 0;font-weight:700;font-size:17px;line-height:1.4}"+
   ".smnK{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;width:100%;box-sizing:border-box;margin:0 0 10px;padding:10px 12px;border-radius:14px;border:2px dashed rgba(127,140,190,.6);background:rgba(127,140,190,.1)}"+
   ".smnK p{margin:0;font-weight:700;font-size:15px;line-height:1.35}.smnK .btn{width:auto;margin:0}.smnS canvas{display:block;max-width:100%;margin:0 auto;border-radius:10px}"+
@@ -198,7 +201,8 @@ var GT={nl:{turn:"Aan de beurt",next:"Bij de volgende stop krijgt {p} de telefoo
   en:{turn:"Your turn",next:"At the next stop {p} gets the phone.",first:"First: how many of you are there? ▾",time:"",
     peek:"{p} looks once more",clear:"DONE TOGETHER!",skip:"Task skipped. On you go.",menu:"👥 Who is playing? ({n})",menuOk:"Save",how:"The clock was paused during this task.",eb:"For the whole group",nr:"task {i} of {n}",nextBtn:"Continue"}}[L];
 /* cfg: lang · G() de opgeslagen zaak (kids, names, seed, t0, sm, smOk komen erin) · save() · done() aantal gedane stops · total() aantal stops
-        rol {soort: [a, b, rest] of {a, all}} · pzT {soort: uitleg voor een groep} · words {…} eigen woorden voor de vaste teksten hierboven
+        rol {soort: [a, b, rest] of {a, all}} · pzT {soort: uitleg voor een groep} (allebei mag ook een functie zijn: soort → tekst, voor spellen waar het niveau de puzzel verandert)
+        words {…} eigen woorden voor de vaste teksten hierboven
         sheet(html), close() het vel van het spel · say(tekst) voorlezen · voice() staat voorlezen aan · quiet()/loud() muziek en stem uit en weer aan
         story = de opdrachten voor de hele groep, of niets: {eb, nr, words, pools:[[…],[…]] of {niveau:[[…]]}, k:{soort:[titel, wat de verteller zegt]}, react:[…]}
         at {5:[2,4], 8:[2,5,7], 11:[2,6,9]} na hoeveel gedane stops · level() sleutel in story.pools · move() mag er gelopen worden · drop() soorten die nu afvallen
@@ -219,14 +223,18 @@ function game(c){var X={},k,KP=null;for(k in GT)X[k]=GT[k];if(c.words)for(k in c
   function start(){var g=st();if(!g)return true;if(KP&&!g.kids){KP.need(true);return false}if(KP)g.names=KP.names();use(g.kids,g.names);return true}
   /* een stop openen: wie de telefoon heeft, wie wat doet, en de uitleg voor een groep. Wie er aan de beurt is hangt af van het aantal gedane
      stops (niet van het nummer van de stop): op de kaart kies je zelf de volgorde, en zo komt toch iedereen om de beurt. */
-  function stop(act){if(!on())return null;var g=st(),R=roles(c.done(),g.kids,c.rol&&c.rol[act]);
-    return{R:R,html:R.html,say:R.say,txt:(c.pzT&&c.pzT[act])||"",TM:{n:g.kids,a:R.a,b:R.b,c:R.c,name:pname,named:named,tag:badge,col:col,at:function(j){return((R.a-1+j)%g.kids+g.kids)%g.kids+1}}}}
+  function stop(act){if(!on())return null;var g=st(),R=roles(c.done(),g.kids,typeof c.rol==="function"?c.rol(act):c.rol&&c.rol[act]);
+    return{R:R,html:R.html,say:R.say,txt:(typeof c.pzT==="function"?c.pzT(act):c.pzT&&c.pzT[act])||"",TM:{n:g.kids,a:R.a,b:R.b,c:R.c,name:pname,named:named,tag:badge,col:col,at:function(j){return((R.a-1+j)%g.kids+g.kids)%g.kids+1}}}}
   /* het kaartje boven de puzzel: wie is er nu (beurt of ronde j, geteld vanaf de speler met de telefoon) */
   function turn(box,TM,j,label){if(!TM||!box)return 0;var kk=TM.at(j),e=document.getElementById("pzTn");if(!e||e.parentNode!==box){if(e)e.remove();e=document.createElement("div");e.id="pzTn";e.className="smnTn";box.insertBefore(e,box.firstChild)}
     e.innerHTML='<span>'+esc(label||X.turn)+'</span>'+badge(kk,"s")+'<b>'+esc(pname(kk))+'</b>';e.dataset.k=kk;e.classList.remove("bump");void e.offsetWidth;e.classList.add("bump");return kk}
   function gateTM(box,TM,then,o){o=o||{};gate(box,{a:o.who||TM.a,sub:o.sub,btn:o.btn,label:o.label,then:then})}
   /* een puzzel met een geheim: het vakje dat zegt wie het weet, met de knop "nog een keer kijken" (id smnPeek). only = de tekst, met {p} voor de naam */
   function known(who,only){return '<div class="smnK">'+badge(who,"s")+'<p>'+esc(fill(only,{p:pname(who)}))+'</p><button type="button" class="btn ghost dk sm" id="smnPeek">'+esc(fill(X.peek,{p:pname(who)}))+'</button></div>'}
+  /* ieder een eigen vak (baan, zak, raampje…): K vakken, de spelers gaan de kring rond vanaf wie de telefoon heeft. Met meer spelers dan vakken
+     delen er twee een vak; met minder krijgt iemand er twee. own → per vak de nummers, zones → de rij met de rondjes (en de naam als het vak van één speler is) */
+  function own(TM,K){var o=[],j,z;for(z=0;z<K;z++)o.push([]);for(j=0;j<Math.max(TM.n,K);j++){var k=TM.at(j);if(o[j%K].indexOf(k)<0)o[j%K].push(k)}return o}
+  function zones(TM,K,cls){return '<div class="smnZ'+(cls?" "+cls:"")+'" style="grid-template-columns:repeat('+K+',1fr)">'+own(TM,K).map(function(a){return '<span>'+a.map(function(k){return badge(k,"s")}).join("")+(a.length===1?'<b>'+esc(pname(a[0]))+'</b>':'')+'</span>'}).join("")+'</div>'}
   function next(n,last){if(!on()||last)return "";var g=st(),a=(n%g.kids)+1;return '<p class="note smnx">'+badge(a,"s")+' '+esc(fill(X.next,{p:pname(a)}))+'</p>'}
   /* onderweg het aantal spelers en de namen aanpassen (menu): er haakt iemand aan of af */
   function menuBtn(cls){var g=st();return g?'<button type="button" class="'+(cls||"btn ghost dk")+'" id="mKids2">'+esc(fill(X.menu,{n:g.kids||"?"}))+'</button>':""}
@@ -254,7 +262,7 @@ function game(c){var X={},k,KP=null;for(k in GT)X[k]=GT[k];if(c.words)for(k in c
         var react=S.react&&S.react.length?S.react[(j+g.seed)%S.react.length]:"";
         c.sheet('<div class="clear smnW"><div class="eyebrow">'+esc(eb)+'</div><h2 class="big">'+esc(X.clear)+'</h2>'+(rw.html||"")+(react?(c.bubble?c.bubble(react,kd):'<p class="smnWr">'+esc(react)+'</p>'):'')+'<p class="note">'+esc(X.how)+'</p><button type="button" class="btn" id="bNext">'+esc(X.nextBtn)+'</button></div>');
         if(c.say)c.say(X.clear+" "+react+(rw.say?" "+rw.say:""));$("#bNext").onclick=function(){c.close();then()}}})}
-  return{on:on,story:story,fix:fix,use:useNow,brief:brief,start:start,stop:stop,turn:turn,gate:gateTM,known:known,secret:secret,next:next,menuBtn:menuBtn,menu:menu,names:nameList,due:due,run:run,kind:kindOf,at:at,
+  return{on:on,story:story,fix:fix,use:useNow,brief:brief,start:start,stop:stop,turn:turn,gate:gateTM,known:known,secret:secret,next:next,own:own,zones:zones,menuBtn:menuBtn,menu:menu,names:nameList,due:due,run:run,kind:kindOf,at:at,
     warm:function(){if(story())warm()},busy:busy,back:back,X:X}}
 
 css();use(kids(),names());

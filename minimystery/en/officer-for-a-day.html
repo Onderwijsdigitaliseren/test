@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="../shared/platform.css?v=2">
 <link rel="stylesheet" href="../shared/kidsmap.css?v=8">
-<link rel="stylesheet" href="../games/agent/game.css?v=14">
+<link rel="stylesheet" href="../games/agent/game.css?v=15">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Officer for a Day","url":"https://www.minimystery.nl/en/officer-for-a-day.html","description":"Police treasure hunt for kids' parties: the Sign Thief has stolen every street sign. Five, eight or eleven police puzzles with no reading, five crooks, one line-up. With a map, without one, or indoors. Photo album, police diploma and WANTED poster. Practice round free.","inLanguage":"en","gamePlatform":"Web browser","genre":["Kids' game","Treasure hunt","Police"],"isAccessibleForFree":false,"offers":{"@type":"Offer","price":"3.99","priceCurrency":"EUR","description":"Party Pass"}}</script>
 </head>
 <body>
@@ -64,7 +64,7 @@
       <button class="btn ghost" id="bCode">Enter a case code</button>
       <button class="btn ghost" id="bPro" hidden></button>
       <p class="note" id="status"></p>
-      <div id="howT" hidden><ol class="how"><li><b>Pick the length:</b> Short (5 places, ± 30 min), Normal (8 places) or Long (11 places, ± 75 min). <b>With map:</b> the chief pins the leads on places nearby. Walk there; a police puzzle is waiting. <b>Without map</b> or <b>indoors:</b> you get the puzzles one after another, without places. Works anywhere.</li><li>Pick the level: as a Detective the puzzles are trickier and the evidence cabinet code goes in backwards. The puzzles: fingerprint, composite sketch, footprint, copying the siren, binoculars, a colour code on the radio, a chase, the thief in the crowd, remembering a number plate, sorting evidence bags, an interview, map reading and cracking a combination lock. No reading needed: the phone reads everything aloud (Read aloud button).</li><li>After every puzzle you get a street sign back, a lead and a golden digit. In between, the thief and the chief pop up, and sometimes there is a photo mission. Evidence is always true and shows a feature: hat, shirt or shoes. Witnesses help too, but they sometimes get it wrong: only the evidence really counts.</li><li>When all leads are in, it turns out the thief has locked the handcuffs in the evidence cabinet. Open it with the golden digits. Then the line-up: five suspects in a row in 3D. Tap the culprit. Handcuffs on, a confession, and the group gets a photo album, a police diploma and a WANTED poster with their own photos.</li></ol><p class="note">Tip for the grown-up: read the evidence aloud to the whole group, that is the best moment. For the youngest officers Indoors or Outside without map works best; the map mode is for children who can read a little. With an adult along. One phone per group; with the case code more phones play the same case. The photos stay on the phone. Outside: stay on the pavement.</p></div>
+      <div id="howT" hidden><ol class="how"><li><b>Pick the length:</b> Short (5 places, ± 30 min), Normal (8 places) or Long (11 places, ± 75 min). <b>With map:</b> the chief pins the leads on places nearby. Walk there; a police puzzle is waiting. <b>Without map</b> or <b>indoors:</b> you get the puzzles one after another, without places. Works anywhere.</li><li>Pick the level: as a Detective the puzzles are trickier and the evidence cabinet code goes in backwards. The puzzles: fingerprint, composite sketch, footprint, copying the siren, binoculars, a colour code on the radio, a chase, the thief in the crowd, remembering a number plate, sorting evidence bags, an interview, map reading and cracking a combination lock. No reading needed: the phone reads everything aloud (Read aloud button).</li><li>After every puzzle you get a street sign back, a lead and a golden digit. In between, the thief and the chief pop up, and sometimes there is a photo mission. Evidence is always true and shows a feature: hat, shirt or shoes. Witnesses help too, but they sometimes get it wrong: only the evidence really counts.</li><li>When all leads are in, it turns out the thief has locked the handcuffs in the evidence cabinet. Open it with the golden digits. Then the line-up: five suspects in a row in 3D. Tap the culprit. Handcuffs on, a confession, and the group gets a photo album, a police diploma and a WANTED poster with their own photos.</li><li><b>All together on one phone:</b> at the start you fill in how many of you there are (names are welcome) and you count off. At every lead the game shows who gets the phone and who does what; that moves on one officer each time. The puzzles really divide the work: in the composite sketch every witness sees just one bit of the example, on the radio everyone remembers one colour, with the evidence bags and the combination lock everyone has their own bag or window, in the chase and the map reading everyone drives a bit, and you wipe the fingerprint clean together. Playing alone? Then this is left out and the puzzles are as always.</li></ol><p class="note">Tip for the grown-up: read the evidence aloud to the whole group, that is the best moment. For the youngest officers Indoors or Outside without map works best; the map mode is for children who can read a little. With an adult along. One phone per group; with the case code more phones play the same case. The photos stay on the phone. Outside: stay on the pavement.</p></div>
       <button class="btn ghost sm" id="bDemo">Practice round in the centre of Eindhoven</button>
       <button class="btn ghost" id="bArch">Solved cases</button>
       <button class="btn ghost sm" id="bWipe">Wipe</button>
@@ -145,13 +145,14 @@
 <script src="../shared/walk.js?v=6"></script>
 <script src="../shared/steps.js?v=1"></script>
 <script src="../shared/kidsmap.js?v=15"></script>
-<script src="../shared/bonus.js?v=1"></script>
+<script src="../shared/bonus.js?v=2"></script>
 <script src="../shared/party.js?v=1"></script>
+<script src="../shared/samen.js?v=4"></script>
 <script src="../shared/crew.js?v=3"></script>
 <script src="../shared/voice.js?v=1"></script>
 <script src="../shared/fx3d.js?v=1"></script>
-<script src="../games/agent/data-en.js?v=12b"></script>
-<script src="../games/agent/game.js?v=24b"></script>
+<script src="../games/agent/data-en.js?v=13"></script>
+<script src="../games/agent/game.js?v=25"></script>
 <script src="../shared/start.js?v=9" data-game="ag"></script>
 <script id="mm-demo">/* MiniMystery: ?oefen start direct de gratis oefenronde (link vanaf Inspiratie op de hub) */
 if(/[?&]oefen\b/.test(location.search)){var b=document.getElementById("bDemo");if(b)setTimeout(function(){b.click()},50)}</script>

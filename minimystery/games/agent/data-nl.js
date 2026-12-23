@@ -32,7 +32,41 @@ T:{today:"▶ Start de zaak",todayAgain:"▶ Speel de zaak van vandaag nog eens"
       bagOk:"In de zak!",bagNo:"Nee, een andere zak.",bagLeft:"Nog {n} bewijsstukken",bagCat:["kleren","gereedschap","snoep"],
       tYes:"Klopt",tNo:"Klopt niet",tLie:"Gelogen! Goed gezien.",tTrue:"Dat klopt, ja.",tWrong:"Kijk nog eens goed naar de foto.",tNext:"Volgende zin",tPhoto:"CAMERAFOTO",
       mGo:"Tik waar de auto uitkomt",mDirs:["omhoog","naar rechts","omlaag","naar links"],mN:["","één keer","twee keer","drie keer","vier keer"],
-      lOpen:"Open het slot",lBad:"Het slot blijft dicht. Tel nog eens.",lOk:"Open!"},
+      lOpen:"Open het slot",lBad:"Het slot blijft dicht. Tel nog eens.",lOk:"Open!",
+      radKeep:"Onthoud deze",mazeNext:"{p} rijdt verder!",mLeg:"Tik waar jouw stukje eindigt",faceOnly:"Vergeten wat je zag? Dan kijkt die getuige nog een keer.",faceAnd:" en "},
+  /* samen spelen (shared/samen.js). Speelt er een team, dan verdeelt de puzzel zelf het werk:
+     - pzT: de uitleg als er een team speelt (anders de tekst uit pz); {j, h} = Junior en Rechercheur verschillen.
+     - rol: wie wat doet, per puzzel: [wie de telefoon heeft, de tweede agent, de rest], of {a, all} als iedereen hetzelfde doet; {j, h} per niveau.
+       De rollen schuiven per gedaan spoor één agent door.
+     - sm: eigen woorden voor de vaste teksten van de laag (zie GT in shared/samen.js). */
+  pzT:{print:"Leg de telefoon plat. Veeg met z'n allen het poeder weg. Welke afdruk is het? Overleg eerst, dan tikt er één.",
+    face:"Het voorbeeld is geheim! Ieder van jullie krijgt een stukje te zien: de pet, het shirt of de schoenen. Onthoud het en vertel het aan de tekenaar.",
+    shoe:"Kijk samen goed naar de afdruk. Welke schoen hoort erbij? Wijs allemaal aan, dan tikt er één.",
+    siren:"Kijk welke lampen aangaan. Tik ze om de beurt na: ieder onthoudt zijn eigen lamp. Elke ronde komt er één bij.",
+    diff:"Boven: gisteren. Onder: vandaag. Zoek om de beurt één verschil en tik het aan. De rest mag wijzen.",
+    radio:"Luister naar de kleurcode. Ieder onthoudt één kleur: het kaartje zegt welke van jou is. Tik ze daarna om de beurt na.",
+    maze:"Sleep de politieauto door de straten naar de dief. Om de beurt: na een paar straten neemt de volgende het stuur over.",
+    crowd:"Zoek degene met precies deze pet en dit shirt. Ieder zoekt in zijn eigen vak. Gevonden? Tik hem aan!",
+    plate:{j:"Daar komt de vluchtauto! Verdeel het werk: één let op de kleur, de rest op het kenteken. Zoek hem daarna samen terug.",h:"Je ziet het kenteken maar heel even! Verdeel het werk: één onthoudt de letters, één de cijfers. Zoek daarna samen de goede auto."},
+    bag:{j:"Ieder heeft een eigen zak. Leg de telefoon plat. Hoort het bewijsstuk in jouw zak? Tik dan op je zak. Kijk naar de kleur.",h:"Ieder heeft een eigen zak: kleren, gereedschap of snoep. Leg de telefoon plat. Hoort het bewijsstuk in jouw zak? Tik dan op je zak. De kleur maakt niet uit."},
+    talk:"De buurman vertelt wat hij zag. Kijk samen naar de foto. Om de beurt beslist er één: klopt het, of klopt het niet?",
+    mapr:"Volg de pijlen vanaf de politieauto. Ieder rijdt één stukje: tik het vakje aan waar jouw stukje eindigt.",
+    lock:{j:"Ieder heeft een eigen raampje. Tel de bolletjes in jouw raampje en zet jouw wieltje goed. Dan opent er één het slot.",h:"Ieder heeft een eigen raampje. Tel alleen de rode bolletjes in jouw raampje en zet jouw wieltje goed. Dan opent er één het slot."}},
+  rol:{print:{a:"kiest de goede afdruk",all:"veegt het poeder weg"},
+    face:{a:"maakt de tekening",all:"ziet een stukje van het voorbeeld en vertelt het"},
+    shoe:{a:"tikt de schoen aan",all:"wijst aan welke schoen het is"},
+    siren:{a:"tikt de eerste lamp",all:"onthoudt en tikt om de beurt één lamp"},
+    diff:{a:"zoekt het eerste verschil",all:"zoekt om de beurt één verschil"},
+    radio:{a:"onthoudt de eerste kleur",all:"onthoudt één kleur en tikt die na"},
+    maze:{a:"rijdt het eerste stuk",all:"rijdt om de beurt een stukje"},
+    crowd:{a:"houdt de telefoon vast",all:"zoekt in het eigen vak"},
+    plate:{j:["let op de kleur van de auto","onthoudt het kenteken","helpt het kenteken onthouden"],h:["onthoudt de letters","onthoudt de cijfers","helpt mee onthouden"]},
+    bag:{a:"legt de telefoon plat",all:"tikt alleen op de eigen zak"},
+    talk:{a:"beslist over de eerste zin",all:"beslist om de beurt: klopt het of niet?"},
+    mapr:{a:"rijdt het eerste stukje",all:"rijdt om de beurt één stukje"},
+    lock:{a:"opent het slot",all:"telt het eigen raampje en zet het eigen wieltje"}},
+  sm:{eb:"Voor het hele team",next:"Bij het volgende spoor krijgt {p} de telefoon.",time:"Met een team komen er opdrachten voor iedereen bij; reken op ongeveer tien minuten extra.",skip:"Opdracht overgeslagen. Op naar het volgende spoor."},
+  smStar:"Teamster {i} van {n}. Voor alle agenten!",smTag:["{n} teamster","{n} teamsterren"],
   notebook:"Speurboekje",nbE:"Bewijs (altijd waar)",nbW:"Getuigen (let op: niet altijd waar)",nbNone:"Nog niks. Ga op zoek.",people:"Wie is de Bordendief?",peopleT:"Een van deze vijf verdachten. Kijk naar pet, shirt en schoenen.",
   menu:"Menu",mBack:"Verder speuren",mHome:"Naar het begin (zaak blijft bewaard)",mWipe:"Deze zaak wissen",
   acH:"De confrontatie",acT:"Alle sporen zijn binnen. Kijk in je speurboekje: welke pet, welk shirt, welke schoenen? Vijf verdachten staan op een rij. Veeg om rond te kijken en tik op de dader.",acGo:"Naar de confrontatie",
@@ -127,5 +161,20 @@ TYPES:{kerk:"de kerk",hotel:"het hotel",bank:"de bank",apotheek:"de apotheek",ca
 ICON:{print:"M12 2a7 7 0 0 1 7 7v2M12 5a4 4 0 0 1 4 4v4M12 8a1.5 1.5 0 0 1 1.5 1.5V17M9 9a3 3 0 0 1 .3-1.3M8 12v5a4 4 0 0 0 4 4M5 9a7 7 0 0 1 1-3.6M5 13v3a7 7 0 0 0 3 5.7",face:"M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM4 21c0-4 4-6 8-6s8 2 8 6M6 4h12l-1 3H7z",shoe:"M3 17h18v3H3zM3 17c0-5 3-8 6-8l3 3h4l5 5",siren:"M5 20h14M7 20v-7a5 5 0 0 1 10 0v7M12 3v3M4 7l2 2M20 7l-2 2",diff:"M3 10a4 4 0 1 0 8 0 4 4 0 0 0-8 0zM13 10a4 4 0 1 0 8 0 4 4 0 0 0-8 0zM11 10h2M7 6V3M17 6V3",radio:"M8 2h8v20H8zM10 6h4M10 9h4M11 14h2M12 2V0M6 10l2 1M18 10l-2 1",maze:"M3 3h18v18H3zM7 3v10M11 7v14M15 3v10M19 11h-8M3 15h4",crowd:"M6 9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM12 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM18 9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM2 20c0-4 2-6 4-6s4 2 4 6M8 19c0-5 2-7 4-7s4 2 4 7M14 20c0-4 2-6 4-6s4 2 4 6",
       team:"M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-4 3-6 6-6s6 2 6 6M12 20c0-4 2-6 4-6s6 2 6 6"}
 ,
+/* samen spelen: de opdrachten voor het hele team tussen de sporen door (shared/samen.js laat ze zien; ze komen uit games/gezocht/puz.js).
+   Hier staat alleen het verhaal eromheen: eb = regel boven de titel; words = de woorden van Gezocht in het jasje van dit verhaal;
+   pools = per niveau ("6" = Junior, "8" = Rechercheur) en per moment een lijstje om uit te kiezen; k = per soort [titel, wat de chef zegt]; react = wat de chef zegt als het gelukt is.
+   Voor de jongste agenten alleen opdrachten waar je niets voor hoeft te lezen of te rekenen: samen draaien, samen vasthouden, samen een deuntje, samen sturen, sluipen (alleen buiten).
+   Let op bij het kiezen: de scanner kan pas vanaf drie agenten en sluipen alleen buiten, dus elk niveau heeft minstens drie soorten nodig die altijd kunnen (hier: tijdslot, toonslot, laserveld). */
+SAMEN:{eb:"Voor het hele team",
+  words:{"Lynx":"Chef Bos","ieder crewlid":"iedere agent","crewleden":"agenten","crewlid":"agent","de hele crew":"het hele team","de crew":"het team","crew":"team","kluis":"kist"},
+  pools:{"6":[["sleutels","scanner"],["toon","laser","scanner"],["bewaker","laser","sleutels","toon","scanner"]],"8":[["deel","sleutels"],["toon","laser","scanner"],["bewaker","deel","toon","laser","scanner"]]},
+  k:{sleutels:["Het tijdslot","Hier de chef. De dief heeft een kist laten staan, met een tijdslot erop. Ieder van jullie krijgt een sleutel. De kist gaat alleen open als jullie precies tegelijk draaien. Tel hardop af! Over."],
+    scanner:["De vingerscanner","Hier de chef. Deze kist van de dief heeft een scanner. Die wil het hele team tegelijk voelen. Leg allemaal een vinger erop en laat niet los! Over."],
+    toon:["Het toonslot","Hier de chef. Op deze kist zit een slot dat naar een deuntje luistert. Ieder van jullie krijgt één toets. Speel het samen na. Over."],
+    deel:["De code in stukken","Hier de chef. De code van deze kist is geheim. Daarom krijgt ieder van jullie maar één stukje. Onthoud je cijfer en de plek! Over."],
+    laser:["Het laserveld","Hier de chef. De dief heeft laserstralen gespannen voor zijn schuilplaats. Twee van jullie sturen samen: de een naar links en rechts, de ander omhoog en omlaag. De rest kijkt en roept. Over."],
+    bewaker:["De bewakingscamera","Hier de chef. De dief heeft een camera opgehangen die heen en weer draait. Sluip ernaartoe als hij wegkijkt. Sta stil als hij kijkt! Over."]},
+  react:["Zo werkt een echt team. Goed gedaan, agenten! Over.","Knap samengewerkt! Dat kan geen dief alleen. Over.","Dat deden jullie met z'n allen. Top! Over."]},
 CREW:{"WHO": "de Bordendief", "CREW_HIJACK": ["“Pssst. Hier de Bordendief. Agenten, hè? Laat maar zien: allemaal tegelijk je stoerste politiegezicht. Tien tellen lang.”", "“Ik hoor sirenes! Allemaal de sirene nadoen, zo hard als je kunt, tot het klokje op nul staat. WIEUW WIEUW.”", "“Zonder borden weet niemand de weg. Jullie ook niet. Draai allemaal drie rondjes en wijs naar het bureau!”", "“Agenten lopen in de pas. Links, rechts, links, rechts. Allemaal tegelijk, tot het klokje op nul staat.”", "“Ik verstop me achter een boom. Allemaal muisstil staan en luisteren. Wie beweegt, is af!”", "“Jullie zijn te langzaam voor mij. Tien keer springen, allemaal, dan geloof ik dat jullie echte agenten zijn.”", "“Een dief sluipt. Laat zien dat jullie dat ook kunnen: op je tenen, zonder geluid, tot het klokje op nul staat.”", "“Roep allemaal tegelijk: HANDEN OMHOOG! Zo hard dat ik schrik. Drie, twee, één!”"], "CREW_RALLY_T": "Bewijskast openkrijgen", "CREW_RALLY_TXT": "De kast zit muurvast. Iedereen tikt tegelijk op het scherm, zo snel als je kunt, tot hij loskomt!", "CREW_RALLY_OK": "Hij komt los! Nu de gouden cijfers.", "CREW_RALLY_FAIL": "Hij wiebelt! Nu de gouden cijfers."}
 };
