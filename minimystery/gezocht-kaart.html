@@ -114,7 +114,8 @@ p{margin:0}ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:
 (function(){var Z=window.GZPuz,P=Z.PROPS,L=Z.LIST,AB="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
   function names(f){return L.filter(f).map(function(g){return g.n}).join(", ")}
   document.getElementById("list").innerHTML=Object.keys(P).map(function(k){var p=P[k],need=names(function(g){return g.props.indexOf(k)>=0}),opt=names(function(g){return(g.opt||[]).indexOf(k)>=0});
-    return'<div class="it"><i class="box"></i><b>'+p.n+'</b><span>'+p.d.charAt(0).toUpperCase()+p.d.slice(1)+'.</span><em>'+(need?"Nodig voor: "+need+". ":"")+(opt?"Handig bij: "+opt+".":"")+'</em></div>'}).join("")+
+    var d=k==="dossier"?"Codekaart, vingerafdrukken en bewijskaarten. Het staat op de volgende bladzijden: print het en knip het door":p.d;
+    return'<div class="it"><i class="box"></i><b>'+p.n+'</b><span>'+d.charAt(0).toUpperCase()+d.slice(1)+'.</span><em>'+(need?"Nodig voor: "+need+". ":"")+(opt?"Handig bij: "+opt+".":"")+'</em></div>'}).join("")+
     '<div class="it"><i class="box"></i><b>Een tas</b><span>Een rugzak waar alles in past.</span><em>Voor de hele uitrusting.</em></div>';
   function morse(m){var x=0,h="";m.split("").forEach(function(s){if(s==="."){h+='<circle cx="'+(x+4.5)+'" cy="6" r="4.5"/>';x+=13}else{h+='<rect x="'+x+'" y="1.5" width="22" height="9" rx="4.5"/>';x+=26}});var w=Math.max(x-4,9);return'<svg viewBox="0 0 '+w+' 12" width="'+w+'" height="12">'+h+'</svg>'}
   function key(i){var s=84,t=s/3,h="";

@@ -86,9 +86,11 @@ function call(lines,who){if(typeof lines==="string")lines=[lines];who=who||role(
 function nextCall(){var c=callQ.shift(),el=$("#call"),tm=[];if(!c){callOn=false;el.hidden=true;return}callOn=true;el.hidden=false;el.scrollTop=0;el.className="ring "+c.w;
   $("#callW").textContent=c.b.w;$("#callF").textContent=c.b.a;$("#callR").textContent=c.b.r;$("#callE").textContent="Inkomend gesprek";$("#callT").innerHTML="";$("#callA").textContent="Opnemen";
   var ring=function(){beep(880,.16);setTimeout(function(){beep(660,.16)},190);Wk.buzz([180,120,180])};ring();clearInterval(ringIv);ringIv=setInterval(ring,1300);
-  var answer=function(){clearInterval(ringIv);clearTimeout(callTo);el.className="talk "+c.w;$("#callE").textContent="In gesprek";var T=$("#callT"),at=0;T.innerHTML=c.l.map(function(x){return"<p>"+esc(x)+"</p>"}).join("");say(c.l.join(" "));$("#callA").textContent="Ophangen";
+  var answer=function(){clearInterval(ringIv);clearTimeout(callTo);el.className="talk "+c.w;$("#callE").textContent="In gesprek";var T=$("#callT"),at=0;T.innerHTML=c.l.map(function(x){return"<p>"+esc(x)+"</p>"}).join("");say(c.l.join(" "));$("#callA").textContent="Ophangen";el.classList.toggle("long",el.scrollHeight>el.clientHeight+2);
     /* ondertiteling: de regels lichten één voor één op, ongeveer in het tempo van de stem */
-    c.l.forEach(function(x,i){tm.push(setTimeout(function(){[].forEach.call(T.children,function(p,j){p.classList.toggle("now",j<=i)})},at));at+=650+x.length*50});
+    c.l.forEach(function(x,i){tm.push(setTimeout(function(){[].forEach.call(T.children,function(p,j){p.classList.toggle("now",j<=i)});
+      /* past de tekst niet op het scherm, dan schuift de regel die nu klinkt boven de knop */
+      var p=T.children[i],f=$("#callA").getBoundingClientRect();if(p&&el.classList.contains("long")){var q=p.getBoundingClientRect();if(q.bottom>f.top-16)el.scrollTop+=q.bottom-f.top+22}},at));at+=650+x.length*50});
     tm.push(setTimeout(function(){el.classList.add("done")},at));
     $("#callA").onclick=function(){tm.forEach(clearTimeout);try{MMVoice.hush()}catch(e){}nextCall()}};
   $("#callA").onclick=answer;clearTimeout(callTo);callTo=setTimeout(answer,7000)}
