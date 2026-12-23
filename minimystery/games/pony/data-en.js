@@ -39,7 +39,37 @@ T:{today:"▶ Start the case",todayAgain:"▶ Play today's case again",extra:"An
       memPeek:"Look carefully… who is where?",memGo:"Turn over two",memN:"{n} of {m} pairs found",braidQ:"Which bow comes next?",
       watch:"Watch…",yours:"Your turn: {n} shinies",wrongSeq:"No. Look again.",good:"Good! Once more.",again:"Show again",
       pick:"Which one is it?",found:"Found it!",nope:"No, not that one.",wipeMore:"Keep wiping…",listen:"Watch and listen…",typeIt:"Tap the colours",cols:["red","blue","yellow","green"],replay:"Show again",
-      sharp:"It's getting sharp…",whatIs:"What is it?",star:"A star on her forehead! That's Fluff.",howMany:"How many {c}apples do you see?",red:"red ",all:"",purr:"Purrrr… tap when the heart is big",purrN:"{n} of 5",purrOk:"Kato nuzzles you! She's telling.",purrBad:"Too early. Wait until it's big.",gate:"AT THE GATE!"},
+      sharp:"It's getting sharp…",whatIs:"What is it?",star:"A star on her forehead! That's Fluff.",howMany:"How many {c}apples do you see?",red:"red ",all:"",purr:"Purrrr… tap when the heart is big",purrN:"{n} of 5",purrOk:"Kato nuzzles you! She's telling.",purrBad:"Too early. Wait until it's big.",gate:"AT THE GATE!",
+      keep:"Remember this one",mazeNext:"{p} walks on!",lookNames:["pony","deer","dog","cow"],lookAct:"It is a {a}. Act like the animal! Sounds are fine, saying its name is not.",lookOnly:"Only {p} knows which animal it is.",lookTeam:"Which animal is {p} acting out?"},
+  /* playing together (shared/samen.js). With a club the puzzle itself divides the work:
+     - pzT: the explanation when a club plays (otherwise the text from pz); {j, h} = Foal and Rider differ.
+     - rol: who does what, per puzzle: [who holds the phone, the second detective, the rest], or {a, all} when everyone does the same. */
+  pzT:{hoof:"Lay the phone flat. Wipe the sand away together. Which track belongs to a pony? Talk first, then one of you taps.",
+    look:"Only one of you may look through the binoculars. That one acts like the animal! The rest guess which animal it is.",
+    brush:"Lay the phone flat. Brush the mud off the photo together. All fingers help!",
+    apples:{j:"Everyone counts the apples in their own zone. Then add them up together. How many are there?",h:"Everyone counts the red apples in their own zone. Then add them up together. How many are there?"},
+    halter:"Fluff's halter has coloured rings. Everyone remembers one colour: the card says which one is yours. Then take turns tapping them.",
+    shiny:"Karel the crow shows his shinies. Take turns tapping them: everyone remembers their own shiny.",
+    pet:"Kato is purring. Take turns petting: tap the heart exactly when it is big. Five times, then she tells what she saw.",
+    maze:"Drag Fluff along the paths to the gate. Take turns: after a bit the next one takes over.",
+    sound:"Listen carefully to the sound. Which animal is it? Take turns tapping. The rest may act like the animal!",
+    jump:"Fluff is galloping. You take turns jumping: the card says who taps.",
+    pairs:"Take turns turning over two cards. Same animal? Then they stay face up. Remember together what is where.",
+    braid:"Look at the bows in the mane. Which colour comes next? Take turns choosing. Talking it over is fine!"},
+  rol:{hoof:{a:"picks the right track",all:"wipes the sand away"},
+    look:["taps the animal","looks through the binoculars and acts like the animal","guesses along"],
+    brush:{a:"lays the phone flat",all:"brushes the mud away"},
+    apples:{a:"taps the answer",all:"counts the apples in their own zone"},
+    halter:{a:"remembers the first colour",all:"remembers one colour and taps it"},
+    shiny:{a:"taps the first shiny",all:"remembers and takes turns tapping one shiny"},
+    pet:{a:"pets first",all:"takes turns petting: tap when the heart is big"},
+    maze:{a:"walks the first bit",all:"takes turns leading Fluff a bit further"},
+    sound:{a:"guesses the first sound",all:"takes turns guessing a sound"},
+    jump:{a:"jumps first",all:"takes turns jumping: watch the card"},
+    pairs:{a:"turns over the first two cards",all:"takes turns turning over two cards"},
+    braid:{a:"chooses the first bow",all:"takes turns choosing a bow"}},
+  sm:{eb:"For the whole club",next:"At the next lead {p} gets the phone."},
+  smStar:"A carrot for Fluff! Carrot {i} of {n}.",smTag:["{n} carrot for Fluff","{n} carrots for Fluff"],
   notebook:"Notebook",nbE:"Traces (always true)",nbW:"Animals (careful: not always true)",nbNone:"Nothing yet. Go and look.",people:"Where is Bibi?",peopleT:"Fluff went to her friend Bibi. Bibi is staying at one of these five places. Look at the flag, the animals and the treats.",
   menu:"Menu",mBack:"Keep searching",mHome:"To the start (case stays saved)",mWipe:"Wipe this case",
   acH:"Where is Fluff?",acT:"All the leads are in. Look in your notebook: which flag, which animals, which treats? Five places where Bibi could be staying. Tap the right one.",acGo:"Choose the place",
@@ -120,5 +150,7 @@ TYPES:{kerk:"the church",hotel:"the hotel",bank:"the bank",apotheek:"the pharmac
 ICON:{hoof:"M12 3C7 3 5 8 5 12c0 5 3 9 7 9s7-4 7-9c0-4-2-9-7-9zM9 9v6M15 9v6",look:"M3 10a4 4 0 1 0 8 0 4 4 0 0 0-8 0zM13 10a4 4 0 1 0 8 0 4 4 0 0 0-8 0zM11 10h2M7 6V3M17 6V3",brush:"M4 20l6-6M14 4l6 6-8 8-6-6zM12 12l2 2",apples:"M12 7c-4-2-8 1-8 6s3 8 8 8 8-3 8-8-4-8-8-6zM12 7V3M12 3c2 0 3 1 3 1",halter:"M12 3a9 9 0 0 0-9 9v9h18v-9a9 9 0 0 0-9-9zM7 12h10M9 16h6",shiny:"M12 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 15l1 3 3 1-3 1-1 3-1-3-3-1 3-1z",pet:"M12 21s-8-5-8-11a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z",sound:"M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12",jump:"M3 20h18M6 20v-8M18 20v-8M6 14h12M8 8c2-4 6-4 8 0",pairs:"M3 5h8v14H3zM13 5h8v14h-8zM7 10v4M17 10v4",braid:"M8 3c4 3-4 6 0 9s-4 6 0 9M16 3c-4 3 4 6 0 9s4 6 0 9",maze:"M3 3h18v18H3zM7 3v10M11 7v14M15 3v10M19 11h-8M3 15h4",
       team:"M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-4 3-6 6-6s6 2 6 6M12 20c0-4 2-6 4-6s6 2 6 6"}
 ,
+/* the tasks for the whole club are Dutch only for now (games/gezocht/puz.js has no English texts yet) */
+SAMEN:null,
 CREW:{"WHO": "Karel the Crow", "CREW_HIJACK": ["“Caw! Karel the Crow here. Looking for ponies? Then you'd better neigh. All together, as loud as you can!”", "“Caw. A pony trots. Show me: everyone trot on the spot until the clock hits zero!”", "“I can see you from my tree. Everyone stand stiff as a scarecrow. Whoever moves, I'll peck!”", "“Caw, caw. Copy me: everyone flap your arms and caw. Ten seconds!”", "“You find a pony with your ears. Everyone eyes shut, quiet as a mouse, and listen. Can you hear hooves?”", "“Fluff jumps over every fence. Can you? Jump ten times, all of you!”", "“Caw! Everyone in a line, holding hands, like a pony train. Walk like that until the clock hits zero.”", "“Everyone shout together as loud as you can: FLUFF, WHERE ARE YOU? Three, two, one!”"], "CREW_RALLY_T": "Push the gate open", "CREW_RALLY_TXT": "Karel's gate is stuck. Everyone taps the screen at the same time, as fast as you can, until it gives way!", "CREW_RALLY_OK": "It's giving way! Now the golden lock.", "CREW_RALLY_FAIL": "It's creaking! Now the golden lock."}
 };

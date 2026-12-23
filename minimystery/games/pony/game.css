@@ -237,3 +237,31 @@ html[lang="en"] #cine:not(.fin) #cineT:after{content:"tap ▸"}
 #cineT:empty{visibility:hidden}
 /* briefing: tekst groter en luchtiger */
 #bfOpen .bub p{font-size:19px;line-height:1.55}
+
+/* ---------- samen spelen (shared/samen.js, 23 dec 2026): wie doen er mee, wie doet wat, de telefoon doorgeven.
+   (#sheetBody ervoor: de laag zet zijn eigen stijl later in de pagina, en die zou anders winnen.)
+   Het vel is hier licht (papier): donkergroene pillen en vakken met hooi-geel. ---------- */
+:root{--smn-acc:var(--lamp)}
+#bfKids{margin-top:14px;padding-top:14px;border-top:2px dashed var(--rule);color:var(--ink)}
+#bfKids .smnH,#mKids .smnH{font-family:var(--f-type);color:var(--ink);font-size:15px;opacity:1;letter-spacing:.06em}
+#bfKids .smnB button,#mKids .smnB button{font-family:var(--f-type);font-size:24px;color:var(--ink);background:#fff;border-color:var(--rule)}
+#bfKids .smnB button[aria-pressed=true],#mKids .smnB button[aria-pressed=true]{background:var(--lamp);border-color:var(--lamp);color:var(--ink)}
+#bfKids .smnT,#mKids .smnT{color:var(--ink2)}
+#bfKids .smnI,#mKids .smnI{background:#fff;border:2px solid var(--rule)}
+#bfKids .smnI input,#mKids .smnI input{font-family:var(--f-type);color:var(--ink)}
+#mKids{margin-bottom:6px;color:var(--ink)}
+.sheet .smnR{margin:2px auto 0;align-items:center}
+#sheetBody .smnC{background:var(--night);font-family:var(--f-type);font-weight:500;font-size:15px}
+#sheetBody .smnGb{background:var(--paper)}
+#sheetBody .smnG{--smn-bg:var(--night);border-color:var(--lamp);box-shadow:0 -10px 14px -8px rgba(31,107,58,.3)}
+#sheetBody .smnG>span{font-family:var(--f-type);font-size:14px}#sheetBody .smnG>b{font-family:var(--f-type)}
+#sheetBody .smnTn{background:var(--night);font-family:var(--f-type);font-size:18px}#sheetBody .smnTn span{font-size:13px}
+.sheet .paper p.smnx{color:var(--ink);font-family:var(--f-type);font-size:17px}
+#sheetBody .smnK{border-color:var(--rule);background:#fff}#sheetBody .smnK p{color:var(--ink);font-family:var(--f-type);font-size:16px}
+#sheetBody .smnS{background:#fff;border:2px solid var(--rule);border-top:6px solid var(--lamp);box-shadow:0 6px 14px rgba(59,42,20,.18)}
+#sheetBody .smnS>span{font-family:var(--f-type);font-size:13px;color:var(--ink2)}
+#sheetBody .smnS p{font-family:var(--f-type);font-size:20px;text-align:center;color:var(--ink)!important}
+#sheetBody .smnZ span{font-family:var(--f-type);font-size:14px;color:var(--ink)}
+.smst{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#fff6d6,#ffe39a);border:2px solid var(--lamp);border-radius:16px;padding:12px 14px;margin:10px 0;text-align:left}
+.smst i{font-style:normal;font-size:44px;line-height:1;animation:pop .5s}.smst p{font-family:var(--f-type);font-size:17px;color:#7a5a00;line-height:1.25;margin:0}
+#sheetBody .smnW .eyebrow{margin-bottom:4px}

@@ -555,7 +555,7 @@ var PUZ={
       if(TM&&!okk){g.fillStyle="#cbd5e1";g.font="700 72px 'Barlow Condensed',sans-serif";g.fillText("?",71,96)}else fig(g,71,124,100,{tr:tgt,b:bodyA});
       fig(g,209,124,100,{tr:mine,b:bodyA});
       rows.forEach(function(rw,ri){var y=150+ri*44;for(var v=0;v<3;v++){var x=52+v*88;g.fillStyle=mine[rw[0]]===v?"#fde68a":"#fff";rr(g,x-40,y-18,80,38,8);g.fill();g.strokeStyle=mine[rw[0]]===v?"#f59e0b":"#cbd5e1";g.lineWidth=2;g.stroke();itemImg(g,rw[0],v,x,y+2,.55)}})};
-    var build=function(){c=o.canvas();g=c.getContext("2d");draw();
+    var build=function(){c=o.canvas();g=c.getContext("2d");draw();if(TM)mg.tm.push(setTimeout(function(){try{c.scrollIntoView({block:"nearest",behavior:"smooth"})}catch(e){}},80));
       c.addEventListener("pointerdown",function(e){if(okk)return;var q=o.at(e,c),ri=Math.floor((q[1]-132)/44),v=Math.floor((q[0]-8)/88);if(ri<0||ri>2||v<0||v>2)return;mine[rows[ri][0]]=v;beep(440+v*80,.08);draw();
         if(mine.hoofd===tgt.hoofd&&mine.shirt===tgt.shirt&&mine.voet===tgt.voet){okk=true;draw();var pk=o.box.querySelector(".smnPk");if(pk)pk.remove();o.msg(T.pz.faceOk);o.good();setTimeout(o.done,600)}});
       /* team: vergeten? Dan kijkt die getuige nog een keer (alleen die ene), en daarna gaat de telefoon terug naar de tekenaar */
@@ -1050,7 +1050,7 @@ if(/debug/.test(location.search))window.AG_TEST={G:function(){return G},task:fun
 /* samen spelen: het venster met de opdrachten voor het hele team in de kleuren van Bureau Buurtwacht (politieblauw en geel) */
 if(SMN)SMN.skin({css:(MW.root||"")+"shared/samen-skin.css?v=1",fonts:"https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap",art:IMGROOT+"kids-tools.webp?v=3",wonImg:IMGROOT+"chef-happy.webp?v=3",bg:"#0d2a66",
   theme:{"--bg":"#0d2a66","--bg2":"#15337a","--bg3":"#2a4fa8","--glass":"rgba(13,42,102,.9)","--panel":"rgba(42,79,168,.45)","--panel2":"#1b3f8f","--line":"rgba(143,176,255,.35)","--line2":"#3a5fb8","--tx":"#fff","--dim":"#bfd3ff","--mute":"#9db4e8",
-    "--gold":"#ffc21a","--gold2":"#f0ae00","--btn1":"#ffc21a","--btn2":"#f0ae00","--btnink":"#0d2a66","--btnsh":"#8a6200","--glow":"rgba(255,194,26,.35)","--pill":"rgba(13,42,102,.85)","--fox":"#4fd3ff","--hun":"#ff7a7a","--red":"#ff5d73","--ok":"#4ade80","--okglow":"rgba(74,222,128,.55)","--redglow":"rgba(255,93,115,.7)",
+    "--gold":"#ffc21a","--gold2":"#f0ae00","--btn1":"#ffc21a","--btn2":"#f0ae00","--btnink":"#0d2a66","--btnsh":"#8a6200","--glow":"rgba(255,194,26,.35)","--pill":"rgba(13,42,102,.85)","--fox":"#4fd3ff","--hun":"#ff7a7a","--red":"#ff4d4d","--ok":"#4ade80","--okglow":"rgba(74,222,128,.55)","--redglow":"rgba(255,93,115,.7)",
     "--doc":"#fffaf0","--docink":"#17203a","--docdim":"#5b6680","--f-type":"'Barlow Condensed','Arial Narrow',sans-serif","--f-body":"'Barlow','Segoe UI',sans-serif","--f-cond":"'Barlow Condensed','Arial Narrow',sans-serif","--f-mono":"'Barlow','Segoe UI',sans-serif"}});
 /* ---------- start ---------- */
 var hz=/[#&]z=([A-Z0-9]+)/i.exec(location.hash);

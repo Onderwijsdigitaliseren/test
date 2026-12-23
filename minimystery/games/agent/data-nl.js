@@ -167,7 +167,7 @@ ICON:{print:"M12 2a7 7 0 0 1 7 7v2M12 5a4 4 0 0 1 4 4v4M12 8a1.5 1.5 0 0 1 1.5 1
    Voor de jongste agenten alleen opdrachten waar je niets voor hoeft te lezen of te rekenen: samen draaien, samen vasthouden, samen een deuntje, samen sturen, sluipen (alleen buiten).
    Let op bij het kiezen: de scanner kan pas vanaf drie agenten en sluipen alleen buiten, dus elk niveau heeft minstens drie soorten nodig die altijd kunnen (hier: tijdslot, toonslot, laserveld). */
 SAMEN:{eb:"Voor het hele team",
-  words:{"Lynx":"Chef Bos","ieder crewlid":"iedere agent","crewleden":"agenten","crewlid":"agent","de hele crew":"het hele team","de crew":"het team","crew":"team","kluis":"kist"},
+  words:{"Lynx":"Chef Bos","ieder crewlid":"iedere agent","crewleden":"agenten","crewlid":"agent","de hele crew":"het hele team","de crew":"het team","crew":"team","kluis":"kist","roze":"rood"},
   pools:{"6":[["sleutels","scanner"],["toon","laser","scanner"],["bewaker","laser","sleutels","toon","scanner"]],"8":[["deel","sleutels"],["toon","laser","scanner"],["bewaker","deel","toon","laser","scanner"]]},
   k:{sleutels:["Het tijdslot","Hier de chef. De dief heeft een kist laten staan, met een tijdslot erop. Ieder van jullie krijgt een sleutel. De kist gaat alleen open als jullie precies tegelijk draaien. Tel hardop af! Over."],
     scanner:["De vingerscanner","Hier de chef. Deze kist van de dief heeft een scanner. Die wil het hele team tegelijk voelen. Leg allemaal een vinger erop en laat niet los! Over."],

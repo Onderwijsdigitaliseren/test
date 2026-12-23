@@ -39,7 +39,39 @@ T:{today:"▶ Start de zaak",todayAgain:"▶ Speel de zaak van vandaag nog eens"
       memPeek:"Kijk goed… waar zit wie?",memGo:"Draai er twee om",memN:"{n} van {m} paar gevonden",braidQ:"Welk strikje komt hierna?",
       watch:"Kijk…",yours:"Jouw beurt: {n} glimmertjes",wrongSeq:"Nee. Kijk nog eens.",good:"Goed! Nog een keer.",again:"Nog eens zien",
       pick:"Welke is het?",found:"Gevonden!",nope:"Nee, die niet.",wipeMore:"Veeg verder…",listen:"Kijk en luister…",typeIt:"Tik de kleuren na",cols:["rood","blauw","geel","groen"],replay:"Nog eens zien",
-      sharp:"Het wordt scherp…",whatIs:"Wat is het?",star:"Een ster op haar voorhoofd! Dat is Pluis.",howMany:"Hoeveel {c}appels zie je?",red:"rode ",all:"",purr:"Prrrr… tik als het hartje groot is",purrN:"{n} van 5",purrOk:"Kato kopjes! Ze vertelt het.",purrBad:"Te vroeg. Wacht tot het groot is.",gate:"BIJ HET HEK!"},
+      sharp:"Het wordt scherp…",whatIs:"Wat is het?",star:"Een ster op haar voorhoofd! Dat is Pluis.",howMany:"Hoeveel {c}appels zie je?",red:"rode ",all:"",purr:"Prrrr… tik als het hartje groot is",purrN:"{n} van 5",purrOk:"Kato kopjes! Ze vertelt het.",purrBad:"Te vroeg. Wacht tot het groot is.",gate:"BIJ HET HEK!",
+      keep:"Onthoud deze",mazeNext:"{p} loopt verder!",lookNames:["pony","hert","hond","koe"],lookAct:"Het is een {a}. Doe het dier na! Geluiden mogen, de naam zeggen niet.",lookOnly:"Alleen {p} weet welk dier het is.",lookTeam:"Welk dier doet {p} na?"},
+  /* samen spelen (shared/samen.js). Speelt er een club, dan verdeelt de puzzel zelf het werk:
+     - pzT: de uitleg als er een club speelt (anders de tekst uit pz); {j, h} = Veulen en Ruiter verschillen.
+     - rol: wie wat doet, per puzzel: [wie de telefoon heeft, de tweede speurder, de rest], of {a, all} als iedereen hetzelfde doet.
+       De rollen schuiven per gedaan spoor één speurder door.
+     - sm: eigen woorden voor de vaste teksten van de laag (zie GT in shared/samen.js). */
+  pzT:{hoof:"Leg de telefoon plat. Veeg met z'n allen het zand weg. Welk spoor is van een pony? Overleg eerst, dan tikt er één.",
+    look:"Maar één van jullie mag door de verrekijker kijken. Die doet het dier na! De rest raadt welk dier het is.",
+    brush:"Leg de telefoon plat. Poets met z'n allen de modder van de foto. Alle vingers helpen mee!",
+    apples:{j:"Ieder telt de appels in zijn eigen vak. Tel ze daarna samen bij elkaar op. Hoeveel zijn het er?",h:"Ieder telt de rode appels in zijn eigen vak. Tel ze daarna samen bij elkaar op. Hoeveel zijn het er?"},
+    halter:"Het halster van Pluis heeft gekleurde ringen. Ieder onthoudt één kleur: het kaartje zegt welke van jou is. Tik ze daarna om de beurt na.",
+    shiny:"Kraai Karel laat zijn glimmertjes zien. Tik ze om de beurt na: ieder onthoudt zijn eigen glimmertje.",
+    pet:"Kato spint. Aai om de beurt: tik op het hartje precies als het groot is. Vijf keer, dan vertelt ze wat ze zag.",
+    maze:"Sleep Pluis over de paadjes naar het hek. Om de beurt: na een stukje neemt de volgende het over.",
+    sound:"Luister goed naar het geluid. Welk dier is het? Om de beurt tikt er één. De rest mag het dier nadoen!",
+    jump:"Pluis galoppeert. Jullie springen om de beurt: het kaartje zegt wie er tikt.",
+    pairs:"Om de beurt draait iemand twee kaartjes om. Zelfde dier? Dan blijven ze liggen. Onthoud samen wat waar ligt.",
+    braid:"Kijk naar de strikjes in de manen. Welke kleur komt hierna? Om de beurt kiest er één. Overleggen mag!"},
+  rol:{hoof:{a:"kiest het goede spoor",all:"veegt het zand weg"},
+    look:["tikt het dier aan","kijkt door de verrekijker en doet het dier na","raadt mee"],
+    brush:{a:"legt de telefoon plat",all:"poetst de modder weg"},
+    apples:{a:"tikt het antwoord",all:"telt de appels in het eigen vak"},
+    halter:{a:"onthoudt de eerste kleur",all:"onthoudt één kleur en tikt die na"},
+    shiny:{a:"tikt het eerste glimmertje",all:"onthoudt en tikt om de beurt één glimmertje"},
+    pet:{a:"aait als eerste",all:"aait om de beurt: tik als het hartje groot is"},
+    maze:{a:"loopt het eerste stuk",all:"brengt Pluis om de beurt een stukje verder"},
+    sound:{a:"raadt het eerste geluid",all:"raadt om de beurt een geluid"},
+    jump:{a:"springt als eerste",all:"springt om de beurt: kijk naar het kaartje"},
+    pairs:{a:"draait de eerste twee kaartjes",all:"draait om de beurt twee kaartjes"},
+    braid:{a:"kiest de eerste strik",all:"kiest om de beurt een strik"}},
+  sm:{eb:"Voor de hele club",next:"Bij het volgende spoor krijgt {p} de telefoon.",time:"Met een club komen er opdrachten voor iedereen bij; reken op ongeveer tien minuten extra.",skip:"Opdracht overgeslagen. Op naar het volgende spoor."},
+  smStar:"Een wortel voor Pluis! Wortel {i} van {n}.",smTag:["{n} wortel voor Pluis","{n} wortels voor Pluis"],
   notebook:"Speurboekje",nbE:"Sporen (altijd waar)",nbW:"Dieren (let op: niet altijd waar)",nbNone:"Nog niks. Ga op zoek.",people:"Waar is Bibi?",peopleT:"Pluis is naar haar vriendin Bibi. Bibi logeert op een van deze vijf plekken. Kijk naar de vlag, de dieren en het lekkers.",
   menu:"Menu",mBack:"Verder speuren",mHome:"Naar het begin (zaak blijft bewaard)",mWipe:"Deze zaak wissen",
   acH:"Waar is Pluis?",acT:"Alle sporen zijn binnen. Kijk in je speurboekje: welke vlag, welke dieren, welk lekkers? Vijf plekken waar Bibi kan logeren. Tik op de goede.",acGo:"Kies de plek",
@@ -123,5 +155,24 @@ TYPES:{kerk:"de kerk",hotel:"het hotel",bank:"de bank",apotheek:"de apotheek",ca
 ICON:{hoof:"M12 3C7 3 5 8 5 12c0 5 3 9 7 9s7-4 7-9c0-4-2-9-7-9zM9 9v6M15 9v6",look:"M3 10a4 4 0 1 0 8 0 4 4 0 0 0-8 0zM13 10a4 4 0 1 0 8 0 4 4 0 0 0-8 0zM11 10h2M7 6V3M17 6V3",brush:"M4 20l6-6M14 4l6 6-8 8-6-6zM12 12l2 2",apples:"M12 7c-4-2-8 1-8 6s3 8 8 8 8-3 8-8-4-8-8-6zM12 7V3M12 3c2 0 3 1 3 1",halter:"M12 3a9 9 0 0 0-9 9v9h18v-9a9 9 0 0 0-9-9zM7 12h10M9 16h6",shiny:"M12 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 15l1 3 3 1-3 1-1 3-1-3-3-1 3-1z",pet:"M12 21s-8-5-8-11a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z",sound:"M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12",jump:"M3 20h18M6 20v-8M18 20v-8M6 14h12M8 8c2-4 6-4 8 0",pairs:"M3 5h8v14H3zM13 5h8v14h-8zM7 10v4M17 10v4",braid:"M8 3c4 3-4 6 0 9s-4 6 0 9M16 3c-4 3 4 6 0 9s4 6 0 9",maze:"M3 3h18v18H3zM7 3v10M11 7v14M15 3v10M19 11h-8M3 15h4",
       team:"M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-4 3-6 6-6s6 2 6 6M12 20c0-4 2-6 4-6s6 2 6 6"}
 ,
+/* samen spelen: de opdrachten voor de hele club tussen de sporen door (shared/samen.js laat ze zien; ze komen uit games/gezocht/puz.js).
+   Hier staat alleen het verhaal eromheen: eb = regel boven de titel; words = de woorden van Gezocht in het jasje van dit verhaal (ook hele zinnen:
+   de kluis wordt de zadelkist, het laserveld het schrikdraad, de bewakingscamera Kraai Karel op de uitkijk); pools = per niveau en per moment een
+   lijstje om uit te kiezen; k = per soort [titel, wat Fenna zegt]; react = wat Fenna zegt als het gelukt is.
+   Alleen opdrachten waar je niets voor hoeft te lezen of te rekenen (op Ruiter komt de code in stukken erbij). De scanner kan pas vanaf drie speurders
+   en sluipen alleen buiten, dus elk niveau heeft minstens drie soorten die altijd kunnen (zadelkist, liedje, schrikdraad). */
+SAMEN:{eb:"Voor de hele club",
+  words:{"Lynx vertrouwt niemand met de hele code":"Kraai Karel heeft de code in stukjes gepikt","Lynx":"Fenna","ieder crewlid":"iedere speurder","crewleden":"speurders","crewlid":"speurder","de hele crew":"de hele club","de crew":"de club","crew":"club","kluis":"zadelkist","Het tijdslot":"De zadelkist","Het toonslot":"Het liedje van het slot",
+    "Biometrisch slot":"Het vingerslot","de scanner":"het slot","een scanner":"een rondje",
+    "Het laserveld":"Het schrikdraad","een straal":"een draad",
+    "De bewakingscamera":"Kraai Karel op de uitkijk","De camera hangt":"Karel zit klaar","de camera draait":"Karel draait zijn kop","de camera":"Karel","Roze":"Rood"},
+  pools:{veulen:[["sleutels","scanner"],["toon","laser","scanner"],["bewaker","laser","sleutels","toon","scanner"]],ruiter:[["deel","sleutels"],["toon","laser","scanner"],["bewaker","deel","toon","laser","scanner"]]},
+  k:{sleutels:["De zadelkist","Fenna hier! Kraai Karel heeft de zadelkist op slot gedaan. Er zit voor ieder van jullie een sleutel in. De kist gaat alleen open als jullie precies tegelijk draaien. Tel hardop af!"],
+    scanner:["Het vingerslot","Fenna hier! Op dit slot van Karel moeten alle speurders tegelijk een vinger leggen. Niemand laat los, anders moet het opnieuw!"],
+    toon:["Het liedje van het slot","Fenna hier! Dit slot luistert naar een liedje. Ieder van jullie krijgt één toets. Speel het samen na, dan springt het open."],
+    laser:["Het schrikdraad","Fenna hier! Voorzichtig, schrikdraad. Twee van jullie sturen samen: de een naar links en rechts, de ander omhoog en omlaag. De rest kijkt en roept!"],
+    deel:["De code in stukken","Fenna hier! Kraai Karel heeft de code van het slot in stukjes gepikt. Ieder van jullie krijgt één stukje terug. Onthoud je cijfer en de plek!"],
+    bewaker:["Kraai Karel op de uitkijk","Fenna hier! Kraai Karel zit op de uitkijk. Sluip naar hem toe als hij wegkijkt. Kijkt hij? Sta dan stil als een standbeeld!"]},
+  react:["Joepie! Samen kunnen jullie alles.","Knap gedaan, speurders! Dat lukt Karel nooit alleen.","Wat een club! Pluis zou trots zijn."]},
 CREW:{"WHO": "Kraai Karel", "CREW_HIJACK": ["“Krrr! Kraai Karel hier. Pony's zoeken? Dan moet je ook kunnen hinniken. Allemaal tegelijk, zo hard als je kunt!”", "“Krrr. Een pony draaft. Laat zien: allemaal draven op de plaats tot het klokje op nul staat!”", "“Ik zie jullie wel vanuit mijn boom. Allemaal stokstijf staan als een vogelverschrikker. Wie beweegt, pik ik!”", "“Krrr, krrr. Doe mij na: allemaal met je armen flapperen en kraaien. Tien tellen lang!”", "“Een pony vind je met je oren. Allemaal ogen dicht, muisstil, en luisteren. Hoor je hoefjes?”", "“Pluis springt over elk hek. Jullie ook? Tien keer springen, allemaal!”", "“Krrr! Allemaal in een rij, hand in hand, als een pony-trein. Zo lopen tot het klokje op nul staat.”", "“Roep allemaal tegelijk zo hard je kunt: PLUIS, WAAR BEN JE? Drie, twee, één!”"], "CREW_RALLY_T": "Het hek openduwen", "CREW_RALLY_TXT": "Het hek van Karel zit vast. Iedereen tikt tegelijk op het scherm, zo snel als je kunt, tot het meegeeft!", "CREW_RALLY_OK": "Het geeft mee! Nu nog het gouden slot.", "CREW_RALLY_FAIL": "Het kraakt al! Nu nog het gouden slot."}
 };
