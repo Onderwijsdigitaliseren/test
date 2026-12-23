@@ -11,7 +11,7 @@
 /* Uitrustingslijst en dossier bij Gezocht, om te printen (A4, vier bladzijden) of te bekijken op de telefoon van de begeleider.
    Bladzijde 1: de uitrusting. Bladzijde 2: twee codekaarten (morse en geheimschrift). Bladzijde 3: twee registers met vingerafdrukken.
    Bladzijde 4: twee setjes bewijskaarten A tot en met F. Alles wordt getekend uit games/gezocht/puz.js, dus papier en spel kloppen altijd. */
-:root{--ink:#14224f;--ink2:#55659a;--rule:#cdd5ea;--gold:#ffcf3f;--blue:#2b6fe0;--red:#d9203f;--bg:#e9edf8;
+:root{--ink:#141b4f;--ink2:#555d9a;--rule:#cdd2ea;--gold:#ffcf3f;--blue:#2b5ae0;--red:#d6247f;--bg:#e9ebf8;
   --f-type:'Anton','Oswald','Arial Narrow','Impact',sans-serif;--f-body:'Barlow','Segoe UI',system-ui,sans-serif;--f-cond:'Barlow Condensed','Arial Narrow',sans-serif;--f-mono:'JetBrains Mono',Consolas,monospace}
 *{box-sizing:border-box;font-synthesis:style}
 html,body{margin:0}
@@ -34,7 +34,7 @@ p{margin:0}ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:
 .it b{font-family:var(--f-cond);font-weight:700;font-size:19px;letter-spacing:.03em;text-transform:uppercase}
 .it span{color:var(--ink2);font-size:14px}
 .it em{font-style:normal;font-size:13px;font-weight:600;color:var(--blue)}
-.tip{background:#eef2fb;border-left:4px solid var(--gold);padding:8px 12px;font-weight:600;font-size:14px;margin-top:10px}
+.tip{background:#eef0fb;border-left:4px solid var(--gold);padding:8px 12px;font-weight:600;font-size:14px;margin-top:10px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
 .cut{text-align:center;font-family:var(--f-mono);font-size:11px;font-weight:700;color:var(--ink2);margin:10px 0 0;letter-spacing:.06em}
 .snip{display:flex;align-items:center;gap:8px;margin:12px 0;color:var(--ink2);font-size:17px;line-height:1}.snip:before,.snip:after{content:"";flex:1;border-top:2px dashed var(--ink2)}
@@ -85,7 +85,7 @@ p{margin:0}ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:
   <p class="tip">Heb je iets niet? Haal bij Nieuw spel maken het vinkje weg: het spel slaat die opdrachten dan over. Het dossier staat op de volgende bladzijden. Zonder printer kan de begeleider deze pagina op zijn telefoon openen.</p>
   <div class="two">
     <div><h2>Verder nodig</h2><ul>
-      <li>Twee telefoons met internet en een volle batterij. Een powerbank is handig.</li>
+      <li>Twee telefoons met internet en een volle batterij. Twee rondes van een uur vragen veel: neem een powerbank mee.</li>
       <li>Eventueel een derde telefoon voor de spelleider.</li>
       <li>Bij elk team een begeleider: scheidsrechter, en verstopper bij een zoeking.</li>
       <li>De kist met de buit: een doos met een cijferslot, of gewoon een doos. Erin: chocolademunten. Dat zijn de florijnen.</li>
@@ -100,7 +100,7 @@ p{margin:0}ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:
     </ul></div>
   </div>
   <h2>Zo gaat het</h2>
-  <p>De crew loopt naar de gouden kluizen op de kaart. De recherche onderzoekt de blauwe sporen en probeert de crew te tikken. Bij elk punt hoort een opdracht voor het hele team; het spel zegt wat je uit de uitrusting nodig hebt. Elke geopende kluis is één florijn. Bij een aanhouding neemt de recherche een florijn in beslag. Na de ronde wisselen de teams van kant. Wie de meeste florijnen heeft, krijgt de code van de kist.</p>
+  <p>De crew loopt naar de gouden kluizen op de kaart. De recherche onderzoekt de blauwe sporen en probeert de crew te tikken. Bij elk punt hoort een opdracht voor het hele team; het spel zegt wat je uit de uitrusting nodig hebt. Elke geopende kluis is één florijn. Bij een aanhouding neemt de recherche een florijn in beslag. Een ronde duurt ongeveer een uur. Daarna wisselen de teams van kant. Wie de meeste florijnen heeft, krijgt de code van de kist.</p>
 </section>
 
 <section class="page"><h2 class="noprint">Dossier, blad 1: de codekaart (één per team)</h2><div id="cards"></div></section>
@@ -109,7 +109,7 @@ p{margin:0}ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:
   <p class="cut">Knip de kaarten los. Elk team krijgt A tot en met F. De begeleider houdt ze bij zich: het team mag ze niet vooraf zien.</p></section>
 <p class="cut noprint">Print het dossier één keer en knip de bladen door: per team één codekaart, één blad vingerafdrukken en zes bewijskaarten.</p>
 
-<script src="games/gezocht/puz.js?v=4"></script>
+<script src="games/gezocht/puz.js?v=5"></script>
 <script>
 (function(){var Z=window.GZPuz,P=Z.PROPS,L=Z.LIST,AB="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
   function names(f){return L.filter(f).map(function(g){return g.n}).join(", ")}

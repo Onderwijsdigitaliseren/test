@@ -1,14 +1,16 @@
 /* MiniMystery – Gezocht: de teamopdrachten. Eén telefoon per team; elke opdracht heeft het hele team nodig.
    Twee soorten, één per kant:
    - cat "c" (crew, bij de kluizen): inbraakpuzzels. Kluis kraken met een blinddoek om, alarm onklaar maken, laserveld,
-     toetsenpaneel, tijdslot, morse met de uitkijk, een dead drop zoeken.
+     toetsenpaneel, tijdslot, morse met de uitkijk, een dead drop zoeken, combinatieslot, zekeringkast, luchtkoker,
+     toonslot, bewakingscamera, drukplaat.
    - cat "r" (recherche, bij de sporen): zo vindt de politie een crew. Vingerafdruk vergelijken, kenteken natrekken,
-     camerabeelden, line-up, alibi's, kruispeiling, een afgeluisterd bericht, een zoeking naar een verstopt bewijsstuk.
+     camerabeelden, line-up, alibi's, kruispeiling, een afgeluisterd bericht, een zoeking naar een verstopt bewijsstuk,
+     compositietekening, reconstructie, volg het geld, vluchtroute, observatietest, portofoon.
    De teamleden tellen af (speler 1, 2, 3…); het spel weet met hoeveel ze zijn (opt.n, 2 tot en met 6).
    Informatie is bijna altijd verdeeld: de telefoon gaat rond en ieder ziet alleen zijn eigen stukje.
 
      GZPuz.run(soort, seed, element, klaar(ok, extra), {n, name}) → {kind, stop(), solve()}
-     GZPuz.deal(uitrusting, aantalKluizen, rng) → [ronde1, ronde2], elk {c:[soorten voor de kluizen], m:[vier soorten voor de sporen]}
+     GZPuz.deal(uitrusting, aantalKluizen, rng, aantalSporen) → [ronde1, ronde2], elk {c:[soorten voor de kluizen], m:[soorten voor de sporen]}
      GZPuz.PROPS (de uitrusting), GZPuz.LIST (alle opdrachten), GZPuz.name(soort), GZPuz.needs(soort), GZPuz.fit(soort, n)
      GZPuz.MORSE, GZPuz.pig(letter, maat), GZPuz.finger(nr, maat) en GZPuz.TAGS: ook gebruikt door het dossier om te printen
      (gezocht-kaart.html), zodat papier en spel altijd kloppen. GZPuz.stamp(element, soort): het beeld na een gelukte opdracht.
@@ -26,7 +28,7 @@ function bad(el){if(!el)return;el.classList.remove("pzBad");void el.offsetWidth;
 function good(){FX.beep(660,.12);setTimeout(function(){FX.beep(880,.18)},120);FX.buzz(80)}
 function head(h){return'<p class="pzI">'+h+'</p>'}
 var TOUCH=("ontouchstart" in window)||navigator.maxTouchPoints>0;
-var COL=["#ffcf3f","#4aa8ff","#4dffa1","#ff5c7a","#c79bff","#ff9a3c"];
+var COL=["#ffcf3f","#4aa8ff","#4dffa1","#ff5ca3","#c79bff","#ff9a3c"];
 function ic(d){return'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px" aria-hidden="true"><path d="'+d+'"/></svg>'}
 
 /* ---------- de uitrusting en alle opdrachten ---------- */
@@ -50,6 +52,12 @@ var LIST=[
   {id:"koerier",n:"De stroomstoring",cat:"c",props:[],opt:["blind"]},
   {id:"limbo",n:"De lasergang",cat:"c",props:["touw"],min:3,alt:"koerier"},
   {id:"foto",n:"De crewfoto",cat:"c",props:[]},
+  {id:"combi",n:"Het combinatieslot",cat:"c",props:[]},
+  {id:"zeker",n:"De zekeringkast",cat:"c",props:[],opt:["pen"]},
+  {id:"lucht",n:"De luchtkoker",cat:"c",props:[],opt:["pen"]},
+  {id:"toon",n:"Het toonslot",cat:"c",props:[]},
+  {id:"bewaker",n:"De bewakingscamera",cat:"c",props:[]},
+  {id:"plaat",n:"De drukplaat",cat:"c",props:[]},
   {id:"vinger",n:"De vingerafdruk",cat:"r",props:[],opt:["dossier"]},
   {id:"kenteken",n:"Het kenteken",cat:"r",props:[],opt:["pen"]},
   {id:"camera",n:"De camerabeelden",cat:"r",props:[]},
@@ -59,18 +67,28 @@ var LIST=[
   {id:"zoeking",n:"De zoeking",cat:"r",props:[],opt:["dossier"]},
   {id:"geheim",n:"De telefoontap",cat:"r",props:["dossier"]},
   {id:"kleur",n:"Sporen scannen",cat:"r",props:[]},
-  {id:"fotoR",n:"De teamfoto",cat:"r",props:[]}
+  {id:"fotoR",n:"De teamfoto",cat:"r",props:[]},
+  {id:"compo",n:"De compositietekening",cat:"r",props:[]},
+  {id:"tijdlijn",n:"De reconstructie",cat:"r",props:[],opt:["pen"]},
+  {id:"geld",n:"Volg het geld",cat:"r",props:[],opt:["pen"]},
+  {id:"route",n:"De vluchtroute",cat:"r",props:[],opt:["pen"]},
+  {id:"observ",n:"De observatietest",cat:"r",props:[]},
+  {id:"porto",n:"De portofoon",cat:"r",props:[]}
 ];
 function def(k){for(var i=0;i<LIST.length;i++)if(LIST[i].id===k)return LIST[i];return null}
 function fit(k,n){var d=def(k),g=0;while(d&&d.min&&n<d.min&&g++<4){k=d.alt;d=def(k)}return d?k:"sleutels"}
 function needs(k){var d=def(k);if(!d)return[];return d.props.concat(d.opt||[]).map(function(p){return PROPS[p]})}
 /* Verdeel de opdrachten over twee rondes. De kluizen krijgen crew-opdrachten, de sporen recherche-opdrachten.
-   De kluis en de uitkijk (morse) zitten in elke ronde; de rest komt van de stapel, zonder herhaling zolang die reikt. */
-function deal(have,nCode,r){have=have||[];
+   De kluis en de uitkijk (morse) zitten in elke ronde; de rest komt van de stapel. Binnen een ronde komt niets dubbel voor
+   zolang de stapel reikt; pas daarna mag een opdracht terugkomen (nooit twee keer achter elkaar). */
+function deal(have,nCode,r,nLead){have=have||[];nLead=nLead||4;
   var ok=LIST.filter(function(k){return k.props.every(function(p){return have.indexOf(p)>=0})}),ids=function(cat){return shuf(ok.filter(function(k){return k.cat===cat}),r).map(function(k){return k.id})},
-    C=ids("c"),R=ids("r"),star=["kluis","morse"].filter(function(k){return C.indexOf(k)>=0}),pc=0,pr=0;
+    C=ids("c"),R=ids("r"),star=["kluis","morse"].filter(function(k){return C.indexOf(k)>=0}),pc=[0],pr=[0];
   C=C.filter(function(k){return star.indexOf(k)<0});
-  function round(){var c=star.slice(),m=[],g=0,k;while(c.length<nCode&&g++<60){k=C[pc++%C.length];if(c.indexOf(k)<0)c.push(k)}c=shuf(c,r).slice(0,nCode);g=0;while(m.length<4&&g++<60){k=R[pr++%R.length];if(m.indexOf(k)<0)m.push(k)}return{c:c,m:m}}
+  function take(pool,at,out,want){var g=0,k;if(!pool.length)pool=out.length?out.slice():["sleutels"];
+    while(out.length<want&&g++<pool.length*2){k=pool[at[0]++%pool.length];if(out.indexOf(k)<0)out.push(k)}
+    g=0;while(out.length<want&&g++<400){k=pool[at[0]++%pool.length];if(out[out.length-1]!==k||pool.length<2)out.push(k)}return out}
+  function round(){return{c:shuf(take(C,pc,star.slice(0,nCode),nCode),r),m:take(R,pr,[],nLead)}}
   return[round(),round()]}
 /* ---------- bouwstenen ---------- */
 /* de telefoon gaat rond: elke speler ziet alleen zijn eigen geheim */
@@ -279,11 +297,11 @@ P.laser=function(c){var el=c.el,r=c.r;el.innerHTML=head('<b>Het laserveld.</b> T
   bind(SX,function(q,e){D.tx=clamp((e.clientX-q.left)/q.width*W,12,W-12)});bind(SY,function(q,e){D.ty=clamp((e.clientY-q.top)/q.height*H,12,H-12)});knobs();
   function loop(now){if(!on)return;var t=(now-t0)/1000,dt=Math.min(.05,(now-(last||now))/1000),i,b;last=now;
     var v=150*dt;D.x+=clamp(D.tx-D.x,-v,v);D.y+=clamp(D.ty-D.y,-v,v);
-    x.setTransform(2,0,0,2,0,0);x.fillStyle="#0d1a3d";x.fillRect(0,0,W,H);x.fillStyle="rgba(255,207,63,.2)";x.fillRect(0,0,W,40);x.fillStyle="#ffcf3f";x.font="700 15px sans-serif";x.textAlign="center";x.fillText("OVERKANT",W/2,26);
-    for(i=0;i<B.length;i++){b=B[i];var g=gx(b,t),l=g-b.g/2,rr=g+b.g/2;x.strokeStyle="#ff3d5a";x.lineWidth=4;x.shadowColor="#ff3d5a";x.shadowBlur=12;x.beginPath();x.moveTo(0,b.y);x.lineTo(l,b.y);x.moveTo(rr,b.y);x.lineTo(W,b.y);x.stroke();x.shadowBlur=0;
+    x.setTransform(2,0,0,2,0,0);x.fillStyle="#0d143d";x.fillRect(0,0,W,H);x.fillStyle="rgba(255,207,63,.2)";x.fillRect(0,0,W,40);x.fillStyle="#ffcf3f";x.font="700 15px sans-serif";x.textAlign="center";x.fillText("OVERKANT",W/2,26);
+    for(i=0;i<B.length;i++){b=B[i];var g=gx(b,t),l=g-b.g/2,rr=g+b.g/2;x.strokeStyle="#ff3d8b";x.lineWidth=4;x.shadowColor="#ff3d8b";x.shadowBlur=12;x.beginPath();x.moveTo(0,b.y);x.lineTo(l,b.y);x.moveTo(rr,b.y);x.lineTo(W,b.y);x.stroke();x.shadowBlur=0;
       if(Math.abs(D.y-b.y)<13&&(D.x-11<l||D.x+11>rr)){D.x=D.tx=W/2;D.y=D.ty=H-28;knobs();flash=1;FX.beep(140,.25);FX.buzz([80,40,80])}}
     x.fillStyle="#ffcf3f";x.beginPath();x.arc(D.x,D.y,12,0,7);x.fill();x.strokeStyle="#fff";x.lineWidth=2;x.stroke();
-    if(flash>0){x.fillStyle="rgba(255,61,90,"+flash*.5+")";x.fillRect(0,0,W,H);flash-=.05}
+    if(flash>0){x.fillStyle="rgba(255,61,139,"+flash*.5+")";x.fillRect(0,0,W,H);flash-=.05}
     if(window.GZ_TEST)cv.dataset.g=JSON.stringify(B.map(function(b){return[Math.round(gx(b,t)),b.y,b.g]}).concat([[Math.round(D.x),Math.round(D.y)]]));
     if(D.y<40){on=false;good();c.done(true);return}raf=requestAnimationFrame(loop)}
   c.onStop(function(){on=false;cancelAnimationFrame(raf)});raf=requestAnimationFrame(loop)};
@@ -393,6 +411,7 @@ P.camera=function(c){var r=c.r,el=c.el,n=c.n,BAG=[["gele","#ffd41f"],["rode","#f
 /* line-up: één getuige ziet de verdachte twaalf tellen; de rest moet hem met vragen uit zes gezichten halen */
 var SK=["#f2c9a5","#e0ac84","#b97f58","#8a5a3c"],HC=["#2a2140","#7a4a21","#d9a441","#b5482f"],JC=["#3b82f6","#e5484d","#22c55e","#facc15","#8b5cf6"];
 function face(f,size){var s=size||90,sk=SK[f.s],hc=HC[f.hc],h='<path d="M8 100q0-26 42-26q42 0 42 26z" fill="'+JC[f.j]+'"/><rect x="42" y="60" width="16" height="18" fill="'+sk+'"/>';
+  if(f.w)h+='<path d="M33 69q17 10 34 0l2 9q-19 10-38 0z" fill="#f4f6fb" stroke="#c3cde8" stroke-width="1.2"/>';
   if(f.h===2)h+='<path d="M22 44q0-34 28-34q28 0 28 34v30h-13v-30h-30v30h-13z" fill="'+hc+'"/>';
   h+='<ellipse cx="50" cy="44" rx="22" ry="26" fill="'+sk+'"/>';
   h+=f.h===2?'<path d="M28 42q2-26 22-26q20 0 22 26q-10-14-22-14q-12 0-22 14z" fill="'+hc+'"/>':'<path d="M28 40q0-24 22-24q22 0 22 24q-8-12-22-12q-14 0-22 12z" fill="'+hc+'"/>';
@@ -492,6 +511,266 @@ P.paneel=function(c){var r=c.r,el=c.el,n=c.n,code=shuf(range(10),r).slice(0,4),p
   function start(){passRound(c,'<b>Het toetsenpaneel.</b> De code heeft vier cijfers. Lynx heeft de bewakers afgeluisterd: ieder crewlid krijgt één stukje van wat ze zeiden. Onthoud het woord voor woord.',mine,pad)}
   start()};
 P.fotoR=function(c){P.foto(c)};
+
+/* ================= CREW: zes kluizen erbij (rondes van een uur) ================= */
+
+/* combinatieslot: vier cijfers; na elke poging kleurt het slot wat klopt. Om de beurt toetsen, samen redeneren. */
+P.combi=function(c){var r=c.r,el=c.el,n=c.n,D=8,L=4,MAX=7,code,rows,turn=who(r,n)-1,g=[],lock=false;
+  function fresh(){code=shuf(range(D).map(function(i){return i+1}),r).slice(0,L);rows=[];g=[]}
+  function mark(a){return a.map(function(x,i){return code[i]===x?"g":code.indexOf(x)>=0?"y":"n"})}
+  function draw(msg){
+    el.innerHTML=head(rows.length?'<i class="pzKl g">Groen</i> staat goed, <i class="pzKl y">geel</i> zit op een andere plek, <i class="pzKl n">grijs</i> zit er niet in. Nu toetst <b>speler '+(turn+1)+'</b>.':'<b>Het combinatieslot.</b> Vier cijfers van 1 tot en met 8, elk cijfer hooguit één keer. Na elke poging kleurt het slot: <i class="pzKl g">groen</i> staat goed, <i class="pzKl y">geel</i> zit in de code maar op een andere plek, <i class="pzKl n">grijs</i> zit er niet in. Overleg eerst. Jullie toetsen om de beurt: nu <b>speler '+(turn+1)+'</b>.')+
+      '<div class="pzMM" id="pzMM" data-code="'+code.join("")+'">'+rows.map(function(w){return"<div>"+w.g.map(function(x,i){return'<span class="'+w.m[i]+'">'+x+"</span>"}).join("")+"</div>"}).join("")+
+      '<div class="cur">'+range(L).map(function(i){return"<span>"+(g[i]||"")+"</span>"}).join("")+'</div></div><p class="pzLbl">Poging '+Math.min(MAX,rows.length+1)+' van '+MAX+'</p>'+
+      '<div class="pzKeys n8" id="pzK">'+range(D).map(function(i){return'<button type="button" data-k="'+(i+1)+'"'+(g.indexOf(i+1)>=0?" disabled":"")+'>'+(i+1)+"</button>"}).join("")+'</div><button type="button" class="btn ghost" id="pzWis">Wis deze poging</button><p class="pzSt" id="pzSt">'+(msg||"")+"</p>";
+    el.querySelector("#pzWis").onclick=function(){if(lock||!g.length)return;g=[];draw()};
+    el.querySelector("#pzK").onclick=function(e){var b=e.target.closest("button");if(!b||lock||b.disabled)return;g.push(+b.dataset.k);FX.beep(440,.03);
+      if(g.length<L){draw();return}
+      var m=mark(g);rows.push({g:g.slice(),m:m});g=[];
+      if(m.every(function(x){return x==="g"})){lock=true;draw("De code klopt.");good();c.later(function(){c.done(true)},600);return}
+      turn=(turn+1)%n;
+      if(rows.length>=MAX){lock=true;draw();FX.beep(110,.5);bad(el.querySelector("#pzMM"));penalty(c,el.querySelector("#pzSt"),10,"Alarm. Het slot kiest een nieuwe code.",function(){lock=false;fresh();draw()})}
+      else draw("Nog niet. Kijk goed naar de kleuren.")}}
+  fresh();draw()};
+
+/* zekeringkast: elke schakelaar zet een paar lampen om; ieder crewlid kent er maar één. Samen uitrekenen welke je omzet. */
+P.zeker=function(c){var r=c.r,el=c.el,n=c.n,NL=5,K=clamp(n,3,5),LIM=5,sw=[],init=0,sol=[],st,used,flip,lock=false,NM="ABCDE",g=0,i;
+  function rank(vs){var b=vs.slice(),rk=0,bit,p,j,t;for(bit=NL-1;bit>=0;bit--){p=-1;for(j=rk;j<b.length;j++)if(b[j]>>bit&1){p=j;break}if(p<0)continue;t=b[rk];b[rk]=b[p];b[p]=t;for(j=0;j<b.length;j++)if(j!==rk&&(b[j]>>bit&1))b[j]^=b[rk];rk++}return rk}
+  /* de schakelaars zijn onafhankelijk van elkaar: zo is er precies één setje dat alle lampen uitzet */
+  do{sw=[];for(i=0;i<K;i++){var v=0;shuf(range(NL),r).slice(0,2+Math.floor(r()*2)).forEach(function(l){v|=1<<l});sw.push(v)}}while(rank(sw)<K&&g++<300);
+  sol=shuf(range(K),r).slice(0,K>=4&&r()<.5?3:2).sort();sol.forEach(function(k){init^=sw[k]});
+  function lamps(v){var a=[];for(var l=0;l<NL;l++)if(v>>l&1)a.push(l+1);return a}
+  function txt(a){return a.length>1?"lamp "+a.slice(0,-1).join(", ")+" en "+a[a.length-1]:"lamp "+a[0]}
+  function mine(p){var h="";sw.forEach(function(v,k){if(k%n===p)h+='<div class="pzDoc"><span class="pzTag">Schakelschema '+NM.charAt(k)+'</span><p>Schakelaar <b>'+NM.charAt(k)+'</b> zet <b>'+txt(lamps(v))+'</b> om.</p></div>'});return h||'<div class="pzPiece word"><span>Geen schema voor jou</span><b>Jij bedient de kast.</b></div>'}
+  function reset(){st=init;used=0;flip=0}
+  function draw(msg){
+    el.innerHTML=head('<b>Alle alarmlampen moeten uit.</b> Elke schakelaar zet een paar lampen om: aan wordt uit, uit wordt aan. Reken het samen uit en schakel dan. Na '+LIM+' keer schakelen springt de hoofdzekering en begint alles opnieuw.')+
+      '<div class="pzLamps" id="pzLm" data-sol="'+sol.join("")+'">'+range(NL).map(function(l){return'<i'+(st>>l&1?' class="on"':"")+'><b>'+(l+1)+"</b></i>"}).join("")+'</div>'+
+      '<p class="pzLbl">Schakelaars</p><div class="pzSw" id="pzSw">'+range(K).map(function(k){return'<button type="button" data-k="'+k+'"'+(flip>>k&1?' class="on"':"")+' aria-label="Schakelaar '+NM.charAt(k)+'"><b>'+NM.charAt(k)+"</b></button>"}).join("")+'</div><p class="pzSt" id="pzSt">'+(msg||"Nog "+(LIM-used)+" keer schakelen.")+'</p><button type="button" class="btn ghost" id="pzAgain">Schema kwijt? Laat ze nog een keer zien</button>';
+    el.querySelector("#pzAgain").onclick=function(){if(!lock){reset();start()}};
+    el.querySelector("#pzSw").onclick=function(e){var b=e.target.closest("button");if(!b||lock)return;var k=+b.dataset.k;st^=sw[k];flip^=1<<k;used++;FX.beep(300+60*k,.06);
+      if(!st){lock=true;draw("Alle lampen uit.");good();c.later(function(){c.done(true)},600);return}
+      if(used>=LIM){lock=true;draw();FX.beep(110,.5);bad(el.querySelector("#pzLm"));penalty(c,el.querySelector("#pzSt"),8,"De hoofdzekering springt.",function(){lock=false;reset();draw()})}
+      else draw()}}
+  function start(){passRound(c,'<b>De zekeringkast.</b> Het alarm hangt aan vijf lampen. Lynx heeft de schakelschema’s gevonden, maar in losse stukken: ieder crewlid krijgt het schema van één schakelaar. Onthoud precies welke lampen jouw schakelaar omzet.',mine,function(){draw()})}
+  reset();start()};
+
+/* luchtkoker: een doolhof dat je niet ziet. De bouwtekening is in repen verdeeld over de crew; raak je een wand, dan begin je opnieuw. */
+P.lucht=function(c){var r=c.r,el=c.el,n=c.n,S=5,op=[],seen={},i,DX=[0,1,0,-1],DY=[-1,0,1,0],bump={},pos=[0,4],lock=false,PCS=Math.min(n,S),U=44,M=22,AB="ABCDE";
+  for(i=0;i<S*S;i++)op.push(0);
+  function link(x,y,d){var nx=x+DX[d],ny=y+DY[d];op[y*S+x]|=1<<d;op[ny*S+nx]|=1<<((d+2)%4)}
+  (function dig(x,y){seen[x+","+y]=1;shuf([0,1,2,3],r).forEach(function(d){var nx=x+DX[d],ny=y+DY[d];if(nx<0||ny<0||nx>=S||ny>=S||seen[nx+","+ny])return;link(x,y,d);dig(nx,ny)})})(0,S-1);
+  /* een paar extra doorgangen, zodat er meer dan één route is */
+  for(i=0;i<3;i++)link(Math.floor(r()*(S-1)),Math.floor(r()*S),1);
+  var sol=(function(){var q=[[0,S-1,""]],sn={},a,d,nx,ny;sn["0,"+(S-1)]=1;while(q.length){a=q.shift();if(a[0]===S-1&&a[1]===0)return a[2];for(d=0;d<4;d++)if(op[a[1]*S+a[0]]>>d&1){nx=a[0]+DX[d];ny=a[1]+DY[d];if(!sn[nx+","+ny]){sn[nx+","+ny]=1;q.push([nx,ny,a[2]+d])}}}return""})();
+  function svg(band){var W=S*U+M+8,h="",x,y,d,nav=!band;
+    function wall(x,y,d,cls){var x0=M+x*U,y0=M+y*U,a=[[x0,y0,x0+U,y0],[x0+U,y0,x0+U,y0+U],[x0,y0+U,x0+U,y0+U],[x0,y0,x0,y0+U]][d];return'<path class="'+cls+'" d="M'+a[0]+" "+a[1]+"L"+a[2]+" "+a[3]+'"/>'}
+    for(y=0;y<S;y++)for(x=0;x<S;x++)h+='<rect class="c'+(nav||(y>=band[0]&&y<=band[1])?"":" off")+'" x="'+(M+x*U+1.5)+'" y="'+(M+y*U+1.5)+'" width="'+(U-3)+'" height="'+(U-3)+'"/>';
+    for(x=0;x<S;x++)h+='<text class="ax" x="'+(M+x*U+U/2)+'" y="15">'+AB.charAt(x)+'</text><text class="ax" x="9" y="'+(M+x*U+U/2+5)+'">'+(x+1)+"</text>";
+    h+='<text class="io" x="'+(M+U/2)+'" y="'+(M+(S-1)*U+U/2+5)+'">IN</text><text class="io" x="'+(M+(S-1)*U+U/2)+'" y="'+(M+U/2+5)+'">UIT</text>';
+    for(y=0;y<S;y++)for(x=0;x<S;x++)for(d=0;d<4;d++)if(!(op[y*S+x]>>d&1)&&(nav?bump[x+","+y+","+d]:(y>=band[0]&&y<=band[1])))h+=wall(x,y,d,nav?"w hit":"w");
+    if(nav)h+='<circle class="me" cx="'+(M+pos[0]*U+U/2)+'" cy="'+(M+pos[1]*U+U/2)+'" r="11"/>';
+    return'<svg class="pzMaze'+(nav?" nav":"")+'" viewBox="0 0 '+W+" "+W+'" aria-hidden="true">'+h+"</svg>"}
+  function mine(p){if(p>=PCS)return'<div class="pzPiece word"><span>Geen reep voor jou</span><b>Jij stuurt.</b></div>';var a=Math.floor(p*S/PCS),b=Math.floor((p+1)*S/PCS)-1;
+    return'<p class="pzMzT">Jouw reep: rij '+(a+1)+(b>a?" tot en met "+(b+1):"")+'. Dikke lijnen zijn wanden.</p>'+svg([a,b])}
+  function nav(msg){
+    el.innerHTML=head('<b>Stuur de crew door de koker,</b> van IN naar UIT. De wanden zie je hier niet: die staan op jullie repen. Raak je een wand, dan gaat het alarm en begin je opnieuw bij IN. Die wand blijft daarna in beeld.')+
+      '<div id="pzMz" data-sol="'+sol+'" data-pos="'+pos.join(",")+'">'+svg(null)+'</div><div class="pzPad4" id="pzPad"><button type="button" data-d="0" class="u" aria-label="Omhoog">▴</button><button type="button" data-d="3" class="l" aria-label="Links">◂</button><button type="button" data-d="2" class="d" aria-label="Omlaag">▾</button><button type="button" data-d="1" class="r" aria-label="Rechts">▸</button></div>'+
+      '<p class="pzSt" id="pzSt">'+(msg||"")+'</p><button type="button" class="btn ghost" id="pzAgain">Tekening kwijt? Laat de repen nog een keer zien</button>';
+    el.querySelector("#pzAgain").onclick=function(){if(!lock)start()};
+    el.querySelector("#pzPad").onclick=function(e){var b=e.target.closest("button");if(!b||lock)return;var d=+b.dataset.d;
+      if(op[pos[1]*S+pos[0]]>>d&1){pos=[pos[0]+DX[d],pos[1]+DY[d]];FX.beep(520,.04);
+        if(pos[0]===S-1&&pos[1]===0){lock=true;nav("Jullie zijn eruit.");good();c.later(function(){c.done(true)},600);return}nav();return}
+      bump[pos[0]+","+pos[1]+","+d]=1;pos=[0,S-1];lock=true;nav();FX.beep(110,.4);bad(el.querySelector("#pzMz"));penalty(c,el.querySelector("#pzSt"),3,"Alarm: wand geraakt. Terug naar IN.",function(){lock=false})}}
+  function start(){pos=[0,S-1];passRound(c,'<b>De luchtkoker.</b> De enige weg naar de kluis loopt door de luchtkoker: een doolhof van vijf bij vijf vakken. Lynx heeft de bouwtekening in repen gescheurd. Ieder crewlid krijgt één reep. Onthoud waar de wanden zitten, of teken ze over.',mine,function(){nav()})}
+  start()};
+
+/* toonslot: de kluis speelt een reeks tonen; ieder crewlid heeft één toets en speelt alleen die */
+P.toon=function(c){var r=c.r,el=c.el,n=clamp(c.n,2,5),LEN=[3,4,5],round=0,seq=[],at=0,busy=true,FR=[330,392,494,587,698];
+  function st(t){var s=el.querySelector("#pzSt");if(s)s.textContent=t}
+  function lit(i,ms){var b=el.querySelector('#pzTn [data-i="'+i+'"]');if(!b)return;b.classList.add("on");FX.beep(FR[i],.22);c.later(function(){b.classList.remove("on")},ms)}
+  function demo(){busy=true;at=0;var g=el.querySelector("#pzTn");if(g)delete g.dataset.ready;st("Kijk en luister…");
+    seq.forEach(function(k,j){c.later(function(){lit(k,380)},700+j*620)});
+    c.later(function(){busy=false;var g=el.querySelector("#pzTn");if(g)g.dataset.ready="1";st("Nu jullie. Ieder alleen zijn eigen toets.")},700+seq.length*620)}
+  function build(){var j;seq=[];for(j=0;j<LEN[round];j++)seq.push(Math.floor(r()*n));if(seq.every(function(x){return x===seq[0]}))seq[1]=(seq[0]+1)%n;
+    el.innerHTML=head('<b>Het toonslot.</b> De kluis speelt een reeks tonen. Ieder crewlid heeft een eigen toets en raakt alleen die aan. Speel samen de reeks na, in dezelfde volgorde.'+(c.n>5?" Speler 6 zegt de volgorde hardop.":"")+' Reeks '+(round+1)+' van 3.')+
+      '<div class="pzGrid g'+n+'" id="pzTn" data-seq="'+seq.join("")+'">'+range(n).map(function(i){return'<button type="button" class="pzKey" data-i="'+i+'" style="--c:'+COL[i]+'"><span>toets</span><b>'+(i+1)+'</b></button>'}).join("")+'</div><p class="pzSt" id="pzSt"></p><button type="button" class="btn ghost" id="pzAgain">Speel de reeks nog een keer</button>';
+    el.querySelector("#pzAgain").onclick=function(){if(!busy)demo()};
+    el.querySelector("#pzTn").addEventListener("pointerdown",function(e){var b=e.target.closest("button");if(!b||busy)return;e.preventDefault();var i=+b.dataset.i;
+      if(i!==seq[at]){busy=true;bad(el.querySelector("#pzTn"));st("Fout. De kluis speelt de reeks opnieuw.");c.later(demo,1100);return}
+      lit(i,200);at++;
+      if(at>=seq.length){busy=true;good();round++;if(round>=3){c.later(function(){c.done(true)},500);return}st("Goed. Nu een langere reeks.");c.later(build,1100)}});
+    demo()}
+  build()};
+
+/* bewakingscamera: sluipen zolang de camera wegkijkt; wie de telefoon vasthoudt is scheidsrechter */
+P.bewaker=function(c){var r=c.r,el=c.el,n=c.n,k=who(r,n),inn={},on=false,TX={go:["LOOP","de camera kijkt weg"],warn:["LET OP","de camera draait"],stop:["STIL","de camera kijkt"]};
+  el.innerHTML=head('<b>De bewakingscamera.</b> De begeleider gaat met de telefoon twintig grote stappen verderop staan, met het scherm naar de crew. Geen begeleider? Dan doet <b>speler '+k+'</b> dat. Zoek een rustig stuk, weg van de straat en het water. De crew sluipt naar de telefoon.')+
+    '<ul class="pzRules"><li><b>Groen:</b> de camera kijkt weg. Lopen.</li><li><b>Roze:</b> de camera kijkt. Sta stil als een standbeeld.</li><li>Wie toch beweegt, gaat terug naar de start. Wie de telefoon vasthoudt, is scheidsrechter.</li><li>Ben je er? Tik je eigen nummer aan. Iedereen binnen: kluis open.</li></ul><button type="button" class="btn" id="pzGo">De camera hangt: start</button>';
+  function flip(s){if(!on)return;var e=el.querySelector("#pzEye");if(!e)return;e.className="pzEye "+s;e.dataset.s=s;e.firstChild.textContent=TX[s][0];e.lastChild.textContent=TX[s][1];
+    if(s==="go"){FX.beep(660,.12);c.later(function(){flip("warn")},2200+r()*3200)}
+    else if(s==="warn"){FX.beep(440,.08);c.later(function(){flip("stop")},650)}
+    else{FX.beep(180,.35);FX.buzz(200);c.later(function(){flip("go")},1800+r()*2800)}}
+  el.querySelector("#pzGo").onclick=function(){on=true;
+    el.innerHTML='<div class="pzEye go" id="pzEye" data-s="go"><b>LOOP</b><span>de camera kijkt weg</span></div><p class="pzLbl">Binnen? Tik je eigen nummer aan</p><div class="pzKeys n8" id="pzIn">'+range(n).map(function(i){return'<button type="button" data-i="'+i+'">'+(i+1)+"</button>"}).join("")+'</div><p class="note">Houdt een speler de telefoon vast? Die tikt meteen zijn eigen nummer aan.</p>';
+    el.querySelector("#pzIn").onclick=function(e){var b=e.target.closest("button");if(!b||!on)return;inn[b.dataset.i]=!inn[b.dataset.i];b.classList.toggle("ok",!!inn[b.dataset.i]);FX.beep(520,.05);
+      if(range(n).every(function(i){return inn[i]})){on=false;good();c.later(function(){c.done(true)},500)}};
+    flip("go")}};
+
+/* drukplaat: de telefoon ligt plat op een open hand en mag niet kantelen (bewegingssensor). Zonder sensor keurt de begeleider. */
+P.plaat=function(c){var r=c.r,el=c.el,n=c.n,LEGS=Math.max(3,n),NEED=8000,LIM=.3,leg=0,held=0,last=0,raf=0,on=false,got=0,tx=0,ty=0,gr=0,ord=shuf(range(n),r),fb=false;
+  function car(i){return ord[i%n]+1}
+  function mot(e){var a=e.accelerationIncludingGravity;if(!a||a.x==null||a.z==null)return;var g=Math.sqrt(a.x*a.x+a.y*a.y+a.z*a.z);if(g<1)return;got++;tx=a.x/g;ty=a.y/g}
+  function off(){on=false;cancelAnimationFrame(raf);window.removeEventListener("devicemotion",mot)}
+  function fallback(){if(fb)return;fb=true;off();
+    el.innerHTML=head('<b>De sensor van deze telefoon doet niet mee.</b> Dan zonder sensor: leg de telefoon plat op je open hand, scherm omhoog. Ieder crewlid loopt er tien grote stappen mee zonder hem vast te pakken en geeft hem dan door. Pak je hem vast, of valt hij bijna? Dan begint die drager opnieuw.')+'<p class="note">De begeleider is scheidsrechter.</p><div id="pzH"></div>';
+    holdBtn(c,el.querySelector("#pzH"),"Iedereen heeft gedragen. Houd vast",1200,function(){c.done(true)})}
+  function label(){var w=el.querySelector("#pzWho");if(w)w.innerHTML="<b>Speler "+car(leg)+" draagt.</b> Plat op je open hand, niet vastpakken. Drager "+(leg+1)+" van "+LEGS+"."}
+  function loop(now){if(!on)return;var dt=Math.min(100,now-(last||now));last=now;var m=Math.sqrt(tx*tx+ty*ty),d=el.querySelector("#pzDot"),p=el.querySelector("#pzP"),s=el.querySelector("#pzSt"),lv=el.querySelector("#pzLv");
+    if(d){var q=Math.min(1,m/.6)/(m||1);d.style.transform="translate("+(tx*q*92).toFixed(1)+"px,"+(-ty*q*92).toFixed(1)+"px)"}
+    if(gr>0){gr-=dt;if(lv)lv.classList.toggle("wait",gr>0)}
+    else if(m<LIM){held+=dt;if(s&&held>600)s.textContent="";
+      if(held>=NEED){leg++;held=0;good();if(leg>=LEGS){off();c.done(true);return}label();gr=4000;if(s)s.textContent="Balk vol. Geef door aan speler "+car(leg)+"."}}
+    else{held=0;gr=1800;FX.beep(140,.3);FX.buzz([120,60,120]);if(lv){lv.classList.remove("al");void lv.offsetWidth;lv.classList.add("al")}if(s)s.textContent="Alarm: de plaat kantelde. Speler "+car(leg)+" begint opnieuw."}
+    if(p)p.style.width=Math.min(100,held/NEED*100)+"%";if(lv){lv.dataset.leg=leg;lv.dataset.held=Math.round(held)}
+    raf=requestAnimationFrame(loop)}
+  function go(){on=true;window.addEventListener("devicemotion",mot);
+    el.innerHTML='<p class="pzI" id="pzWho"></p><div class="pzLevel wait" id="pzLv"><i class="ring"></i><i class="dot" id="pzDot"></i></div><div class="pzBar"><i id="pzP"></i></div><p class="pzSt" id="pzSt">Leg hem plat. De plaat staat zo scherp.</p>';
+    label();gr=2500;c.later(function(){if(!got)fallback()},2600);raf=requestAnimationFrame(loop)}
+  el.innerHTML=head('<b>De drukplaat.</b> De florijn ligt op een drukplaat. De telefoon is nu die plaat: leg hem plat op je open hand, scherm omhoog, en loop ermee. Niet vastpakken. Zoek een rustig stuk, weg van de straat en het water.')+
+    '<ul class="pzRules"><li>Blijft het bolletje in de ring, dan loopt de balk vol.</li><li>Kantelt de plaat, dan gaat het alarm en begint die drager opnieuw.</li><li>Balk vol? Geef de telefoon door. '+(n>=3?"Ieder crewlid draagt hem één keer.":"Jullie dragen om de beurt, drie keer in totaal.")+'</li></ul><button type="button" class="btn" id="pzGo">Start: speler '+car(0)+' draagt</button>';
+  el.querySelector("#pzGo").onclick=function(){var D=window.DeviceMotionEvent;
+    if(D&&typeof D.requestPermission==="function"){try{D.requestPermission().then(function(s){if(s==="granted")go();else fallback()},fallback)}catch(e){fallback()}}else go()};
+  c.onStop(off)};
+
+/* ================= RECHERCHE: zes sporen erbij ================= */
+
+/* compositietekening: iedere getuige zag één ding; samen bouw je het gezicht van de verdachte */
+var CF=[["c","Hoofddeksel",["niets op het hoofd","pet","muts"],["De verdachte had niets op het hoofd.","De verdachte droeg een pet.","De verdachte droeg een muts."]],
+  ["g","Bril",["geen bril","bril"],["De verdachte droeg geen bril.","De verdachte droeg een bril."]],
+  ["b","Snor of baard",["glad gezicht","snor","baard"],["De verdachte had geen snor en geen baard.","De verdachte had een snor.","De verdachte had een baard."]],
+  ["j","Jas",["blauwe jas","rode jas","groene jas","gele jas","paarse jas"],["De jas van de verdachte was blauw.","De jas van de verdachte was rood.","De jas van de verdachte was groen.","De jas van de verdachte was geel.","De jas van de verdachte was paars."]],
+  ["h","Haar",["kort haar","lang haar"],["De verdachte had kort haar.","De verdachte had lang haar."]],
+  ["w","Sjaal",["geen sjaal","witte sjaal"],["De verdachte droeg geen sjaal.","De verdachte droeg een witte sjaal."]]];
+P.compo=function(c){var r=c.r,el=c.el,n=c.n,K=clamp(n,4,6),fs=shuf(range(CF.length),r).slice(0,K).sort(function(a,b){return a-b}),T={},cur={},base={s:Math.floor(r()*4),hc:Math.floor(r()*4)},lock=false;
+  CF.forEach(function(f){T[f[0]]=Math.floor(r()*f[2].length)});
+  function reset(){var same=0;fs.forEach(function(k){var f=CF[k];cur[f[0]]=Math.floor(r()*f[2].length);if(cur[f[0]]===T[f[0]])same++});
+    if(same>K-2)[0,1].forEach(function(j){var f=CF[fs[j]];cur[f[0]]=(T[f[0]]+1)%f[2].length})}
+  function pic(){var f={s:base.s,hc:base.hc};CF.forEach(function(q,k){f[q[0]]=fs.indexOf(k)>=0?cur[q[0]]:T[q[0]]});f.h=f.h+1;return face(f,150)}
+  function mine(p){var h="";fs.forEach(function(k,j){if(j%n===p)h+='<div class="pzDoc"><span class="pzTag">Getuige '+(j+1)+'</span><p>'+CF[k][3][T[CF[k][0]]]+'</p></div>'});return h||'<div class="pzPiece word"><span>Geen getuige voor jou</span><b>Jij tekent.</b></div>'}
+  function draw(msg){
+    el.innerHTML=head('<b>Bouw het gezicht van de verdachte.</b> Iedere getuige zag één ding. Zet alles goed en verspreid dan het signalement. Klopt er één ding niet, dan herkent niemand het gezicht.')+
+      '<div class="pzCo" id="pzCo"><div class="pzCoF" id="pzCoF">'+pic()+'</div><div class="pzCoR" id="pzCoR">'+fs.map(function(k){var f=CF[k];return'<div data-k="'+k+'" data-want="'+T[f[0]]+'" data-v="'+cur[f[0]]+'"><span>'+f[1]+'</span><button type="button" data-d="-1" aria-label="Vorige">◂</button><b>'+f[2][cur[f[0]]]+'</b><button type="button" data-d="1" aria-label="Volgende">▸</button></div>'}).join("")+'</div></div>'+
+      '<button type="button" class="btn" id="pzOk">Verspreid dit signalement</button><p class="pzSt" id="pzSt">'+(msg||"")+'</p><button type="button" class="btn ghost" id="pzAgain">Getuige vergeten? Hoor ze nog een keer</button>';
+    el.querySelector("#pzCoR").onclick=function(e){var b=e.target.closest("button");if(!b||lock)return;var row=b.parentNode,f=CF[+row.dataset.k],L=f[2].length;cur[f[0]]=(cur[f[0]]+(+b.dataset.d)+L)%L;row.dataset.v=cur[f[0]];row.querySelector("b").textContent=f[2][cur[f[0]]];el.querySelector("#pzCoF").innerHTML=pic();FX.beep(440,.03)};
+    el.querySelector("#pzAgain").onclick=function(){if(!lock)start()};
+    el.querySelector("#pzOk").onclick=function(){if(lock)return;lock=true;
+      if(fs.every(function(k){return cur[CF[k][0]]===T[CF[k][0]]})){good();c.later(function(){c.done(true)},500);return}
+      bad(el.querySelector("#pzCoF"));penalty(c,el.querySelector("#pzSt"),8,"Geen enkele getuige herkent dit gezicht.",function(){lock=false})}}
+  function start(){passRound(c,'<b>De compositietekening.</b> Niemand zag de verdachte helemaal. Iedere getuige onthield één ding. Ieder teamlid hoort een eigen getuige. Onthoud het precies.',mine,function(){draw()})}
+  reset();start()};
+
+/* reconstructie: vijf gebeurtenissen in de goede volgorde; elke getuige weet een stukje */
+var EVT=["Het alarm ging af","De stroom viel uit","Een bestelbus reed weg","De achterdeur ging open","De camera’s gingen op zwart","Er klonk een harde knal","De bewaker belde 112","Een hond begon te blaffen"];
+P.tijdlijn=function(c){var r=c.r,el=c.el,n=c.n,N=5,ev=shuf(range(EVT.length),r).slice(0,N),ord=shuf(range(N),r),perms=[],pool=[],i,j,sel=[],lock=false,show=shuf(range(N),r);
+  function q(x){return"“"+EVT[ev[x]]+"”"}
+  (function pm(a,rest){if(!rest.length){perms.push(a);return}rest.forEach(function(x,k){pm(a.concat(x),rest.slice(0,k).concat(rest.slice(k+1)))})})([],range(N));
+  pool.push([q(ord[0])+" was het allereerste.",function(p){return p[0]===ord[0]}]);
+  pool.push([q(ord[N-1])+" was het allerlaatste.",function(p){return p[N-1]===ord[N-1]}]);
+  pool.push([q(ord[2])+" was precies de middelste.",function(p){return p[2]===ord[2]}]);
+  for(i=0;i<N-1;i++)(function(a,b){pool.push(["Eerst "+q(a)+", en meteen daarna "+q(b)+".",function(p){return p.indexOf(b)-p.indexOf(a)===1}])})(ord[i],ord[i+1]);
+  for(i=0;i<N;i++)for(j=i+2;j<N;j++)(function(a,b){pool.push([q(a)+" gebeurde eerder dan "+q(b)+". Hoeveel eerder weet ik niet.",function(p){return p.indexOf(a)<p.indexOf(b)}])})(ord[i],ord[j]);
+  /* Zoek een setje verklaringen waarmee precies één volgorde overblijft en waarvan je er geen kunt missen. */
+  function count(set){return perms.filter(function(p){return set.every(function(s){return s[1](p)})}).length}
+  function tight(set){return count(set)===1&&set.every(function(s,k){return count(set.slice(0,k).concat(set.slice(k+1)))>1})}
+  var masks=shuf(range(1<<pool.length),r),K,found=null,set;
+  for(K=clamp(n,4,5);K>=3&&!found;K--)for(i=0;i<masks.length&&!found;i++){set=pool.filter(function(s,k){return masks[i]>>k&1});if(set.length===K&&tight(set))found=set}
+  if(!found)found=pool.slice(3,7);   /* de vier "meteen daarna"-verklaringen leggen de volgorde altijd vast */
+  /* bij een groot team krijgt ook de vijfde en zesde speler een getuige: een verklaring die klopt, maar niets nieuws vertelt */
+  shuf(pool.filter(function(s){return found.indexOf(s)<0}),r).slice(0,Math.max(0,Math.min(n,6)-found.length)).forEach(function(s){found.push(s)});
+  var cl=shuf(found,r).map(function(s){return s[0]});
+  function mine(p){var h="";cl.forEach(function(t,k){if(k%n===p)h+='<div class="pzDoc"><span class="pzTag">Getuige '+(k+1)+'</span><p>'+t+'</p></div>'});return h||'<div class="pzPiece word"><span>Geen getuige voor jou</span><b>Jij tikt de volgorde aan.</b></div>'}
+  function draw(msg){
+    el.innerHTML=head('<b>Wat gebeurde er eerst?</b> Leg de verklaringen naast elkaar en tik de vijf gebeurtenissen aan in de volgorde waarin ze gebeurden.')+
+      '<div class="pzChoose lines tl" id="pzTl" data-order="'+ord.map(function(x){return show.indexOf(x)}).join("")+'">'+show.map(function(x,k){var at=sel.indexOf(x);return'<button type="button" data-i="'+k+'"'+(at>=0?' class="pick"':"")+'><i>'+(at>=0?at+1:"")+'</i><span>'+EVT[ev[x]]+'</span></button>'}).join("")+'</div>'+
+      '<p class="pzSt" id="pzSt">'+(msg||"")+'</p><div class="pzRow"><button type="button" class="btn ghost" id="pzWis">Wis</button><button type="button" class="btn ghost" id="pzAgain">Getuigen opnieuw</button></div>';
+    el.querySelector("#pzWis").onclick=function(){if(lock)return;sel=[];draw()};el.querySelector("#pzAgain").onclick=function(){if(!lock){sel=[];start()}};
+    el.querySelector("#pzTl").onclick=function(e){var b=e.target.closest("button");if(!b||lock)return;var x=show[+b.dataset.i];if(sel.indexOf(x)>=0)return;sel.push(x);FX.beep(440,.03);
+      if(sel.length<N){draw();return}
+      lock=true;draw();
+      if(sel.every(function(v,t){return v===ord[t]})){good();c.later(function(){c.done(true)},500);return}
+      bad(el.querySelector("#pzTl"));penalty(c,el.querySelector("#pzSt"),8,"Zo is het niet gegaan.",function(){lock=false;sel=[];draw()})}}
+  function start(){passRound(c,'<b>De reconstructie.</b> Wat gebeurde er in de nacht van de roof, en in welke volgorde? Ieder teamlid hoort een eigen getuige. Onthoud het woord voor woord, of schrijf het op.',mine,function(){draw()})}
+  start()};
+
+/* volg het geld: elk afschrift is één overboeking; samen vind je waar de buit nu staat */
+P.geld=function(c){var r=c.r,el=c.el,n=c.n,K=clamp(n,4,6),nums=shuf(range(90),r).map(function(x){return x+10}),ch=nums.slice(0,K+1),dec=nums.slice(K+1,K+4),recs=[],i;
+  for(i=0;i<K;i++)recs.push([ch[i],ch[i+1]]);recs.push([dec[0],dec[1]]);recs.push([dec[1],dec[2]]);recs=shuf(recs,r);
+  var opts=shuf([ch[K],ch[K-1],ch[1],dec[2],dec[1],nums[K+4]],r),right=opts.indexOf(ch[K]);
+  function mine(p){var h="";recs.forEach(function(q,k){if(k%n===p)h+='<div class="pzDoc"><span class="pzTag">Afschrift '+(k+1)+'</span><p>Rekening <b>'+q[0]+'</b> maakte alles over naar rekening <b>'+q[1]+'</b>.</p></div>'});return h}
+  function ask(){choose(c,'<b>Op welke rekening staat de buit nu?</b> Het geld kwam binnen op rekening <b>'+ch[0]+'</b>. Volg het van afschrift naar afschrift. Let op: twee afschriften horen bij een andere zaak.',opts.map(function(x){return"Rekening <b>"+x+"</b>"}),right,function(){c.done(true)},{cls:"acc",wait:8});
+    el.querySelector(".pzChoose").dataset.r=right;
+    el.insertAdjacentHTML("beforeend",'<button type="button" class="btn ghost" id="pzAgain">Afschrift kwijt? Laat ze nog een keer zien</button>');el.querySelector("#pzAgain").onclick=start}
+  function start(){passRound(c,'<b>Volg het geld.</b> De crew heeft de buit doorgesluisd: het geld is van rekening naar rekening geschoven. De bank heeft de afschriften gestuurd en ieder teamlid krijgt er een paar. Het begon op rekening <b>'+ch[0]+'</b>.',mine,ask)}
+  start()};
+
+/* vluchtroute: getuigen zagen elk een stukje van de rit; volg de auto van kruispunt naar kruispunt */
+P.route=function(c){var r=c.r,el=c.el,n=c.n,S=5,K=clamp(n,3,5),DX=[0,1,0,-1],DY=[-1,0,1,0],NMS=["","één kruispunt","twee kruispunten"],sx,sy,sh,x,y,h,st,i,ok,g=0,lock=false;
+  function inb(a,b){return a>=0&&b>=0&&a<S&&b<S}
+  do{ok=true;sx=x=1+Math.floor(r()*3);sy=y=1+Math.floor(r()*3);sh=h=Math.floor(r()*4);st=[];
+    for(i=0;i<K&&ok;i++){var mx=0;while(inb(x+DX[h]*(mx+1),y+DY[h]*(mx+1)))mx++;if(!mx){ok=false;break}
+      var N=1+Math.floor(r()*Math.min(2,mx));x+=DX[h]*N;y+=DY[h]*N;
+      if(i<K-1){var ts=[-1,1].filter(function(t){var nh=(h+t+4)%4;return inb(x+DX[nh],y+DY[nh])});if(!ts.length){ok=false;break}var t=pick(ts,r);st.push([N,t]);h=(h+t+4)%4}else st.push([N,0])}
+  }while((!ok||(x===sx&&y===sy))&&g++<300);
+  function mine(p){var hh="";st.forEach(function(s,k){if(k%n===p)hh+='<div class="pzDoc"><span class="pzTag">Getuige '+(k+1)+' van '+K+'</span><p>'+(s[1]?"Ze reden <b>"+NMS[s[0]]+"</b> verder en sloegen daar <b>"+(s[1]<0?"linksaf":"rechtsaf")+"</b>.":"Ze reden nog <b>"+NMS[s[0]]+"</b> verder en stopten. Daar staat de auto.")+'</p></div>'});return hh||'<div class="pzPiece word"><span>Geen getuige voor jou</span><b>Jij wijst de plek aan.</b></div>'}
+  function map(msg){var hh="",a,b;for(b=0;b<S;b++)for(a=0;a<S;a++)hh+='<button type="button" data-x="'+a+'" data-y="'+b+'"'+(a===sx&&b===sy?' class="st" style="--rot:'+(sh*90)+'deg"><s></s><i>▴</i>':"><s></s>")+"</button>";
+    el.innerHTML=head('<b>Waar staat de vluchtauto?</b> De auto vertrok bij de gouden pijl, in de richting van de pijl. Volg de getuigen op volgorde, van kruispunt naar kruispunt. Links en rechts is gezien vanuit de bestuurder. Tik het kruispunt aan waar de auto nu staat.')+
+      '<div class="pzStreet" id="pzRt" data-t="'+x+","+y+'">'+hh+'</div><p class="pzSt" id="pzSt">'+(msg||"")+'</p><button type="button" class="btn ghost" id="pzAgain">Getuige vergeten? Hoor ze nog een keer</button>';
+    el.querySelector("#pzAgain").onclick=function(){if(!lock)start()};
+    el.querySelector("#pzRt").onclick=function(e){var bt=e.target.closest("button");if(!bt||lock)return;lock=true;
+      if(+bt.dataset.x===x&&+bt.dataset.y===y){bt.classList.add("hit");good();c.later(function(){c.done(true)},500);return}
+      bad(bt);penalty(c,el.querySelector("#pzSt"),6,"Daar staat geen auto.",function(){lock=false})}}
+  function start(){passRound(c,'<b>De vluchtroute.</b> De crew is weggereden in een bestelbus. '+K+' getuigen zagen elk een stukje van de rit. Ieder teamlid hoort een eigen getuige. Onthoud het nummer van je getuige en wat die zag.',mine,function(){map()})}
+  start()};
+
+/* observatietest: vijftien tellen kijken naar de plaats delict, daarna drie vragen. Eén fout = een nieuwe plaats delict. */
+var OST='stroke="#141b4f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"',
+  OBJ=[["tas","de tas",'<path d="M22 15q0-9 8-9q8 0 8 9" fill="none" '+OST+'/><rect x="13" y="15" width="34" height="38" rx="9" '+OST+'/><rect x="20" y="33" width="20" height="12" rx="3" fill="rgba(20,34,79,.2)" '+OST+'/>'],
+    ["pet","de pet",'<path d="M8 40q0-24 21-24q21 0 21 24z" '+OST+'/><path d="M28 40h25q5 1 1 8h-26z" '+OST+'/>'],
+    ["fles","de fles",'<path d="M25 5h10v11q8 5 8 14v20q0 5-5 5h-16q-5 0-5-5v-20q0-9 8-14z" '+OST+'/><path d="M17 34h26" fill="none" '+OST+'/>'],
+    ["sleutel","de sleutel",'<path d="M27 26h27v8h-5v7h-6v-7h-4v5h-5v-5h-7z" '+OST+'/><circle cx="18" cy="30" r="12" '+OST+'/><circle cx="18" cy="30" r="4.5" fill="#f4f6fb" '+OST+'/>'],
+    ["zaklamp","de zaklamp",'<path d="M6 23h26l12-9v32l-12-9h-26z" '+OST+'/><path d="M49 21l6-4M50 30h8M49 39l6 4" fill="none" '+OST+'/>'],
+    ["koevoet","de koevoet",'<path d="M9 50l32-36q7-7 12 1l-5 4q-2-3-4-1l-31 36z" '+OST+'/>'],
+    ["telefoon","de telefoon",'<rect x="17" y="5" width="26" height="50" rx="5" '+OST+'/><rect x="21" y="12" width="18" height="30" fill="rgba(20,34,79,.25)" '+OST+'/><circle cx="30" cy="48.5" r="2" fill="#141b4f"/>'],
+    ["handschoen","de handschoen",'<path d="M21 54v-20q-10-3-9-12q6-3 10 4v-9q0-11 11-11q12 0 12 12v36z" '+OST+'/><path d="M21 46h24" fill="none" '+OST+'/>']],
+  OC=[["rood","#e5484d"],["blauw","#3b82f6"],["geel","#facc15"],["groen","#22c55e"],["wit","#f4f6fb"]],OP=["linksboven","middenboven","rechtsboven","linksonder","middenonder","rechtsonder"];
+function capit(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+P.observ=function(c){var r=c.r,el=c.el,S,Q,qi;
+  function scene(){var ty=shuf(range(OBJ.length),r),cols=[],cnt=[0,0,0,0,0],i,k;for(i=0;i<6;i++){do{k=Math.floor(r()*OC.length)}while(cnt[k]>=3);cnt[k]++;cols.push(k)}return{o:ty.slice(0,6),a:ty.slice(6),c:cols,n:cnt}}
+  function quest(){var out=[],i=Math.floor(r()*6),j,o,ab;
+    o=shuf(shuf(range(OC.length),r).filter(function(k){return k!==S.c[i]}).slice(0,3).concat(S.c[i]),r);out.push(["Welke kleur had <b>"+OBJ[S.o[i]][1]+"</b>?",o.map(function(k){return capit(OC[k][0])}),o.indexOf(S.c[i])]);
+    ab=pick(S.a,r);o=shuf(shuf(S.o,r).slice(0,3).concat(ab),r);out.push(["Wat lag er <b>niet</b>?",o.map(function(k){return capit(OBJ[k][1])}),o.indexOf(ab)]);
+    j=Math.floor(r()*OC.length);out.push(["Hoeveel voorwerpen waren <b>"+OC[j][0]+"</b>?",["0","1","2","3"],S.n[j]]);
+    j=Math.floor(r()*6);o=shuf(shuf(S.o.filter(function(k,q){return q!==j}),r).slice(0,3).concat(S.o[j]),r);out.push(["Wat lag er <b>"+OP[j]+"</b>?",o.map(function(k){return capit(OBJ[k][1])}),o.indexOf(S.o[j])]);
+    return shuf(out,r).slice(0,3)}
+  function pic(){return'<div class="pzScene" id="pzSc" data-o="'+S.o.join(",")+'" data-c="'+S.c.join(",")+'">'+S.o.map(function(k,i){return'<div><svg viewBox="0 0 60 60" fill="'+OC[S.c[i]][1]+'" aria-hidden="true">'+OBJ[k][2]+'</svg><span>'+OBJ[k][0]+'</span></div>'}).join("")+'</div>'}
+  function intro(first){S=scene();Q=quest();qi=0;
+    el.innerHTML=head((first?'<b>De observatietest.</b> Een rechercheur ziet alles. ':'<b>Nieuwe plaats delict.</b> ')+'Jullie krijgen vijftien tellen om de plaats delict te bekijken. Daarna komen er drie vragen. Verdeel de taken: wie let op de kleuren, wie op de plekken, wie telt? Eén fout en er komt een nieuwe plaats delict.')+'<button type="button" class="btn" id="pzGo">Toon de plaats delict</button>';
+    el.querySelector("#pzGo").onclick=look}
+  function look(){var t=15;el.innerHTML='<p class="pzLbl">Plaats delict · onthoud alles</p>'+pic()+'<div class="pzClock" id="pzT">'+t+'</div>';FX.beep(520,.05);
+    var iv=c.every(function(){t--;var e=el.querySelector("#pzT");if(e){e.textContent=Math.max(0,t);if(t<=3)e.classList.add("low")}if(t<=0){c.clear(iv);ask()}},1000)}
+  function ask(){var q=Q[qi];choose(c,'<span class="pzQn">Vraag '+(qi+1)+' van 3</span>'+q[0],q[1],q[2],function(){qi++;if(qi>=3)c.done(true);else ask()},{once:true,msg:"Fout. Er komt een nieuwe plaats delict.",onWrong:function(){intro(false)}});
+    el.querySelector(".pzChoose").dataset.r=q[2]}
+  intro(true)};
+
+/* portofoon: het bericht van de meldkamer komt in stukken binnen, in het politie-alfabet */
+var NATO={A:"Alfa",B:"Bravo",C:"Charlie",D:"Delta",E:"Echo",F:"Foxtrot",G:"Golf",H:"Hotel",I:"India",J:"Juliett",K:"Kilo",L:"Lima",M:"Mike",N:"November",O:"Oscar",P:"Papa",Q:"Quebec",R:"Romeo",S:"Sierra",T:"Tango",U:"Uniform",V:"Victor",W:"Whiskey",X:"X-ray",Y:"Yankee",Z:"Zulu"};
+P.porto=function(c){var el=c.el,n=c.n,L=clamp(n,4,6),w=pick({4:["KADE","BRUG","PARK","DIJK"],5:["LOODS","HAVEN","TOREN","MARKT","SLUIS","PLEIN"],6:["TUNNEL","GARAGE","KELDER","SCHUUR"]}[L],c.r);
+  function mine(p){var h="";w.split("").forEach(function(ch,k){if(k%n===p)h+='<div class="pzPiece word"><span>Woord '+(k+1)+' van '+L+'</span><b>'+NATO[ch]+'</b></div>'});return h}
+  function type(){el.innerHTML=head('<b>Waar gaat de crew heen?</b> Zet de woorden op volgorde. Elk woord staat voor zijn eerste letter. Toets de plek in.')+'<div id="pzBox" data-w="'+w+'"></div><button type="button" class="btn ghost" id="pzAgain">Woord kwijt? Luister nog een keer</button>';
+    typeWord(c,el.querySelector("#pzBox"),L,function(g){if(g===w){good();c.done(true)}else return false});el.querySelector("#pzAgain").onclick=start}
+  function start(){passRound(c,'<b>De portofoon.</b> De meldkamer geeft door waar de crew heen gaat, in het politie-alfabet: Alfa is de A, Bravo is de B. De verbinding is slecht: het bericht komt in stukken binnen. Ieder teamlid vangt een eigen woord op. Onthoud het woord en het nummer.',mine,type)}
+  start()};
 
 function run(kind,seed,el,done,opt){opt=opt||{};var fin=false,ts=[],stops=[],n=clamp(opt.n||4,2,6);kind=fit(kind,n);
   var c={r:rngOf(seed),el:el,n:n,name:opt.name||"",kind:kind,cat:(def(kind)||{}).cat||"c",
