@@ -26,8 +26,10 @@ Zusje van Moordwandeling / Murder Walk: zelfde motor, zelfde Pro/groepspas en de
 /shared/party.js      feestopties voor alle zaken (knop "Feestopties" op het startscherm, opslag ss_mm_party):
                       echte schat (laatste aanwijzing na de ontmaskering, MMP.finale), teamkleur + uitslagcode + teamstand (MMP.result),
                       begeleidersknop (lang drukken op de bovenste regel van een puzzel: overslaan +2 min, MMP.helper)
-/shared/samen.js      samen spelen met één telefoon (proef in De Grote Kraak, 23 dec 2026): aantal spelers en namen, wie doet wat per opdracht,
-                      de telefoon doorgeven, een geheim voor één speler, en opdrachten voor de hele groep tussendoor. Zie het hoofdstuk "Samen spelen" onderaan.
+/shared/samen.js      samen spelen met één telefoon (23 dec 2026; in zes speurtochten): aantal spelers en namen, wie doet wat per opdracht,
+                      de telefoon doorgeven, een geheim voor één speler, ieder een eigen vak, en opdrachten voor de hele groep tussendoor.
+                      MW.Samen.game(cfg) sluit een speurtocht aan. Zie het hoofdstuk "Samen spelen" onderaan.
+/shared/samen-skin.css de ronde stijl van het venster met de opdrachten voor de hele groep; kleuren en lettertypen komen van het spel (MW.Samen.skin)
 /samen.html           het venster waarin zo'n opdracht voor de hele groep draait (noindex); leest games/gezocht/puz.js en games/gezocht/game.css
 /shared/fx3d.js       gedeelde 3D- en filmeffecten voor alle wandelingen (feest en Educatie), three.js uit /shared/lib wordt pas geladen als een zaak begint:
                       MW.FX.collect (het gevonden ding draait in 3D het beeld in, slepen = draaien, tikken = pakken; munt, edelsteen, ster, kaart, sleutel,
@@ -111,8 +113,48 @@ Alle speurtochten op de wandelmotor (feestjes én educatie) hebben op het starts
 - Testhulp: `?debug` geeft `window.MM_DBG` (`go(id,niveau)` opent een proef, `accept()`, `finale()`, `tp()` zet het groepje op de volgende plek).
 - Artwork compleet (10 dec 2026, door Kellie), tekeningen in code blijven als terugval; lijst in `games/kerst/ARTWORK.md`. Omslag `assets/cover-ka.webp`, deelplaatje `assets/og-ka.jpg`.
 
-## Samen spelen (proef in De Grote Kraak, 23 dec 2026)
-Het probleem: bij een speurtocht op één telefoon houdt één kind de telefoon vast en kijkt de rest mee. `shared/samen.js` (`MW.Samen`) laat de telefoon het werk verdelen. Nu alleen aangesloten in De Grote Kraak; de laag zelf is gedeeld, zodat de andere speurtochten kunnen volgen.
+## Hoofdpagina: drie soorten spel (23 dec 2026)
+- `shared/hub.js` tekent de spelkaarten in drie groepen: **Speurtochten**, **Teamspellen** en **Feestspellen aan tafel**. De groep komt uit `kind` in `shared/catalog.js`: `"walk"`, `"team"` (nieuw) of `"table"`. Een groep zonder spellen wordt niet getekend (Engels heeft nu geen teamspel: `"only":"nl"` bij Gezocht).
+- Elke kaart heeft een vaste regel (`.gk`): "1 groep · 1 telefoon", "1 groep · 1 telefoon · iedereen een rol" (`"samen":true`: de speurtocht heeft samen spelen), "2 teams · 2 telefoons · begeleider per team" (teamspel) of "1 groep · 1 telefoon · aan tafel".
+- `"vs":true` = de speurtocht kan ook als wedstrijd tussen twee teams (Feestopties, `shared/party.js`): op de kaart "🏁 ook als wedstrijd", en hij komt mee in de filterknop **👥 2 teams**.
+- Een teamkaart heeft één knop en geen proefronde. Gezocht staat er met het lintje "Testversie".
+
+## Samen spelen (23 dec 2026)
+Het probleem: bij een speurtocht op één telefoon houdt één kind de telefoon vast en kijkt de rest mee. `shared/samen.js` (`MW.Samen`) laat de telefoon het werk verdelen.
+Aangesloten: **De Grote Kraak** (de eerste, met eigen code), en via `MW.Samen.game` **Backstage, Glitch in de Buurt, Agent voor Eén Dag, Het Geheim van Pony Pluis en De Lichtjesdief**.
+Niet aangesloten: Operatie Kerstavond (wijst zelf al aan wie er tikt, `D.TURNS`, en heeft eigen groepsmomenten), De Schat van Rosse Neel (eigen motor, niet de wandelmotor), de Educatie-wandelingen en de tafelspellen. Gezocht is het teamspel zelf en blijft zoals het is.
+
+### In elk spel hetzelfde
+- **Wie doen er mee?** Op het briefingscherm: 1 tot en met 6, verplicht, namen mogen erbij. Onderweg aan te passen in het menu.
+- **Doorgeven.** Bij elke plek staat wie de telefoon krijgt en wie wat doet; vóór de puzzel "Geef de telefoon aan Noor" met een startknop. Per gedane plek schuift het een speler door.
+- **De puzzels verdelen het werk** (`o.team` in `PUZ`): zie de tabel hieronder. `o.turn(j)` zet het kaartje "Aan de beurt: Sem" boven de puzzel; `o.turn(j, opschrift)` met een eigen opschrift ("Onthoud deze").
+- **Opdrachten voor de hele groep** tussen de plekken door (teamopdrachten uit Gezocht in het jasje van het verhaal, `D.SAMEN`). De klok staat dan stil.
+- **Alleen spelen** (1 speler) of een oude opgeslagen zaak: alles zoals voorheen.
+- **Engels:** de rollen en de teamstand van de puzzels wel, de opdrachten voor de hele groep nog niet (`SAMEN:null`).
+
+### Per spel
+| Spel | Met z'n allen tegelijk | Ieder iets eigens | Eén speler weet iets | Om de beurt | Opdrachten voor de groep (na … plekken) | Beloning |
+|---|---|---|---|---|---|---|
+| De Grote Kraak | vingerafdrukken | verkenning (ieder een kant), alarmcode (eigen lampje), laser (ieder een straal) | vermomming, kluisslot, de juiste sleutel | plattegrond, stroom eraf, foto-agent, uitkijkpost | Opa Kluis: 9 soorten (2, 5, 7) | reputatie + goud, badge Echte bende |
+| Backstage | glitter | ritme (eigen baan), choreo en lichtshow (eigen stap) | merch (bestelling), bestelling (aanwijzingen), mengtafel (getallen) | handtekening, verschillen, kabels, memory | Max: deel, toon, sleutels, scanner, combi (2, 5, 7) | XP + munten, badge |
+| Glitch in de Buurt | bug-jacht | ritme (eigen baan), geheugenbrug (eigen tegel) | shop (het bedrag) | platformer (per gat), geheimschrift (per letter), pixels, hack, memory | Bit: deel, toon, sleutels, scanner, paneel, zeker, combi (2, 5, 7) | XP + munten, badge Co-op |
+| Agent voor Eén Dag | vingerafdruk | portofoon (eigen kleur), sirene (eigen lamp), zoek de getuige (eigen vak), bewijszakken (eigen zak), codeslot (eigen raampje), kaartlezen (eigen stukje) | compositietekening (iedere getuige één stukje) | verrekijker, verhoor, achtervolging (het stuur gaat rond) | Chef Bos: tijdslot, toonslot, laserveld, scanner, buiten de camera; Rechercheur ook de code in stukken (1, 4, 6; niet op de fotomomenten) | teamster ⭐ |
+| Pony Pluis | hoefspoor, roskam | appels (eigen vak, samen optellen), halster (eigen kleur), glimmertjes (eigen glimmertje) | verrekijker (de uitkijk doet het dier na) | Kato aaien, wie zegt dat, springparcours, memory, manen vlechten, de wei door | Fenna: zadelkist, liedje van het slot, schrikdraad, vingerslot, buiten Kraai Karel op de uitkijk; Ruiter ook de code in stukken (2, 5, 7) | wortel voor Pluis 🥕 |
+| De Lichtjesdief | veegruit | lantaarns (makkelijk: eigen lantaarns), ogen in het donker (eigen dingen), lichtjes tellen (makkelijk: eigen vak), kleurcode (eigen kleur) | – | dief vangen, zaklamp, schuifpuzzel, wiens schaduw, memory, en de pittige lantaarns en lichtjes; foto's: wie de foto maakt | de Lichtjesdief: kistje met sleutels, muziekslot, lichtstralen, vingerslot, buiten de lantaarn die kijkt; Pittig ook de code in stukken (2, 5, 7) | extra lichtje ✨ |
+
+### Een speurtocht aansluiten (`MW.Samen.game`)
+- `shared/samen.js?v=…` laden na `party.js`, vóór `game.js`. In game.js één blok (zie "samen spelen" bovenin `games/backstage/game.js`, `games/agent/game.js`): `var SK=MW.Samen.game({lang, G, save, done, total, rol, pzT, words, sheet, close, say, voice, quiet, loud, story, at, level, move, who, teamName, bubble, reward})`.
+- De haken: `SK.fix(g)` bij een opgeslagen zaak · `SK.use()` bij verder spelen · `SK.brief(vak, startknop)` op het briefingscherm · `SK.start()` in de startknop · `SK.warm()` bij het betreden van de kaart · in de functie die een plek opent `var S=SK.stop(soort)` (rollen `S.html`, uitleg `S.txt`, de groep `S.TM`) en `SK.gate(vak, TM, start)` · na een plek `SK.next(n, laatste)` en `SK.due(n, laatste)` / `SK.run(n, j, verder)` · `SK.menuBtn()` / `SK.menu()` · `SK.busy()` / `SK.back()` voor de terugknop en voor alles wat tussendoor in beeld wil komen.
+- `rol` en `pzT` zijn een lijst per soort, of een functie (soort → tekst) als het niveau de puzzel verandert: Agent, Pony en Lichtjesdief gebruiken `{j: makkelijk, h: pittig}` in de data.
+- Ieder een eigen vak, baan, zak of raampje: `SK.own(TM, K)` (wie welk van de K vakken heeft; meer spelers dan vakken = twee delen een vak) en `SK.zones(TM, K)` (de rij met de rondjes, even breed als de puzzel).
+- Een geheim voor één speler: `MW.Samen.secret(vak, {who, html, onShow, then})`, daarna `MW.Samen.gate`; het vakje "Alleen Sem weet…" met de knop om nog eens te kijken is `SK.known(wie, tekst)` (knop `#smnPeek`). Zo'n puzzel staat in `OWNGATE`: hij regelt het doorgeven zelf.
+- **Het verhaal** van de opdrachten voor de groep staat in `D.SAMEN` (data-nl.js): `eb`, `words` (de woorden van Gezocht in het jasje van het verhaal; ook hele zinnen en woordgroepen, de langste eerst; een sleutel met een kleine letter kijkt niet naar hoofdletters en neemt de hoofdletter van de vondst over), `pools` (per niveau en per moment een lijstje), `k` (per soort titel en wat de verteller zegt), `react`. **Let op:** de scanner kan pas vanaf drie spelers en sluipen alleen buiten; zorg dat elk niveau minstens drie soorten heeft die altijd kunnen, anders blijft er een moment leeg (per spel nagelopen voor 2 tot en met 6 spelers, binnen en buiten).
+- **De stijl** van het venster: `MW.Samen.skin({css:"shared/samen-skin.css?v=1", fonts, art, wonImg, bg, theme:{"--bg":…, "--gold":…, "--btn1":…, "--f-type":…}})`. De variabelen staan bovenin `shared/samen-skin.css`. Het stoplicht van de sluipopdracht gebruikt `--ok` (lopen) en `--red` (stilstaan); noemt het verhaal de kleur anders, zet dan "roze":"rood" in `words`.
+- **De stijl in het spel zelf** (rollen, doorgeven, kaartje, geheim): blok "samen spelen" onderaan `game.css`. De laag zet zijn eigen stijl later in de pagina; schrijf de regels daarom met `#sheetBody` ervoor (zie Agent, Pony, Lichtjesdief), anders wint de standaardstijl.
+- Testhaken met `?debug`: `XX_TEST.G()`, `XX_TEST.task(i)` (plek i openen), `XX_DBG` (de lopende puzzel: `.done()`, `.peek…`), en in het venster `SMN_DBG.solve()`.
+- Stemstudio: `_tools/stemscript.js` heeft per spel een regel `skipPaths` (rolteksten en losse knoppen zijn geen spraak). De lijsten van Agent, Pony en Lichtjesdief zijn ooit met de hand samengesteld en zijn nu niet opnieuw gemaakt (er zijn nog geen opnames); de nieuwe teksten gaan daar via de browserstem.
+
+### De Grote Kraak (de eerste, met eigen code)
 - **Wie doen er mee?** Op het briefingscherm kiest de groep 1 tot en met 6 (`MW.Samen.picker`; verplicht: tot die keuze zegt de startknop "Eerst: met hoeveel zijn jullie?"). De kinderen tellen af; elk nummer heeft een vaste kleur. **Namen mogen erbij**: dan staat er overal "Noor" in plaats van "Speler 1" (rollen, doorgeven, in de opdrachten voor de hele bende, en vooraf ingevuld op het certificaat). Onthouden op de telefoon in `ss_mm_kids` en `ss_mm_names`, per zaak in `G.kids` en `G.names`. Meer dan zes: tweetallen met één nummer. Onderweg aan te passen via het menu.
 - **Iedereen een rol.** Bij elke stop staat wie de telefoon krijgt en wie wat doet (`MW.Samen.roles`; teksten per puzzel in `T.rol`: `[wie de telefoon heeft, de tweede, de rest]`, of `{a, all}` als iedereen hetzelfde doet). Wie er aan de beurt is hangt af van het aantal gedane stops, dus ook bij een eigen volgorde op de kaart komt iedereen om de beurt. Vóór de puzzel begint staat er "Geef de telefoon aan Noor" met een startknop (`MW.Samen.gate`); de tijd van de stop telt vanaf die knop. Na een stop staat er wie de telefoon hierna krijgt.
 - **De bendestand van de puzzels.** Speelt er een bende, dan verdeelt de puzzel zelf het werk (`o.team` in game.js; de uitleg komt dan uit `T.pzT`):
@@ -134,5 +176,5 @@ Het probleem: bij een speurtocht op één telefoon houdt één kind de telefoon 
 - **Engels:** de rollen, de namen en de bendestand van de puzzels wel; de opdrachten voor de hele bende nog niet (`SAMEN:null` in data-en.js; de teksten van `puz.js` zijn alleen Nederlands, `MW.Samen.ready()` regelt dit).
 - **Let op bij wijzigingen aan Gezocht:** `samen.html` laadt `games/gezocht/puz.js?v=…` en `games/gezocht/game.css?v=…` met een eigen versienummer; hoog dat mee op als die bestanden veranderen. Verandert `samen.html` zelf, hoog dan `VER` in `shared/samen.js` op; verandert `games/kraak/samen.css`, hoog dan het nummer in de aanroep van `SMN.skin` in game.js op.
 - Los bekijken: `samen.html#k=deel&n=4&seed=7` (soorten: deel, toon, sleutels, scanner, paneel, zeker, lucht, combi, bewaker; `t=` geeft een eigen titel), en in de stijl van De Grote Kraak: `samen.html?css=games/kraak/samen.css#k=deel&n=4&seed=7`.
-- Een andere speurtocht aansluiten: `samen.js` laden na `crew.js`; een vak voor `MW.Samen.picker` op het briefingscherm; in de functie die een puzzel opent `MW.Samen.roles` + `MW.Samen.gate`; na het afronden van een plek `MW.Samen.task`; `T.rol` en `SAMEN` in de data; een eigen `samen.css` voor het venster. Het blok "samen spelen" in `games/kraak/game.js` is het voorbeeld. De opdrachten uit Gezocht gaan over kluizen, codes en alarmen: ze passen bij een kraak- of agentenverhaal, voor een ander verhaal zijn eigen opdrachten nodig.
+- De Grote Kraak doet dit alles nog met eigen code in `games/kraak/game.js` (`MW.Samen.picker`, `roles`, `gate`, `task` rechtstreeks) en een eigen `games/kraak/samen.css`; de andere spellen gebruiken `MW.Samen.game` en `shared/samen-skin.css`.
 - Stemstudio: de rolteksten en knoppen zijn losse stukjes en blijven browserstem (regel `kraak.skipPaths` in `_tools/stemscript.js`); de uitleg van de bendestand (`T.pzT`) en wat Opa Kluis bij een opdracht zegt staan wel in de zinnenlijst.
