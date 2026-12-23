@@ -3,47 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Gezocht – de florijnenjacht met twee teams (testversie)</title>
+<title>Gezocht – de florijnenroof (testversie)</title>
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="robots" content="noindex">
-<meta name="description" content="Gezocht: een jacht voor twee teams met elk een telefoon. De Hackers kraken de kluisjes vol gouden florijnen, de Agenten zitten erachteraan. Met echte teamopdrachten en een missietas vol attributen.">
-<meta name="theme-color" content="#3a1791">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700;800&display=swap">
+<meta name="description" content="Gezocht: een jacht voor twee teams met elk een telefoon. De crew haalt de buit op, de recherche zit erachteraan. Met escape-puzzels voor het hele team.">
+<meta name="theme-color" content="#12235c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@500;600;700&family=Barlow+Condensed:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <link rel="stylesheet" href="shared/platform.css?v=2">
-<link rel="stylesheet" href="games/gezocht/game.css?v=5">
+<link rel="stylesheet" href="games/gezocht/game.css?v=6">
 </head>
 <body>
 <div id="app">
   <section class="screen" id="home">
+    <div class="hero">
+      <svg class="sky" viewBox="0 0 400 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22399c"/><stop offset=".55" stop-color="#182a78"/><stop offset="1" stop-color="#101d52"/></linearGradient><linearGradient id="gBeam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#cfe3ff" stop-opacity=".5"/><stop offset="1" stop-color="#cfe3ff" stop-opacity="0"/></linearGradient><linearGradient id="gBeam2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe3ff" stop-opacity=".42"/><stop offset="1" stop-color="#cfe3ff" stop-opacity="0"/></linearGradient><radialGradient id="gMoon" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6d6" stop-opacity=".95"/><stop offset=".45" stop-color="#ffe9a8" stop-opacity=".35"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient></defs><rect width="400" height="260" fill="url(#gSky)"/><circle cx="318" cy="52" r="46" fill="url(#gMoon)"/><circle cx="318" cy="52" r="15" fill="#fff3cf"/><g fill="#dfe9ff" opacity=".8"><circle cx="385" cy="89" r="0.9"/><circle cx="266" cy="79" r="0.9"/><circle cx="104" cy="46" r="1.2"/><circle cx="311" cy="37" r="1.2"/><circle cx="133" cy="97" r="0.9"/><circle cx="91" cy="9" r="1.2"/><circle cx="108" cy="35" r="0.7"/><circle cx="217" cy="18" r="0.7"/><circle cx="339" cy="16" r="0.9"/><circle cx="5" cy="61" r="0.7"/><circle cx="270" cy="87" r="0.7"/><circle cx="387" cy="31" r="1.2"/><circle cx="21" cy="47" r="0.7"/><circle cx="221" cy="93" r="1.2"/><circle cx="143" cy="62" r="1.2"/><circle cx="232" cy="81" r="0.7"/><circle cx="286" cy="7" r="1.2"/><circle cx="344" cy="27" r="0.9"/><circle cx="190" cy="12" r="0.7"/><circle cx="287" cy="53" r="0.9"/><circle cx="266" cy="93" r="0.9"/><circle cx="293" cy="92" r="0.7"/><circle cx="71" cy="97" r="0.9"/><circle cx="210" cy="67" r="0.9"/><circle cx="92" cy="50" r="0.7"/><circle cx="118" cy="9" r="1.2"/></g><g class="beam b1"><polygon points="105,250 40,-20 150,-20" fill="url(#gBeam)"/></g><g class="beam b2"><polygon points="310,250 250,-20 360,-20" fill="url(#gBeam)"/></g><g fill="#1b2f7c"><rect x="0" y="150" width="40" height="112"/><rect x="36" y="120" width="34" height="142"/><rect x="76" y="160" width="30" height="102"/><rect x="110" y="105" width="44" height="157"/><rect x="160" y="140" width="36" height="122"/><rect x="200" y="95" width="30" height="167"/><rect x="236" y="150" width="40" height="112"/><rect x="282" y="118" width="38" height="144"/><rect x="326" y="138" width="34" height="124"/><rect x="364" y="110" width="36" height="152"/></g><rect x="213" y="72" width="3" height="24" fill="#1b2f7c"/><g class="win" fill="#8fb2ff" opacity=".55"><rect x="32" y="182" width="4" height="5"/><rect x="32" y="194" width="4" height="5"/><rect x="41" y="188" width="4" height="5"/><rect class="f1" x="59" y="188" width="4" height="5"/><rect class="f2" x="90" y="168" width="4" height="5"/><rect x="81" y="192" width="4" height="5"/><rect x="124" y="113" width="4" height="5"/><rect x="124" y="137" width="4" height="5"/><rect x="133" y="173" width="4" height="5"/><rect class="f2" x="165" y="148" width="4" height="5"/><rect x="174" y="148" width="4" height="5"/><rect class="f2" x="174" y="172" width="4" height="5"/><rect x="165" y="196" width="4" height="5"/><rect x="214" y="103" width="4" height="5"/><rect x="214" y="151" width="4" height="5"/><rect class="f1" x="214" y="163" width="4" height="5"/><rect class="f2" x="223" y="175" width="4" height="5"/><rect x="214" y="187" width="4" height="5"/><rect class="f1" x="223" y="187" width="4" height="5"/><rect x="241" y="158" width="4" height="5"/><rect x="268" y="182" width="4" height="5"/><rect x="241" y="194" width="4" height="5"/><rect x="305" y="126" width="4" height="5"/><rect x="287" y="138" width="4" height="5"/><rect class="f1" x="287" y="150" width="4" height="5"/><rect class="f1" x="296" y="186" width="4" height="5"/><rect x="331" y="146" width="4" height="5"/><rect x="340" y="158" width="4" height="5"/><rect x="349" y="170" width="4" height="5"/><rect x="349" y="182" width="4" height="5"/><rect x="340" y="194" width="4" height="5"/><rect x="369" y="130" width="4" height="5"/><rect x="378" y="130" width="4" height="5"/><rect x="378" y="142" width="4" height="5"/><rect x="378" y="166" width="4" height="5"/><rect x="387" y="166" width="4" height="5"/><rect x="369" y="178" width="4" height="5"/></g><g fill="#0e1a48"><rect x="0" y="190" width="52" height="72"/><rect x="56" y="170" width="40" height="92"/><rect x="100" y="202" width="46" height="60"/><rect x="150" y="178" width="38" height="84"/><rect x="192" y="208" width="50" height="54"/><rect x="246" y="172" width="44" height="90"/><rect x="294" y="198" width="40" height="64"/><rect x="338" y="182" width="62" height="80"/></g><g class="win" fill="#ffcf3f"><rect x="14" y="198" width="4" height="5"/><rect x="23" y="198" width="4" height="5"/><rect class="f1" x="5" y="210" width="4" height="5"/><rect x="14" y="210" width="4" height="5"/><rect class="f2" x="32" y="210" width="4" height="5"/><rect x="23" y="234" width="4" height="5"/><rect class="f1" x="41" y="234" width="4" height="5"/><rect x="14" y="246" width="4" height="5"/><rect x="41" y="246" width="4" height="5"/><rect class="f2" x="61" y="178" width="4" height="5"/><rect x="88" y="178" width="4" height="5"/><rect x="61" y="202" width="4" height="5"/><rect x="79" y="214" width="4" height="5"/><rect x="61" y="226" width="4" height="5"/><rect x="88" y="226" width="4" height="5"/><rect x="79" y="238" width="4" height="5"/><rect x="88" y="238" width="4" height="5"/><rect class="f1" x="105" y="210" width="4" height="5"/><rect x="123" y="210" width="4" height="5"/><rect x="132" y="234" width="4" height="5"/><rect x="105" y="246" width="4" height="5"/><rect x="114" y="246" width="4" height="5"/><rect x="173" y="186" width="4" height="5"/><rect x="155" y="198" width="4" height="5"/><rect x="155" y="234" width="4" height="5"/><rect x="164" y="234" width="4" height="5"/><rect x="155" y="246" width="4" height="5"/><rect class="f2" x="197" y="216" width="4" height="5"/><rect x="233" y="216" width="4" height="5"/><rect x="197" y="228" width="4" height="5"/><rect x="224" y="228" width="4" height="5"/><rect x="233" y="228" width="4" height="5"/><rect class="f2" x="197" y="240" width="4" height="5"/><rect x="206" y="240" width="4" height="5"/><rect x="269" y="192" width="4" height="5"/><rect x="260" y="204" width="4" height="5"/><rect x="278" y="216" width="4" height="5"/><rect x="251" y="228" width="4" height="5"/><rect x="260" y="228" width="4" height="5"/><rect x="251" y="240" width="4" height="5"/><rect x="260" y="240" width="4" height="5"/><rect x="278" y="240" width="4" height="5"/><rect x="299" y="218" width="4" height="5"/><rect x="326" y="218" width="4" height="5"/><rect x="317" y="230" width="4" height="5"/><rect x="343" y="190" width="4" height="5"/><rect x="361" y="190" width="4" height="5"/><rect x="388" y="190" width="4" height="5"/><rect x="343" y="202" width="4" height="5"/><rect x="388" y="202" width="4" height="5"/><rect x="352" y="214" width="4" height="5"/><rect x="379" y="214" width="4" height="5"/><rect x="361" y="226" width="4" height="5"/><rect x="388" y="226" width="4" height="5"/><rect class="f1" x="388" y="238" width="4" height="5"/></g><g class="heli"><g transform="translate(0,46)"><ellipse cx="0" cy="0" rx="11" ry="5" fill="#0e1a48"/><rect x="-26" y="-1.5" width="18" height="2.5" fill="#0e1a48"/><rect x="-28" y="-5" width="2.5" height="7" fill="#0e1a48"/><rect x="-16" y="-8" width="32" height="1.5" fill="#9fb2de"/><rect x="-1" y="-8" width="2" height="4" fill="#0e1a48"/><circle class="rl" cx="9" cy="2" r="1.8" fill="#ff3d5a"/><polygon points="0,5 -30,150 34,150" fill="url(#gBeam2)"/></g></g><g class="cops"><rect class="r" x="176" y="252" width="10" height="4" fill="#ff3d5a"/><rect class="b" x="188" y="252" width="10" height="4" fill="#4aa8ff"/></g></svg>
+      <div class="hTop"><div class="pills"><a class="pill" id="hub" href="./">◂ Alle zaken</a><span class="pill test">Testversie</span></div><span class="rec"><i></i><span id="hClock">LIVE</span></span></div>
+      <div class="hTitle"><span class="hKick">Zaak 1223 · de florijnenroof</span><h1 class="ttl" data-t="GEZOCHT">GEZOCHT</h1><p class="hName"><b id="hCode">Floor</b><span id="hSub">het brein achter de roof</span></p></div>
+    </div>
     <div class="wrap">
-      <div class="row0"><div class="pills"><a class="pill" id="hub" href="./">◂ Alle zaken</a></div><span class="pill test">Testversie</span></div>
-      <div class="wanted">
-        <div class="wTop"><span>Gezocht</span><i>dossier ƒ 001</i></div>
-        <div class="wCoin" aria-hidden="true"><b>ƒ</b></div>
-        <h1 id="hCode">Florijn</h1>
-        <p class="wSub" id="hSub">alias Floor · vandaag jarig</p>
-        <p class="wPrize">Beloning: een kist vol florijnen</p>
-      </div>
-      <span class="eyebrow">Twee teams · twee telefoons · vanaf 9 jaar</span>
       <p class="lead" id="hLead"></p>
+      <div class="facts"><div><b>2</b><span>teams</span></div><div><b>2</b><span>telefoons</span></div><div><b>10+</b><span>jaar</span></div></div>
       <button class="btn" id="bResume" hidden>Verder met het spel</button>
       <button class="btn" id="bNew">Nieuw spel maken</button>
       <button class="btn alt" id="bJoin">Meedoen met een spelcode</button>
       <button class="btn ghost" id="bGm">Spelleider: meekijken en bellen</button>
-      <a class="btn ghost" id="bBag" href="gezocht-kaart.html" target="_blank" rel="noopener">🎒 De missietas: lijst en codekaart</a>
-      <a class="btn ghost" id="bAll" href="gezocht-opdrachten.html" target="_blank" rel="noopener">✅ Alle opdrachten los (controle)</a>
-      <button class="btn ghost" id="bTest">🧪 Testspel: spelen zonder lopen</button>
-      <p class="note" id="tNote">Testspel: een getekende buurt waarin je loopt door op de kaart te tikken. De tweede telefoon doet gewoon mee met de spelcode. Met de knop 🧪 spring je naar een punt of naar het andere team, en sla je opdrachten over.</p>
+      <a class="btn ghost" id="bBag" href="gezocht-kaart.html" target="_blank" rel="noopener">Uitrusting en dossier (printen)</a>
+      <a class="btn ghost" id="bAll" href="gezocht-opdrachten.html" target="_blank" rel="noopener">Alle opdrachten los (controle)</a>
+      <button class="btn ghost" id="bTest">Testspel: spelen zonder lopen</button>
+      <p class="note" id="tNote">Testspel: een getekende buurt waarin je loopt door op de kaart te tikken. De tweede telefoon doet gewoon mee met de spelcode. Met de testknop spring je naar een punt of naar het andere team, en sla je opdrachten over.</p>
       <button class="btn ghost sm" id="bHow">Hoe werkt het?</button>
       <div id="howT" hidden><ol class="how">
-        <li><b>Twee teams, elk één telefoon en een missietas.</b> Eén telefoon maakt het spel en krijgt een spelcode. De andere telefoon doet mee met die code. Een derde telefoon kan meekijken als spelleider.</li>
-        <li><b>De Hackers</b> lopen naar de gouden kluisjes op de kaart. Elk slot kraak je alleen met het hele team: seinen in morse, een kluis kraken met een blinddoek om, samen op het krimpende eiland. Elk kluisje is één florijn.</li>
-        <li><b>De Agenten</b> kraken de blauwe zendmasten, ook met teamopdrachten. Dat levert een extra peiling, een tip of een stoorzender op. En ze proberen de Hackers te tikken.</li>
-        <li><b>Peiling:</b> om de paar minuten zien de teams elkaar op de kaart (of altijd, als je dat kiest). Komen de teams dicht bij elkaar, dan begint de telefoon te bonzen.</li>
-        <li><b>Gepakt</b> is echt getikt. De Agenten pakken dan één florijn af en de Hackers staan even stil. Niemand ligt eruit.</li>
-        <li><b>Na de ronde wisselen jullie van kant.</b> Wie de meeste florijnen heeft, krijgt de sleutel van de schatkist.</li>
-      </ol><p class="note">Voor de grote mensen: loop met elk team mee. Jij bent scheidsrechter bij de teamopdrachten. Spreek af waar het speelgebied ophoudt en dat er bij oversteken gewoon gelopen wordt. Het spel werkt alleen zolang het scherm aan staat; dat regelt het spel zelf. De posities gaan versleuteld met de spelcode over internet en worden nergens bewaard. Foto's blijven op de telefoon waarmee ze gemaakt zijn.</p></div>
+        <li><b>Twee teams, elk één telefoon.</b> Eén telefoon maakt het spel en krijgt een spelcode. De andere doet mee met die code. Een derde telefoon kan meekijken als spelleider.</li>
+        <li><b>De crew</b> is voortvluchtig en haalt de buit op: in elke kluis op de kaart ligt één gouden florijn. Elke kluis is beveiligd. Je krijgt hem alleen open met het hele team: kluis kraken, alarm onklaar maken, het wachtwoord doorseinen.</li>
+        <li><b>De recherche</b> jaagt. Onderweg onderzoeken ze de blauwe sporen: een vingerafdruk, camerabeelden, een kenteken. Elk opgelost spoor levert een extra peiling, een tip of een stoorzender op.</li>
+        <li><b>Peiling:</b> om de paar minuten wordt de telefoon van het andere team uitgepeild en zie je elkaar op de kaart (of altijd, als je dat kiest). Komen de teams dicht bij elkaar, dan begint de telefoon te bonzen.</li>
+        <li><b>Aangehouden</b> is echt getikt. De recherche neemt dan één florijn in beslag en de crew staat even vast. Niemand ligt eruit.</li>
+        <li><b>Na de ronde wisselen jullie van kant.</b> Wie de meeste florijnen heeft, krijgt de code van de kist met de buit.</li>
+      </ol><p class="note">Voor de begeleiders: loop met elk team mee. Jij bent scheidsrechter en verstopt bij een zoeking de bewijskaart. Spreek af waar het speelgebied ophoudt en dat er bij oversteken gewoon gelopen wordt. Het spel werkt alleen zolang het scherm aan staat; dat regelt het spel zelf. De posities gaan versleuteld met de spelcode over internet en worden nergens bewaard. Foto's blijven op de telefoon waarmee ze gemaakt zijn.</p></div>
       <button class="btn ghost sm" id="bWipe" hidden>Dit spel wissen</button>
       <p class="note" id="status"></p>
     </div>
@@ -51,7 +48,7 @@
 
   <section class="screen" id="lobby" hidden>
     <div class="wrap">
-      <span class="eyebrow">De spelcode</span>
+      <span class="eyebrow">Spelcode · geef hem door aan het andere team</span>
       <div class="codebig" id="lCode"></div>
       <button class="btn ghost sm" id="lShare">Stuur de uitnodiging</button>
       <div class="teams" id="lTeams"></div>
@@ -66,7 +63,7 @@
 
   <section class="screen" id="play" hidden>
     <canvas id="map"></canvas>
-    <div id="jam" hidden><b>STOORZENDER</b><span id="jamT"></span></div>
+    <div id="jam" hidden><b>GEEN SIGNAAL</b><span id="jamT"></span></div>
     <div id="mhud">
       <div class="role" id="mRole"></div>
       <div><b id="mT">0:00</b><span>Tijd</span></div>
@@ -89,8 +86,9 @@
     <div id="hold" hidden><div class="holdIn"><span class="eyebrow" id="holdE"></span><b id="holdT"></b><div id="holdP"></div><div id="holdB"></div></div></div>
   </section>
 
-  <div id="pz" hidden><div class="pzHead"><span class="eyebrow" id="pzE"></span><h2 id="pzN"></h2><div class="pzTools"><button type="button" class="pill" id="pzRead" aria-label="Lees de opdracht voor">🔊</button><button type="button" class="pill" id="pzX">Later</button></div></div><div class="pzNeed" id="pzNeed" hidden></div><div id="pzB"></div><button type="button" class="btn ghost sm" id="pzSkip" hidden>Lukt het echt niet? Overslaan</button></div>
-  <div id="call" hidden><div class="callIn"><div class="rings"><i></i><i></i><i></i><b id="callF">☎</b></div><span class="eyebrow">Inkomende oproep</span><h2 id="callW">Knaak</h2><div id="callT"></div><button type="button" class="btn" id="callA">Opnemen</button></div></div>
+  <div id="pz" hidden><div class="pzHead"><span class="eyebrow" id="pzE"></span><h2 id="pzN"></h2><div class="pzTools"><button type="button" class="pill" id="pzRead" aria-label="Lees de opdracht voor">Lees voor</button><button type="button" class="pill" id="pzX">Later</button></div></div><div class="pzNeed" id="pzNeed" hidden></div><div id="pzB"></div><button type="button" class="btn ghost sm" id="pzSkip" hidden>Lukt het echt niet? Overslaan</button></div>
+  <div id="cine" hidden><i class="cScan"></i><div class="cIn"><span class="cA" id="cineA"></span><b class="cB" id="cineB"></b><i class="cC" id="cineC"></i><span class="cD" id="cineD"></span></div><button type="button" id="cineX">Overslaan ▸</button></div>
+  <div id="call" hidden><div class="callIn"><div class="rings"><i></i><i></i><i></i><b id="callF">L</b></div><span class="eyebrow" id="callE">Inkomend gesprek</span><h2 id="callW">Lynx</h2><span id="callR"></span><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div id="callT"></div><button type="button" class="btn" id="callA">Opnemen</button></div></div>
   <div class="sheet" id="sheet" hidden><div class="paper" id="sheetBody"></div></div>
   <div id="load" hidden role="status"><div class="spin"></div><b id="loadT"></b><span>Dit duurt meestal 5 tot 30 seconden. Blijf op deze pagina.</span></div>
   <div id="toast" hidden></div>
@@ -101,7 +99,7 @@
 <script src="shared/walk.js?v=7"></script>
 <script src="shared/voice.js?v=1"></script>
 <script src="games/gezocht/net.js?v=3"></script>
-<script src="games/gezocht/puz.js?v=3"></script>
-<script src="games/gezocht/game.js?v=5"></script>
+<script src="games/gezocht/puz.js?v=4"></script>
+<script src="games/gezocht/game.js?v=6"></script>
 </body>
 </html>
