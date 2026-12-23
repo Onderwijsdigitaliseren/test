@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@500;600;700&family=Barlow+Condensed:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <link rel="stylesheet" href="shared/platform.css?v=2">
-<link rel="stylesheet" href="games/gezocht/game.css?v=9">
+<link rel="stylesheet" href="shared/samen-puz.css?v=1">
 <script>
 /* De eigen stijl van het spel dat dit venster opent: samen.html?css=games/kraak/samen.css&f=<lettertypen van Google Fonts>.
    Alleen een stylesheet van deze site zelf en alleen lettertypen van fonts.googleapis.com; al het andere wordt genegeerd. */
@@ -17,9 +17,10 @@
   if(c){var u=new URL(c,location.href);if(u.origin===location.origin&&/\.css$/.test(u.pathname)){document.documentElement.className+=" skin";window.SM_SKIN=u.href}}}catch(e){}})();
 </script>
 <style>
-/* MiniMystery – samen-opdracht. Deze pagina draait één teamopdracht uit games/gezocht/puz.js, in een venster over een
-   speurtocht heen (shared/samen.js zet haar in een iframe en praat ermee). Zo zien de opdrachten er precies zo uit als in
-   Gezocht en verandert er niets aan de stijl of de code van de speurtocht zelf. Verhaal, namen en woorden komen van het spel.
+/* MiniMystery – samen-opdracht. Deze pagina draait één opdracht voor de hele groep uit shared/samen-puz.js, in een venster over een
+   speurtocht heen (shared/samen.js zet haar in een iframe en praat ermee). De opdrachten komen uit Gezocht: samen-puz.js en samen-puz.css
+   zijn een momentopname van de opdrachtenmotor van dat spel (23 dec 2026). Het spel Gezocht zelf is hier niet voor nodig en
+   verandert er niet door; aan de stijl of de code van de speurtocht verandert ook niets. Verhaal, namen en woorden komen van het spel.
    Het spel kan zijn eigen stijl meegeven (stylesheet en lettertypen in het adres, zie het script hierboven; beelden in het bericht).
    Los openen om te kijken kan ook: samen.html#k=deel&n=4&seed=7 (met w={"crew":"bende"} erbij ook de eigen woorden),
    en in de stijl van een spel: samen.html?css=games/kraak/samen.css#k=deel&n=4 */
@@ -71,7 +72,7 @@ html,body{height:100%;margin:0;overflow:hidden}
 </div>
 <div id="smAsk" hidden><div><h3 id="smAskH"></h3><p id="smAskT"></p><button type="button" class="btn" id="smAskNo"></button><button type="button" class="btn ghost" id="smAskYes"></button></div></div>
 <p id="smMiss" hidden></p>
-<script src="games/gezocht/puz.js?v=6"></script>
+<script src="shared/samen-puz.js?v=1"></script>
 <script>
 (function(){"use strict";
 var Z=window.GZPuz,$=function(s){return document.querySelector(s)},TOP=window.parent&&window.parent!==window?window.parent:null;
@@ -106,7 +107,7 @@ function sweep(root){if(!WORDS.length||!root)return;var w=document.createTreeWal
 function watch(){if(mo)mo.disconnect();if(!WORDS.length)return;try{mo=new MutationObserver(function(){sweep($("#pzB"))});mo.observe($("#pzB"),{childList:true,subtree:true,characterData:true})}catch(e){}}
 
 function local(u){try{var x=new URL(u,location.href);return x.origin===location.origin?x.href:""}catch(e){return""}}
-/* on = false: geen beeld · true: het beeld van Gezocht bij deze opdracht · een adres: het beeld van het spel zelf */
+/* on = false: geen beeld · een adres: het beeld van het spel zelf · true: een eigen beeld bij de opdracht (shared/img/op-<soort>.webp), als dat er staat */
 function art(kind,on){var box=$("#pzArt");box.innerHTML="";box.className="pzArt wait";box.style.height="";if(!on){box.hidden=true;return}
   var im=new Image();im.alt="";im.decoding="async";im.onload=function(){box.classList.remove("wait")};im.onerror=function(){box.hidden=true};box.hidden=false;box.appendChild(im);im.src=(typeof on==="string"&&local(on))||Z.art(kind)}
 function artAway(){var box=$("#pzArt");if(!box.hidden)box.classList.add("away")}
@@ -157,7 +158,7 @@ if(/[?&]debug\b/.test(location.search)||(TOP&&(function(){try{return /[?&]debug\
   window.SMN_DBG={run:function(){return run},o:function(){return O},solve:function(){if(run)run.solve()},own:own};
 /* los openen: samen.html#k=deel&n=4&seed=7 (en eventueel t=titel, w=woorden, th=thema, art, won, who, wi) */
 if(!TOP){var h=location.hash.replace(/^#/,""),q={};h.split("&").forEach(function(p){var a=p.split("=");if(a[0])q[a[0]]=decodeURIComponent(a[1]||"")});
-  if(q.k)intro({kind:q.k,n:Math.max(2,Math.min(6,+q.n||4)),seed:+q.seed||1,lang:q.lang||"nl",title:q.t||"",eyebrow:"Voor de hele groep",intro:"Dit is een opdracht voor de hele groep. Iedereen doet mee.",chips:["Iedereen doet mee"],voice:false,art:q.art||true,wonImg:q.won||"",who:q.who||"",whoImg:q.wi||"",words:(function(){try{return q.w?JSON.parse(q.w):null}catch(e){return null}})(),theme:(function(){try{return q.th?JSON.parse(q.th):null}catch(e){return null}})()});
+  if(q.k)intro({kind:q.k,n:Math.max(2,Math.min(6,+q.n||4)),seed:+q.seed||1,lang:q.lang||"nl",title:q.t||"",eyebrow:"Voor de hele groep",intro:"Dit is een opdracht voor de hele groep. Iedereen doet mee.",chips:["Iedereen doet mee"],voice:false,art:q.art||false,wonImg:q.won||"",who:q.who||"",whoImg:q.wi||"",words:(function(){try{return q.w?JSON.parse(q.w):null}catch(e){return null}})(),theme:(function(){try{return q.th?JSON.parse(q.th):null}catch(e){return null}})()});
   else{$("#smMiss").hidden=false;$("#smMiss").textContent=TX.nl.miss}}
 else post({smn:"ready"});
 })();

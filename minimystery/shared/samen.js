@@ -11,7 +11,7 @@
             ook {a:"legt de telefoon plat", all:"veegt mee"}: iets dat iedereen doet
         MW.Samen.gate(vak, {a, then})              "Geef de telefoon aan Noor" + startknop: zo wisselt de telefoon echt van hand
         MW.Samen.secret(vak, {who, html, onShow, then})   iets dat maar één speler mag zien: eerst "Alleen Sem kijkt", dan de inhoud, dan verbergen
-   3. Samen-opdrachten.  Een opdracht voor de hele groep tussendoor: de teamopdrachten uit Gezocht (games/gezocht/puz.js),
+   3. Samen-opdrachten.  Een opdracht voor de hele groep tussendoor: de teamopdrachten uit Gezocht (momentopname in shared/samen-puz.js),
       in het jasje van het eigen verhaal. Ze draaien in samen.html, in een venster over het spel heen: het spel zelf hoeft er
       geen code of stijl van Gezocht voor te laden.
         MW.Samen.skin({css, fonts, art, wonImg, bg})   de eigen stijl van het spel voor dat venster: stylesheet, lettertypen, beeld bovenin, beeld bij gelukt, achtergrondkleur
@@ -39,7 +39,7 @@
 (function(){
 "use strict";
 var MW=window.MW,LS=MW.LS,esc=MW.esc,fill=MW.fill,Wk=MW.Walk,$=function(s){return document.querySelector(s)};
-var L=(document.documentElement.lang||"nl").slice(0,2)==="en"?"en":"nl",KEY="ss_mm_kids",KEYN="ss_mm_names",VER="3";
+var L=(document.documentElement.lang||"nl").slice(0,2)==="en"?"en":"nl",KEY="ss_mm_kids",KEYN="ss_mm_names",VER="4";
 /* dezelfde kleuren per speler als op de toetsen en sleutels in de opdrachten */
 var COL=["#ffcf3f","#4aa8ff","#4dffa1","#ff5ca3","#c79bff","#ff9a3c"];
 var T={nl:{pickH:"Met hoeveel zijn jullie?",pickT:"Tel af: 1, 2, 3… Onthoud je nummer en je kleur.",pickN:"Namen erbij? Dan noemt het spel jullie bij naam. Mag ook leeg blijven.",namePh:"naam",
@@ -183,7 +183,7 @@ function wordsFor(c){var w={},k;if(c.words)for(k in c.words)w[k]=c.words[k];for(
 function send(){var c=F.cur;if(!c||c.sent)return;c.sent=true;clearTimeout(F.to);F.ov.querySelector(".smnL").hidden=true;
   post({smn:"run",kind:c.kind,seed:c.seed>>>0,n:Math.max(2,Math.min(6,c.n||2)),lang:L,title:c.title||"",eyebrow:c.eyebrow||"",who:c.who||"",whoImg:c.whoImg||"",intro:c.intro||"",
     chips:c.chips||(c.nr?[fill(T.cNr,{i:c.nr[0],n:c.nr[1]})]:[]).concat([T.cAll,T.cClock]),words:wordsFor(c),voice:!!c.voice,sound:c.sound!==false,name:c.name||"",
-    art:c.art===false?false:(c.art||SKIN.art||true),wonImg:c.wonImg||SKIN.wonImg||"",won:c.won||"",wonS:c.wonS||"",theme:SKIN.theme||null})}
+    art:c.art===false?false:(c.art||SKIN.art||false),wonImg:c.wonImg||SKIN.wonImg||"",won:c.won||"",wonS:c.wonS||"",theme:SKIN.theme||null})}
 window.addEventListener("message",function(e){if(!F.fr||e.source!==F.fr.contentWindow||e.origin!==location.origin)return;var m=e.data||{};
   if(m.smn==="ready"){F.ok=true;send()}
   else if(m.smn==="begin"){if(F.cur&&F.cur.onBegin)try{F.cur.onBegin()}catch(x){}}
