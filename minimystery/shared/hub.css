@@ -274,3 +274,8 @@ details.tips ul{padding:0 16px 12px 36px;font-size:15px}
 .feat .gw{margin-top:0}
 .feat .btn{width:100%;margin-top:4px}
 @media (min-width:720px){.feat{grid-template-columns:300px 1fr}.fimg{aspect-ratio:auto;height:100%}.fb{padding:22px 24px;align-content:center}.feat .btn{width:auto}}
+/* de indeling (23 dec 2026): de vaste regel per soort spel, het wedstrijd-label en de kaart van een teamspel */
+.gk{margin:0 0 5px;font:700 12.5px/1.3 Nunito,sans-serif;color:var(--navy);letter-spacing:.01em}
+.g.team{border-color:var(--navy)}.g.team .gk{color:#b45309}
+.gm li.vs{color:#b45309}
+.ga.one{grid-template-columns:1fr}
