@@ -3,7 +3,7 @@
 
    Verhaal: vannacht zijn de gouden florijnen gestolen. De buit ligt verdeeld over kluizen in de buurt. De crew (voortvluchtig, `fox`)
    haalt hem op; de recherche (`hun`) jaagt en onderzoekt onderweg sporen. Lynx belt de crew, inspecteur Brandt de recherche.
-   De jarige is "het brein" en loopt na ronde 1 over. Na de ronde wisselen de kanten.
+   De jarige is "het brein" achter de roof (alleen in het verhaal: ze kan in elk team zitten). Na de ronde wisselen de kanten.
    Score in florijnen: elke geopende kluis is 1 florijn (alles leeg: 2 extra); een aanhouding kost de crew 1 florijn en levert de recherche er 1 op.
    Beleving: titelkaart bij het begin van een ronde (cine), oproepen met ondertiteling (call), meldingen bovenin (radio) die ook in het
    berichtenscherm komen (G.loc.feed), en berichten die met de klok meelopen (beats).
@@ -44,9 +44,9 @@ function roundArt(me){var k=me==="fox"?"c":me==="hun"?"m":"",L=k?spotsOf(k).map(
 var TXT={
   lead:"Vannacht is de kluis van de Nationale Bank leeggehaald. De buit: een kist vol gouden florijnen. De crew van {name} heeft alles verdeeld over kluizen in deze buurt en haalt het vandaag op. De recherche weet dat. De ene ronde ben je voortvluchtig, de andere ronde jaag je. Wie de meeste florijnen heeft, krijgt de code van de kist.",
   foxBrief:["Lynx hier. Ik zeg het één keer.","De buit ligt in {k} kluizen in deze buurt. In elke kluis ligt één gouden florijn.","Elke kluis is beveiligd. Je krijgt hem alleen open met de hele crew. Tel eerst af: ieder een nummer.","{pingF}","Jullie hebben {h} seconden voorsprong. Word je getikt, dan ben je een florijn kwijt en sta je vast."],
-  foxBrief2:["Lynx. Slecht nieuws: {name} is overgelopen naar de recherche en kent al onze trucs.","Jullie zijn nu mijn crew. {k} nieuwe kluizen, in elke kluis één florijn.","{pingF}","{h} seconden voorsprong. Ga."],
+  foxBrief2:["Lynx. Nieuwe ronde, nieuwe crew: jullie werken nu voor mij.","De recherche van daarnet kent onze trucs. Wees slimmer. {k} nieuwe kluizen, in elke kluis één florijn.","{pingF}","{h} seconden voorsprong. Ga."],
   hunBrief:["Inspecteur Brandt. Opletten.","Vannacht zijn de gouden florijnen gestolen. Het brein achter de roof: {name}.","De buit ligt in {k} kluizen in deze buurt. De crew haalt hem nu op.","{pingH} Onderzoek onderweg de blauwe sporen. Elk spoor levert een extra peiling, een tip of een stoorzender op. Tel eerst af: ieder een nummer.","Over {h} seconden begint de jacht. Tik ze aan en druk op Aanhouden."],
-  hunBrief2:["Brandt. Goed nieuws: {name} heeft een deal gesloten en werkt nu voor ons.","Jullie weten hoe een crew denkt. Gebruik dat.","{pingH} Onderzoek de blauwe sporen.","Over {h} seconden begint de jacht."],
+  hunBrief2:["Brandt. Nieuwe ronde: jullie zijn nu de recherche.","Jullie weten hoe een crew denkt. Gebruik dat.","{pingH} Onderzoek de blauwe sporen.","Over {h} seconden begint de jacht."],
   pingF:["De recherche peilt jullie telefoon uit, elke {p} minuten. Dan zien ze waar jullie zijn.","De recherche kijkt live mee met jullie telefoon. Blijf bewegen."],
   pingH:["Wij peilen hun telefoon uit, elke {p} minuten.","Hun telefoon staat aan: je ziet ze live op de kaart."],
   msgs:{fox:["Te laat.","Zoek maar.","Koud. IJskoud.","Wij zwaaien even.","Weer een florijn rijker.","Kijk maar op je kaart. Daar zijn we al weg."],hun:["We zien jullie.","Jullie telefoon verraadt alles.","Kijk eens achter je.","Nog even en je staat vast.","Wij weten waar je heen gaat.","Rennen helpt niet."]},
@@ -197,9 +197,9 @@ function settings(){var d=LS.get("ss_gz_set",null)||{},o={};Object.keys(DEF).for
   /* instellingen van een oudere versie (rondes van 25 minuten, 5 kluizen) passen niet meer */
   if(DURS.indexOf(+o.dur)<0){o.dur=DEF.dur;o.n=DEF.n}if([6,8,10,12].indexOf(+o.n)<0)o.n=NS[o.dur]||DEF.n;return o}
 function newGame(){var d=settings();
-  var b=Wk.sheet('<span class="eyebrow">Nieuw spel</span><h2>Instellingen</h2><p class="note">Maak het spel op de telefoon van het team van de jarige. Dat team begint als crew.</p>'+
+  var b=Wk.sheet('<span class="eyebrow">Nieuw spel</span><h2>Instellingen</h2><p class="note">Maak het spel op de telefoon van het team dat als crew begint.</p>'+
     '<label class="fld">Naam van de jarige<input class="inp" id="sName" maxlength="16" value="'+esc(d.name)+'" autocomplete="off"></label>'+
-    '<label class="fld">Naam van jullie team<input class="inp" id="sTeam" maxlength="16" value="'+esc(d.team||("Team "+d.name))+'" autocomplete="off"></label>'+
+    '<label class="fld">Naam van jullie team<input class="inp" id="sTeam" maxlength="16" value="'+esc(d.team&&d.team!=="Team "+d.name?d.team:"Team 1")+'" autocomplete="off"></label>'+
     '<p class="lbl">Met hoeveel kinderen zijn jullie in dit team?</p>'+seg("sSize",[[2,"2"],[3,"3"],[4,"4"],[5,"5"],[6,"6"]],d.size)+
     '<p class="lbl">Wat heeft elk team bij zich?</p><div class="chk" id="sProps">'+ALLPROPS.map(function(k){var p=Puz.PROPS[k];return'<label><input type="checkbox" data-p="'+k+'"'+(d.props.indexOf(k)>=0?" checked":"")+'><span>'+p.i+" "+esc(p.n)+'</span></label>'}).join("")+'</div>'+
     '<p class="note">Heb je iets niet? Haal het vinkje weg, dan slaat het spel die opdrachten over. <a href="gezocht-kaart.html" target="_blank" rel="noopener">Bekijk en print de uitrusting en het dossier</a>.</p>'+
@@ -219,7 +219,7 @@ function newGame(){var d=settings();
       props:[].map.call(b.querySelectorAll("#sProps input:checked"),function(x){return x.dataset.p})};
     LS.set("ss_gz_set",s);Wk.closeSheet();create(s,demo)};
   b.querySelector("#sGo").onclick=function(){go(false)};b.querySelector("#sDemo").onclick=function(){go(true)}}
-function create(s,demo){unlockAudio();var code=Net.newCode();G=freshG("host",code,0,s.team||("Team "+s.name));G.loc.size=s.size||4;LS.del("ss_gz_ph");
+function create(s,demo){unlockAudio();var code=Net.newCode();G=freshG("host",code,0,s.team||"Team 1");G.loc.size=s.size||4;LS.del("ss_gz_ph");
   var mk=function(origin){G.cfg={v:1,b:BUILD,name:s.name,dur:s.dur,ping:s.ping,n:s.n,R:demo?450:s.R,swap:!!s.swap,lock:s.lock,demo:!!demo,origin:origin,head:90,seed:(Math.random()*1e9)|0,props:s.props||ALLPROPS,spots:[],phase:"lobby",round:0,t0:0,pauseAt:null,tn:[G.sl.name,""]};
     return loadWorld().then(function(){G.cfg.spots=makeSpots(G.cfg.seed,s.n,G.cfg.R,G.cfg.props);var nc=spotsOf("c").length;if(nc&&nc<G.cfg.n)G.cfg.n=nc;save();Wk.loading("");return connect()}).then(function(){enter()},function(e){Wk.loading("");fail(e)})};
   if(demo){Wk.loading("Het testspel klaarzetten…");mk({lat:0,lon:0,kx:1,ky:1})}
