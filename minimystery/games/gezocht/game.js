@@ -340,30 +340,46 @@ function seenOther(){var c=C(),o=other();if(!o||c.phase!=="play")return null;var
   if(!c.ping){if(foxO&&o.smokeU>now())return{none:true};var s=shown(o);return s&&now()-s.t<60000?s:s?{x:s.x,y:s.y,t:s.t,old:true}:null}
   return G.loc.snap}
 function pingTick(){var c=C();if(!c.ping||!playing()||G.role==="gm")return;var I=c.ping*60000,e=elapsed()-T().head;if(e<0)return;var k=Math.floor(e/I),o=other(),foxO=role()==="hun";
-  if(k>G.loc.pk){G.loc.pk=k;if(foxO&&o&&o.smokeU>now()){G.loc.snap={none:true,t:now()};radio("Peiling mislukt: hun telefoon staat uit.","warn")}else{G.loc.snap=o&&freshPos(o)?shown(o):G.loc.snap;G.loc.pingAt=now();fxPing();radio(foxO?"Locatie vrijgegeven. De crew staat op de kaart.":"Je telefoon is uitgepeild. Ze weten waar jullie zijn.","ping")}save()}}
+  if(k>G.loc.pk){G.loc.pk=k;if(foxO&&o&&o.smokeU>now()){G.loc.snap={none:true,t:now()};radio("Peiling mislukt: hun telefoon staat uit.","warn")}else{G.loc.snap=o&&freshPos(o)?shown(o):G.loc.snap;G.loc.pingAt=now();fxPing();
+      /* de crew hoort wat de recherche op dat moment echt te zien krijgt: niets (telefoon uit), de valse plek (vals signaal) of de echte plek */
+      if(foxO)radio("Locatie vrijgegeven. De crew staat op de kaart.","ping");
+      else if(G.sl.smokeU>now())radio("Peiling mislukt: je telefoon staat uit. Ze zien jullie niet.","call");
+      else if(G.sl.decoy&&G.sl.decoy.u>now())radio("Ze peilen je valse signaal. Ze zoeken op de verkeerde plek.","call");
+      else radio("Je telefoon is uitgepeild. Ze weten waar jullie zijn.","ping")}save()}}
 function nextPing(){var c=C();if(!c.ping)return 0;var I=c.ping*60000,e=elapsed()-T().head;return e<0?I-e:I-(e%I)}
 
 /* ---------- kaart ----------
-   De straten tekent shared/walk.js. Dit spel tekent zelf eerst de ondergrond (mapUnder: grond, raster, radar en gloed onder de
-   hoofdwegen; de kaartkleur `bg` is daarom doorzichtig), dan als eerste punt een middenlaag (mapMid: licht dat over de hoofdwegen
-   loopt, het speelgebied, het zoeklicht) en daarna de punten en de teams. Het stipje van walk.js zelf is doorzichtig: het team
-   staat op de kaart met zijn embleem. Wie op zijn telefoon "minder beweging" heeft aanstaan, krijgt de kaart zonder de animaties. */
+   De straten tekent shared/walk.js. Dit spel tekent zelf eerst de onderlaag (mapUnder: raster, radar en gloed onder de
+   hoofdwegen; de kaartkleur `bg` is daarom doorzichtig en de grond zelf is de achtergrond van #map in game.css), dan als eerste
+   punt een middenlaag (mapMid: licht dat over de hoofdwegen loopt, het speelgebied, het zoeklicht) en daarna de punten en de
+   teams. Het stipje van walk.js zelf is doorzichtig: het team staat op de kaart met zijn embleem. Wie op zijn telefoon "minder
+   beweging" heeft aanstaan, krijgt de kaart zonder de animaties.
+   Zuinig tekenen: de kaart tekent zo'n 30 keer per seconde (zie de lus in ensureMap) en per beeldje staat er geen verloop over
+   het hele scherm meer in. fxOff = 1: het toestel haalt het tekenen bij lange na niet, de bewegende extra's (radar, raster,
+   gloed en licht op de wegen, zoeklicht) blijven dan weg. */
 var COL={fox:"#4dffa1",hun:"#4aa8ff",gold:"#ffcf3f",edge:"#0b1035",dim:"#6f7bb5",red:"#ff3d8b"},RGB={gold:"255,207,63",fox:"77,255,161",hun:"74,168,255",red:"255,61,139",white:"215,228,255"};
 function label(cx,X,Y,t,col){cx.font="700 12px 'Barlow Condensed','Arial Narrow','Segoe UI',sans-serif";cx.textAlign="center";t=String(t).toUpperCase();var w=cx.measureText(t).width+14;cx.fillStyle="rgba(11,16,53,.92)";cx.fillRect(X-w/2,Y-9,w,18);cx.fillStyle=col;cx.fillRect(X-w/2,Y-9,2.5,18);cx.fillText(t,X+1,Y+4.5)}
 /* plaatjes op de kaart (de florijn en de twee emblemen), één keer verkleind. Tot ze er zijn tekent de kaart de oude tekens. */
-var SPR={},GLW={};
+var SPR={},GLW={},SWP=null,fxOff=0;
 function sprite(n){var s=SPR[n];if(s)return s.cv;s=SPR[n]={cv:null};var im=new Image();im.onload=function(){try{var z=Math.round(40*Math.min(3,window.devicePixelRatio||1)),cv=document.createElement("canvas");cv.width=cv.height=z;cv.getContext("2d").drawImage(im,0,0,z,z);s.cv=cv}catch(e){}};im.src=art(n);return null}
 /* zachte gloed: één keer getekend per kleur en daarna als plaatje neergezet (scheelt een verloop per punt per beeldje) */
 function glowSpr(rgb){if(GLW[rgb])return GLW[rgb];var cv=document.createElement("canvas");cv.width=cv.height=96;var q=cv.getContext("2d"),g=q.createRadialGradient(48,48,0,48,48,48);g.addColorStop(0,"rgba("+rgb+",.9)");g.addColorStop(.35,"rgba("+rgb+",.36)");g.addColorStop(1,"rgba("+rgb+",0)");q.fillStyle=g;q.fillRect(0,0,96,96);return GLW[rgb]=cv}
 function halo(cx,X,Y,r,rgb,a){if(!(r>0))return;var k=cx.globalAlpha;cx.globalAlpha=k*a;cx.drawImage(glowSpr(rgb),X-r,Y-r,r*2,r*2);cx.globalAlpha=k}
+/* de radarbundel: één keer als plaatje gemaakt (een kwart cirkel die naar achteren uitdooft) en daarna alleen nog gedraaid
+   neergezet. Scheelt per beeldje een verloop over het hele speelgebied en werkt ook op telefoons die geen kegelverloop kennen.
+   Linksonder in het plaatje is het midden, de onderrand is de voorkant van de bundel. */
+function sweepSpr(){if(SWP)return SWP;var n=256,cv=document.createElement("canvas");cv.width=cv.height=n;
+  var q=cv.getContext("2d"),im=q.createImageData(n,n),d=im.data,x,y,i,fx,fy,r,a;
+  for(y=0;y<n;y++)for(x=0;x<n;x++){fx=(x+.5)/n;fy=(n-y-.5)/n;r=Math.sqrt(fx*fx+fy*fy);a=r>=1?0:Math.max(0,1-Math.atan2(fy,fx)/1.48)*Math.min(1,(1-r)*n/3);
+    i=(y*n+x)*4;d[i]=150;d[i+1]=195;d[i+2]=255;d[i+3]=Math.round(51*a)}
+  q.putImageData(im,0,0);return SWP=cv}
 function tickMark(cx,X,Y){cx.strokeStyle="#fff";cx.lineWidth=2.2;cx.lineCap="round";cx.beginPath();cx.moveTo(X-5,Y);cx.lineTo(X-1,Y+4);cx.lineTo(X+5,Y-4);cx.stroke();cx.lineCap="butt"}
 function wayPath(cx,w,sx,sy){var k;cx.beginPath();for(k=0;k<w.p.length;k+=2){if(k)cx.lineTo(sx(w.p[k]),sy(w.p[k+1]));else cx.moveTo(sx(w.p[k]),sy(w.p[k+1]))}}
 
-/* onder de straten: de grond (lichter in het speelgebied), een raster, de radar die rondgaat en een gloed onder de hoofdwegen */
+/* onder de straten: een raster, de radar die rondgaat en een gloed onder de hoofdwegen (de grond zelf: achtergrond van #map) */
 function mapUnder(t){var c=C(),cx=map.cx,sz=map.size(),cw=sz[0],ch=sz[1];if(!c||!cw||!ch)return;
-  var d=window.devicePixelRatio||1,s=map.V.s,ox=map.sx(0),oy=map.sy(0),R=c.R,rr=R*s,still=map.still,ws=W.ways||[],i,w,g;
-  cx.setTransform(d,0,0,d,0,0);cx.clearRect(0,0,cw,ch);
-  g=cx.createRadialGradient(ox,oy,0,ox,oy,Math.max(rr*1.75,280));g.addColorStop(0,"#222fa6");g.addColorStop(.48,"#161f78");g.addColorStop(1,"#0a0f3d");cx.fillStyle=g;cx.fillRect(0,0,cw,ch);
+  var d=window.devicePixelRatio||1,s=map.V.s,ox=map.sx(0),oy=map.sy(0),R=c.R,rr=R*s,still=map.still,ws=W.ways||[],i,w;
+  cx.setTransform(d,0,0,d,0,0);cx.clearRect(0,0,cw,ch);if(fxOff)return;
   /* raster dat met de kaart meeschuift; de maat past zich aan bij in- en uitzoomen */
   var st=[25,50,100,200,400],gs=400;for(i=0;i<st.length;i++)if(st[i]*s>=34){gs=st[i];break}
   var a0=Math.ceil((0-ox)/s/gs),a1=Math.floor((cw-ox)/s/gs),b0=Math.ceil((0-oy)/s/gs),b1=Math.floor((ch-oy)/s/gs),n,p;
@@ -373,22 +389,21 @@ function mapUnder(t){var c=C(),cx=map.cx,sz=map.size(),cw=sz[0],ch=sz[1];if(!c||
     for(n=b0;n<=b1;n++)if(!(n%4)==!!p){var gy=Math.round(oy+n*gs*s)+.5;cx.moveTo(0,gy);cx.lineTo(cw,gy)}
     cx.stroke()}
   /* radar: een lichtbundel die vanaf de start het speelgebied rondgaat */
-  if(cx.createConicGradient&&rr>20){var a=still?-1.2:(t/5200)%(2*Math.PI);cx.save();cx.beginPath();cx.arc(ox,oy,rr,0,7);cx.clip();
-    g=cx.createConicGradient(a,ox,oy);g.addColorStop(0,"rgba(120,170,255,0)");g.addColorStop(.76,"rgba(120,170,255,0)");g.addColorStop(.995,"rgba(150,195,255,.2)");g.addColorStop(1,"rgba(120,170,255,0)");
-    cx.fillStyle=g;cx.fillRect(ox-rr,oy-rr,rr*2,rr*2);cx.strokeStyle="rgba(185,215,255,.42)";cx.lineWidth=1.5;cx.beginPath();cx.moveTo(ox,oy);cx.lineTo(ox+Math.cos(a)*rr,oy+Math.sin(a)*rr);cx.stroke();cx.restore()}
+  if(rr>20&&ox+rr>0&&ox-rr<cw&&oy+rr>0&&oy-rr<ch){cx.save();cx.translate(ox,oy);cx.rotate(still?-1.2:(t/5200)%(2*Math.PI));cx.drawImage(sweepSpr(),0,-rr,rr,rr);
+    cx.strokeStyle="rgba(185,215,255,.42)";cx.lineWidth=1.5;cx.beginPath();cx.moveTo(0,0);cx.lineTo(rr,0);cx.stroke();cx.restore()}
   /* gloed onder de hoofdwegen */
   cx.lineCap="round";cx.lineJoin="round";cx.strokeStyle="rgba(130,150,255,.17)";
   for(i=0;i<ws.length;i++){w=ws[i];if(w.w!==3&&w.w!==4)continue;cx.lineWidth=Math.max(7,(w.w===4?11:9)*s*2.4+5);wayPath(cx,w,map.sx,map.sy);cx.stroke()}}
 
 /* boven de straten, onder de punten: licht dat over de hoofdwegen loopt, buiten het speelgebied donkerder, de rand, het zoeklicht */
 function mapMid(cx,ox,oy,t,api){var c=C(),s=api.V.s,rr=c.R*s,sz=api.size(),cw=sz[0],ch=sz[1],ws=W.ways||[],i,w,still=api.still;
-  if(!still){cx.save();cx.lineCap="round";cx.strokeStyle="rgba(255,255,255,.82)";cx.lineWidth=2;cx.setLineDash([9,112]);cx.lineDashOffset=-((t/22)%121);
+  if(!still&&!fxOff){cx.save();cx.lineCap="round";cx.strokeStyle="rgba(255,255,255,.82)";cx.lineWidth=2;cx.setLineDash([9,112]);cx.lineDashOffset=-((t/22)%121);
     for(i=0;i<ws.length;i++){w=ws[i];if(w.w!==3&&w.w!==4)continue;wayPath(cx,w,api.sx,api.sy);cx.stroke()}cx.restore()}
   cx.fillStyle="rgba(6,9,40,.5)";cx.beginPath();cx.rect(0,0,cw,ch);cx.moveTo(ox+rr,oy);cx.arc(ox,oy,rr,0,Math.PI*2);cx.fill("evenodd");
   cx.strokeStyle="rgba(255,207,63,.15)";cx.lineWidth=7;cx.beginPath();cx.arc(ox,oy,rr,0,7);cx.stroke();
   cx.strokeStyle="rgba(255,207,63,.85)";cx.lineWidth=1.6;cx.setLineDash([10,9]);cx.lineDashOffset=still?0:-((t/70)%19);cx.beginPath();cx.arc(ox,oy,rr,0,7);cx.stroke();cx.setLineDash([]);cx.lineDashOffset=0;
   /* het zoeklicht van de politiehelikopter uit het nieuws: een lichtvlek die langzaam over de buurt trekt */
-  if(!still&&c.phase==="play"){cx.globalCompositeOperation="lighter";halo(cx,ox+Math.sin(t/9100)*rr*.55,oy+Math.sin(t/6300+1.3)*rr*.5,Math.max(70,rr*.34),RGB.white,.2);cx.globalCompositeOperation="source-over"}}
+  if(!still&&!fxOff&&c.phase==="play"){cx.globalCompositeOperation="lighter";halo(cx,ox+Math.sin(t/9100)*rr*.55,oy+Math.sin(t/6300+1.3)*rr*.5,Math.max(70,rr*.34),RGB.white,.2);cx.globalCompositeOperation="source-over"}}
 
 /* kluis: de gouden florijn. st = {mine: van mijn team en nog dicht, done: al leeg, dim: van het andere team, ph: eigen maat voor de beweging} */
 function coin(cx,X,Y,s,dn){cx.save();cx.translate(X,Y);cx.rotate(Math.PI/4);cx.fillStyle=dn?"rgba(111,123,181,.92)":COL.gold;cx.strokeStyle=dn?"#c9d0ff":"#fff";cx.lineWidth=2;cx.beginPath();cx.rect(-s*.8,-s*.8,s*1.6,s*1.6);cx.fill();cx.stroke();cx.restore();
@@ -454,7 +469,18 @@ function ensureMap(){if(map)return;var cv=$("#map"),no="rgba(0,0,0,0)";
         Wk.toast((isC?(own?"Kluis: ":"Kluis van de crew: "):(own?"Spoor: ":"Spoor van de recherche: "))+sp.name+(G.role==="gm"?"":" · "+Math.round(dist(sp,P))+" m"))}
       if(c.demo&&G.role!=="gm"&&(c.phase==="play"||c.phase==="lobby")){tgt=hit&&hit.ref?{x:hit.ref.x,y:hit.ref.y}:{x:w.x,y:w.y}}}});
   $("#zIn").onclick=function(){map.zoom(1.3)};$("#zOut").onclick=function(){map.zoom(1/1.3)};$("#zMe").onclick=function(){map.follow()};
-  var loop=function(t){if(map&&G&&G.cfg&&!$("#play").hidden){step();mapUnder(t);map.draw(t)}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+  /* De kaart tekent zo'n 30 keer per seconde: ruim genoeg voor wat er beweegt en de helft van het werk voor de telefoon (tijdens
+     het slepen elke keer, dan volgt de kaart je vinger direct). Ligt er een scherm overheen (opdracht, telefoontje, titelkaart,
+     aangehouden of een uitklapvel), dan tekent ze niet: het laatste beeld blijft staan. Haalt een toestel het tekenen bij lange
+     na niet (een paar seconden achter elkaar minder dan zo'n 11 beeldjes per seconde), dan blijven de bewegende extra's weg (fxOff).
+     Pauzes van de browser zelf (ander tabblad, scherm uit) tellen daarbij niet mee. */
+  var down=0,last=0,slow=0,cover=["#pz","#cine","#call","#hold","#sheet"].map(function(q){return $(q)});
+  cv.addEventListener("pointerdown",function(){down=1});addEventListener("pointerup",function(){down=0});addEventListener("pointercancel",function(){down=0});
+  var loop=function(t){requestAnimationFrame(loop);if(!map||!G||!G.cfg||$("#play").hidden)return;step();
+    var dt=t-last,i;if(dt<29&&!down)return;for(i=0;i<cover.length;i++)if(cover[i]&&!cover[i].hidden)return;
+    if(!fxOff&&!document.hidden){if(dt>90&&dt<300){if(++slow>=36)fxOff=1}else if(dt<60&&slow)slow--}
+    last=t;mapUnder(t);map.draw(t)};
+  requestAnimationFrame(loop)}
 function fitMap(){if(!map)return;map.resize();map.fit(C().R);if(G.role==="gm"){map.V.follow=false;map.V.ox=0;map.V.oy=0}}
 var lastStep=0;
 function step(){var t=performance.now(),dt=Math.min(.1,(t-(lastStep||t))/1000);lastStep=t;if(!G||!C().demo||!tgt||G.role==="gm")return;
@@ -583,7 +609,7 @@ function boot(){G=LS.get(KEY,null);if(G&&(!G.sl||!G.code||(G.cfg&&(G.cfg.b||1)!=
   document.addEventListener("visibilitychange",function(){if(!document.hidden&&G){try{navigator.wakeLock&&navigator.wakeLock.request("screen").catch(function(){})}catch(e){}pushSlice(true)}});
   setInterval(tick,1000);
   var viaLink=function(){if(/[#&]c=/.test(location.hash)&&!G&&$("#sheet").hidden)joinSheet(false)};viaLink();addEventListener("hashchange",viaLink);
-  if(/[?&]debug\b/.test(location.search))window.GZ_DBG={G:function(){return G},P:P,pz:function(){return pz},solve:function(){pz&&pz.run.solve()},tp:function(x,y){P.x=x;P.y=y;tgt=null;pushSlice(true);paint()},role:role,scores:scores,net:function(){return net},world:function(w){if(w)W=w;return W},frame:function(t){mapUnder(t);map.draw(t)},tick:tick,T:T,other:other,kindOf:kindOf,warp:function(ms){C().t0-=ms;bump()}}}
+  if(/[?&]debug\b/.test(location.search))window.GZ_DBG={G:function(){return G},P:P,pz:function(){return pz},solve:function(){pz&&pz.run.solve()},tp:function(x,y){P.x=x;P.y=y;tgt=null;pushSlice(true);paint()},role:role,scores:scores,net:function(){return net},world:function(w){if(w)W=w;return W},frame:function(t){mapUnder(t);map.draw(t)},fx:function(v){if(v!=null)fxOff=v?1:0;return fxOff},tick:tick,T:T,other:other,kindOf:kindOf,warp:function(ms){C().t0-=ms;bump()}}}
 function onFirstWait(){Wk.loading("Zoeken naar het spel…");var n=0,iv=setInterval(function(){if(!G||G.cfg||++n>30){clearInterval(iv);if(G&&!G.cfg){Wk.loading("");status("Het spel is niet gevonden. Staat de andere telefoon aan?")}return}net.send({k:"hi"})},1500)}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
 })();
