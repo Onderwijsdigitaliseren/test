@@ -589,3 +589,18 @@ a{color:var(--gold);font-weight:700}
 .team.pic b,.team.pic span{grid-column:2}
 
 @media (prefers-reduced-motion:reduce){.hero.art .hArt,.pzArt img,#cine .cArt img,.holdArt img{animation:none!important}}
+
+/* ================= de kaart (27 dec): flitsender =================
+   De kaart zelf (grond, raster, radar, licht over de wegen, punten) tekent game.js op het canvas. Dit is de laag erover:
+   de randen donkerder en fijne beeldlijnen, een roze rand die klopt als het andere team binnen 30 meter is,
+   en één lichtband over de kaart bij een peiling. */
+#mapFx{position:absolute;inset:0;pointer-events:none;background:radial-gradient(70% 44% at 100% 6%,rgba(255,61,139,.17),rgba(255,61,139,0) 70%),radial-gradient(70% 44% at 0 96%,rgba(77,255,161,.09),rgba(77,255,161,0) 70%),radial-gradient(125% 88% at 50% 48%,rgba(6,9,38,0) 52%,rgba(6,9,38,.62) 100%),repeating-linear-gradient(0deg,rgba(255,255,255,.028) 0 1px,rgba(255,255,255,0) 1px 3px)}
+#mapFx::before{content:"";position:absolute;inset:0;box-shadow:inset 0 0 72px 18px rgba(255,61,139,.78);opacity:0}
+#play.close #mapFx::before{animation:closeBy .9s ease-in-out infinite}
+@keyframes closeBy{0%,100%{opacity:.16}50%{opacity:.95}}
+#mapFx::after{content:"";position:absolute;left:0;right:0;top:0;height:34%;background:linear-gradient(180deg,rgba(130,185,255,0),rgba(150,200,255,.26) 86%,rgba(255,255,255,.62));opacity:0;transform:translateY(-100%)}
+#play.pinged #mapFx::after{animation:pingFx 1.15s ease-out 1}
+@keyframes pingFx{0%{opacity:1;transform:translateY(-100%)}100%{opacity:0;transform:translateY(300%)}}
+/* een hulpmiddel van de crew dat aanstaat: mintgroene knop met de tijd die er nog op staat */
+#acts button.on,#acts button.on:disabled{opacity:1;color:var(--fox);border-color:var(--fox);box-shadow:0 0 18px rgba(77,255,161,.28) inset}
+@media (prefers-reduced-motion:reduce){#play.close #mapFx::before{animation:none;opacity:.6}#play.pinged #mapFx::after{animation:none}}

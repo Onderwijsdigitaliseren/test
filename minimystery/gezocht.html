@@ -18,7 +18,7 @@
 <meta property="og:image" content="https://onderwijsdigitaliseren.github.io/test/minimystery/assets/og-gz.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@500;600;700&family=Barlow+Condensed:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <link rel="stylesheet" href="shared/platform.css?v=2">
-<link rel="stylesheet" href="games/gezocht/game.css?v=9">
+<link rel="stylesheet" href="games/gezocht/game.css?v=10">
 </head>
 <body>
 <div id="app">
@@ -43,8 +43,8 @@
       <button class="btn ghost sm" id="bHow">Hoe werkt het?</button>
       <div id="howT" hidden><ol class="how">
         <li><b>Twee teams, elk één telefoon.</b> Eén telefoon maakt het spel en krijgt een spelcode. De andere doet mee met die code. Een derde telefoon kan meekijken als spelleider.</li>
-        <li><b>De crew</b> is voortvluchtig en haalt de buit op: in elke kluis op de kaart ligt één gouden florijn. Elke kluis is beveiligd. Je krijgt hem alleen open met het hele team: kluis kraken, alarm onklaar maken, door de luchtkoker, het wachtwoord doorseinen.</li>
-        <li><b>De recherche</b> jaagt. Onderweg onderzoeken ze de blauwe sporen: een vingerafdruk, camerabeelden, een kenteken, een compositietekening. Elk opgelost spoor levert een extra peiling, een tip of een stoorzender op.</li>
+        <li><b>De crew</b> is voortvluchtig en haalt de buit op: elke gouden munt op de kaart is een kluis met één florijn erin. Elke kluis is beveiligd. Je krijgt hem alleen open met het hele team: kluis kraken, alarm onklaar maken, door de luchtkoker, het wachtwoord doorseinen.</li>
+        <li><b>De recherche</b> jaagt. Onderweg onderzoeken ze de blauwe sporen (de vergrootglazen op de kaart): een vingerafdruk, camerabeelden, een kenteken, een compositietekening. Elk opgelost spoor levert een extra peiling, een tip of een stoorzender op. De crew ziet die sporen ook, kleiner: zo weet ze waar de recherche langskomt.</li>
         <li><b>Peiling:</b> om de paar minuten wordt de telefoon van het andere team uitgepeild en zie je elkaar op de kaart (of altijd, als je dat kiest). Komen de teams heel dicht bij elkaar (30 meter), dan begint de telefoon te bonzen.</li>
         <li><b>Aangehouden</b> is echt getikt. De recherche neemt dan één florijn in beslag en de crew staat even vast. Niemand ligt eruit.</li>
         <li><b>Een ronde duurt ongeveer een uur.</b> Daarna wisselen jullie van kant. Wie de meeste florijnen heeft, krijgt de code van de kist met de buit.</li>
@@ -71,6 +71,7 @@
 
   <section class="screen" id="play" hidden>
     <canvas id="map"></canvas>
+    <div id="mapFx" aria-hidden="true"></div>
     <div id="jam" hidden><b>GEEN SIGNAAL</b><span id="jamT"></span></div>
     <div id="mhud">
       <div class="role" id="mRole"></div>
@@ -108,6 +109,6 @@
 <script src="shared/voice.js?v=1"></script>
 <script src="games/gezocht/net.js?v=3"></script>
 <script src="games/gezocht/puz.js?v=6"></script>
-<script src="games/gezocht/game.js?v=9"></script>
+<script src="games/gezocht/game.js?v=10"></script>
 </body>
 </html>

@@ -23,9 +23,11 @@ De beelden zijn bij het inbouwen verkleind (alles WebP). De maat hieronder is de
 | ronde-recherche.webp | 900×1350 | Titelkaart "Jullie zijn de recherche". |
 | gepakt.webp | 1040×585 | Boven "Getikt?" en "Aangehouden". |
 | buit.webp | 1040×585 | Eindscherm, boven de code van de kist. |
-| florijn.webp | 256×256, doorzichtig | De munt bij de score (bovenbalk, tussenstand, eindstand), in de stempel "Kluis open" en in de confetti. Het teken ƒ blijft in de tekst staan voor wie geen plaatje krijgt. |
+| florijn.webp | 256×256, doorzichtig | De munt bij de score (bovenbalk, tussenstand, eindstand), in de stempel "Kluis open" en in de confetti. Het teken ƒ blijft in de tekst staan voor wie geen plaatje krijgt. Sinds 27 dec ook op de kaart: elke kluis is een florijn. |
 | embleem-crew.webp | 320×320, doorzichtig | Lobby (bij het team dat als crew begint), titelkaart op hoge schermen, kop van het dossier. |
 | embleem-recherche.webp | 320×320, doorzichtig | Zelfde plekken, en in de stempel "Spoor bevestigd". |
+
+Sinds 27 dec staan de twee emblemen ook op de kaart: het eigen team en het andere team zijn een rondje met het embleem van hun rol (lynx = crew, schild = recherche).
 
 ## Eén beeld per opdracht (34×, 960×540)
 `op-<soort>.webp`, de soort in kleine letters zoals in `puz.js` (`fotoR` is `op-fotor.webp`).

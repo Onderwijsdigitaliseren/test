@@ -44,7 +44,6 @@ function roundArt(me){var k=me==="fox"?"c":me==="hun"?"m":"",L=k?spotsOf(k).map(
 var TXT={
   lead:"Vannacht is de kluis van de Nationale Bank leeggehaald. De buit: een kist vol gouden florijnen. De crew van {name} heeft alles verdeeld over kluizen in deze buurt en haalt het vandaag op. De recherche weet dat. De ene ronde ben je voortvluchtig, de andere ronde jaag je. Wie de meeste florijnen heeft, krijgt de code van de kist.",
   foxBrief:["Lynx hier. Ik zeg het één keer.","De buit ligt in {k} kluizen in deze buurt. In elke kluis ligt één gouden florijn.","Elke kluis is beveiligd. Je krijgt hem alleen open met de hele crew. Tel eerst af: ieder een nummer.","{pingF}","Jullie hebben {h} seconden voorsprong. Word je getikt, dan ben je een florijn kwijt en sta je vast."],
-  foxLead:"{name}, jij hebt de leiding. Ga.",
   foxBrief2:["Lynx. Slecht nieuws: {name} is overgelopen naar de recherche en kent al onze trucs.","Jullie zijn nu mijn crew. {k} nieuwe kluizen, in elke kluis één florijn.","{pingF}","{h} seconden voorsprong. Ga."],
   hunBrief:["Inspecteur Brandt. Opletten.","Vannacht zijn de gouden florijnen gestolen. Het brein achter de roof: {name}.","De buit ligt in {k} kluizen in deze buurt. De crew haalt hem nu op.","{pingH} Onderzoek onderweg de blauwe sporen. Elk spoor levert een extra peiling, een tip of een stoorzender op. Tel eerst af: ieder een nummer.","Over {h} seconden begint de jacht. Tik ze aan en druk op Aanhouden."],
   hunBrief2:["Brandt. Goed nieuws: {name} heeft een deal gesloten en werkt nu voor ons.","Jullie weten hoe een crew denkt. Gebruik dat.","{pingH} Onderzoek de blauwe sporen.","Over {h} seconden begint de jacht."],
@@ -262,7 +261,7 @@ function beginRound(){var c=C(),me=role();G.loc.snap=null;G.loc.pk=0;G.loc.tips=
   callOff();closePz();Wk.closeSheet();$("#hold").hidden=true;showScreen("play");fitMap();paint();pushSlice(true);
   var o=story(),L;
   cine("Zaak 1223 · de florijnenroof","Ronde "+(c.round+1),me==="fox"?"Jullie zijn de crew":me==="hun"?"Jullie zijn de recherche":"Regie",c.n+" kluizen · "+c.dur+" minuten · "+(c.ping?"peiling elke "+c.ping+" min":"live in beeld"),me);preload(roundArt(me));
-  if(me==="fox"){L=(c.round?TXT.foxBrief2:TXT.foxBrief).slice();if(!c.round&&G.team===0)L.push(TXT.foxLead);call(L.map(function(x){return fill(x,o)}))}
+  if(me==="fox"){L=(c.round?TXT.foxBrief2:TXT.foxBrief).slice();call(L.map(function(x){return fill(x,o)}))}
   else if(me==="hun")call((c.round?TXT.hunBrief2:TXT.hunBrief).map(function(x){return fill(x,o)}))}
 function endRound(why){var c=C();if(c.phase!=="play")return;c.why=why;c.endAt=now();c.phase=(c.swap&&c.round===0)?"break":"end";bump();roundOver()}
 function roundOver(quiet){var c=C(),sc=scores();closePz();callQ=[];cineOff();
@@ -305,7 +304,7 @@ function tryCatch(){var o=other(),t=T();if(!o||!freshPos(o)){Wk.toast("Geen sign
 function usePower(k){var inv=G.loc.inv,t=T(),o=other(),c=C();if(!inv[k]){return}
   if(k==="smoke"){G.sl.smokeU=now()+t.smoke;radio("Telefoon uit. "+Math.round(t.smoke/1000)+" seconden niet te peilen.","call")}
   else if(k==="decoy"){var far=c.spots.slice().sort(function(a,b){return dist(b,P)-dist(a,P)})[0];G.sl.decoy={x:far.x+20,y:far.y-15,u:now()+t.decoy};radio("Vals signaal uitgezet bij "+far.name+".","call")}
-  else if(k==="scan"){if(!o||!freshPos(o)){Wk.toast("Geen signaal van de crew.");return}if(o.smokeU>now()){Wk.toast("Hun telefoon staat uit. Probeer het zo nog eens.");return}G.loc.snap=shown(o);G.loc.pingAt=now();G.sl.scanT=now();radio("Extra peiling. De crew staat op de kaart.","ping")}
+  else if(k==="scan"){if(!o||!freshPos(o)){Wk.toast("Geen signaal van de crew.");return}if(o.smokeU>now()){Wk.toast("Hun telefoon staat uit. Probeer het zo nog eens.");return}G.loc.snap=shown(o);G.loc.pingAt=now();fxPing();G.sl.scanT=now();radio("Extra peiling. De crew staat op de kaart.","ping")}
   else if(k==="jam"){G.sl.jamU=now()+t.jam;radio("Stoorzender aan. De kaart van de crew valt uit.")}
   else if(k==="tip"){var fx=o&&freshPos(o)?o:P,dn=rd(o).done,left=spotsOf("c").filter(function(s){return dn.indexOf(s.id)<0&&G.loc.tips.indexOf(s.id)<0}).sort(function(a,b){return dist(a,fx)-dist(b,fx)}).slice(0,2);
     if(!left.length){Wk.toast("Er valt niets meer te tippen.");return}left.forEach(function(s){G.loc.tips.push(s.id)});radio("Tip van een informant: bij deze kluizen moet de crew nog zijn. Kijk op de kaart.","","INFORMANT")}
@@ -341,40 +340,121 @@ function seenOther(){var c=C(),o=other();if(!o||c.phase!=="play")return null;var
   if(!c.ping){if(foxO&&o.smokeU>now())return{none:true};var s=shown(o);return s&&now()-s.t<60000?s:s?{x:s.x,y:s.y,t:s.t,old:true}:null}
   return G.loc.snap}
 function pingTick(){var c=C();if(!c.ping||!playing()||G.role==="gm")return;var I=c.ping*60000,e=elapsed()-T().head;if(e<0)return;var k=Math.floor(e/I),o=other(),foxO=role()==="hun";
-  if(k>G.loc.pk){G.loc.pk=k;if(foxO&&o&&o.smokeU>now()){G.loc.snap={none:true,t:now()};radio("Peiling mislukt: hun telefoon staat uit.","warn")}else{G.loc.snap=o&&freshPos(o)?shown(o):G.loc.snap;G.loc.pingAt=now();radio(foxO?"Locatie vrijgegeven. De crew staat op de kaart.":"Je telefoon is uitgepeild. Ze weten waar jullie zijn.","ping")}save()}}
+  if(k>G.loc.pk){G.loc.pk=k;if(foxO&&o&&o.smokeU>now()){G.loc.snap={none:true,t:now()};radio("Peiling mislukt: hun telefoon staat uit.","warn")}else{G.loc.snap=o&&freshPos(o)?shown(o):G.loc.snap;G.loc.pingAt=now();fxPing();radio(foxO?"Locatie vrijgegeven. De crew staat op de kaart.":"Je telefoon is uitgepeild. Ze weten waar jullie zijn.","ping")}save()}}
 function nextPing(){var c=C();if(!c.ping)return 0;var I=c.ping*60000,e=elapsed()-T().head;return e<0?I-e:I-(e%I)}
 
-/* ---------- kaart ---------- */
-var COL={fox:"#4dffa1",hun:"#4aa8ff",gold:"#ffcf3f",edge:"#0b1035",dim:"#6f7bb5"};
+/* ---------- kaart ----------
+   De straten tekent shared/walk.js. Dit spel tekent zelf eerst de ondergrond (mapUnder: grond, raster, radar en gloed onder de
+   hoofdwegen; de kaartkleur `bg` is daarom doorzichtig), dan als eerste punt een middenlaag (mapMid: licht dat over de hoofdwegen
+   loopt, het speelgebied, het zoeklicht) en daarna de punten en de teams. Het stipje van walk.js zelf is doorzichtig: het team
+   staat op de kaart met zijn embleem. Wie op zijn telefoon "minder beweging" heeft aanstaan, krijgt de kaart zonder de animaties. */
+var COL={fox:"#4dffa1",hun:"#4aa8ff",gold:"#ffcf3f",edge:"#0b1035",dim:"#6f7bb5",red:"#ff3d8b"},RGB={gold:"255,207,63",fox:"77,255,161",hun:"74,168,255",red:"255,61,139",white:"215,228,255"};
 function label(cx,X,Y,t,col){cx.font="700 12px 'Barlow Condensed','Arial Narrow','Segoe UI',sans-serif";cx.textAlign="center";t=String(t).toUpperCase();var w=cx.measureText(t).width+14;cx.fillStyle="rgba(11,16,53,.92)";cx.fillRect(X-w/2,Y-9,w,18);cx.fillStyle=col;cx.fillRect(X-w/2,Y-9,2.5,18);cx.fillText(t,X+1,Y+4.5)}
-/* kluis: gouden ruit met de ƒ van florijn; spoor: blauwe cirkel met een vergrootglas */
+/* plaatjes op de kaart (de florijn en de twee emblemen), één keer verkleind. Tot ze er zijn tekent de kaart de oude tekens. */
+var SPR={},GLW={};
+function sprite(n){var s=SPR[n];if(s)return s.cv;s=SPR[n]={cv:null};var im=new Image();im.onload=function(){try{var z=Math.round(40*Math.min(3,window.devicePixelRatio||1)),cv=document.createElement("canvas");cv.width=cv.height=z;cv.getContext("2d").drawImage(im,0,0,z,z);s.cv=cv}catch(e){}};im.src=art(n);return null}
+/* zachte gloed: één keer getekend per kleur en daarna als plaatje neergezet (scheelt een verloop per punt per beeldje) */
+function glowSpr(rgb){if(GLW[rgb])return GLW[rgb];var cv=document.createElement("canvas");cv.width=cv.height=96;var q=cv.getContext("2d"),g=q.createRadialGradient(48,48,0,48,48,48);g.addColorStop(0,"rgba("+rgb+",.9)");g.addColorStop(.35,"rgba("+rgb+",.36)");g.addColorStop(1,"rgba("+rgb+",0)");q.fillStyle=g;q.fillRect(0,0,96,96);return GLW[rgb]=cv}
+function halo(cx,X,Y,r,rgb,a){if(!(r>0))return;var k=cx.globalAlpha;cx.globalAlpha=k*a;cx.drawImage(glowSpr(rgb),X-r,Y-r,r*2,r*2);cx.globalAlpha=k}
+function tickMark(cx,X,Y){cx.strokeStyle="#fff";cx.lineWidth=2.2;cx.lineCap="round";cx.beginPath();cx.moveTo(X-5,Y);cx.lineTo(X-1,Y+4);cx.lineTo(X+5,Y-4);cx.stroke();cx.lineCap="butt"}
+function wayPath(cx,w,sx,sy){var k;cx.beginPath();for(k=0;k<w.p.length;k+=2){if(k)cx.lineTo(sx(w.p[k]),sy(w.p[k+1]));else cx.moveTo(sx(w.p[k]),sy(w.p[k+1]))}}
+
+/* onder de straten: de grond (lichter in het speelgebied), een raster, de radar die rondgaat en een gloed onder de hoofdwegen */
+function mapUnder(t){var c=C(),cx=map.cx,sz=map.size(),cw=sz[0],ch=sz[1];if(!c||!cw||!ch)return;
+  var d=window.devicePixelRatio||1,s=map.V.s,ox=map.sx(0),oy=map.sy(0),R=c.R,rr=R*s,still=map.still,ws=W.ways||[],i,w,g;
+  cx.setTransform(d,0,0,d,0,0);cx.clearRect(0,0,cw,ch);
+  g=cx.createRadialGradient(ox,oy,0,ox,oy,Math.max(rr*1.75,280));g.addColorStop(0,"#222fa6");g.addColorStop(.48,"#161f78");g.addColorStop(1,"#0a0f3d");cx.fillStyle=g;cx.fillRect(0,0,cw,ch);
+  /* raster dat met de kaart meeschuift; de maat past zich aan bij in- en uitzoomen */
+  var st=[25,50,100,200,400],gs=400;for(i=0;i<st.length;i++)if(st[i]*s>=34){gs=st[i];break}
+  var a0=Math.ceil((0-ox)/s/gs),a1=Math.floor((cw-ox)/s/gs),b0=Math.ceil((0-oy)/s/gs),b1=Math.floor((ch-oy)/s/gs),n,p;
+  cx.lineWidth=1;
+  for(p=0;p<2;p++){cx.strokeStyle=p?"rgba(170,190,255,.13)":"rgba(170,190,255,.06)";cx.beginPath();
+    for(n=a0;n<=a1;n++)if(!(n%4)==!!p){var gx=Math.round(ox+n*gs*s)+.5;cx.moveTo(gx,0);cx.lineTo(gx,ch)}
+    for(n=b0;n<=b1;n++)if(!(n%4)==!!p){var gy=Math.round(oy+n*gs*s)+.5;cx.moveTo(0,gy);cx.lineTo(cw,gy)}
+    cx.stroke()}
+  /* radar: een lichtbundel die vanaf de start het speelgebied rondgaat */
+  if(cx.createConicGradient&&rr>20){var a=still?-1.2:(t/5200)%(2*Math.PI);cx.save();cx.beginPath();cx.arc(ox,oy,rr,0,7);cx.clip();
+    g=cx.createConicGradient(a,ox,oy);g.addColorStop(0,"rgba(120,170,255,0)");g.addColorStop(.76,"rgba(120,170,255,0)");g.addColorStop(.995,"rgba(150,195,255,.2)");g.addColorStop(1,"rgba(120,170,255,0)");
+    cx.fillStyle=g;cx.fillRect(ox-rr,oy-rr,rr*2,rr*2);cx.strokeStyle="rgba(185,215,255,.42)";cx.lineWidth=1.5;cx.beginPath();cx.moveTo(ox,oy);cx.lineTo(ox+Math.cos(a)*rr,oy+Math.sin(a)*rr);cx.stroke();cx.restore()}
+  /* gloed onder de hoofdwegen */
+  cx.lineCap="round";cx.lineJoin="round";cx.strokeStyle="rgba(130,150,255,.17)";
+  for(i=0;i<ws.length;i++){w=ws[i];if(w.w!==3&&w.w!==4)continue;cx.lineWidth=Math.max(7,(w.w===4?11:9)*s*2.4+5);wayPath(cx,w,map.sx,map.sy);cx.stroke()}}
+
+/* boven de straten, onder de punten: licht dat over de hoofdwegen loopt, buiten het speelgebied donkerder, de rand, het zoeklicht */
+function mapMid(cx,ox,oy,t,api){var c=C(),s=api.V.s,rr=c.R*s,sz=api.size(),cw=sz[0],ch=sz[1],ws=W.ways||[],i,w,still=api.still;
+  if(!still){cx.save();cx.lineCap="round";cx.strokeStyle="rgba(255,255,255,.82)";cx.lineWidth=2;cx.setLineDash([9,112]);cx.lineDashOffset=-((t/22)%121);
+    for(i=0;i<ws.length;i++){w=ws[i];if(w.w!==3&&w.w!==4)continue;wayPath(cx,w,api.sx,api.sy);cx.stroke()}cx.restore()}
+  cx.fillStyle="rgba(6,9,40,.5)";cx.beginPath();cx.rect(0,0,cw,ch);cx.moveTo(ox+rr,oy);cx.arc(ox,oy,rr,0,Math.PI*2);cx.fill("evenodd");
+  cx.strokeStyle="rgba(255,207,63,.15)";cx.lineWidth=7;cx.beginPath();cx.arc(ox,oy,rr,0,7);cx.stroke();
+  cx.strokeStyle="rgba(255,207,63,.85)";cx.lineWidth=1.6;cx.setLineDash([10,9]);cx.lineDashOffset=still?0:-((t/70)%19);cx.beginPath();cx.arc(ox,oy,rr,0,7);cx.stroke();cx.setLineDash([]);cx.lineDashOffset=0;
+  /* het zoeklicht van de politiehelikopter uit het nieuws: een lichtvlek die langzaam over de buurt trekt */
+  if(!still&&c.phase==="play"){cx.globalCompositeOperation="lighter";halo(cx,ox+Math.sin(t/9100)*rr*.55,oy+Math.sin(t/6300+1.3)*rr*.5,Math.max(70,rr*.34),RGB.white,.2);cx.globalCompositeOperation="source-over"}}
+
+/* kluis: de gouden florijn. st = {mine: van mijn team en nog dicht, done: al leeg, dim: van het andere team, ph: eigen maat voor de beweging} */
 function coin(cx,X,Y,s,dn){cx.save();cx.translate(X,Y);cx.rotate(Math.PI/4);cx.fillStyle=dn?"rgba(111,123,181,.92)":COL.gold;cx.strokeStyle=dn?"#c9d0ff":"#fff";cx.lineWidth=2;cx.beginPath();cx.rect(-s*.8,-s*.8,s*1.6,s*1.6);cx.fill();cx.stroke();cx.restore();
   cx.fillStyle=dn?"#fff":COL.edge;cx.font="700 "+Math.round(s*1.08)+"px 'JetBrains Mono',Consolas,monospace";cx.textAlign="center";cx.fillText(dn?"✓":"ƒ",X,Y+s*.38)}
-function mast(cx,X,Y,s,dn){cx.beginPath();cx.arc(X,Y,s,0,7);cx.fillStyle=dn?"rgba(111,123,181,.92)":"#0f154b";cx.fill();cx.lineWidth=2.5;cx.strokeStyle=dn?"#c9d0ff":COL.hun;cx.stroke();cx.strokeStyle=dn?"#fff":COL.hun;cx.lineWidth=2.2;cx.lineCap="round";cx.beginPath();
-  if(dn){cx.moveTo(X-5,Y);cx.lineTo(X-1,Y+4);cx.lineTo(X+5,Y-4)}else{cx.arc(X-1.5,Y-1.5,4.2,0,7);cx.moveTo(X+1.8,Y+1.8);cx.lineTo(X+5.6,Y+5.6)}cx.stroke();cx.lineCap="butt"}
-function items(){var c=C(),out=[];if(!c)return out;var me=role();
-  out.push({x:0,y:0,tap:false,draw:function(cx,X,Y){cx.strokeStyle="#fff";cx.lineWidth=1.5;cx.setLineDash([3,4]);cx.beginPath();cx.arc(X,Y,12,0,7);cx.stroke();cx.setLineDash([]);label(cx,X,Y+26,"start","#fff")}});
+function vaultPin(cx,X,Y,t,st){var c=sprite("florijn"),b=st.still?0:Math.sin(t/300+st.ph),z,f;
+  if(st.done){cx.globalAlpha=.62;cx.beginPath();cx.arc(X,Y,10,0,7);cx.fillStyle="rgba(128,116,74,.95)";cx.fill();cx.lineWidth=2;cx.strokeStyle="#eadfae";cx.stroke();tickMark(cx,X,Y);cx.globalAlpha=1;return}
+  if(st.mine){halo(cx,X,Y,34+5*b,RGB.gold,.78);
+    if(!st.still){f=((t/1900+st.ph)%1+1)%1;cx.strokeStyle="rgba(255,207,63,"+(.7*(1-f)).toFixed(3)+")";cx.lineWidth=2;cx.beginPath();cx.arc(X,Y,13+f*21,0,7);cx.stroke()}}
+  cx.globalAlpha=st.dim?.72:1;z=st.mine?34:26;
+  if(c)cx.drawImage(c,X-z/2,Y-z/2-(st.mine?1.5*b:0),z,z);else coin(cx,X,Y,st.mine?12:10,false);
+  cx.globalAlpha=1}
+/* spoor: een blauw rondje met een wit vergrootglas. Van je eigen team groot en met een zoekende boog eromheen, van de ander klein en dof. */
+function cluePin(cx,X,Y,t,st){var r=st.mine?13:10.5,b=st.still?0:Math.sin(t/300+st.ph),a;
+  if(st.done){cx.globalAlpha=.62;cx.beginPath();cx.arc(X,Y,10,0,7);cx.fillStyle="rgba(111,123,181,.92)";cx.fill();cx.lineWidth=2;cx.strokeStyle="#c9d0ff";cx.stroke();tickMark(cx,X,Y);cx.globalAlpha=1;return}
+  if(st.mine){halo(cx,X,Y,32+5*b,RGB.hun,.78);
+    if(!st.still){a=(t/700+st.ph*6)%(2*Math.PI);cx.strokeStyle="rgba(160,210,255,.92)";cx.lineWidth=2;cx.lineCap="round";cx.beginPath();cx.arc(X,Y,r+6,a,a+1.9);cx.stroke();cx.lineCap="butt"}}
+  cx.globalAlpha=st.dim?.62:1;cx.beginPath();cx.arc(X,Y,r,0,7);cx.fillStyle=st.dim?"#27489a":"#1f7bea";cx.fill();cx.lineWidth=2;cx.strokeStyle=st.dim?"#a9c8ff":"#fff";cx.stroke();
+  cx.strokeStyle="#fff";cx.lineWidth=Math.max(2,r*.2);cx.lineCap="round";cx.beginPath();cx.arc(X-r*.13,Y-r*.13,r*.36,0,7);cx.moveTo(X+r*.17,Y+r*.17);cx.lineTo(X+r*.52,Y+r*.52);cx.stroke();cx.lineCap="butt";cx.globalAlpha=1}
+/* een team op de kaart: het embleem in een ring in de teamkleur. o = {col,rgb,emb,name,sub,old,side,ping,me}
+   side: -1 = tekst boven de stip, 1 = tekst eronder (spelleider: zo vallen twee teams op één plek niet over elkaar); ping = moment van de
+   laatste peiling: dan lopen er even ringen uit; old = geen verse plek (gestippelde rand, doffer); me = het eigen team (witte rand erbij) */
+function teamDot(cx,X,Y,t,o,still){var em=sprite(o.emb),ag=o.ping?now()-o.ping:1e9,q,f,b=still?0:Math.sin(t/300);
+  if(ag<8000){cx.strokeStyle=o.col;cx.lineWidth=2;for(q=0;q<3;q++){f=(ag/2600+q/3)%1;cx.globalAlpha=(1-f)*.8;cx.beginPath();cx.arc(X,Y,12+f*84,0,7);cx.stroke()}cx.globalAlpha=1}
+  halo(cx,X,Y,36+6*b,o.rgb,o.old?.4:.8);
+  cx.globalAlpha=o.old?.72:1;cx.beginPath();cx.arc(X,Y,16,0,7);cx.fillStyle="#0f154b";cx.fill();cx.lineWidth=2.5;cx.strokeStyle=o.col;if(o.old)cx.setLineDash([4,4]);cx.stroke();cx.setLineDash([]);
+  if(o.me){cx.lineWidth=1.5;cx.strokeStyle="#fff";cx.beginPath();cx.arc(X,Y,19.5,0,7);cx.stroke()}
+  if(em)cx.drawImage(em,X-13,Y-13,26,26);else{cx.beginPath();cx.arc(X,Y,7,0,7);cx.fillStyle=o.col;cx.fill()}
+  cx.globalAlpha=1;
+  if(o.name)label(cx,X,o.side===1?Y+33:Y-31,o.name,o.col);
+  if(o.sub)label(cx,X,o.side===1?Y+52:o.side===-1?Y-50:Y+33,o.sub,"#fff")}
+function items(){var c=C(),out=[];if(!c)return out;var me=role(),tm=T();
+  out.push({x:0,y:0,tap:false,draw:mapMid});
+  out.push({x:0,y:0,tap:false,draw:function(cx,X,Y,t,api){cx.strokeStyle="#fff";cx.lineWidth=1.6;cx.setLineDash([4,5]);cx.lineDashOffset=api.still?0:(t/90)%9;cx.beginPath();cx.arc(X,Y,13,0,7);cx.stroke();cx.setLineDash([]);cx.lineDashOffset=0;
+    cx.fillStyle="rgba(255,255,255,.9)";cx.beginPath();cx.arc(X,Y,2.5,0,7);cx.fill();label(cx,X,Y+27,"start","#fff")}});
   var foxS=sliceOf(foxTeam()),hunS=sliceOf(1-foxTeam()),done=rd(foxS).done,masts=rd(hunS).masts;
+  /* het dichtstbijzijnde open punt van je eigen team krijgt zijn naam erbij */
+  var mineK=me==="fox"?"c":me==="hun"?"m":"",near=null,nd=1e9;
+  if(mineK&&c.phase==="play")c.spots.forEach(function(sp){if(sp.k!==mineK||(mineK==="c"?done:masts).indexOf(sp.id)>=0)return;var d=dist(sp,P);if(d<nd){nd=d;near=sp}});
   c.spots.forEach(function(sp){var isC=sp.k==="c",dn=c.phase!=="lobby"&&(isC?done:masts).indexOf(sp.id)>=0,vis=me==="gm"||c.phase==="lobby"||(isC?(me==="fox"||G.loc.tips.indexOf(sp.id)>=0):true);if(!vis)return;
-    var mine=(isC&&me==="fox")||(!isC&&me==="hun");
-    out.push({x:sp.x,y:sp.y,ref:sp,tap:true,draw:function(cx,X,Y,t){var pulse=mine&&!dn?1+.12*Math.sin(t/260):1;cx.globalAlpha=dn?.6:mine||me==="gm"||c.phase==="lobby"?1:.6;
-      if(mine&&!dn){cx.fillStyle=isC?"rgba(255,207,63,.2)":"rgba(74,168,255,.22)";cx.beginPath();cx.arc(X,Y,22+4*Math.sin(t/260),0,7);cx.fill()}
-      if(isC)coin(cx,X,Y,12*pulse,dn);else mast(cx,X,Y,12*pulse,dn);cx.globalAlpha=1}})});
-  /* side: -1 = alles boven de stip, 1 = alles eronder (spelleider: zo vallen twee teams op één plek niet over elkaar); ping = moment van de laatste peiling: dan lopen er even ringen uit */
-  var dot=function(p,col,name,sub,side,ping){out.push({x:p.x,y:p.y,tap:false,draw:function(cx,X,Y,t){var rr=16+6*Math.sin(t/300),ag=ping?now()-ping:1e9;
-    if(ag<8000){cx.strokeStyle=col;cx.lineWidth=2;for(var q=0;q<3;q++){var f=(ag/2600+q/3)%1;cx.globalAlpha=(1-f)*.8;cx.beginPath();cx.arc(X,Y,10+f*74,0,7);cx.stroke()}}
-    cx.fillStyle=col;cx.globalAlpha=.22;cx.beginPath();cx.arc(X,Y,rr+8,0,7);cx.fill();cx.globalAlpha=p.old?.55:1;cx.beginPath();cx.arc(X,Y,9,0,7);cx.fill();cx.strokeStyle="#fff";cx.lineWidth=2;cx.stroke();cx.globalAlpha=1;label(cx,X,side===1?Y+28:Y-24,name,col);if(sub)label(cx,X,side===1?Y+47:side===-1?Y-43:Y+28,sub,"#fff")}})};
-  if(me==="gm"){[0,1].forEach(function(t){var s=G.oth[t];if(s&&s.pt){var f=t===foxTeam();dot({x:s.x,y:s.y,old:!freshPos(s)},f?COL.fox:COL.hun,tname(t)+(f?" (crew)":" (recherche)"),freshPos(s)?(s.freezeU>now()?"aangehouden":s.smokeU>now()?"telefoon uit":""):"laatst gezien "+ago(now()-s.pt)+" geleden",f?-1:1);if(s.decoy&&s.decoy.u>now())dot({x:s.decoy.x,y:s.decoy.y,old:true},COL.fox,"vals signaal","")}})}
-  else{var so=seenOther();if(so&&!so.none){var age=now()-so.t;dot(so,me==="fox"?COL.hun:COL.fox,me==="fox"?"Recherche":"Crew",age>20000?ago(age)+" geleden":"",0,G.loc.pingAt)}}
+    var mine=(isC&&me==="fox")||(!isC&&me==="hun"),st={mine:mine&&!dn,done:dn,dim:!(mine||me==="gm"||c.phase==="lobby"),ph:(sp.x*.013+sp.y*.007)%6.283,still:false};
+    out.push({x:sp.x,y:sp.y,ref:sp,tap:true,draw:function(cx,X,Y,t,api){st.still=api.still;if(isC)vaultPin(cx,X,Y,t,st);else cluePin(cx,X,Y,t,st)}})});
+  /* testspel: waar je naartoe loopt */
+  if(c.demo&&tgt&&me!=="gm")out.push({x:tgt.x,y:tgt.y,tap:false,draw:function(cx,X,Y,t,api){var px=api.sx(P.x),py=api.sy(P.y);cx.strokeStyle="rgba(255,255,255,.5)";cx.lineWidth=1.3;cx.setLineDash([3,6]);cx.lineDashOffset=api.still?0:-((t/60)%9);cx.beginPath();cx.moveTo(px,py);cx.lineTo(X,Y);cx.stroke();cx.setLineDash([]);cx.lineDashOffset=0;
+    cx.beginPath();cx.arc(X,Y,5,0,7);cx.stroke();cx.beginPath();cx.moveTo(X-9,Y);cx.lineTo(X+9,Y);cx.moveTo(X,Y-9);cx.lineTo(X,Y+9);cx.stroke()}});
+  var dot=function(p,f,name,sub,side,ping){out.push({x:p.x,y:p.y,tap:false,draw:function(cx,X,Y,t,api){teamDot(cx,X,Y,t,{col:f?COL.fox:COL.hun,rgb:f?RGB.fox:RGB.hun,emb:f?EMB.fox:EMB.hun,name:name,sub:sub,old:p.old,side:side,ping:ping},api.still)}})};
+  if(me==="gm"){[0,1].forEach(function(t){var s=G.oth[t];if(s&&s.pt){var f=t===foxTeam();dot({x:s.x,y:s.y,old:!freshPos(s)},f,tname(t)+(f?" (crew)":" (recherche)"),freshPos(s)?(s.freezeU>now()?"aangehouden":s.smokeU>now()?"telefoon uit":""):"laatst gezien "+ago(now()-s.pt)+" geleden",f?-1:1);
+      if(s.decoy&&s.decoy.u>now())dot({x:s.decoy.x,y:s.decoy.y,old:true},true,"vals signaal","")}})}
+  else{var so=seenOther();if(so&&!so.none){var age=now()-so.t;dot({x:so.x,y:so.y,old:so.old||age>20000},me!=="fox",me==="fox"?"Recherche":"Crew",age>20000?ago(age)+" geleden":"",0,G.loc.pingAt)}
+    /* het eigen team, bovenop alles. De gestippelde ring is de afstand waarop de recherche kan aanhouden. */
+    out.push({x:P.x,y:P.y,tap:false,draw:function(cx,X,Y,t,api){var f=me==="fox",yy=Y+35;
+      if(c.phase==="play"){cx.strokeStyle=f?"rgba(255,61,139,.6)":"rgba(74,168,255,.65)";cx.lineWidth=1.4;cx.setLineDash([3,7]);cx.lineDashOffset=api.still?0:(t/80)%10;cx.beginPath();cx.arc(X,Y,tm.tag*api.V.s,0,7);cx.stroke();cx.setLineDash([]);cx.lineDashOffset=0}
+      teamDot(cx,X,Y,t,{col:f?COL.fox:COL.hun,rgb:f?RGB.fox:RGB.hun,emb:f?EMB.fox:EMB.hun,name:"",sub:"",old:false,ping:0,me:true},api.still);
+      /* wat de crew heeft aangezet, met de tijd die er nog op staat */
+      if(f&&c.phase==="play"){if(G.sl.smokeU>now()){label(cx,X,yy,"telefoon uit · "+mmss(G.sl.smokeU-now()),COL.fox);yy+=19}if(G.sl.decoy&&G.sl.decoy.u>now())label(cx,X,yy,"vals signaal · "+mmss(G.sl.decoy.u-now()),COL.gold)}}})}
+  /* de naam van het dichtstbijzijnde punt als laatste: dan ligt hij boven de teams */
+  if(near)out.push({x:near.x,y:near.y,tap:false,draw:function(cx,X,Y){label(cx,X,Y+31,near.name,near.k==="c"?COL.gold:COL.hun)}});
   return out}
-function ensureMap(){if(map)return;var cv=$("#map");
+function ensureMap(){if(map)return;var cv=$("#map"),no="rgba(0,0,0,0)";
   map=Wk.createMap(cv,{player:function(){return P},ways:function(){return W.ways||[]},R:function(){return C()?C().R:350},items:items,
-    theme:{bg:"#101750",water:"#15398f",waterEdge:"#3d6fe0",ripple:"rgba(170,200,255,.18)",park:"#12433f",parkEdge:"#1f6b63",river:"#1a47b8",major:"#a9b5ff",minor:"#2e3694",road:"#5a64d2",label:"#d3d8ff",waterLabel:"#9fc0ff",ring:"rgba(255,207,63,.55)",me:"#fff",meHalo:"rgba(255,255,255,.14)",meRing:"rgba(255,255,255,.6)"},
+    theme:{bg:no,ring:no,me:no,meHalo:no,meRing:no,water:"#1a45b8",waterEdge:"#6c98ff",ripple:"rgba(200,222,255,.3)",park:"#0e4f49",parkEdge:"#2fa090",river:"#2156cc",major:"#cfd7ff",minor:"#414cba",road:"#7b89f2",label:"#e4e8ff",waterLabel:"#bcd3ff"},
     move:{can:function(){return G&&G.role==="host"&&C().phase==="lobby"},points:function(){return G&&G.role==="host"&&C().phase==="lobby"?C().spots:[]},done:function(){bump();Wk.toast("Punt verlegd")}},
-    onTap:function(hit,w){var c=C();if(hit&&hit.ref){var sp=hit.ref;Wk.toast((sp.k==="c"?"Kluis: ":"Spoor: ")+sp.name+(G.role==="gm"?"":" · "+Math.round(dist(sp,P))+" m"))}
+    onTap:function(hit,w){var c=C();if(hit&&hit.ref){var sp=hit.ref,isC=sp.k==="c",me=role(),own=me==="gm"||c.phase==="lobby"||isC===(me==="fox");
+        Wk.toast((isC?(own?"Kluis: ":"Kluis van de crew: "):(own?"Spoor: ":"Spoor van de recherche: "))+sp.name+(G.role==="gm"?"":" · "+Math.round(dist(sp,P))+" m"))}
       if(c.demo&&G.role!=="gm"&&(c.phase==="play"||c.phase==="lobby")){tgt=hit&&hit.ref?{x:hit.ref.x,y:hit.ref.y}:{x:w.x,y:w.y}}}});
   $("#zIn").onclick=function(){map.zoom(1.3)};$("#zOut").onclick=function(){map.zoom(1/1.3)};$("#zMe").onclick=function(){map.follow()};
-  var loop=function(t){if(map&&G&&G.cfg&&!$("#play").hidden){step();map.draw(t)}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+  var loop=function(t){if(map&&G&&G.cfg&&!$("#play").hidden){step();mapUnder(t);map.draw(t)}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 function fitMap(){if(!map)return;map.resize();map.fit(C().R);if(G.role==="gm"){map.V.follow=false;map.V.ox=0;map.V.oy=0}}
 var lastStep=0;
 function step(){var t=performance.now(),dt=Math.min(.1,(t-(lastStep||t))/1000);lastStep=t;if(!G||!C().demo||!tgt||G.role==="gm")return;
@@ -414,14 +494,18 @@ function paint(){if(!G||!C()||$("#play").hidden)return;var c=C(),me=role(),sc=sc
   var a=$("#acts"),inv=G.loc.inv,html="";
   $("#play").classList.toggle("canmove",G.role==="host"&&c.phase==="lobby");
   if(c.phase==="lobby")html='<button type="button" data-a="back">◂ Terug naar de spelcode</button>';
-  else if(c.phase==="play"&&me==="fox")html='<button type="button" data-p="smoke" '+(inv.smoke?"":"disabled")+'>'+IC.off+'<small>Telefoon uit</small><i>'+inv.smoke+'</i></button><button type="button" data-p="decoy" '+(inv.decoy?"":"disabled")+'>'+IC.decoy+'<small>Vals signaal</small><i>'+inv.decoy+'</i></button>'+msgBtn();
+  else if(c.phase==="play"&&me==="fox"){var sm=G.sl.smokeU>now(),dc=G.sl.decoy&&G.sl.decoy.u>now();
+    html='<button type="button" data-p="smoke" '+(inv.smoke?"":"disabled")+(sm?' class="on"':"")+'>'+IC.off+'<small>'+(sm?"Uit · "+mmss(G.sl.smokeU-now()):"Telefoon uit")+'</small><i>'+inv.smoke+'</i></button><button type="button" data-p="decoy" '+(inv.decoy?"":"disabled")+(dc?' class="on"':"")+'>'+IC.decoy+'<small>'+(dc?"Vals · "+mmss(G.sl.decoy.u-now()):"Vals signaal")+'</small><i>'+inv.decoy+'</i></button>'+msgBtn()}
   else if(c.phase==="play"&&me==="hun"){var can=o&&freshPos(o)&&dist(P,o)<=t.tag&&!(o.freezeU>now())&&!(o.immuneU>now())&&headLeft()<=0,wait=G.loc.wait>now();
     html='<button type="button" data-a="catch" class="catch'+(can?" hot":"")+'">'+(wait?"Wachten…":"AANHOUDEN")+'</button>'+(c.ping?'<button type="button" data-p="scan" '+(inv.scan?"":"disabled")+'>'+IC.scan+'<small>Peil</small><i>'+inv.scan+'</i></button>':"")+'<button type="button" data-p="tip" '+(inv.tip?"":"disabled")+'>'+IC.tip+'<small>Tip</small><i>'+inv.tip+'</i></button><button type="button" data-p="jam" '+(inv.jam?"":"disabled")+'>'+IC.jam+'<small>Stoor</small><i>'+inv.jam+'</i></button>'+msgBtn()}
   else if(me==="gm"&&c.phase!=="lobby")html='<button type="button" data-a="gcall">'+IC.phone+'<small>Bel</small></button><button type="button" data-a="gpause">'+(c.pauseAt?IC.play+"<small>Verder</small>":IC.pause+"<small>Pauze</small>")+'</button><button type="button" data-a="gaward">'+IC.check+'<small>Aanhouding</small></button><button type="button" data-a="gend">'+IC.stop+'<small>Stop</small></button>';
   if(c.demo&&c.phase==="play"&&me!=="gm")html+='<button type="button" data-a="test" class="tst">'+IC.test+'<small>Test</small></button>';
   if(a.dataset.h!==html){a.innerHTML=html;a.dataset.h=html}
-  /* hartslag als de teams dicht bij elkaar zijn */
-  if(c.phase==="play"&&me!=="gm"&&o&&freshPos(o)&&playing()&&headLeft()<=0&&!(G.sl.freezeU>now())&&!(o.freezeU>now())){var d=dist(P,o);if(d<t.beat){heartbeat(d);if(!G.loc.nearOn){G.loc.nearOn=1;radio(me==="fox"?"Ze zijn dichtbij. Minder dan "+t.beat+" meter.":"De crew is dichtbij. Minder dan "+t.beat+" meter.","warn")}}else if(d>t.beat*1.8)G.loc.nearOn=0}}
+  /* hartslag als de teams dicht bij elkaar zijn; de rand van de kaart klopt dan roze mee */
+  var close=0;if(c.phase==="play"&&me!=="gm"&&o&&freshPos(o)&&playing()&&headLeft()<=0&&!(G.sl.freezeU>now())&&!(o.freezeU>now())){var d=dist(P,o);if(d<t.beat){close=1;heartbeat(d);if(!G.loc.nearOn){G.loc.nearOn=1;radio(me==="fox"?"Ze zijn dichtbij. Minder dan "+t.beat+" meter.":"De crew is dichtbij. Minder dan "+t.beat+" meter.","warn")}}else if(d>t.beat*1.8)G.loc.nearOn=0}
+  $("#play").classList.toggle("close",!!close)}
+/* bij een peiling trekt er één keer een lichtband over de kaart */
+function fxPing(){var p=$("#play");p.classList.remove("pinged");void p.offsetWidth;p.classList.add("pinged");clearTimeout(fxPing.t);fxPing.t=setTimeout(function(){p.classList.remove("pinged")},1300)}
 function tick(){if(!G||!C())return;var c=C();
   if(G.role==="host"&&c.phase==="play"&&!c.pauseAt){if(remain()<=0)endRound("time");else if(rd(sliceOf(foxTeam())).done.length>=c.n)endRound("all")}
   if(c.phase==="play"&&G.role!=="gm"){pingTick();beats()}
@@ -499,7 +583,7 @@ function boot(){G=LS.get(KEY,null);if(G&&(!G.sl||!G.code||(G.cfg&&(G.cfg.b||1)!=
   document.addEventListener("visibilitychange",function(){if(!document.hidden&&G){try{navigator.wakeLock&&navigator.wakeLock.request("screen").catch(function(){})}catch(e){}pushSlice(true)}});
   setInterval(tick,1000);
   var viaLink=function(){if(/[#&]c=/.test(location.hash)&&!G&&$("#sheet").hidden)joinSheet(false)};viaLink();addEventListener("hashchange",viaLink);
-  if(/[?&]debug\b/.test(location.search))window.GZ_DBG={G:function(){return G},P:P,pz:function(){return pz},solve:function(){pz&&pz.run.solve()},tp:function(x,y){P.x=x;P.y=y;tgt=null;pushSlice(true);paint()},role:role,scores:scores,net:function(){return net},tick:tick,T:T,other:other,kindOf:kindOf,warp:function(ms){C().t0-=ms;bump()}}}
+  if(/[?&]debug\b/.test(location.search))window.GZ_DBG={G:function(){return G},P:P,pz:function(){return pz},solve:function(){pz&&pz.run.solve()},tp:function(x,y){P.x=x;P.y=y;tgt=null;pushSlice(true);paint()},role:role,scores:scores,net:function(){return net},world:function(w){if(w)W=w;return W},frame:function(t){mapUnder(t);map.draw(t)},tick:tick,T:T,other:other,kindOf:kindOf,warp:function(ms){C().t0-=ms;bump()}}}
 function onFirstWait(){Wk.loading("Zoeken naar het spel…");var n=0,iv=setInterval(function(){if(!G||G.cfg||++n>30){clearInterval(iv);if(G&&!G.cfg){Wk.loading("");status("Het spel is niet gevonden. Staat de andere telefoon aan?")}return}net.send({k:"hi"})},1500)}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
 })();
