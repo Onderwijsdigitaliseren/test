@@ -19,6 +19,7 @@ Statische site voor GitHub Pages, geen build-stap. Draait sinds 30 okt 2026 op w
 /games/vanishing/            game.js (logica, taalonafhankelijk) · data-nl.js · data-en.js · game.css · hero.webp (sfeerfoto, uitsnede zonder titel; eigen sfeer, figuren en rode routelijn)
 /the-gamemakers-legacy.html  speurtocht EN   /nl/de-erfenis-van-de-spellenmaker.html   speurtocht NL (shell; logica in /games/spellenmaker/)
 /games/spellenmaker/         speurtocht van ± 2 uur op de wandelmotor: tien vakken met elk een kist in 3D, een spel en een schim door de camera. Zie “De Erfenis van de Spellenmaker” hieronder
+/the-dog-came-home-alone.html  mysteriewandeling EN   /nl/de-hond-kwam-alleen-thuis.html   NL, alleen op test (shell; logica in /games/hond/, zie de README daar): veertien stops, weinig puzzels, buiten/binnen/op de bank
 /shared/platform.js          gedeelde laag: Pro, groepspas, codes.json, profiel (rang/punten/streak), taal, instellingen (SS_PRO)
 /shared/walk.js              wandelmotor voor alle wandelingen: OpenStreetMap/Overpass, plekken kiezen, nachtkaart, gps, oefenwereld, vellen/geluid. createMap neemt optioneel `credit:()=>bool` (OpenStreetMap-vermelding; de Moordwandeling zet die uit in de getekende proefronde)
 /shared/move.js              punten verleggen: de speler wijst op de kaart een andere plek aan voor een punt dat lastig of niet te bereiken is. Losstaand; walk.js gebruikt het als het ervoor geladen is en createMap de optie `move` krijgt (knop "✥ Verleg punt" in #zoom). Zie "Punten verleggen" hieronder
