@@ -64,6 +64,12 @@ window.MW_CATALOG={
           desc:"For eleven years Hanneke Vos walked the same evening round. On Tuesday only her dog came back. Walk the fourteen stops of his tracker in your own streets: traces, witnesses and camera footage, hardly any puzzles. Outdoors, indoors as a workout or on the sofa."},
       nl:{slug:"nl/eenendertig-minuten.html", title:"Eenendertig minuten", tag:"Veertien stops. Bij één ervan stond de hond eenendertig minuten stil.",
           desc:"Hanneke Vos liep elf jaar hetzelfde avondrondje. Dinsdag kwam alleen haar hond terug. Loop de veertien stops van zijn tracker na in je eigen buurt: sporen, getuigen en camerabeelden, bijna geen puzzels. Buiten, binnen als workout of op de bank."}},
+    /* Still Online (1 jan 2027): alleen NL, alleen op test. De EN-gegevens wijzen voorlopig naar de NL-pagina. */
+    {id:"so", cat:"missing", status:"new", access:"trial", minutes:"50–70", km:"1,5–2,5", group:false,
+      en:{slug:"nl/still-online.html", title:"Still Online", tag:"Six played together every night. Two of them were the same person.",
+          desc:"Three years ago the game Lanternfall went dark for good. That night something vanished from a guild's vault. Walk the ten moments of the log file in your own streets. Dutch only for now."},
+      nl:{slug:"nl/still-online.html", title:"Still Online", tag:"Zes speelden elke avond samen. Twee van hen waren dezelfde.",
+          desc:"Drie jaar geleden ging het spel Lanternfall voorgoed uit. Die nacht verdween er iets uit de kluis van een gilde van zes. Loop de tien momenten uit het logbestand na in je eigen buurt: een strip, de gildechat en wat het spel zelf opschreef. Alleen of samen op één telefoon, buiten, binnen of op de bank."}},
     /* gate: de kaart linkt al naar het spel; dat vraagt zelf om een testcode zolang status "soon" is (NL en EN) */
     {id:"ds", cat:"move", status:"soon", gate:true, access:"free", minutes:"8–30", km:"1–10", group:false,
       en:{slug:"double-play.html", title:"Double Play", tag:"An art heist in eight episodes, for your workouts.",
