@@ -8,7 +8,7 @@
      board  regel voor het logboek                  notes  [[wie, notitie]] */
 window.SO_DATA={
 lang:"nl",
-ALT:null,
+ALT:{lang:"en",url:"still-online.html"},
 ART:{home:"waar je begon",offerH:"GEZOCHT",offerP:"€ 1.900",pingH:"VERBINDING · 02:15",ms:"ms",sys:"SYSTEEM",card:"De Zes Lantaarns · Lanternfall",date:"14 maart · 03:00"},
 T:{title:"Still Online",stop:"Moment",corner:"Hoek",back:"Terug",cancel:"Annuleren",close:"Sluiten",next:"Verder",toMap:"Naar de kaart",
   start:"Start de wandeling",lockTag:"🔒 ",edit:"Aanpassen",editX:"Klaar",
@@ -161,5 +161,6 @@ END:{said:["Mirae stuurt het hele logbestand naar de vier anderen. En naar Sol."
 
 /* ---------- de twaalf lantaarns: elke groep vindt er één; met alle twaalf woorden opent EPI ---------- */
 SIGNS:["vuurvlieg","nachtpauw","zoutwind","maanvis","ijsvaren","roetmus","glasaal","doornster","mistvos","koperslak","vlierhert","stormmot"],
+SIGNS_ALT:["firefly","nightmoth","saltwind","moonfish","icefern","sootwren","glasseel","thornstar","mistfox","coppersnail","elderstag","stormmoth"],
 EPI:{h:"De dertiende lantaarn",p:["Twaalf lantaarns, twaalf groepen. Zo veel mensen hebben Miraes logbestand nu gelezen.","Boven het Startdorp hangt sinds vannacht een dertiende lantaarn. Niemand weet wie hem heeft opgehangen.","Eronder staat één regel: ‘Voor wie terugkwam.’","Vesper zegt dat het Sol was. Sol zegt niets.., zoals altijd."]}
 };

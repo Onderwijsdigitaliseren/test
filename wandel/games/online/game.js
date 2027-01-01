@@ -354,7 +354,7 @@ function signsSheet(msg){var have=LS.get(SK,[]),all=have.length>=D.SIGNS.length;
     (all?'<button type="button" class="btn" id="sgE">'+T.signsOpen+'</button>':'<label class="lbl dk" for="sgI">'+T.signsIn+'</label><div class="sgRow"><input id="sgI" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="24"><button type="button" class="btn sm" id="sgA">'+T.signsAdd+'</button></div>')+'<p class="warn dk" id="sgM">'+esc(msg||"")+'</p><button type="button" class="btn ghost dk" id="shX">'+T.close+'</button>');
   $("#shX").onclick=closeSheet;
   if(all)$("#sgE").onclick=function(){var b2=sheet('<h2>'+esc(D.EPI.h)+'</h2>'+ps(D.EPI.p)+'<button type="button" class="btn ghost dk" id="shX">'+T.close+'</button>');$("#shX").onclick=closeSheet;sfx("win")};
-  else{var add=function(){var v=$("#sgI").value.trim().toLowerCase(),i=D.SIGNS.indexOf(v);if(i<0){$("#sgM").textContent=T.signsBad;sfx("fout");return}if(have.indexOf(i)>=0){$("#sgM").textContent=T.signsHave;return}have.push(i);LS.set(SK,have);sfx("goed");signsUi();signsSheet(fill(T.signsNew,{n:i+1}))};
+  else{var add=function(){var v=$("#sgI").value.trim().toLowerCase(),i=D.SIGNS.indexOf(v);if(i<0&&D.SIGNS_ALT)i=D.SIGNS_ALT.indexOf(v);if(i<0){$("#sgM").textContent=T.signsBad;sfx("fout");return}if(have.indexOf(i)>=0){$("#sgM").textContent=T.signsHave;return}have.push(i);LS.set(SK,have);sfx("goed");signsUi();signsSheet(fill(T.signsNew,{n:i+1}))};
     $("#sgA").onclick=add;$("#sgI").onkeydown=function(e){if(e.key==="Enter")add()}}}
 if($("#bSigns"))$("#bSigns").onclick=function(){signsSheet()};
 

@@ -20,7 +20,8 @@ Statische site voor GitHub Pages, geen build-stap. Draait sinds 30 okt 2026 op w
 /the-gamemakers-legacy.html  speurtocht EN   /nl/de-erfenis-van-de-spellenmaker.html   speurtocht NL (shell; logica in /games/spellenmaker/)
 /games/spellenmaker/         speurtocht van ± 2 uur op de wandelmotor: tien vakken met elk een kist in 3D, een spel en een schim door de camera. Zie “De Erfenis van de Spellenmaker” hieronder
 /thirty-one-minutes.html  mysteriewandeling EN   /nl/eenendertig-minuten.html   NL, alleen op test (shell; logica in /games/hond/, zie de README daar): veertien stops, weinig puzzels, buiten/binnen/op de bank
-/nl/still-online.html      mysteriewandeling voor gamers, alleen NL en alleen op test (shell; logica in /games/online/, zie de README daar): tien momenten als strip met chatlog, alleen of samen op één telefoon
+/still-online.html         Engelse versie van Still Online (zelfde motor, tekst in games/online/data-en.js)
+/nl/still-online.html      mysteriewandeling voor gamers, NL en EN, alleen op test (shell; logica in /games/online/, zie de README daar): tien momenten als strip met chatlog, alleen of samen op één telefoon
 /shared/platform.js          gedeelde laag: Pro, groepspas, codes.json, profiel (rang/punten/streak), taal, instellingen (SS_PRO)
 /shared/walk.js              wandelmotor voor alle wandelingen: OpenStreetMap/Overpass, plekken kiezen, nachtkaart, gps, oefenwereld, vellen/geluid. createMap neemt optioneel `credit:()=>bool` (OpenStreetMap-vermelding; de Moordwandeling zet die uit in de getekende proefronde)
 /shared/move.js              punten verleggen: de speler wijst op de kaart een andere plek aan voor een punt dat lastig of niet te bereiken is. Losstaand; walk.js gebruikt het als het ervoor geladen is en createMap de optie `move` krijgt (knop "✥ Verleg punt" in #zoom). Zie "Punten verleggen" hieronder

@@ -1,10 +1,10 @@
 # Still Online (`so`)
 
-Mysteriewandeling voor gamers en anime-/webtoonliefhebbers (1 jan 2027). Alleen NL, alleen op de testsite. Gemaakt uit `games/hond/`.
+Mysteriewandeling voor gamers en anime-/webtoonliefhebbers (1 jan 2027). NL en EN, alleen op de testsite. Gemaakt uit `games/hond/`.
 
 Verhaal: drie jaar geleden ging het (verzonnen) online spel Lanternfall uit. In de laatste nacht verdween de Eerste Lantaarn uit de kluis van het gilde De Zes Lantaarns. Gildeleider Mirae stuurt de speler haar logbestand: tien momenten van 01:30 tot 03:00. Oplossing: Sol en Nix waren dezelfde speler; die verkocht de Lantaarn voor echt geld aan bazaar_77. Mirae zweeg om de laatste avond heel te laten en meldt zich nu omdat een fan-server de kluis terugzet van vóór de diefstal.
 
-- Shell: `nl/still-online.html` (noindex). Geen Engelse versie; `D.ALT` is `null` en de taalknop staat niet op de pagina.
+- Shells: `nl/still-online.html` en `still-online.html` (Engels, 1 jan 2027), allebei noindex, met een taalknop. De Engelse tekst staat in `data-en.js` (zelfde sleutels, lengtes en volgorde als `data-nl.js`). In het Engels is het kluiswoord **seven-owl** (tegels SE · VEN · OWL) en hebben de twaalf lantaarns Engelse woorden; `SIGNS_ALT` bevat de woorden van de andere taal, zodat groepen over de taalgrens kunnen ruilen. De setting heeft geen Nederlandse namen, dus er is niets omgezet. De EN-pagina wordt met de hand gelijk gehouden met de NL-pagina.
 - `data-nl.js`: alle tekst. `ST` = de tien momenten (panelen van de strip, logbestand, bericht aan een oud-gildelid met twee vragen, denkvraag, logboekregel). `SUS` = de zes lantaarns met kleur en attribuut. `SIGNS` = de twaalf woorden, `EPI` = het laatste hoofdstuk.
 - `game.js`: verloop op de wandelmotor. Per moment: strip → logbestand → bericht → denkvraag → logboek.
 - Opdrachten (`game` per moment, teksten in `GAMES`): **pose** (moment 1, 4 en 10: foto in de houding van een lantaarn, overslaan kan; de foto wordt verkleind tot 720 px en staat in `ss_so_ph`), **kluis** (5: het kluiswoord samenstellen), **typt** (6: chatregels zonder naam aan een lantaarn koppelen; de laatste twee zijn van Sol of Nix en allebei is goed), **baas** (7: tikken als de ring in het doel valt; in beurt 3 en 4 komt er geen genezing; je kunt niet verliezen), **tijdlijn** (8: vijf gebeurtenissen in volgorde). Een opdracht levert 50 XP, een plek 40, een denkvraag in één keer 30; elke 100 XP een level (alleen sfeer, telt niet mee voor de rang).
@@ -18,4 +18,4 @@ Verhaal: drie jaar geleden ging het (verzonnen) online spel Lanternfall uit. In 
 - Beelden: zie `ARTWORK.md`. Zonder beelden tekent de pagina gekleurde vlakken.
 - Test: `SO.goto()` zet je op het volgende moment, `SO.skip()` slaat een keuze over; in het menu "Test: spring naar het moment". Met `?live` gedraagt de testsite zich als live.
 - Opslag: `ss_game_so_nl`, `ss_ways_so_nl`, `ss_so_where`, `ss_so_r`, `ss_so_signs`.
-- Toegang: catalogus-id `so`, `access:"trial"`. Op de testsite staat alles open. Voor live zijn nog nodig: een ticketcode in `codes.json`, de Ko-fi-link in `CFG.team.url.so` (`shared/platform.js`), een kaart op de wandelingenpagina en het weghalen van `noindex`. De Engelse gegevens in de catalogus wijzen voorlopig naar de NL-pagina.
+- Toegang: catalogus-id `so`, `access:"trial"`. Op de testsite staat alles open. Voor live zijn nog nodig: een ticketcode in `codes.json`, de Ko-fi-link in `CFG.team.url.so` (`shared/platform.js`), een kaart op de wandelingenpagina en het weghalen van `noindex`. 
