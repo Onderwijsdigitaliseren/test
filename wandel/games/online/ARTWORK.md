@@ -1,6 +1,6 @@
 # Artwork Still Online
 
-Stand 1 jan 2027: nog geen beelden. Het spel werkt zonder: elk paneel is dan een gekleurd vlak met de tijd erin, elk portret een letter in de kleur van de lantaarn. Zet een beeld met de juiste naam in `img/` en het verschijnt vanzelf (aan de code hoeft niets te veranderen).
+Stand 1 jan 2027, 15:30: Kellie leverde de 29 beelden uit de eerste lijst; ze staan in `img/` (panelen verkleind naar 960×720, portretten naar 256×256) en in `../../assets/`. **Nog niet geleverd: `baas.webp`** (de torenwachter, zie onderaan); tot die tijd tekent de pagina een silhouet. Ontbreekt een beeld, dan geldt: elk paneel is dan een gekleurd vlak met de tijd erin, elk portret een letter in de kleur van de lantaarn. Zet een beeld met de juiste naam in `img/` en het verschijnt vanzelf (aan de code hoeft niets te veranderen).
 
 30 beelden (29 uit de eerste lijst plus de torenwachter, zie onderaan). Geen tekst, letters of cijfers in de beelden: tijden en namen zet de pagina erop.
 

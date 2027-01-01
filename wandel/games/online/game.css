@@ -335,7 +335,7 @@ h1,h2,h3{font-weight:700}
 .btn.red{box-shadow:inset 0 -4px 0 rgba(35,29,92,.25)}
 .btn.ghost{clip-path:none;border-radius:10px;box-shadow:none}
 /* startscherm: titel als poster, Japanse ondertitel, verticale regel langs de rand */
-#home{background:linear-gradient(180deg,rgba(35,29,92,.3) 0%,rgba(35,29,92,.15) 22%,rgba(35,29,92,.55) 52%,rgba(35,29,92,.7) 100%),url(img/hero.webp?v=1) 50% 100%/cover no-repeat,
+#home{background:linear-gradient(180deg,rgba(35,29,92,.1) 0%,rgba(35,29,92,.05) 24%,rgba(35,29,92,.42) 50%,rgba(35,29,92,.5) 100%),url(img/hero.webp?v=2) 50% 100%/cover no-repeat,
   radial-gradient(2px 2px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 78% 9%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 40% 30%,#ffd9e6 50%,transparent 51%),radial-gradient(2px 2px at 90% 36%,#bff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 24% 44%,#fff 50%,transparent 51%),
   radial-gradient(120% 60% at 50% 100%,#c2548f 0%,#6a3f9c 30%,#3a3580 58%,var(--felt2) 100%)}
 #ttl{font-family:var(--f-jp);font-weight:400;font-size:clamp(44px,14.5vw,66px);letter-spacing:0;transform:skewX(-6deg);text-shadow:4px 4px 0 var(--pink),0 0 26px rgba(255,143,177,.5)}
@@ -353,7 +353,7 @@ h1,h2,h3{font-weight:700}
 /* hoofdstukkaart */
 .chap{position:relative;overflow:hidden;padding:18px 16px 16px;background:linear-gradient(135deg,#1c1750 0%,#3a3580 100%);border-left:6px solid var(--c);clip-path:polygon(0 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%);display:flex;flex-direction:column;gap:2px}
 .chap::before{content:"";position:absolute;inset:-40%;background:repeating-conic-gradient(from 0deg at 88% 50%,rgba(246,241,255,.07) 0 2deg,transparent 2deg 7deg);pointer-events:none}
-.chap i{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-style:normal;font-family:var(--f-jp);font-size:54px;line-height:1;color:var(--c);opacity:.32;writing-mode:vertical-rl;letter-spacing:.04em}
+.chap i{position:absolute;right:12px;top:10px;font-style:normal;font-family:var(--f-jp);font-size:26px;line-height:1;color:var(--c);opacity:.7;letter-spacing:.08em}
 .chap small{position:relative;font-family:var(--f-cond);font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:12px;color:var(--c)}
 .chap h2{position:relative;margin:0;font-size:30px;line-height:1.05;color:var(--cream);text-align:left;font-style:italic;text-shadow:3px 3px 0 rgba(20,16,60,.6)}
 .chap span{position:relative;font-family:var(--f-mono);font-size:13px;color:var(--mist);max-width:78%}
@@ -448,3 +448,6 @@ h1,h2,h3{font-weight:700}
 .cdPh button{width:56px;height:56px;padding:0;border:2px solid var(--rule);overflow:hidden}.cdPh img{width:100%;height:100%;object-fit:cover;display:block}
 #hud div:nth-child(3) b{color:var(--gold)}
 @media(prefers-reduced-motion:reduce){#stage::before,.rank,.gWin,.shk,.say:not(.me)::after{animation:none}}
+.who .bars{grid-column:2;max-width:170px}
+.intro{background:rgba(35,29,92,.5);padding:8px 10px;border-left:3px solid var(--pink)}
+.rank{margin:6px 0 22px}.rank small{margin-top:10px}
