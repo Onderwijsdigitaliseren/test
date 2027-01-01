@@ -2,7 +2,7 @@
 
 Stand 1 jan 2027: nog geen beelden. Het spel werkt zonder: elk paneel is dan een gekleurd vlak met de tijd erin, elk portret een letter in de kleur van de lantaarn. Zet een beeld met de juiste naam in `img/` en het verschijnt vanzelf (aan de code hoeft niets te veranderen).
 
-29 beelden. Geen tekst, letters of cijfers in de beelden: tijden en namen zet de pagina erop.
+30 beelden (29 uit de eerste lijst plus de torenwachter, zie onderaan). Geen tekst, letters of cijfers in de beelden: tijden en namen zet de pagina erop.
 
 ## Stijl
 Webtoon/anime, zoals een Koreaanse fantasy-webtoon: strakke lijnen, zachte cel-shading, grote lichtbronnen. Altijd nacht. Diep indigo en paars (geen zwart), met gloed in lantaarngoud, roze en zeegroen. De wereld is het spel Lanternfall: een fantasiestad vol hangende lantaarns. Alle zes zijn volwassen (begin twintig) en dragen hun eigen kleur.
@@ -56,3 +56,12 @@ Sol en Nix mogen niet op elkaar lijken: dat is de clou.
 
 ## Getekend door de pagina (geen beeld nodig)
 Het chatvenster, het briefje van bazaar_77, de verbindingslijst, de kaart en de personagekaart aan het eind.
+
+## Toegevoegd in de tweede ronde (1 jan 2027, middag)
+| Bestand | Maat | Wat |
+|---|---|---|
+| `img/baas.webp` | 1200×900 | De torenwachter, voor het gevecht in De Toren: een grote gepantserde wachter van steen en lantaarnlicht, recht van voren, midden in beeld, gloeiende ogen, bovenaan een wenteltrap. Het midden van het beeld rustig houden: daar staat de ring waar je op tikt. |
+
+Let op bij `hero.webp`: houd ook een smalle strook langs de rechterrand rustig; daar staat nu een verticale Japanse regel.
+
+Japanse geluidswoorden in de panelen en de hoofdstuknummers zet de pagina zelf; de beelden blijven zonder tekst.

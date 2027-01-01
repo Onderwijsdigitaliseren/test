@@ -4,12 +4,13 @@
    strip (panelen) → logbestand (chat, systeemlog of voorwerp) → bericht aan een oud-gildelid → denkvraag → logboek.
    Samen lopen: G.party spelers op één telefoon; elke plek is van één lantaarn (S.voice) en de speler met die lantaarn leest voor.
    Standen: gps (buiten), in (binnen op stappen), sofa (op de bank), demo (proefronde: de eerste twee momenten).
-   Opslag: ss_game_so_<taal>, ss_ways_so_<taal>, ss_so_where, ss_so_r, ss_so_signs (gevonden lantaarns, blijft staan). */
+   Opdrachten (S.game): pose (foto in de houding van een lantaarn), kluis, typt (wie typt zo?), baas (tikken op het juiste moment), tijdlijn.
+   Opslag: ss_so_ph (foto's van de pose-opdrachten, verkleind), ss_game_so_<taal>, ss_ways_so_<taal>, ss_so_where, ss_so_r, ss_so_signs (gevonden lantaarns, blijft staan). */
 (function(){
 "use strict";
 var MW=window.MW,Wk=MW.Walk,LS=MW.LS,D=window.SO_DATA,T=D.T,L=D.lang,esc=MW.esc,fill=MW.fill,St=MW.Steps;
 var $=function(s){return document.querySelector(s)},$$=function(s){return[].slice.call(document.querySelectorAll(s))};
-var ID="so",GK="ss_game_so_"+L,WK="ss_ways_so_"+L,SK="ss_so_signs",SEED=0x50a11e,N=D.ST.length,TRIAL_N=2;
+var ID="so",GK="ss_game_so_"+L,WK="ss_ways_so_"+L,SK="ss_so_signs",PK="ss_so_ph",SEED=0x50a11e,N=D.ST.length,TRIAL_N=2;
 var rngOf=Wk.rngOf,toast=Wk.toast,sheet=Wk.sheet,buzz=Wk.buzz,closeSheet=Wk.closeSheet;
 var G=null,W=[],P={x:0,y:0,acc:0},map=null,sel=null,walkTo=null,arrived=null,lastT=0,INK={kind:"sensor",spm:100};
 var WHERE=LS.get("ss_so_where","out"),R0=+LS.get("ss_so_r",300)||300;
@@ -27,11 +28,16 @@ function first(n){return String(n).split(" ")[0]}
 var IMG=MW.root+"games/online/img/",POR={M:"mirae",K:"kestrel",S:"sol",D:"doru",V:"vesper",N:"nix"};
 function col(k){var s=who(k);return s?s.c:"#9fb0d8"}
 function gone(){return' onerror="this.remove()"'}
-function panel(c,i){var S=D.ST[c],pn=S.panels[i];return'<figure class="pan p'+(i%2)+'" style="--c:'+col(S.voice)+'"><div class="panI"><b>'+esc(S.log[0])+'</b><img src="'+IMG+'pan-'+pn[0]+'.webp" alt="" width="1200" height="900" decoding="async"'+gone()+'></div><figcaption>'+esc(pn[1])+'</figcaption></figure>'}
+function panel(c,i){var S=D.ST[c],pn=S.panels[i];return'<figure class="pan p'+(i%2)+'" style="--c:'+col(S.voice)+'"><div class="panI"><b>'+esc(S.log[0])+'</b><img src="'+IMG+'pan-'+pn[0]+'.webp" alt="" width="1200" height="900" decoding="async"'+gone()+'>'+(pn[2]?'<em class="sfx" lang="ja" aria-hidden="true">'+pn[2]+'</em>':'')+'</div><figcaption>'+esc(pn[1])+'</figcaption></figure>'}
 function av(k){var s=who(k);return'<span class="av" style="--c:'+col(k)+'">'+esc(s?s.n.charAt(0):"?")+(POR[k]?'<img src="'+IMG+'por-'+POR[k]+'.webp" alt="" width="96" height="96" decoding="async"'+gone()+'>':'')+'</span>'}
 function preload(c){if(c<N)D.ST[c].panels.forEach(function(pn){var i=new Image();i.src=IMG+'pan-'+pn[0]+'.webp'})}
 /* samen lopen: speler i (0…) draagt de lantaarns ROLES[j] met j % party === i */
 function readerOf(k){var j=D.ROLES.indexOf(k);return j<0?0:j%(G.party||1)}
+var KAN=["一","二","三","四","五","六","七","八","九","十"];
+function chapter(c){var S=D.ST[c];return'<div class="chap" style="--c:'+col(S.voice)+'"><i lang="ja" aria-hidden="true">第'+KAN[c]+'章</i><small>'+esc(T.stop)+' '+(c+1)+' / '+N+'</small><h2>'+esc(S.name)+'</h2><span>'+S.log[0]+' · '+esc(S.log[1])+'</span></div>'}
+/* XP en level: elke afgeronde plek, opdracht en denkvraag in één keer levert XP op */
+function lvl(){return Math.floor(((G&&G.xp)||0)/100)+1}
+function xp(n){if(!G)return;var l0=lvl();G.xp=(G.xp||0)+n;save();if(lvl()>l0){toast(fill(T.lvUp,{n:lvl()}));sfx("win")}}
 function readerTag(c){if(!G||!(G.party>1))return"";var k=D.ST[c].voice;return'<div class="rdr" style="--c:'+col(k)+'">'+fill(T.reader,{c:esc(who(k).n),n:readerOf(k)+1})+'</div>'}
 
 /* ---------- geluid ---------- */
@@ -99,7 +105,8 @@ function build(mode,pois,ways,origin,wide){var tap=mode==="demo"||mode==="sofa",
   /* stop 14 is ‘thuis’: vlak bij waar je begint, zodat het rondje rond is */
   var st=orderRoute(spots).map(function(p){return{x:p.x,y:p.y,type:p.type,name:p.name||D.TYPES[p.type]||D.TYPES.hoek}});
   st.push({x:Math.round(18+r()*10),y:Math.round(-14-r()*10),type:"hoek",name:D.ART.home});
-  G={v:1,mode:mode,R:R,st:st,party:1,ch:0,ph:0,at:-1,asked:{},th:{},miss:0,ok1:0,t0:Date.now(),dist:0,tries:0,origin:origin,px:0,py:0,trial:mode==="demo",pro:false};
+  try{LS.del(PK)}catch(e){}
+  G={v:1,mode:mode,R:R,st:st,party:1,xp:0,gm:{},xpd:{},ch:0,ph:0,at:-1,asked:{},th:{},miss:0,ok1:0,t0:Date.now(),dist:0,tries:0,origin:origin,px:0,py:0,trial:mode==="demo",pro:false};
   if(mode==="in")G.in={kind:INK.kind,spm:INK.spm,steps:0,sl:Math.max(.25,Math.min(3,tourLen(st)/(R0<=320?2000:3200))),pause:false};
   W=ways;P={x:0,y:0,acc:0};LS.set(WK,W);save();enter(true);prologue()}
 
@@ -136,17 +143,19 @@ function prologue(){openStage(T.title,"");var b=stCard('<div class="wit">'+av("M
       $("#go").onclick=function(){G.pro=true;save();preload(0);closeStage();chip();toast(tapWalk()?T.demoTip:awayT(0))}}}}
 
 /* ---------- een stop: de bladzijden ---------- */
-function pages(c){var S=D.ST[c],a=["stop","clue"];if(S.wit)a.push("wit");if(S.think)a.push("think");a.push("board");return a}
+function pages(c){var S=D.ST[c],a=["stop","clue"];if(S.game)a.push("game");if(S.wit)a.push("wit");if(S.think)a.push("think");a.push("board");return a}
 function stopGo(){var c=G.ch;if(c>=N)return verdict();if(trialOver())return paywall();if(!G.pro)return prologue();
   if(G.at!==c){G.at=c;G.ph=0}save();openStage(stopTitle(c),D.ST[c].log[0]);page(c)}
 function nextPage(c){G.ph++;save();page(c)}
 function page(c){var S=D.ST[c],pg=pages(c),k=pg[Math.min(G.ph,pg.length-1)];setSkip(null);
-  if(k==="stop"){stCard(readerTag(c)+logLine(c)+'<div class="strip">'+S.panels.map(function(x,i){return panel(c,i)}).join("")+'</div><button type="button" class="btn" id="go">'+T.toClue+'</button>');sfx("ping");$("#go").onclick=function(){nextPage(c)}}
-  else if(k==="clue"){var C=S.clue;stCard('<div class="doc">'+kindTag(C.k)+'<h3>'+esc(C.t)+'</h3>'+clueBody(C)+'</div><button type="button" class="btn" id="go">'+(S.wit?fill(T.toWit,{n:first(who(S.wit.who).n)}):S.think?T.toThink:T.toBoard)+'</button>');sfx("klik");$("#go").onclick=function(){nextPage(c)}}
+  if(k==="stop"){stCard(chapter(c)+readerTag(c)+'<div class="strip">'+S.panels.map(function(x,i){return panel(c,i)}).join("")+'</div><button type="button" class="btn" id="go">'+T.toClue+'</button>');sfx("ping");$("#go").onclick=function(){nextPage(c)}}
+  else if(k==="clue"){var C=S.clue;stCard('<div class="doc">'+kindTag(C.k)+'<h3>'+esc(C.t)+'</h3>'+clueBody(C)+'</div><button type="button" class="btn" id="go">'+(S.game?D.GAMES[S.game].go:afterGame(c))+'</button>');sfx("klik");$("#go").onclick=function(){nextPage(c)}}
+  else if(k==="game")gamePage(c);
   else if(k==="wit")witPage(c);
   else if(k==="think")thinkPage(c);
   else boardPage(c)}
-function witHead(w){var s=who(w.who);return'<div class="wit">'+av(w.who)+'<b>'+esc(s.n)+'</b><small>'+esc(s.r)+'</small></div>'}
+function afterGame(c){var S=D.ST[c];return S.wit?fill(T.toWit,{n:first(who(S.wit.who).n)}):S.think?T.toThink:T.toBoard}
+function witHead(w){var s=who(w.who);return'<div class="wit" style="--c:'+s.c+'">'+av(w.who)+'<b>'+esc(s.n)+'</b><small>'+esc(s.r)+' · '+esc(T.now)+'</small></div>'}
 function witPage(c){var S=D.ST[c],w=S.wit,done=G.asked[c]!=null,nx=S.think?T.toThink:T.toBoard;
   var h=witHead(w)+'<div class="say">'+ps(w.say)+'</div>';
   if(done){var q=w.q[G.asked[c]];h+='<div class="say me">'+esc(q[0])+'</div><div class="say">'+ps(q[1])+'</div><button type="button" class="btn" id="go">'+nx+'</button>'}
@@ -158,16 +167,64 @@ function thinkPage(c){var S=D.ST[c],t=S.think,st=G.th[c]||(G.th[c]={n:0,ok:false
       (st.ok?'<div class="why">'+esc(t.why)+'</div>':'<div class="warn">'+esc(msg||"")+'</div>')+'</div>'+(st.ok?'<button type="button" class="btn" id="go">'+T.toBoard+'</button>':'<button type="button" class="btn ghost" id="lg">'+T.barLog+'</button>'));
     if(st.ok)$("#go").onclick=function(){nextPage(c)};else $("#lg").onclick=function(){dossier("log")};
     b.onclick=function(e){var bt=e.target.closest("[data-o]");if(!bt||st.ok)return;var i=+bt.dataset.o;st.n++;
-      if(i===t.a){st.ok=true;if(st.n===1)G.ok1++;save();sfx("goed");buzz(60);draw()}else{st.x.push(i);G.miss++;save();sfx("fout");buzz(150);draw(T.thinkWrong+" "+t.hint)}}};
+      if(i===t.a){st.ok=true;if(st.n===1){G.ok1++;xp(30)}save();sfx("goed");buzz(60);draw()}else{st.x.push(i);G.miss++;save();sfx("fout");buzz(150);draw(T.thinkWrong+" "+t.hint)}}};
   draw();setSkip(function(){if(!st.ok){st.ok=true;st.n=st.n||1;save();draw()}})}
 function boardPage(c){var S=D.ST[c],rows=[S.board];if(S.wit&&G.asked[c]!=null)rows.push(first(who(S.wit.who).n)+": "+S.wit.q[G.asked[c]][2]);if(S.think&&S.think.note)rows.push(S.think.note[1]);
-  stCard('<div class="eyebrow">'+T.boardNew+'</div>'+rows.map(function(r,i){return'<div class="pin"><em>'+esc(stopTitle(c))+'</em>'+esc(r)+'</div>'}).join("")+'<button type="button" class="btn" id="go">'+(c===N-1?T.vH:T.toMap)+'</button>');sfx("pin");
+  stCard('<div class="eyebrow">'+T.boardNew+'</div>'+rows.map(function(r,i){return'<div class="pin"><em>'+esc(stopTitle(c))+'</em>'+esc(r)+'</div>'}).join("")+'<button type="button" class="btn" id="go">'+(c===N-1?T.vH:T.toMap)+'</button>');sfx("pin");if(!G.xpd[c]){G.xpd[c]=1;xp(40)}
   $("#go").onclick=function(){if(c===N-1){G.ch=N;G.at=-1;G.ph=0;save();verdict()}else nextStop()}}
 function trialOver(){return !!G&&G.trial&&G.ch>=TRIAL_N&&G.ch<N}
 function paywall(){var lk=locked();sheet('<h2>'+T.trialEndH+'</h2><p>'+T.trialEndT+'</p>'+(lk?MW.proHTML(L,"team",ID):'')+'<button type="button" class="btn ghost dk" id="shX">'+T.back+'</button>',true);
   $("#shX").onclick=function(){closeSheet();LS.del(GK);LS.del(WK);quit(false)};if(lk)MW.bindPro($("#sheetBody"),L,function(r,msg){closeSheet();toast(msg);if(G){G.trial=false;chip()}},ID)}
 function nextStop(){G.ch++;G.ph=0;G.at=-1;G.force=null;save();closeStage();sel=null;arrived=null;
   if(trialOver())return paywall();preload(G.ch);chip();toast(awayT(G.ch))}
+
+/* ---------- opdrachten ---------- */
+function turnTag(i){return G.party>1?'<div class="rdr" style="--c:var(--gold)">'+fill(T.turn,{n:(i%G.party)+1})+'</div>':""}
+function gameHead(k,c){var g=D.GAMES[k],p=k==="pose"?D.ST[c].pose:g;return'<div class="gHead"><span class="kind k-game">'+esc(T.mission)+'</span><h3>'+esc(p.t)+'</h3><p>'+esc(p.p)+'</p></div>'}
+function gameWin(c,html,bonus){var first=!G.gm[c];G.gm[c]=1;save();if(first&&bonus!==0)xp(50);sfx("goed");buzz(60);
+  stCard('<div class="gWin"><em lang="ja" aria-hidden="true">クリア</em><b>'+esc(T.clear)+'</b></div>'+html+'<button type="button" class="btn" id="go">'+afterGame(c)+'</button>');$("#go").onclick=function(){nextPage(c)}}
+function shake(el){if(!el)return;el.classList.remove("shk");void el.offsetWidth;el.classList.add("shk")}
+function gamePage(c){var k=D.ST[c].game;if(G.gm[c])return gameWin(c,'<p>'+esc(k==="pose"?T.poseDone:D.GAMES[k].done)+'</p>');GM[k](c);setSkip(function(){gameWin(c,'<p>'+esc(k==="pose"?T.poseSkip:D.GAMES[k].done)+'</p>',k==="pose"?0:1)})}
+var GM={
+  /* foto in de houding van een lantaarn; de foto wordt verkleind en blijft op het toestel */
+  pose:function(c){var S=D.ST[c],b=stCard(gameHead("pose",c)+turnTag(c)+'<div class="poseF" id="poV"><em lang="ja" aria-hidden="true">パシャ</em></div><label class="btn" for="poF">'+T.poseBtn+'</label><input id="poF" type="file" accept="image/*" capture="environment" hidden><button type="button" class="btn ghost" id="poS">'+T.poseNo+'</button><p class="note">'+esc(T.poseNote)+'</p>');
+    $("#poS").onclick=function(){gameWin(c,'<p>'+esc(T.poseSkip)+'</p>',0)};
+    $("#poF").onchange=function(){var f=this.files&&this.files[0];if(!f)return;var im=new Image();im.onload=function(){var m=720/Math.max(im.width,im.height),w=Math.round(im.width*Math.min(1,m)),h=Math.round(im.height*Math.min(1,m)),cv=document.createElement("canvas");cv.width=w;cv.height=h;cv.getContext("2d").drawImage(im,0,0,w,h);
+        var url=cv.toDataURL("image/jpeg",.72),all=LS.get(PK,{});all[c]=url;try{LS.set(PK,all)}catch(e){}
+        gameWin(c,'<div class="poseF done"><img src="'+url+'" alt=""><em lang="ja" aria-hidden="true">パシャ</em></div><p>'+esc(T.poseDone)+'</p>')};im.src=URL.createObjectURL(f)}},
+  /* het kluiswoord samenstellen uit losse stukken */
+  kluis:function(c){var g=D.GAMES.kluis,seq=[],fails=0,b=stCard(gameHead("kluis",c)+turnTag(c)+'<div class="vault" id="vl"><div class="vDoor"><i></i><i></i><i></i></div><div class="vSlots" id="vS"></div></div><div class="tiles" id="vT">'+g.tiles.map(function(t,i){return'<button type="button" data-t="'+i+'">'+esc(t)+'</button>'}).join("")+'</div><p class="warn" id="gM"></p>');
+    var draw=function(){$("#vS").innerHTML=g.a.map(function(x,i){return'<span class="'+(seq[i]!=null?"on":"")+'">'+(seq[i]!=null?esc(g.tiles[seq[i]]):"")+'</span>'}).join("");$$("#vT button").forEach(function(x){x.disabled=seq.indexOf(+x.dataset.t)>=0})};draw();
+    b.onclick=function(e){var bt=e.target.closest("[data-t]");if(!bt||bt.disabled||seq.length>=g.a.length)return;seq.push(+bt.dataset.t);sfx("klik");draw();
+      if(seq.length<g.a.length)return;
+      if(seq.join()===g.a.join()){$("#vl").classList.add("open");sfx("goed");setTimeout(function(){if($("#vl"))gameWin(c,'<div class="vault open still"><div class="vDoor"><i></i><i></i><i></i></div><div class="vShelf"></div></div><p>'+esc(g.done)+'</p>')},1100)}
+      else{fails++;G.miss++;sfx("fout");buzz(150);shake($("#vl"));$("#gM").textContent=g.wrong+(fails>1?" "+g.hint:"");setTimeout(function(){seq=[];if($("#vS"))draw()},450)}}},
+  /* chatregels zonder naam: wie typt zo? De laatste twee kun je niet uit elkaar houden. */
+  typt:function(c){var g=D.GAMES.typt,i=0,got=[],b;
+    var draw=function(msg){b=stCard(gameHead("typt",c)+turnTag(i)+'<div class="chat">'+g.lines.map(function(l,j){var w=j<i?who(got[j]):null;return j>i?"":'<div class="ln'+(j===i?" cur":"")+'" style="--c:'+(w?w.c:"#c3bdf5")+'"><time>'+l[0]+'</time><b>'+(w?esc(w.n):"???")+'</b><span>'+esc(l[1])+'</span></div>'}).join("")+'</div><div class="cdPick dkbg" id="tyP">'+D.SUS.map(function(w){return'<button type="button" data-k="'+w.k+'" style="--c:'+w.c+'">'+av(w.k)+'<span>'+esc(w.n)+'</span></button>'}).join("")+'</div><p class="warn" id="gM">'+esc(msg||"")+'</p>');
+      b.onclick=function(e){var bt=e.target.closest("[data-k]");if(!bt)return;var k=bt.dataset.k,ok=g.lines[i][2].indexOf(k)>=0&&!(i===g.lines.length-1&&got.indexOf(k)>=0&&g.lines[i][2].length>1);
+        if(!ok){G.miss++;sfx("fout");buzz(150);shake(bt);$("#gM").textContent=g.wrong;return}
+        got[i]=k;i++;sfx("klik");if(i>=g.lines.length)return gameWin(c,'<div class="chat">'+g.lines.slice(-2).map(function(l){return'<div class="ln" style="--c:#c3bdf5"><time>'+l[0]+'</time><b>Sol? Nix?</b><span>'+esc(l[1])+'</span></div>'}).join("")+'</div><p>'+esc(g.done)+'</p>');draw()}};draw()},
+  /* de torenwachter: tik als de ring in het doel valt. In beurt 3 en 4 komt er geen genezing. */
+  baas:function(c){var g=D.GAMES.baas,hp=100,boss=g.hits,turn=0,t0=performance.now(),P=1350,busy=false,raf=0;
+    stCard(gameHead("baas",c)+'<div id="bsR"></div><div class="boss" id="bs"><img src="'+IMG+'baas.webp" alt=""'+gone()+'><div class="bBar"><small>'+esc(g.boss)+'</small><u id="bsB"></u></div><div class="ringT"></div><div class="ring" id="bsG"></div><em id="bsFx" lang="ja" aria-hidden="true"></em></div><div class="hpBar"><small>HP</small><u id="bsH"></u></div><div class="chat" id="bsC"></div><button type="button" class="btn red" id="bsA">'+esc(g.btn)+'</button>');
+    var ph=function(){return((performance.now()-t0)%P)/P},say=function(k,t){var w=who(k),el=$("#bsC");if(!el)return;el.innerHTML='<div class="ln" style="--c:'+w.c+'"><time></time><b>'+esc(w.n)+'</b><span>'+esc(t)+'</span></div>'};
+    var ui=function(){$("#bsB").style.width=Math.max(0,boss/g.hits*100)+"%";$("#bsH").style.width=Math.max(0,hp)+"%";$("#bsH").className=hp<40?"low":"";$("#bsR").innerHTML=turnTag(turn)};ui();
+    var loop=function(){var r=$("#bsG");if(!r)return;if(!busy)r.style.transform="scale("+(2.6-2.1*ph())+")";raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop);
+    $("#bsA").onclick=function(){if(busy||!$("#bsG"))return;busy=true;var p=ph(),hit=p>.66&&p<.9,fx=$("#bsFx");
+      if(hit){boss--;sfx("goed");buzz(40);fx.textContent="ガキン";shake($("#bs"))}else{hp-=10;G.miss++;sfx("fout");buzz(120);fx.textContent="スカ"}
+      fx.className="";void fx.offsetWidth;fx.className="go";turn++;
+      if(boss<=0){ui();cancelAnimationFrame(raf);return setTimeout(function(){if($("#bs"))gameWin(c,'<p>'+esc(g.done)+'</p>')},700)}
+      hp-=14;var dry=turn===3||turn===4;if(dry)say(turn===3?"D":"S",turn===3?g.dry[0]:g.dry[1]);else{hp=Math.min(100,hp+16);say("S",g.heal)}
+      if(hp<=0){hp=35;say("D",g.save)}
+      ui();setTimeout(function(){busy=false;t0=performance.now()},520)}},
+  /* gebeurtenissen in de goede volgorde aantikken */
+  tijdlijn:function(c){var g=D.GAMES.tijdlijn,n=0,b=stCard(gameHead("tijdlijn",c)+turnTag(c)+'<div class="tlDone" id="tlD"></div><div class="tlPick" id="tlP">'+g.show.map(function(i){return'<button type="button" data-e="'+i+'">'+esc(g.ev[i][1])+'</button>'}).join("")+'</div><p class="warn" id="gM"></p>');
+    b.onclick=function(e){var bt=e.target.closest("[data-e]");if(!bt)return;var i=+bt.dataset.e;
+      if(i!==n){G.miss++;sfx("fout");buzz(150);shake(bt);$("#gM").textContent=g.wrong;return}
+      sfx("klik");$("#gM").textContent="";bt.remove();$("#tlD").insertAdjacentHTML("beforeend",'<div><time>'+g.ev[i][0]+'</time><span>'+esc(g.ev[i][1])+'</span></div>');n++;var r=$("#bsR");
+      if(n>=g.ev.length)setTimeout(function(){if($("#tlD"))gameWin(c,'<div class="tlDone">'+g.ev.map(function(x){return'<div><time>'+x[0]+'</time><span>'+esc(x[1])+'</span></div>'}).join("")+'</div><p>'+esc(g.done)+'</p>')},500)}}
+};
 
 /* ---------- de aanklacht en het slot ---------- */
 function verdict(){openStage(T.vH,"");var pick=[],b=stCard('<h2>'+T.vH+'</h2><p style="text-align:center">'+T.vT+'</p>'+D.V.map(function(q,qi){return'<div class="qBlock" data-q="'+qi+'"><b>'+esc(q.q)+'</b>'+q.o.map(function(o,oi){return'<button type="button" data-o="'+oi+'" aria-pressed="false">'+esc(o)+'</button>'}).join("")+'</div>'}).join("")+'<p class="warn" id="vMsg"></p><button type="button" class="btn red" id="vGo">'+T.vGo+'</button><button type="button" class="btn ghost" id="vB">'+T.dosH+'</button>');
@@ -184,7 +241,7 @@ function durT(min){var m=Math.max(1,Math.round(min)),h=Math.floor(m/60),r=m%60;r
 function finish(){var nT=D.ST.filter(function(S){return S.think}).length,sc=G.ok1+(G.tries===1?1:0)+(G.q4?1:0),mx=nT+2,stars=sc>=mx-1?3:sc>=mx-3?2:1,rk=sc>=mx?3:sc>=mx-1?2:sc>=mx-3?1:0,min=(Date.now()-G.t0)/60000,km=G.dist/1000;
   if(G.sign==null){var have=LS.get(SK,[]),free=D.SIGNS.map(function(x,i){return i}).filter(function(i){return have.indexOf(i)<0});G.sign=free.length?free[Math.floor(Math.random()*free.length)]:Math.floor(Math.random()*D.SIGNS.length);if(have.indexOf(G.sign)<0){have.push(G.sign);LS.set(SK,have)}}
   if(!G.won){G.won=true;try{MW.profile.award({game:ID,xp:120+sc*10,stars:stars,gps:G.mode==="gps",min:min,km:km,title:T.title,code:""})}catch(e){}save()}
-  sfx("win");stCard('<div class="eyebrow">'+T.endH+'</div>'+starsHTML(stars)+'<h2>'+T.endRank[rk]+'</h2><p style="text-align:center">'+fill(T.endScore,{n:G.ok1,m:nT})+' · '+durT(min)+(G.mode==="gps"?' · '+fill(T.endKm,{k:km.toFixed(1).replace(".",",")}):G.mode==="in"?' · '+fill(T.endSteps,{k:num(G.in.steps)}):'')+'</p><p style="text-align:center">'+(G.q4?T.endQ4ok:T.endQ4no)+'</p><div class="sign"><small>'+esc(T.signH)+' · '+fill(T.signNo,{n:G.sign+1})+'</small><b>'+esc(D.SIGNS[G.sign])+'</b><p>'+esc(T.signT)+'</p></div><button type="button" class="btn" id="cd">'+T.cardBtn+'</button><button type="button" class="btn ghost" id="go">'+T.endHome+'</button>');
+  sfx("win");stCard('<div class="eyebrow">'+T.endH+'</div><div class="rank r'+rk+'"><b>'+"CBAS".charAt(rk)+'</b><small>RANK · LV '+lvl()+'</small></div><h2>'+T.endRank[rk]+'</h2><p style="text-align:center">'+fill(T.endScore,{n:G.ok1,m:nT})+' · '+durT(min)+(G.mode==="gps"?' · '+fill(T.endKm,{k:km.toFixed(1).replace(".",",")}):G.mode==="in"?' · '+fill(T.endSteps,{k:num(G.in.steps)}):'')+'</p><p style="text-align:center">'+(G.q4?T.endQ4ok:T.endQ4no)+'</p><div class="sign"><small>'+esc(T.signH)+' · '+fill(T.signNo,{n:G.sign+1})+'</small><b>'+esc(D.SIGNS[G.sign])+'</b><p>'+esc(T.signT)+'</p></div><button type="button" class="btn" id="cd">'+T.cardBtn+'</button><button type="button" class="btn ghost" id="go">'+T.endHome+'</button>');
   var end=function(){LS.del(GK);LS.del(WK);quit(false)};$("#go").onclick=end;$("#cd").onclick=cardSheet;stg.onX=end}
 function quit(keep){closeStage();closeSheet();if(keep)save();Wk.stopWatch();stopSteps();G=null;home()}
 
@@ -224,7 +281,7 @@ function loop(t){if($("#play").hidden||!G)return;var dt=Math.min(.1,(t-lastT)/10
   if($("#stage").hidden)map.draw(t);if(!loop.n||t-loop.n>500){loop.n=t;tick()}requestAnimationFrame(loop)}
 function clueCount(){if(!G)return 0;var n=0,c;for(c=0;c<Math.min(N,G.ch);c++){n++;if(D.ST[c].wit)n++}return n}
 function tick(){if(!G)return;var el=Math.floor((Date.now()-G.t0)/1000);
-  $("#hT").textContent=Math.floor(el/60)+":"+String(el%60).padStart(2,"0");$("#hS").textContent=Math.min(N,G.ch+1)+"/"+N;$("#hF").textContent=clueCount();
+  $("#hT").textContent=Math.floor(el/60)+":"+String(el%60).padStart(2,"0");$("#hS").textContent=Math.min(N,G.ch+1)+"/"+N;$("#hF").textContent="LV "+lvl();
   $("#hD").textContent=G.mode==="in"?num(G.in.steps):(G.dist/1000).toFixed(1).replace(".",",")+" km";
   var t=target(),inn=G.mode==="in",contd=G.at===G.ch&&G.ph>0,rd=$("#radar");
   if(!t)rd.textContent=T.radarAll;else{var d=dTo(t),n=G.ch+1;
@@ -271,7 +328,7 @@ function dossier(tab){var up=doneUpto(),c,h='<h2>'+T.dosH+'</h2><div class="tabs
   if(tab==="ev"){var bl="";for(c=up;c>=0;c--)bl+=stopBlock(c);h+=bl||'<p class="note">'+T.dosEmpty+'</p>'}
   else if(tab==="sus"){var notes={},add=function(k,t,lie){(notes[k]=notes[k]||[]).push([t,lie])};
     for(c=0;c<=up;c++){var S=D.ST[c];(S.notes||[]).forEach(function(n){add(n[0],n[1])});if(S.wit&&G.asked[c]!=null)add(S.wit.who,S.wit.q[G.asked[c]][2]);if(S.think&&S.think.note&&G.th[c]&&G.th[c].ok)add(S.think.note[0],S.think.note[1],true)}
-    h+=D.SUS.map(function(s){var n=notes[s.k]||[];return'<div class="who">'+av(s.k)+'<b>'+esc(s.n)+(s.a?" ("+s.a+")":"")+'</b><small>'+esc(s.r)+'</small><small>'+esc(s.l)+'</small><ul>'+(n.length?n.map(function(x){return'<li'+(x[1]?' class="lie"':'')+'>'+esc(x[0])+'</li>'}).join(""):'<li class="note">'+T.susNone+'</li>')+'</ul></div>'}).join("")}
+    h+=D.SUS.map(function(s){var n=notes[s.k]||[];return'<div class="who">'+av(s.k)+'<b>'+esc(s.n)+(s.a?" ("+s.a+")":"")+'</b><small>'+esc(s.r)+'</small><small>'+esc(s.l)+'</small><div class="bars"><u style="width:'+s.st[0]+'%"></u><u class="mp" style="width:'+s.st[1]+'%"></u></div><ul>'+(n.length?n.map(function(x){return'<li'+(x[1]?' class="lie"':'')+'>'+esc(x[0])+'</li>'}).join(""):'<li class="note">'+T.susNone+'</li>')+'</ul></div>'}).join("")}
   else h+='<p class="note">'+T.logT+'</p>'+logTable(G&&G.ch<N?G.ch:-1,seenUpto());
   h+='<button type="button" class="btn ghost dk" id="shX">'+T.close+'</button>';var b=sheet(h);$("#shX").onclick=closeSheet;
   b.onclick=function(e){var t=e.target.closest("[data-tab]");if(t)dossier(t.dataset.tab)}}
@@ -295,7 +352,7 @@ if($("#bSigns"))$("#bSigns").onclick=function(){signsSheet()};
 
 /* ---------- personagekaart: kies een lantaarn, eventueel een eigen foto erbij; alles blijft op het toestel ---------- */
 function cardSheet(){var pick=D.ROLES[0],photo=null;
-  var b=sheet('<h2>'+T.cardH+'</h2><p>'+T.cardT+'</p><div class="cdPick" id="cdP">'+D.SUS.map(function(w){return'<button type="button" data-k="'+w.k+'" aria-pressed="'+(w.k===pick)+'" style="--c:'+w.c+'">'+av(w.k)+'<span>'+esc(w.n)+'</span></button>'}).join("")+'</div><p class="note" id="cdW"></p><canvas id="cdC" width="1080" height="1350"></canvas><label class="btn ghost dk" for="cdF">'+T.cardPhoto+'</label><input id="cdF" type="file" accept="image/*" hidden><button type="button" class="btn" id="cdS">'+T.cardSave+'</button><button type="button" class="btn ghost dk" id="shX">'+T.close+'</button>');
+  var b=sheet('<h2>'+T.cardH+'</h2><p>'+T.cardT+'</p><div class="cdPick" id="cdP">'+D.SUS.map(function(w){return'<button type="button" data-k="'+w.k+'" aria-pressed="'+(w.k===pick)+'" style="--c:'+w.c+'">'+av(w.k)+'<span>'+esc(w.n)+'</span></button>'}).join("")+'</div><p class="note" id="cdW"></p><div class="cdPh" id="cdPh"></div><canvas id="cdC" width="1080" height="1350"></canvas><label class="btn ghost dk" for="cdF">'+T.cardPhoto+'</label><input id="cdF" type="file" accept="image/*" hidden><button type="button" class="btn" id="cdS">'+T.cardSave+'</button><button type="button" class="btn ghost dk" id="shX">'+T.close+'</button>');
   var cv=$("#cdC"),g=cv.getContext("2d");
   var draw=function(){var w=who(pick),W2=1080,H=1350;$("#cdW").textContent=fill(T.cardWear,{c:w.cn,a:w.at});
     var gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,"#2b2470");gr.addColorStop(1,"#3b2a7d");g.fillStyle=gr;g.fillRect(0,0,W2,H);
@@ -309,6 +366,9 @@ function cardSheet(){var pick=D.ROLES[0],photo=null;
   draw();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if($("#cdC"))draw()});
   $("#shX").onclick=closeSheet;
   $("#cdP").onclick=function(e){var bt=e.target.closest("[data-k]");if(!bt)return;pick=bt.dataset.k;$$("#cdP button").forEach(function(x){x.setAttribute("aria-pressed",x===bt)});draw();sfx("klik")};
+  var phs=LS.get(PK,{}),ks=Object.keys(phs);$("#cdPh").innerHTML=ks.map(function(k){return'<button type="button" data-ph="'+k+'"><img src="'+phs[k]+'" alt=""></button>'}).join("");
+  $("#cdPh").onclick=function(e){var bt=e.target.closest("[data-ph]");if(!bt)return;var im=new Image();im.onload=function(){photo=im;draw()};im.src=phs[bt.dataset.ph]};
+  if(ks.length){var im0=new Image();im0.onload=function(){photo=im0;draw()};im0.src=phs[ks[ks.length-1]]}
   $("#cdF").onchange=function(){var f=this.files&&this.files[0];if(!f)return;var im=new Image();im.onload=function(){photo=im;draw()};im.src=URL.createObjectURL(f)};
   $("#cdS").onclick=function(){cv.toBlob(function(bl){if(!bl)return;var a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download="still-online-"+who(pick).n.toLowerCase()+".png";document.body.appendChild(a);a.click();a.remove();toast(T.cardSaved)},"image/png")}}
 
