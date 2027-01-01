@@ -29,7 +29,7 @@ T:{title:"Still Online",stop:"Moment",corner:"Hoek",back:"Terug",cancel:"Annuler
   demoTip:"Tik op de kaart of op ‘Loop erheen’ om te lopen.",
   logH:"Logbestand Mirae · 14 maart",toClue:"Open het logbestand",toWit:"Stuur {n} een bericht",toThink:"Even denken",toBoard:"Naar het logboek",
   kinds:{chat:"Gildechat",sys:"Systeemlog",item:"Voorwerp",data:"Schermafbeelding"},
-  reader:"Plek van {c} · speler {n} leest voor",turn:"Nu tikt: speler {n}",now:"drie jaar later",lvUp:"LEVEL UP · LV {n}",
+  reader:"Plek van {c} · speler {n} leest voor",turn:"Nu tikt: speler {n}",now:"drie jaar later",online:"Mirae is online",lvUp:"LEVEL UP · LV {n}",
   mission:"Opdracht",clear:"Gehaald",poseBtn:"Maak de foto",poseNo:"Sla over",poseNote:"De foto blijft op je telefoon. Aan het eind kun je hem op je personagekaart zetten.",poseDone:"Die staat erop. Bewaard voor je personagekaart.",poseSkip:"Geen foto. Het verhaal gaat gewoon door.",
   askH:"Je mag één vraag stellen",askNote:"De andere vraag blijft liggen. Soms vind je het antwoord verderop.",
   thinkH:"Even denken",thinkWrong:"Dat klopt niet met het logbestand.",

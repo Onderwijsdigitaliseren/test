@@ -451,3 +451,219 @@ h1,h2,h3{font-weight:700}
 .who .bars{grid-column:2;max-width:170px}
 .intro{background:rgba(35,29,92,.5);padding:8px 10px;border-left:3px solid var(--pink)}
 .rank{margin:6px 0 22px}.rank small{margin-top:10px}
+
+/* ================= derde ronde (1 jan 2027, 15:30): fel en beweeglijk, zoals een anime-opening en een Japans game-menu =================
+   Kellie: "helemaal niet Japans, een beetje saai, maak er iets flitsends van". Felroze, cyaan en geel op paars (geen zwart), alles schuin,
+   dikke witte randen, snelheidslijnen, vallende bloesem, personages die groot het beeld in schuiven. */
+:root{
+  --felt:#3b1a9a; --felt2:#2a1170; --felt3:#5b2bd6; --line:#9a6bff; --mist:#dccfff;
+  --cream:#ffffff; --cream2:#f1e9ff; --ink:#1e0b5c; --ink2:#5b3fb0; --rule:#d9ccff;
+  --red:#ff3d7f; --gold:#ffe14a; --blue:#3f6bff; --green:#2ff3ff; --trk:#2ff3ff; --pink:#ff3d9a; --wood:#9a6bff;
+  --night:#2a1170; --night2:#3b1a9a; --street:#9a6bff; --fog:#dccfff; --paper:#ffffff; --paper2:#f1e9ff; --lamp:#ffe14a; --spook:#2ff3ff; --blood:#ff3d7f;
+  --f-disp:'Anton','Impact','Arial Narrow',sans-serif; --f-type:var(--f-disp); --f-cond:'Anton','Impact','Arial Narrow',sans-serif;
+  --f-jp:'Dela Gothic One','Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif;
+  --f-body:'M PLUS Rounded 1c','Segoe UI',system-ui,sans-serif;
+  --halftone:radial-gradient(rgba(255,255,255,.16) 1.2px,transparent 1.5px) 0 0/9px 9px;
+}
+body{background:var(--felt2);font-weight:700}
+h1,h2,h3{font-weight:400;font-style:italic;text-transform:uppercase;letter-spacing:.02em}
+.eyebrow,.set .lbl,.newBox h3,#hud span,#stX,#bar button,.pill,.masthead .brand,.kind,.chap small,.gWin b,.rank small,.bBar small,.hpBar small,.sign small{font-weight:400;letter-spacing:.12em}
+/* bloesem */
+.petals{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.petals i{position:absolute;top:-24px;width:var(--s);height:calc(var(--s)*.72);background:linear-gradient(135deg,#fff 0%,#ffb8dc 55%,#ff6fb6 100%);border-radius:100% 0 100% 0;opacity:.9;animation:fall var(--d) linear infinite}
+@keyframes fall{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(var(--w),55vh) rotate(260deg)}100%{transform:translate(calc(var(--w)*-.6),112vh) rotate(560deg)}}
+#home>.wrap,#stTop,#stBody,#stBar{position:relative;z-index:1}
+/* knoppen: scheve parallellogrammen met een lichtveeg */
+.btn{position:relative;overflow:hidden;font-family:var(--f-disp);font-weight:400;font-style:italic;font-size:22px;letter-spacing:.06em;background:var(--gold);color:var(--ink);border-radius:0;clip-path:polygon(16px 0,100% 0,calc(100% - 16px) 100%,0 100%);box-shadow:none;padding-block:14px;border-bottom:5px solid #ff9a1f}
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:28%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:shine 3.2s infinite}
+@keyframes shine{0%,55%{left:-40%}100%{left:130%}}
+.btn:active{transform:translateY(2px) scale(.98);box-shadow:none}
+.btn.go{background:linear-gradient(90deg,var(--pink),#ff7a3d);color:#fff;border-bottom-color:#b3125f;font-size:26px;padding-block:17px;text-shadow:2px 2px 0 rgba(30,11,92,.45);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{filter:brightness(1.22)}}
+.btn.red{background:linear-gradient(90deg,var(--pink),#ff7a3d);color:#fff;border-bottom-color:#b3125f;box-shadow:none}
+.btn.ghost{clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);border:0;border-radius:0;background:rgba(30,11,92,.6);color:#fff;font-size:17px;box-shadow:inset 0 0 0 2px var(--trk)}
+.btn.ghost::after{display:none}
+.btn.ghost.dk{background:var(--paper2);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn.sm{font-size:15px}
+.btn.two small{font-family:var(--f-body);font-style:normal}
+/* startscherm */
+#home{background:linear-gradient(180deg,rgba(42,17,112,.05) 0%,rgba(42,17,112,0) 30%,rgba(42,17,112,.55) 62%,rgba(42,17,112,.88) 100%),url(img/hero.webp?v=2) 50% 0/cover no-repeat,var(--felt2);padding-block:12px 20px}
+#home .wrap{gap:12px}
+.masthead{margin-top:2px;align-items:flex-start;text-align:left;gap:0}
+.masthead .brand{font-family:var(--f-disp);background:var(--ink);color:var(--gold);padding:3px 12px;letter-spacing:.3em;font-size:11px;transform:skewX(-12deg)}
+#ttl{font-family:var(--f-disp);font-style:italic;font-size:clamp(76px,25vw,120px);line-height:.84;letter-spacing:-.01em;transform:rotate(-5deg) skewX(-6deg);transform-origin:left center;margin:12px 0 6px;color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:5px 5px 0 var(--pink),9px 9px 0 var(--ink);text-align:left}
+#ttl em{display:block;color:var(--trk);text-shadow:5px 5px 0 #3f6bff,9px 9px 0 var(--ink);margin-left:.18em;animation:flick 4s infinite}
+#ttl em::before{width:.2em;height:.2em;background:#7dff6a;box-shadow:0 0 0 4px var(--ink),0 0 18px #7dff6a;margin-right:.1em;vertical-align:.32em;-webkit-text-stroke:0}
+@keyframes flick{0%,91%,95%,100%{opacity:1}93%{opacity:.55}}
+.masthead .jp{align-self:flex-start;margin:10px 0 0 6px;font-size:19px;letter-spacing:.14em;color:var(--gold);-webkit-text-stroke:1.5px var(--ink);paint-order:stroke fill;text-shadow:3px 3px 0 var(--ink);transform:rotate(-5deg);transform-origin:left}
+.masthead .cat{align-self:flex-start;margin-top:12px;background:#fff;color:var(--ink);font-family:var(--f-disp);font-size:14px;letter-spacing:.14em;transform:skewX(-12deg);clip-path:none;padding:5px 16px;box-shadow:4px 4px 0 var(--pink)}
+.tate{right:6px;top:64px;font-size:30px;letter-spacing:.18em;color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:3px 3px 0 var(--pink);opacity:1}
+/* lopende band: Mirae is online */
+.tick{margin:4px -20px 0;background:var(--pink);color:#fff;font-family:var(--f-disp);font-style:italic;font-size:17px;letter-spacing:.12em;white-space:nowrap;overflow:hidden;transform:rotate(-2.5deg) scale(1.04);border-block:3px solid var(--ink);padding:5px 0}
+.tick span{display:inline-block;animation:tick 16s linear infinite;padding-left:0}
+.tick b{font-family:var(--f-jp);font-weight:400;font-style:normal;color:var(--gold);margin:0 14px;font-size:14px}
+@keyframes tick{to{transform:translateX(-50%)}}
+.intro{font-size:16px;line-height:1.45;font-weight:700;color:#fff;background:rgba(30,11,92,.82);border-left:6px solid var(--trk);padding:10px 12px;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%);text-align:left;text-shadow:none}
+.newBox{background:rgba(30,11,92,.82);border:0;box-shadow:inset 0 0 0 2px var(--gold);clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
+.newBox h3{font-family:var(--f-disp);font-style:italic;font-size:17px}
+.sum{background:rgba(30,11,92,.7);padding:6px 10px}
+.links button{background:rgba(30,11,92,.75);border:0;box-shadow:inset 0 0 0 1.5px var(--line);border-radius:0;transform:skewX(-10deg);font-weight:700}
+#bSigns{color:var(--gold);box-shadow:inset 0 0 0 1.5px var(--gold)}
+.pill{background:rgba(30,11,92,.8);border:0;border-radius:0;transform:skewX(-10deg);font-family:var(--f-disp)}
+.seg button{border-radius:0;transform:skewX(-8deg);background:rgba(30,11,92,.7);font-weight:700}
+.seg button[aria-pressed="true"]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+/* kaart: schuine balk, felle knoppen */
+#hud{background:linear-gradient(100deg,var(--pink) 0%,#8a2be2 55%,#3f6bff 100%);border-bottom:4px solid var(--ink)}
+#hud b{font-family:var(--f-disp);font-style:italic;font-size:22px;color:#fff;text-shadow:2px 2px 0 var(--ink)}
+#hud div:nth-child(3) b{color:var(--gold)}#hud div:nth-child(4) b{color:#fff}
+#hud span{font-family:var(--f-disp);color:#fff;opacity:.85}
+#bar button,#zoom button{background:var(--ink);border:2px solid var(--trk);border-radius:0;color:#fff;font-family:var(--f-disp)}
+#bar button{transform:skewX(-8deg);font-style:italic;font-size:17px}
+#radar{background:var(--gold);border:2px solid var(--ink);color:var(--ink);border-radius:0;transform:skewX(-10deg);font-family:var(--f-disp);font-size:15px}
+#chip{border-radius:0;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--pink);clip-path:none}
+#chip .row b{font-family:var(--f-disp);font-style:italic;font-weight:400;font-size:20px;text-transform:uppercase}
+#toast{background:var(--ink);color:var(--gold);border:2px solid var(--gold);border-radius:0;transform:translateX(-50%) skewX(-8deg);font-family:var(--f-disp);font-style:italic;font-size:17px;box-shadow:5px 5px 0 var(--pink)}
+/* toneel */
+#stage{background:var(--halftone),repeating-linear-gradient(115deg,rgba(255,255,255,.045) 0 26px,transparent 26px 70px),linear-gradient(165deg,#2a1170 0%,#5b1fd1 52%,#c2187f 100%)}
+#stage::before{display:none}
+#stTop{background:var(--ink);border-bottom:4px solid var(--pink)}
+#stT{font-family:var(--f-disp);font-style:italic;font-size:19px;text-transform:uppercase;letter-spacing:.03em}
+#stX{border-radius:0;border:0;background:var(--trk);color:var(--ink);transform:skewX(-10deg);font-family:var(--f-disp)}
+#stF{color:var(--gold);font-family:var(--f-disp);font-size:19px;font-style:italic}
+#stBar{background:var(--ink)}
+.smCard>*{animation:rise .42s cubic-bezier(.2,1.3,.4,1) both}
+.smCard>*:nth-child(2){animation-delay:.06s}.smCard>*:nth-child(3){animation-delay:.12s}.smCard>*:nth-child(4){animation-delay:.18s}.smCard>*:nth-child(n+5){animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(22px) skewY(2deg)}}
+.smCard>p{color:#fff;font-size:16px}
+.smCard h2{font-family:var(--f-disp);font-size:34px;color:#fff;text-shadow:3px 3px 0 var(--pink)}
+.eyebrow{font-family:var(--f-disp);color:var(--gold);font-size:15px}
+/* hoofdstuk-intro over het hele scherm */
+.cin{position:absolute;inset:0;z-index:6;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:0 22px;background:var(--ink);transition:opacity .25s,transform .25s}
+.cin.out{opacity:0;transform:scale(1.15)}
+.cin i{position:absolute;left:-20%;right:-20%;height:38%;transform:rotate(-12deg)}
+.cin .s1{top:-6%;background:var(--pink);animation:slA .45s cubic-bezier(.2,1,.3,1) both}
+.cin .s2{top:31%;background:var(--halftone),var(--c);animation:slB .45s .08s cubic-bezier(.2,1,.3,1) both}
+.cin .s3{top:68%;background:#3f6bff;animation:slA .45s .16s cubic-bezier(.2,1,.3,1) both}
+@keyframes slA{from{transform:translateX(-110%) rotate(-12deg)}}@keyframes slB{from{transform:translateX(110%) rotate(-12deg)}}
+.cin::after{content:"";position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.16) 0 1.5deg,transparent 1.5deg 6deg);animation:spin 18s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cin em{position:absolute;right:-6px;top:6%;z-index:1;font-style:normal;font-family:var(--f-jp);font-size:min(46vw,210px);line-height:.9;writing-mode:vertical-rl;color:rgba(255,255,255,.96);-webkit-text-stroke:4px var(--ink);paint-order:stroke fill;text-shadow:8px 8px 0 var(--ink);animation:kjIn .5s .2s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes kjIn{from{opacity:0;transform:scale(2.2) rotate(8deg)}}
+.cin small,.cin h2,.cin span{position:relative;z-index:2;align-self:flex-start;transform:rotate(-12deg);transform-origin:left}
+.cin small{font-family:var(--f-disp);font-size:20px;letter-spacing:.2em;background:var(--ink);color:var(--gold);padding:3px 12px;animation:txIn .4s .3s both}
+.cin h2{margin:6px 0;font-family:var(--f-disp);font-size:clamp(50px,17vw,84px);line-height:.9;color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:6px 6px 0 var(--ink);max-width:78%;text-align:left;animation:txIn .4s .38s both}
+.cin span{font-family:var(--f-disp);font-size:34px;font-style:italic;background:#fff;color:var(--ink);padding:0 14px;animation:txIn .4s .46s both}
+@keyframes txIn{from{opacity:0;transform:translateX(-60px) rotate(-12deg)}}
+/* hoofdstukkop boven de strip */
+.chap{background:var(--ink);border-left:0;clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%);padding:12px 40px 12px 14px;box-shadow:none;border-bottom:5px solid var(--c)}
+.chap::before{background:repeating-conic-gradient(from 0deg at 92% 50%,rgba(255,255,255,.12) 0 2deg,transparent 2deg 7deg)}
+.chap i{font-size:40px;right:34px;top:50%;transform:translateY(-50%);opacity:1;color:var(--c);-webkit-text-stroke:0}
+.chap small{font-family:var(--f-disp);font-size:13px;color:var(--c)}
+.chap h2{font-family:var(--f-disp);font-size:36px;text-shadow:3px 3px 0 var(--pink);max-width:70%}
+.chap span{color:#fff;font-size:12.5px;max-width:66%}
+.rdr{border-radius:0;transform:skewX(-10deg);font-family:var(--f-disp);font-weight:400;font-size:15px;letter-spacing:.06em;box-shadow:3px 3px 0 var(--ink)}
+/* panelen: dikke witte rand, schaduw in kleur, knal erin */
+.strip{gap:2px;padding-bottom:6px}
+.pan{animation:panPop .5s cubic-bezier(.2,1.5,.4,1) both}.pan.p1{animation-delay:.3s}
+@keyframes panPop{from{opacity:0;transform:scale(.8) rotate(-4deg)}}
+.panI{border:5px solid #fff;box-shadow:8px 8px 0 var(--c);outline:3px solid var(--ink);outline-offset:-8px}
+.pan.p0{transform:rotate(-1.2deg)}.pan.p1{transform:rotate(1.2deg)}
+.panI::after{background:radial-gradient(rgba(30,11,92,.3) 1.2px,transparent 1.5px) 0 0/7px 7px}
+.sfx{font-size:clamp(44px,15vw,70px);color:var(--gold);-webkit-text-stroke:3px var(--ink);text-shadow:4px 4px 0 var(--pink);animation:sfxIn .5s .5s cubic-bezier(.2,1.8,.4,1) both}
+@keyframes sfxIn{from{opacity:0;transform:scale(3) rotate(-20deg)}}
+.pan figcaption{background:#fff;color:var(--ink);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--pink);font-weight:800;font-size:15.5px;transform:skewX(-4deg)}
+/* personage schuift groot het beeld in */
+.cut{position:relative;height:150px;overflow:hidden;background:var(--halftone),linear-gradient(100deg,var(--c) 0%,var(--c) 52%,var(--ink) 52.2%);clip-path:polygon(0 0,100% 0,100% calc(100% - 26px),0 100%);border-top:5px solid #fff;margin-inline:-4px}
+.cutL{position:absolute;inset:0;background:repeating-linear-gradient(100deg,rgba(255,255,255,.28) 0 3px,transparent 3px 22px);animation:lines .5s linear infinite;opacity:.6}
+@keyframes lines{to{background-position:-44px 0}}
+.cutP{position:absolute;left:0;top:0;bottom:0;width:52%;display:grid;place-items:center;font-family:var(--f-disp);font-size:90px;color:#fff;animation:cutIn .5s cubic-bezier(.2,1.2,.3,1) both}
+.cutP img{position:absolute;left:0;top:-8%;width:116%;height:116%;object-fit:cover;object-position:50% 20%;-webkit-mask-image:linear-gradient(100deg,#000 78%,transparent 96%);mask-image:linear-gradient(100deg,#000 78%,transparent 96%)}
+@keyframes cutIn{from{transform:translateX(-110%)}}
+.cutN{position:absolute;right:10px;left:48%;top:50%;transform:translateY(-62%) rotate(-5deg);display:flex;flex-direction:column;align-items:flex-end;animation:cutN .5s .15s cubic-bezier(.2,1.2,.3,1) both}
+@keyframes cutN{from{opacity:0;transform:translateY(-62%) translateX(80px) rotate(-5deg)}}
+.cutN b{font-family:var(--f-disp);font-weight:400;font-style:italic;text-transform:uppercase;font-size:clamp(34px,11.5vw,52px);line-height:.9;color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:4px 4px 0 var(--c)}
+.cutN small{margin-top:6px;background:#fff;color:var(--ink);font-size:11.5px;font-weight:800;padding:2px 8px;text-align:right}
+.online{align-self:flex-start;display:flex;align-items:center;gap:8px;background:var(--ink);color:#7dff6a;font-family:var(--f-disp);font-size:17px;letter-spacing:.1em;text-transform:uppercase;padding:5px 14px;transform:skewX(-10deg);box-shadow:4px 4px 0 #7dff6a}
+.online i{width:10px;height:10px;border-radius:50%;background:#7dff6a;box-shadow:0 0 12px #7dff6a;animation:onl 1.2s infinite}
+/* tekstvakken */
+.say{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:0;box-shadow:6px 6px 0 var(--pink);font-weight:700;font-size:16.5px;clip-path:none}
+.say:not(.me)::after{color:var(--pink);font-size:12px}
+.say.me{background:var(--gold);border-color:var(--ink);border-radius:0;box-shadow:-6px 6px 0 var(--trk);transform:skewX(-4deg)}
+.msgs .say:nth-child(odd){transform:rotate(-.8deg)}.msgs .say:nth-child(even){transform:rotate(.8deg);box-shadow:6px 6px 0 var(--trk)}
+.askB button,.think button{background:var(--ink);color:#fff;border-left:0;font-weight:800;font-size:16.5px;box-shadow:inset 6px 0 0 var(--gold);clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%);padding:14px 26px 14px 18px}
+.think button{box-shadow:inset 6px 0 0 var(--trk)}
+.think button.ok{background:#7dff6a;color:var(--ink);box-shadow:inset 6px 0 0 var(--ink)}
+.think button.no{opacity:.5}
+.think h3,.gHead h3{font-family:var(--f-disp);font-size:30px;line-height:1;color:#fff;text-shadow:3px 3px 0 var(--pink)}
+.think .why{background:var(--ink);border-left:6px solid #7dff6a;color:#fff;border-radius:0}
+.askB .note,.gHead p{color:#fff}
+.kind{font-family:var(--f-disp);border-radius:0;transform:skewX(-10deg);font-size:14px;padding:3px 14px;clip-path:none;box-shadow:3px 3px 0 var(--ink)}
+.kind.k-game{clip-path:none;background:var(--gold)}
+/* het logbestand als venster van het spel */
+.doc{background:rgba(30,11,92,.92);color:#fff;border:3px solid var(--trk);border-radius:0;box-shadow:7px 7px 0 var(--pink);clip-path:none;border-top-color:var(--trk)}
+.doc h3{font-family:var(--f-disp);font-size:24px;color:var(--gold);font-style:italic}
+.doc p{color:#fff}
+.chat{background:transparent;padding:2px 0;gap:9px}
+.chat .ln{display:grid;grid-template-columns:38px auto 1fr;gap:1px 8px;align-items:center;animation:chatIn .35s calc(var(--i,0)*.09s) both}
+.chat .ln .av{width:38px;height:38px;font-size:16px;grid-row:span 2;border:2.5px solid var(--c);border-radius:6px;transform:rotate(-4deg)}
+.chat .ln b{font-family:var(--f-disp);font-weight:400;font-size:16px;letter-spacing:.05em;color:var(--c);text-transform:uppercase}
+.chat time{grid-row:auto;padding:0;color:#b9a4ff;font-size:10.5px}
+.chat .ln span{grid-column:2/4;background:#fff;color:var(--ink);padding:6px 10px;font-weight:700;font-size:15px;line-height:1.3;justify-self:start;border-radius:0 10px 10px 10px;box-shadow:3px 3px 0 var(--c)}
+.chat .sys{display:flex;gap:8px;align-items:center;background:var(--gold);color:var(--ink);padding:4px 10px;transform:skewX(-8deg);align-self:flex-start;animation:chatIn .35s calc(var(--i,0)*.09s) both}
+.chat .sys time{color:var(--ink2)}.chat .sys span{color:var(--ink);font-family:var(--f-body);font-weight:800;font-size:13px}
+@keyframes chatIn{from{opacity:0;transform:translateX(-24px)}}
+.chat .ln.cur{outline:0}.chat .ln.cur span{box-shadow:0 0 0 3px var(--gold),3px 3px 0 var(--c);animation:pulse 1.2s infinite}
+.ping{background:var(--ink);border-radius:0;border-left:5px solid var(--gold)}
+.ping b{font-family:var(--f-disp);font-weight:400;font-size:15px;letter-spacing:.05em;text-transform:uppercase}
+.offer{border-radius:0;border:3px solid var(--ink);background:var(--gold);box-shadow:6px 6px 0 var(--pink);transform:rotate(-3deg)}
+.offer b{font-family:var(--f-disp);font-size:58px}
+.trk{border-radius:0}
+.pin{background:#fff;border-left:8px solid var(--pink);font-weight:700;box-shadow:6px 6px 0 var(--ink)}
+/* opdrachten en beloning */
+.gWin{position:relative;padding:26px 0 10px;transform:rotate(-6deg)}
+.burst{position:absolute;left:50%;top:44%;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;background:repeating-conic-gradient(var(--gold) 0 7deg,transparent 7deg 18deg);-webkit-mask-image:radial-gradient(closest-side,#000 30%,transparent 72%);mask-image:radial-gradient(closest-side,#000 30%,transparent 72%);animation:spin 9s linear infinite;opacity:.75}
+.gWin em{position:relative;font-size:70px;color:#fff;-webkit-text-stroke:4px var(--ink);text-shadow:6px 6px 0 var(--pink)}
+.gWin b{position:relative;font-family:var(--f-disp);font-size:16px;background:var(--ink);color:var(--gold);padding:3px 14px;margin-top:6px}
+.tiles button{font-family:var(--f-disp);font-size:21px;font-weight:400;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--trk);transform:skewX(-6deg)}
+.vault{border:5px solid #fff;box-shadow:8px 8px 0 var(--gold)}
+.vDoor{background:var(--halftone),linear-gradient(135deg,#8a2be2,#3b1a9a)}
+.tlPick button{border:3px solid var(--ink);box-shadow:5px 5px 0 var(--trk);clip-path:none;transform:skewX(-4deg);font-weight:800}
+.tlDone div{background:var(--ink);border-left:6px solid var(--gold)}
+.tlDone time{font-family:var(--f-disp);font-size:17px;color:var(--gold)}
+.boss{border:5px solid #fff;box-shadow:8px 8px 0 var(--pink);background:repeating-conic-gradient(from 0deg at 50% 58%,rgba(255,255,255,.1) 0 3deg,transparent 3deg 9deg),radial-gradient(60% 70% at 50% 62%,#c2187f 0%,#3b1a9a 75%)}
+.ringT{border-color:var(--gold);box-shadow:0 0 0 3px var(--ink),0 0 22px var(--gold)}
+.ring{border:4px solid #fff;box-shadow:0 0 0 2px var(--ink)}
+.poseF{border:5px solid #fff;box-shadow:8px 8px 0 var(--trk)}
+.cdPick.dkbg button{background:var(--ink);border:2px solid var(--c);border-radius:0;transform:skewX(-5deg);font-family:var(--f-disp);font-weight:400;font-size:15px;letter-spacing:.04em;text-transform:uppercase}
+.cdPick.dkbg .av{border-radius:6px;width:46px;height:46px}
+.ptyL>div{background:var(--ink);border-radius:0;border-left:8px solid var(--c);transform:skewX(-4deg)}
+.ptyL b{font-family:var(--f-disp);font-weight:400;font-size:17px;text-transform:uppercase}
+.qBlock{background:rgba(30,11,92,.85);border-radius:0;border-left:6px solid var(--gold)}
+/* slot */
+.rank b{font-size:150px;color:var(--gold);-webkit-text-stroke:5px var(--ink);text-shadow:8px 8px 0 var(--pink)}
+.rank.r0 b,.rank.r1 b{color:var(--trk)}
+.rank small{font-family:var(--f-disp);background:var(--ink);color:#fff;padding:3px 14px;font-size:15px}
+.sign{background:var(--ink);border:3px solid var(--gold);border-radius:0;box-shadow:7px 7px 0 var(--pink)}
+.sign b{font-family:var(--f-disp);font-size:38px;font-style:italic;text-transform:uppercase}
+/* vellen */
+.paper{border-radius:0;border-top:6px solid var(--pink)}
+.paper h2{font-family:var(--f-disp);font-size:30px}
+.tabs button{border-radius:0;transform:skewX(-8deg);font-family:var(--f-disp)}
+.who{border-radius:0;border-left:6px solid var(--pink)}
+.who b{font-family:var(--f-disp);font-weight:400;font-size:20px;text-transform:uppercase;font-style:italic}
+.evi{border-radius:0}
+.evi .chat .ln span{box-shadow:none;border:1.5px solid var(--rule)}.evi .chat .ln b{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.btn::after,.btn.go,.tick span,.cin *,.cin::after,.smCard>*,.pan,.sfx,.cutL,.cutP,.cutN,.chat .ln,.chat .sys,.burst,#ttl em{animation:none}}
+/* bijgesteld na het eerste beeld: hoofdstuknummer liggend, gezichtjes in de chat op hun plek */
+.cin em{right:8px;top:7%;writing-mode:horizontal-tb;font-size:min(27vw,120px);line-height:1;transform:rotate(-12deg);-webkit-text-stroke:3px var(--ink);text-shadow:6px 6px 0 var(--ink);color:var(--gold)}
+@keyframes kjIn{from{opacity:0;transform:scale(2.2) rotate(4deg)}}
+.chap i{font-size:20px;right:30px;top:12px;transform:none}
+.chap h2{max-width:86%}
+.chat .ln .av{grid-column:1;grid-row:1/3;align-self:start;background:var(--c);padding:0;box-shadow:none;border-radius:6px;justify-self:stretch;color:var(--ink)}
+.chat .ln b{grid-column:2;grid-row:1}.chat .ln time{grid-column:3;grid-row:1;justify-self:start}
+.chat .ln>span:last-child{grid-column:2/4;grid-row:2}
+/* kanji (hoofdstuknummers, de verticale regel) in Reggae One: Dela Gothic One is daarvoor te dik, de tekens lopen dicht */
+.cin em,.chap i,.tate{font-family:'Reggae One',var(--f-jp)}
+.cin em{font-size:min(30vw,132px);color:#fff;-webkit-text-stroke:0;text-shadow:5px 5px 0 var(--ink),-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink)}
+.tate{-webkit-text-stroke:0;text-shadow:3px 3px 0 var(--pink),-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink),2px 2px 0 var(--ink);font-size:32px}
+.chap i{font-size:24px;color:#fff}
