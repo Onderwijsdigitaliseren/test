@@ -33,7 +33,7 @@ var CFG={
   },
   /* GRATIS PERIODE per wandeling: tot dit moment (Nederlandse tijd) speelt iedereen de hele wandeling zonder ticket.
      Wie in die periode begint, mag zijn speurtocht daarna afmaken. Na de datum geldt weer het teamticket. */
-  gratis:{sm:"2026-11-16T23:59:59+01:00",hw:"2027-01-05T23:59:59+01:00"},
+  gratis:{sm:"2026-11-16T23:59:59+01:00",hw:"2027-01-08T23:59:59+01:00",so:"2027-01-08T23:59:59+01:00"},
   kofi:"https://ko-fi.com/s/dc0dfbafe5", // Ko-fi-knop op de hub; zet hier je Ko-fi-pagina (bijv. https://ko-fi.com/<jouwnaam>) als je die liever toont
   salt:"moordwandeling|",            // zout voor code-hashes; NIET wijzigen, anders werken bestaande codes niet meer
   codes:"codes.json"                 // één codes.json voor het hele platform (relatief aan de site-root)

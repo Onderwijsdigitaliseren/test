@@ -18,4 +18,4 @@ Verhaal: drie jaar geleden ging het (verzonnen) online spel Lanternfall uit. In 
 - Beelden: zie `ARTWORK.md`. Zonder beelden tekent de pagina gekleurde vlakken.
 - Test: `SO.goto()` zet je op het volgende moment, `SO.skip()` slaat een keuze over; in het menu "Test: spring naar het moment". Met `?live` gedraagt de testsite zich als live.
 - Opslag: `ss_game_so_nl`, `ss_ways_so_nl`, `ss_so_where`, `ss_so_r`, `ss_so_signs`.
-- Toegang: catalogus-id `so`, `access:"trial"`. Op de testsite staat alles open. Voor live zijn nog nodig: een ticketcode in `codes.json`, de Ko-fi-link in `CFG.team.url.so` (`shared/platform.js`), een kaart op de wandelingenpagina en het weghalen van `noindex`. 
+- Toegang: catalogus-id `so`, `access:"trial"`. **Live op enigmamystery.com sinds 2 jan 2027** (NL + EN, zonder `noindex`), gratis t/m 8 jan 2027 (`CFG.gratis.so`), daarna ticket. Ticketcode staat in `wandel/codes.json` van de live-repo; de Ko-fi-link moet nog in `CFG.team.url.so`. Op de live-site staat de kaart op de wandelingenpagina's en in de band bovenaan (met de hand; het bouwscript kent hem niet).
